@@ -1,3 +1,4 @@
+import { Cue, useSequence, useFrame } from './Playback.jsx';
 import { useEffect, useRef, useState } from 'react';
 import firmware from '../sketches/SmartRoom/SmartRoom.ino';
 import './styles/room.css';
@@ -188,7 +189,7 @@ export function Connections({ kit }) {
   const rows = kit === 'mic' ? micNets : stickNets;
   const nets = kit ? rows.map(([p, n, d], i) => [p, n, d, espNets[i][3]]) : espNets;
   const hints = kit ? rows.map((row) => row[3]) : espHints;
-  const [chosen, set] = useState(null);
+  const [chosen, set] = useSequence(nets.length, 6000, null);
   return (
     <div className="grid-2">
       <div>
@@ -229,14 +230,14 @@ export function Connections({ kit }) {
       </div>
       <div style={{ display: 'grid', gap: '.35em' }}>
         {nets.map(([pin, name, desc, color], i) => (
-          <button
+          <Cue
             key={pin}
             className="room-net"
             aria-pressed={chosen === i}
             onClick={() => set(i === chosen ? null : i)}
           >
             <b style={{ color }}>{pin}</b> {desc}
-          </button>
+          </Cue>
         ))}
       </div>
     </div>
@@ -253,27 +254,30 @@ const tests = [
 ];
 export function RoomCheck() {
   const [done, set] = useState([]);
+  const frame = useFrame(6000);
   return (
     <div className="grid-2-wide">
       <div style={{ display: 'grid', gap: '.42em' }}>
         {tests.map((v, i) => (
-          <button
+          <Cue
             className="room-net"
             key={i}
-            aria-pressed={done.includes(i)}
+            aria-pressed={frame === null ? done.includes(i) : frame % tests.length === i}
             onClick={() => set(done.includes(i) ? done.filter((x) => x !== i) : [...done, i])}
           >
             <b>{done.includes(i) ? '✓' : i + 1}</b> {v}
-          </button>
+          </Cue>
         ))}
       </div>
       <div className="card card-accent">
-        <h2 aria-live="polite">ตรวจแล้ว {done.length} / 6 ข้อ</h2>
+        <h2 aria-live="polite">{frame === null ? 'ตรวจแล้ว ' + done.length + ' / 6 ข้อ' : 'สาธิตให้ครบ 6 ข้อ'}</h2>
         <p>ให้เพื่อนที่ไม่ได้ต่อสายเป็นคนทดลอง แล้วให้พี่ดูการทำงานจริงก่อนเปลี่ยนโปรแกรม</p>
         <br />
-        <button className="btn" onClick={() => set([])}>
-          เริ่มตรวจอีกทีม
-        </button>
+        {frame === null && (
+          <button className="btn" onClick={() => set([])}>
+            เริ่มตรวจอีกทีม
+          </button>
+        )}
       </div>
     </div>
   );

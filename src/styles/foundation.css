@@ -1,0 +1,71 @@
+.slide.foundation {
+  background: #fffdf8;
+  color: #0e2037;
+}
+.foundation .canvas {
+  padding: 4cqw 5.5cqw;
+}
+.intro-label {
+  font-size: 2cqw;
+  font-weight: 600;
+  color: #00685e;
+  line-height: 1.2;
+  white-space: pre;
+}
+.intro-label:before {
+  content: '';
+  display: inline-block;
+  background: currentColor;
+  width: 3cqw;
+  height: 0.34cqw;
+  vertical-align: middle;
+  margin-right: 1cqw;
+}
+.intro-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 2.6cqw;
+  align-content: center;
+  flex: 1;
+  min-height: 0;
+}
+.intro-stage h1 {
+  white-space: pre-line;
+  text-wrap: initial;
+  font-size: 4.3cqw;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin: 0;
+  align-self: end;
+}
+.intro-explain {
+  white-space: pre-line;
+  font-size: 2.55cqw;
+  line-height: 1.43;
+  font-weight: 500;
+  align-self: start;
+}
+.intro-stage figure {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: center;
+}
+.intro-stage svg {
+  width: 100%;
+  display: block;
+}
+.intro-stage pre {
+  font: 600 2.1cqw/1.44 var(--mono);
+  background: #102743;
+  color: white;
+  border-left: 0.58cqw solid #008479;
+  padding: 1.45cqw;
+}
+#first-run.foundation pre {
+  font-size: 3.2cqw;
+}
+.intro-explain a {
+  color: #00685e;
+}
+body:has(.foundation.scene-on) .hud-controls:not(:hover):not(:focus-within) {
+  opacity: 0;
+}

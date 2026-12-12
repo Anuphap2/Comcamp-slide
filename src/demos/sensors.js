@@ -1,3 +1,4 @@
+import { followSlide } from '../Playback.jsx';
 // Standalone Analog LDR Simulator
 const ldrSlider = document.getElementById('ldr-slider');
 if (ldrSlider) {
@@ -17,6 +18,8 @@ if (ldrSlider) {
       .querySelectorAll('[data-ldr-preset]')
       .forEach((b) => b.classList.toggle('active', Number(b.dataset.ldrPreset) === v));
   };
+  const slide = ldrSlider.closest('.teaching');
+  if (slide) followSlide(slide, 4000, (i) => updateLdr([240, 500, 810, 500][i % 4]));
   ldrSlider.addEventListener('input', (e) => updateLdr(e.target.value));
   document
     .querySelectorAll('[data-ldr-preset]')
@@ -78,7 +81,9 @@ if (pwmBtns.length) {
     document.getElementById('pwm-wave-b').setAttribute('d', makeWave(p.b, 190, 160));
   };
   pwmBtns.forEach((b) => b.addEventListener('click', () => setPwm(b.dataset.pwmPreset)));
-  setPwm('dim');
+  const slide = pwmBtns[0].closest('.teaching');
+  if (slide) followSlide(slide, 5000, (i) => setPwm(['dark', 'dim', 'bright'][i % 3]));
+  else setPwm('dim');
 }
 
 // Threshold Quiz Cards
@@ -148,6 +153,18 @@ if (hystSim) {
     }),
   );
   const slide = hystSim.closest('.slide');
+  if (slide.matches('.teaching')) {
+    document.getElementById('hyst-stepper').inert = true;
+    followSlide(slide, 4500, (i) => {
+      const phase = i % (dualSteps.length + 2);
+      if (!phase) {
+        jitterIdx = 0;
+        setMode('single');
+      }
+      if (phase === 2) setMode('dual');
+      if (phase >= 2) selectDualStep(phase - 2);
+    });
+  }
   let timer;
   function tick() {
     if (hystMode !== 'single') return;

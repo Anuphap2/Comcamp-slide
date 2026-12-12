@@ -65,14 +65,14 @@ export default function Welcome({ lesson }) {
             </div>
             <div className="mju-pill-copy">
               <strong>
-                {lesson?.room ? 'Smart Living Lab · IoT & AI' : 'Modern IoT · Arduino & ESP8266'}
+                {lesson?.room ? 'Smart Room Hub · Arduino & IoT' : 'Modern IoT · Arduino & ESP8266'}
               </strong>
               <span>สาขาวิทยาการคอมพิวเตอร์ คณะวิทยาศาสตร์ มหาวิทยาลัยแม่โจ้</span>
             </div>
           </div>
           <p className="welcome-desc">
             {lesson?.room
-              ? 'สร้างห้องที่รู้ว่าเมื่อไรควรเปิดไฟ เลือกบรรยากาศจากมือถือ แล้วออกแบบระบบอัตโนมัติของทีมเอง'
+              ? 'สร้างโต๊ะอ่านหนังสือที่จำว่ามีคนกดกริ่งกี่ครั้ง แล้วใช้มือถือควบคุมห้องและทดลองกฎอัตโนมัติ'
               : lesson
                 ? 'สร้างระบบคิวร้านน้ำในโรงเรียน ลูกค้ารับบัตรผ่านมือถือ คนขายกดปุ่มจริง แล้วทุกจอเห็นเลขเดียวกัน'
                 : 'แค่เลื่อนหนังสือ ไฟโต๊ะก็ติดเอง เกิดอะไรขึ้นกับโต๊ะตัวนี้? ลองสร้างโต๊ะอ่านหนังสือที่เพื่อนอยากใช้ แล้วส่งให้เพื่อนทดสอบ'}
@@ -83,7 +83,7 @@ export default function Welcome({ lesson }) {
             </span>
             <span className="welcome-highlight-sub">
               {lesson?.room
-                ? 'ปุ่มเรียกพี่ → จอยล็อกสี → ปรบมือสั่งไฟ → Smart Room บนโต๊ะ → โปรเจกต์ของทีม'
+                ? 'กริ่งเงียบ → ม่านจำลอง → ตัวจับเวลา → รีโมต → Smart Room Hub'
                 : lesson
                   ? 'ทุกทีมทำระบบคิวให้เสร็จก่อนเที่ยงวันที่สอง แล้วใช้ทักษะเดิมสร้างโปรเจกต์ใหม่ช่วงบ่าย'
                   : 'Tinkercad → Uno จริง → ESP8266 + OTA → งานกลุ่ม → นำเสนอและปิดค่ายเช้าวันที่ 3'}
@@ -351,4 +351,3 @@ export default function Welcome({ lesson }) {
     </>
   );
 }
-

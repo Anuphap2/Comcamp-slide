@@ -23,7 +23,7 @@ await writeFile(
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>ComCamp #25 · Smart Living Lab · IoT &amp; AI</title>
+    <title>ComCamp #25 · Smart Room Hub · Arduino &amp; IoT</title>
     <link rel="stylesheet" href="./deck.css">
     <script defer src="./deck.js"></script>
   </head>

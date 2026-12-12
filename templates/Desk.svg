@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210">
+<defs><pattern id="stripe" width="8" height="12" patternUnits="userSpaceOnUse"><path d="M0 0v12" stroke="#ccdbea" stroke-width=".5"/></pattern></defs>
+<g font-family="Tahoma, sans-serif" fill="#153452">
+<text x="14" y="16" font-size="6" font-weight="bold">COMCAMP 25    /    SMART LIVING LAB     •     02    DESK</text>
+<rect x="14" y="25" width="200" height="130" fill="#dce8fb"/>
+<rect x="14" y="25" width="200" height="130" fill="url(#stripe)"/>
+<rect x="14" y="149" width="200" height="6" fill="#adc5e1"/>
+<path d="M14 25h200v140H14Z" fill="none" stroke="#16314c" stroke-width=".45"/>
+<path d="M14 155h200" stroke="#167f83" stroke-width=".5" stroke-dasharray="3 2"/>
+<text x="114" y="162" font-size="4" text-anchor="middle">พับออกด้านหลังแล้วติดเทปกับฐาน</text>
+<path d="M32 37H196" stroke="white" stroke-width="4"/><text x="114" y="45" font-size="4" text-anchor="middle">RGB · ติดด้านบน หันเข้าหาโต๊ะ</text>
+<path d="M42 106h79v43H42Z" fill="#c7daef"/><path d="M45 149v-42h73v42" fill="none" stroke="#3e5772" stroke-width="4"/>
+<path d="M37 105h90" stroke="#e0a979" stroke-width="5"/>
+<path d="M80 92v10m-8 0h16" stroke="#1f3149" stroke-width="3"/>
+<rect x="54" y="63" width="52" height="32" rx="2" fill="#1f3149"/>
+<rect x="56" y="65" width="48" height="28" fill="#006d76"/>
+<text x="80" y="81" fill="white" font-size="6" text-anchor="middle">HELLO IoT</text>
+<path d="M141 85h56" stroke="#b47555" stroke-width="3"/>
+<path d="M149 83v-18m12 18v-13m7 13v-16" stroke="#367079" stroke-width="5"/>
+<path d="M155 83v-15" stroke="#ee8b66" stroke-width="5"/>
+<text x="168" y="116" font-size="4" text-anchor="middle">DHT11 · เว้นช่องลม</text>
+<g font-size="4.3">
+<text x="224" y="36" font-size="5" font-weight="bold">ผนัง 20 × 13 ซม.</text>
+<text x="224" y="51">พิมพ์ A4 แนวนอน</text><text x="224" y="59">ขนาดจริง 100%</text>
+<text x="224" y="75">เส้นทึบรอบนอก = ตัด</text><text x="224" y="83">เส้นประ = พับ</text>
+<text x="224" y="99">ให้พี่เตรียมชิ้นส่วน</text><text x="224" y="107">ก่อนเปิดห้องเรียน</text>
+<text x="224" y="123">ฐาน 20 × 20 ซม.</text><text x="224" y="131">ใช้กระดาษแข็งแยก</text>
+<text x="14" y="183">ต่อผนังสองด้านให้เป็นมุมฉาก เว้นด้านหน้าและหลังคาให้เข้าถึงสายได้ ถอด USB ก่อนย้ายอุปกรณ์</text>
+<path d="M224 176v6m0-3h50m0-3v6" stroke="#153452" stroke-width=".45"/>
+<text x="249" y="190" text-anchor="middle">วัดเส้นนี้ให้ได้ 5 ซม.</text>
+</g></g></svg>

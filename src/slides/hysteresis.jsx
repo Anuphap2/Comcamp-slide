@@ -357,7 +357,7 @@ export default function Hysteresis() {
               </table>
               <div className="card card-tint" style={{ display: 'grid', gap: '0.42em' }}>
                 <strong style={{ fontSize: '0.84em', color: 'var(--teal-dark)' }}>
-                  ลองกดไล่ทีละขั้น (สังเกตเลข 340 สองรอบ!):
+                  ที่ค่า 340 ทั้งสองครั้ง ไฟเหมือนกันไหม?
                 </strong>
                 <div className="step-pills" id="hyst-stepper">
                   <button type="button" className="step-pill" data-hstep="0">

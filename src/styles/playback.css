@@ -1,0 +1,138 @@
+.teaching .film {
+  position: relative;
+  align-items: center;
+  padding-bottom: 1.45cqw;
+}
+.film-text {
+  font-size: 2.03cqw;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.film-text h2 {
+  font-size: 2.65cqw;
+  margin: 0.6cqw 0 1.6cqw;
+}
+.film-text p {
+  min-height: 2.8em;
+  margin-top: 1.3cqw;
+  text-wrap: pretty;
+}
+.film-index,
+.film-light b {
+  color: #00685e;
+  font-weight: 600;
+}
+.film-light b {
+  font: 700 2.6cqw var(--mono);
+}
+.film-light > span,
+.film-rgb span,
+.film-track {
+  display: block;
+  background: #dae5e4;
+  height: 0.96cqw;
+  margin: 0.6cqw 0;
+}
+.film-light small {
+  display: flex;
+  justify-content: space-between;
+}
+.film i {
+  display: block;
+  background: #00847c;
+  height: 100%;
+  transition: width 0.1s linear;
+}
+.film-rgb > div {
+  display: grid;
+  grid-template-columns: 2em 1fr 3em;
+  align-items: center;
+  gap: 1em;
+  font: 600 1.7cqw/1.65 var(--mono);
+}
+.film-rgb i {
+  transition-duration: 0.45s;
+}
+.film-rgb div:first-child i {
+  background: #bf4024;
+}
+.film-rgb div:last-child i {
+  background: #275cc2;
+}
+.film-track {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  height: 0.26cqw;
+  background: linear-gradient(to right, #dbe4e4 99%, transparent 99%) 0 0/25% 100%;
+}
+.teaching [data-current] {
+  cursor: default !important;
+  transition:
+    color 0.3s,
+    border-color 0.3s;
+}
+.teaching .room-net[data-current='true'],
+.teaching .card[data-current='true'] strong,
+.teaching figure [data-current='true'] {
+  color: #00685e;
+  font-weight: 700;
+}
+.teaching .room-net[data-current='true'] b {
+  background: #00685e;
+  color: white !important;
+  text-align: center;
+}
+.teaching .hub-quiz .room-net {
+  font-size: 2.22cqw;
+}
+.teaching .room-net[data-current]:hover {
+  text-decoration: none;
+}
+.teaching .hub-quiz .quiz-result {
+  min-height: 4.08em;
+  display: block;
+}
+.teaching .hub-quiz .quiz-result:empty {
+  display: block;
+}
+.teaching #hyst-sim:has([data-hyst-mode='single'].active) .hyst-led:before {
+  content: 'เกณฑ์เดียว　';
+}
+.teaching #hyst-sim:has([data-hyst-mode='dual'].active) .hyst-led:before {
+  content: 'สองเกณฑ์　';
+}
+.teaching .card[data-current] {
+  background: none !important;
+  border-left: 0.32cqw solid transparent;
+  padding-left: 1cqw;
+}
+.teaching .card[data-current='true'] {
+  border-left-color: #008479 !important;
+}
+.teaching figure [data-current] {
+  background: none;
+  border: none;
+  box-shadow: none;
+  color: #475569;
+  font-size: 1.7cqw;
+  padding: 0 0.6em;
+}
+.teaching figure [data-current='true'] {
+  border-bottom: 0.25cqw solid #00685e;
+  border-radius: 0;
+}
+.teaching :is(#pu-toggle-btn, #ldr-slider, #hyst-goto-dual, .seg-group) {
+  display: none;
+}
+.teaching #hyst-stepper .step-pill {
+  pointer-events: none;
+  border-radius: 0;
+  border: none;
+}
+.teaching [data-pwm-preset],
+.teaching [data-ldr-preset] {
+  display: none;
+}

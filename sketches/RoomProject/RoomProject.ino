@@ -1,6 +1,6 @@
 // Independent project | Uno R3. Keep the RGB from LAB 3 (common cathode with resistors).
-// Choose ONE: 1 = LAB 5 microphone AO on A1, 2 = LAB 3 LDR circuit on A0,
-// 3 = LAB 4 DHT11 DATA on D4. Change the limit after measuring your own data.
+// Choose ONE: 1 = optional microphone AO on A1, 2 = LAB 3 LDR circuit on A0,
+// 3 = LAB 3 DHT11 DATA on D4. Change the limit after measuring your own data.
 #include <DHT.h>
 DHT climate(4, DHT11);
 const int SOURCE = 1;

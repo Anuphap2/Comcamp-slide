@@ -1,3 +1,4 @@
+import { Cue, useSequence } from './Playback.jsx';
 import { useState } from 'react';
 
 export function TryQueue() {
@@ -78,7 +79,7 @@ export function TryQueue() {
 }
 
 export function Wiring({ esp = false, second = false, room = false }) {
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useSequence(3);
   const pin = room ? 'D7' : second ? 'D5' : esp ? 'D6' : '2';
   const offset = room ? 12 : second ? 8 : 0;
   const steps = [
@@ -163,7 +164,7 @@ export function Wiring({ esp = false, second = false, room = false }) {
       </figure>
       <div style={{ display: 'grid', gap: '.55em' }}>
         {steps.map(([title, text], i) => (
-          <button
+          <Cue
             key={title}
             onClick={() => setStep(i)}
             aria-pressed={i === step}
@@ -181,7 +182,7 @@ export function Wiring({ esp = false, second = false, room = false }) {
               {i + 1} · {title}
             </strong>
             <p style={{ fontSize: '.87em' }}>{text}</p>
-          </button>
+          </Cue>
         ))}
       </div>
     </div>
@@ -228,7 +229,7 @@ export function QueueLesson({ id, lesson }) {
 }
 
 export function BoardGuide({ esp = false, smart = false }) {
-  const [selected, select] = useState(0);
+  const [selected, select] = useSequence(smart ? 4 : esp ? 5 : 3);
   const points = smart
     ? [
         ['USB', 641, 429, 835, 492],
@@ -279,14 +280,14 @@ export function BoardGuide({ esp = false, smart = false }) {
       <figcaption>{esp ? 'NodeMCU 1.0 · ดูป้ายบนรุ่นที่ได้รับด้วย' : 'Uno R3 · หันช่อง USB สีเงินไปทางซ้าย'}</figcaption>
       <div style={{ display: 'flex', justifyContent: 'center', gap: '.45em', marginTop: '.4em' }}>
         {points.map(([label], i) => (
-          <button
+          <Cue
             key={label}
             className={selected === i ? 'btn' : 'btn btn-ghost'}
             aria-pressed={selected === i}
             onClick={() => select(i)}
           >
             {label}
-          </button>
+          </Cue>
         ))}
       </div>
     </figure>

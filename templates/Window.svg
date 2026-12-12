@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210">
+<defs><pattern id="stripe" width="8" height="12" patternUnits="userSpaceOnUse"><path d="M0 0v12" stroke="#ccdbea" stroke-width=".5"/></pattern></defs>
+<g font-family="Tahoma, sans-serif" fill="#153452">
+<text x="14" y="16" font-size="6" font-weight="bold">COMCAMP 25    /    SMART LIVING LAB     •     01    WINDOW</text>
+<rect x="14" y="25" width="200" height="130" fill="#eaf4ff"/>
+<rect x="14" y="25" width="200" height="130" fill="url(#stripe)"/>
+<rect x="14" y="149" width="200" height="6" fill="#adc5e1"/>
+<path d="M14 25h200v140H14Z" fill="none" stroke="#16314c" stroke-width=".45"/>
+<path d="M14 155h200" stroke="#167f83" stroke-width=".5" stroke-dasharray="3 2"/>
+<text x="114" y="162" font-size="4" text-anchor="middle">พับออกด้านหลังแล้วติดเทปกับฐาน</text>
+<rect x="97" y="49" width="88" height="70" fill="white" stroke="#83a1c2"/>
+<rect x="101" y="53" width="80" height="62" fill="#ecfcff" stroke="#153452" stroke-width=".4"/>
+<text x="141" y="85" font-size="5" text-anchor="middle">เจาะช่องหน้าต่าง</text>
+<path d="M95 120h92" stroke="#bd8761" stroke-width="3"/>
+<text x="141" y="129" font-size="4" text-anchor="middle">LDR · หันออกนอกห้อง</text>
+<rect x="35" y="61" width="36" height="46" fill="white"/>
+<rect x="38" y="64" width="30" height="40" fill="#124568"/>
+<circle cx="53" cy="79" r="8" fill="#ffa464"/>
+<path d="M38 104V89l10-6 12 13 8-6v14" fill="#36c4af"/>
+<text x="53" y="99" font-size="4" fill="white" text-anchor="middle">STAY CURIOUS</text>
+<g font-size="4.3">
+<text x="224" y="36" font-size="5" font-weight="bold">ผนัง 20 × 13 ซม.</text>
+<text x="224" y="51">พิมพ์ A4 แนวนอน</text><text x="224" y="59">ขนาดจริง 100%</text>
+<text x="224" y="75">เส้นทึบรอบนอก = ตัด</text><text x="224" y="83">เส้นประ = พับ</text>
+<text x="224" y="99">ให้พี่เตรียมชิ้นส่วน</text><text x="224" y="107">ก่อนเปิดห้องเรียน</text>
+<text x="224" y="123">ฐาน 20 × 20 ซม.</text><text x="224" y="131">ใช้กระดาษแข็งแยก</text>
+<text x="14" y="183">ต่อผนังสองด้านให้เป็นมุมฉาก เว้นด้านหน้าและหลังคาให้เข้าถึงสายได้ ถอด USB ก่อนย้ายอุปกรณ์</text>
+<path d="M224 176v6m0-3h50m0-3v6" stroke="#153452" stroke-width=".45"/>
+<text x="249" y="190" text-anchor="middle">วัดเส้นนี้ให้ได้ 5 ซม.</text>
+</g></g></svg>

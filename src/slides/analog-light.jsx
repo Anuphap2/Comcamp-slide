@@ -15,7 +15,7 @@ export default function AnalogLight() {
           <div style={{ display: 'grid', gap: '0.75cqw' }}>
             <div className="card card-accent" style={{ display: 'grid', gap: '0.58cqw' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                <span style={{ fontWeight: '700', fontSize: '0.9em' }}>ลองเลื่อนความสว่างที่ส่องลง LDR</span>
+                <span style={{ fontWeight: '700', fontSize: '0.9em' }}>แสงที่ส่องลงบน LDR</span>
                 <span id="ldr-env-tag" style={{ font: '700 0.8em var(--mono)', color: 'var(--amber)' }}>
                   สลัว / แสงบนโต๊ะ
                 </span>

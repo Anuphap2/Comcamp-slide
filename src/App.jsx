@@ -1,10 +1,19 @@
+import { Playback } from './Playback.jsx';
 import classicOrder from './order.json';
 import { course as queueCourse } from './queueCourse.jsx';
 import { roomCourse } from './roomCourse.jsx';
+import { foundation, Foundation } from './Foundation.jsx';
 import { QueueLesson } from './QueueLab.jsx';
+import { Workshop, Cover } from './Workshop.jsx';
 export const classic = new URLSearchParams(location.search).has('classic');
 const course = new URLSearchParams(location.search).has('queue') ? queueCourse : roomCourse;
+const full = new URLSearchParams(location.search).has('guide');
+const useFoundation = course === roomCourse && !classic && !full;
 const order = classic ? classicOrder : Object.keys(course);
+if (useFoundation) {
+  const start = order.indexOf('meet-board');
+  order.splice(start, order.indexOf('bell-hook') - start, ...Object.keys(foundation));
+}
 import { Controls } from './Controls.jsx';
 import { Mission } from './Mission.jsx';
 import { missions } from './missions.js';
@@ -42,10 +51,13 @@ function ArrowMarkers() {
 }
 
 function Slide({ id, number }) {
-  const lesson = classic ? null : course[id];
+  const intro = useFoundation && foundation[id];
+  const lesson = classic ? null : intro || course[id];
   const { default: Content, meta } = lesson?.title
-    ? { default: QueueLesson, meta: lesson }
+    ? { default: intro ? Foundation : useFoundation ? Workshop : QueueLesson, meta: lesson }
     : require('./slides/' + id + '.jsx');
+  const teaching = useFoundation && !intro;
+  const Page = teaching && id === 'welcome' ? Cover : Content;
   const mission = classic && missions[id] && (
     <div className="mission-slot">
       <Mission mission={missions[id]} slideId={id} />
@@ -56,14 +68,22 @@ function Slide({ id, number }) {
     <section
       id={id}
       hidden
-      className={['slide', meta.className].filter(Boolean).join(' ')}
+      className={['slide', intro && 'foundation', teaching && 'teaching', meta.className]
+        .filter(Boolean)
+        .join(' ')}
       aria-labelledby={'heading-' + id}
       data-act={meta.act}
       data-code-file={meta.codeFile}
-      data-notes={lesson?.notes ?? require('./notes/' + id + '.md')}
+      data-notes={
+        teaching && lesson.time
+          ? '**' + lesson.time + '** ' + lesson.notes
+          : (lesson?.notes ?? require('./notes/' + id + '.md'))
+      }
     >
       <div className="canvas">
-        <Content id={id} lesson={lesson} mission={mission} />
+        <Playback.Provider value={teaching ? id : null}>
+          <Page id={id} lesson={lesson} mission={mission} />
+        </Playback.Provider>
         <p className="folio">
           {number} / {order.length}
         </p>

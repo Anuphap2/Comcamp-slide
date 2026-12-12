@@ -1,3 +1,4 @@
+import { followSlide } from '../Playback.jsx';
 // Uno Callouts
 const unoLegend = document.getElementById('uno-legend'),
   unoSvg = document.getElementById('uno-photo-svg');
@@ -162,8 +163,8 @@ if (bbExp && bbStatus) {
 const puBtn = document.getElementById('pu-toggle-btn');
 if (puBtn) {
   let pressed = false;
-  puBtn.addEventListener('click', () => {
-    pressed = !pressed;
+  function drawButton(value) {
+    pressed = value;
     document.getElementById('pu-flow-high').style.display = pressed ? 'none' : '';
     document.getElementById('pu-flow-low').style.display = pressed ? '' : 'none';
     const arm = document.getElementById('pu-switch-arm');
@@ -184,5 +185,8 @@ if (puBtn) {
       ? 'นิ้วกดเชื่อมขา <code>D2</code> ลงพื้น <code>GND (0V)</code> ชนะยางยืดข้างบน → บอร์ดอ่านได้ <code>LOW</code> โค้ดจึงรู้ว่า "ปุ่มถูกกดแล้ว!"'
       : 'ข้างในชิปมีตัวต้านทานเหมือน <strong>ยางยืดคอยดึงขา <code>D2</code> ขึ้นไปแตะ <code>5V</code></strong> ไว้ตลอด ค่าเลยนิ่งที่ <code>HIGH</code> ไม่เด้งมั่ว';
     puBtn.textContent = pressed ? 'ปล่อยปุ่ม (ยางยืดดึงกลับไป HIGH)' : 'ลองกดปุ่มลง (ดึงขา D2 ลง GND)';
-  });
+  }
+  const slide = puBtn.closest('.teaching');
+  if (slide) followSlide(slide, 4500, (i) => drawButton(i % 2 === 1));
+  else puBtn.addEventListener('click', () => drawButton(!pressed));
 }

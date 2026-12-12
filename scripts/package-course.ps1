@@ -12,8 +12,7 @@ Get-ChildItem -LiteralPath build -Filter '*.woff2' | Copy-Item -Destination $sit
 if ($Queue) {
 Copy-Item -LiteralPath 'sketches/HelloQueue','sketches/QueueButton','sketches/QueueWiFi','sketches/TeamProject','src/queue-book.md','QUEUE_GUIDE.md' -Destination $pack.FullName -Recurse
 } else {
-  Copy-Item -LiteralPath 'sketches/HelpDesk','sketches/DoorTimer','sketches/ColourStick','sketches/RoomLog','sketches/ClapSwitch','sketches/SmartRoom','sketches/RoomProject','SMART_ROOM_GUIDE.md' -Destination $pack.FullName -Recurse
+  Copy-Item -LiteralPath 'sketches/FirstBoot','sketches/Doorbell','sketches/Curtain','sketches/DeskCheck','sketches/FocusHub','sketches/SmartRoom','sketches/RoomProject','SMART_ROOM_GUIDE.md' -Destination $pack.FullName -Recurse
 }
 Compress-Archive -LiteralPath $pack.FullName -DestinationPath "build/$name.zip" -Force
 Write-Output "build/$name.zip"
-

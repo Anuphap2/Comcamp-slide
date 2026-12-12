@@ -1,0 +1,84 @@
+.hub-walk pre,
+.hub-diagram {
+  background: #102740;
+  border-radius: 1cqw;
+  padding: 1.35cqw;
+  color: #eff6ff;
+  margin: 0;
+}
+.hub-walk pre {
+  font: 500 1.28cqw/1.65 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  align-content: center;
+}
+.hub-walk > div,
+.hub-quiz > div:last-child,
+.hub-links > div:last-child {
+  display: grid;
+  gap: 0.65cqw;
+}
+.hub-walk > div > div {
+  padding: 0.58em 0.85em;
+  background: white;
+  border-left: 0.28cqw solid #00878f;
+  border-radius: 0.6cqw;
+}
+.hub-walk strong {
+  color: #00686e;
+}
+.hub-walk p {
+  margin: 0;
+  font-size: 0.93em;
+}
+.hub-answer {
+  margin-top: 1em;
+  color: #075c5f;
+  background: #e3f6f4;
+  padding: 0.85em;
+  border-radius: 0.7em;
+}
+.hub-links .room-net,
+.hub-quiz .room-net {
+  font-size: 1em;
+}
+.hub-diagram {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 0.6em;
+}
+.hub-diagram > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9em;
+  color: #ccdbeb;
+  font-weight: 600;
+}
+.hub-diagram > div:first-child {
+  color: #93b2c6;
+  font-size: 0.82em;
+}
+.hub-diagram > div.selected {
+  color: #72f3d3;
+}
+.hub-diagram i {
+  flex: 1;
+  height: 0.14em;
+  background: currentColor;
+  position: relative;
+}
+.hub-diagram i:before,
+.hub-diagram i:after {
+  content: '';
+  position: absolute;
+  top: -0.18em;
+  width: 0.5em;
+  height: 0.5em;
+  background: currentColor;
+  border-radius: 50%;
+}
+.hub-diagram i:after {
+  right: 0;
+}

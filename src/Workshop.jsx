@@ -1,0 +1,136 @@
+import { RoomSequence } from './RoomSequence.jsx';
+import { RoomArt } from './SmartRoom.jsx';
+import { Predict } from './HubSlides.jsx';
+import './styles/workshop.css';
+
+export function Cover() {
+  return (
+    <>
+      <div className="intro-label">ComCamp #25　/　มหาวิทยาลัยแม่โจ้</div>
+      <div className="intro-stage">
+        <h1 id="heading-welcome">Smart Room Hub</h1>
+        <div className="intro-explain">
+          <p>
+            ถ้าเพื่อนกดกริ่งตอนเราอ่านหนังสือ
+            <br />
+            ห้องจะบอกเราได้ยังไง
+            <br />
+            โดยไม่ขัดจังหวะ?
+          </p>
+          <p className="cover-topic">Arduino และ IoT　·　5–7 ก.พ. 2570</p>
+          <nav>
+            <button id="welcome-start-btn">เริ่มบทเรียน →</button>
+            <button id="welcome-map-btn">สารบัญ</button>
+            <button id="welcome-pres-btn">โหมดวิทยากร</button>
+          </nav>
+        </div>
+        <figure>
+          <RoomArt />
+        </figure>
+      </div>
+      <p className="cover-credit">สาขาวิทยาการคอมพิวเตอร์ คณะวิทยาศาสตร์ มหาวิทยาลัยแม่โจ้</p>
+    </>
+  );
+}
+
+function BellSignal() {
+  return (
+    <svg
+      viewBox="0 0 480 116"
+      role="img"
+      aria-label="ปล่อยปุ่มได้ HIGH กดค้างสามวินาทีได้ LOW หลายรอบ แล้วกลับเป็น HIGH เมื่อปล่อย"
+    >
+      <g fill="#0e2037" fontSize="21" textAnchor="middle" fontWeight="600">
+        <text x="61" y="24">
+          ปล่อย
+        </text>
+        <text x="240" y="24">
+          กดค้าง 3 วินาที
+        </text>
+        <text x="419" y="24">
+          ปล่อย
+        </text>
+      </g>
+      <path d="M14 43H108V77H372V43H466" fill="none" stroke="#00685e" strokeWidth="5" />
+      {[150, 240, 330].map((x) => (
+        <g key={x}>
+          <circle cx={x} cy="77" r="6" fill="#a3360c" />
+          <text x={x} y="108" textAnchor="middle" fontSize="20" fill="#a3360c" fontWeight="600">
+            LOW
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function Sequence({ steps }) {
+  return (
+    <ol className="sequence">
+      {steps.map(([head, text]) => (
+        <li key={head}>
+          <h2>{head}</h2>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export function Workshop({ id, lesson }) {
+  const { act, title, view, steps, check, codeFile } = lesson;
+  const heading = <h1 id={'heading-' + id}>{title}</h1>;
+  const hint = <p className="lesson-hint">{check}</p>;
+  const source = codeFile && (
+    <button className="code-trigger" data-open-code={codeFile}>
+      เปิด {codeFile} <kbd>C</kbd>
+    </button>
+  );
+  const quiz = view?.type === Predict;
+  let body;
+  if (id === 'room-demo' || id === 'room-twin') {
+    body = (
+      <>
+        {heading}
+        <RoomSequence mobile={id === 'room-twin'} />
+        {hint}
+      </>
+    );
+  } else if (quiz) {
+    body = (
+      <>
+        <Predict {...view.props} heading={heading} visual={id === 'bell-hook' && <BellSignal />} />
+        {hint}
+      </>
+    );
+  } else if (steps && id !== 'plan') {
+    body = (
+      <div className="lesson-split">
+        <div>
+          {heading}
+          {hint}
+          {view}
+          {source}
+        </div>
+        <Sequence steps={steps} />
+      </div>
+    );
+  } else {
+    body = (
+      <>
+        {heading}
+        {steps ? <Sequence steps={steps} /> : view}
+        <div className="lesson-end">
+          {hint}
+          {source}
+        </div>
+      </>
+    );
+  }
+  return (
+    <>
+      <div className="intro-label">{act}</div>
+      <div className="lesson-stage">{body}</div>
+    </>
+  );
+}
