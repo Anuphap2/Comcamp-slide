@@ -632,8 +632,25 @@ rect.d-header{fill:#0f172a}
 
 
 /* === Unslop & Beginner Clarity Upgrades === */
-.lamp-stage:not(.is-dark) .lamp-beam{opacity:0}
-.lamp-stage:not(.is-dark) .lamp-glow{opacity:0}
+/* Slide 2: Interactive Myth-Buster Cards & Stage */
+.myth-list{display:grid;gap:.5cqw}
+.myth-btn{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.65em;align-items:center;
+  text-align:left;width:100%;font-family:var(--plain);cursor:pointer;
+  background:rgba(18,38,63,.82);border:1.5px solid var(--dark-line);border-left:4px solid #475569;
+  border-radius:10px;padding:.52em .78em;font-size:.8em;color:#cbd5e1;
+  transition:all .16s ease;
+}
+.myth-btn:hover{border-color:#38bdf8;background:rgba(24,52,86,.95);transform:translateX(3px)}
+.myth-btn.active{
+  background:rgba(0,135,143,.22);border-color:#38bdf8;border-left-color:var(--amber-bright);
+  color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25);
+}
+.myth-q strong{color:#fff}
+.myth-stage{display:flex;flex-direction:column;justify-content:space-between;gap:.5cqw}
+.myth-stage-head{display:flex;align-items:center;justify-content:space-between;gap:.6em;font-size:.82em}
+.myth-canvas-wrap{flex:1;display:grid;place-items:center}
+.myth-svg{display:block;width:100%;height:auto;max-height:22cqw}
 
 /* Slide 3: Kit Parts 6-Card Grid */
 .parts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1cqw;align-items:stretch}
@@ -812,86 +829,140 @@ rect.d-header{fill:#0f172a}
 </svg>
 </div>
 </div><p class="folio">1 / 44</p></div></section>
-<section class="slide dark-slide cover-hero" id="start" data-act="โจทย์ใหญ่ของค่าย · ทำของจริงให้รอด" data-notes="**[คิวหน้าห้อง]** ชี้ไปที่ภาพโคมไฟฝั่งขวา
+<section class="slide dark-slide cover-hero" id="start" data-act="ภาพรวมค่าย · จากของใช้รอบตัว สู่ลงมือทำจริง" data-notes="**[คิวหน้าห้อง]** ค่อย ๆ คลิก `01 → 02 → 03 → 04` ฝั่งซ้าย แล้วลองกดปุ่มสีส้มฝั่งขวาให้เห็นภาพของจริงรอบตัว
 
-&quot;ลองนึกภาพว่าเราอยากทำ **โคมไฟอัตโนมัติ** หรือ **เครื่องเตือนห้องร้อน** ไว้ใช้จริง
-หลายคนคิดว่าแค่สั่งบอร์ดว่า &#x27;มืดแล้วเปิดไฟ&#x27; ก็จบแล้ว **[คลิกปุ่ม `ลองเอามือบังแสง`]** ดูฝั่งขวานะครับ พอมือบังปุ๊บ ค่าแสงลดลง โคมไฟก็ติดทันที
+&quot;ก่อนจะเริ่มหยิบสายไฟ ลองมองของรอบตัวที่เราใช้กันทุกวันครับ จริง ๆ แล้วทั้ง 7 LAB ของค่ายนี้ก็คือการสร้างระบบเบื้องหลังของ **4 อย่างนี้** ขึ้นมาเองตั้งแต่ศูนย์:
 
-แต่พอเอาไปทำของจริง มันมี **4 เรื่อง** ที่ต้องแก้ให้ได้:
-1. **วัดโลกจริงให้เป็นตัวเลข** — แสง อุณหภูมิ เสียง ไม่ใช่แค่เปิดกับปิด เราจะฝึกทำใน **LAB 1–3**
-2. **แก้ไฟกระพริบรัว** — พอแสงอยู่ก้ำกึ่งตรงเส้นแบ่ง ไฟจะติด–ดับรัว ๆ เราจะแก้ให้มันนิ่งใน **LAB 4**
-3. **คุยกับมือถือได้โดยไม่ง้อเน็ต** — ให้บอร์ดปล่อย Wi-Fi เอง ดูกราฟและกดคุมไฟได้ 2 ทาง ใน **LAB 5–6**
-4. **ส่งค่าทุกทีมขึ้นจอใหญ่** และถึงวันนำเสนอต่อให้ Wi-Fi ล่ม เครื่องเราก็ยังต้องทำงานได้ ใน **LAB 7**
+- **[คลิก `01` แล้วกด `ลองเปลี่ยนเป็นตอนเย็น`]** **1. ไฟถนนเปิดเองตอนเย็น · เครื่องเตือนห้องร้อน:** เราไม่ต้องเดินไปเปิดไฟหน้าบ้านเองทุกเย็น เพราะมันมีตัวรับแสงกับตัววัดอุณหภูมิทำงานแทนคน — เราจะทำเองใน **LAB 1–3**
+- **[คลิก `02` แล้วกด `ดูวิธีแบบแอร์บ้าน (2 เกณฑ์)`]** **2. แอร์ห้องนอนที่ตั้ง 25°C:** เคยสังเกตไหมว่าแอร์ไม่ได้เปิด–ปิดรัว ๆ ทุกวินาที? มันเย็นถึง 24°C ค่อยตัด แล้วรอให้ร้อนถึง 26°C ค่อยเปิดใหม่ — เราจะเรียนรู้เทคนิคคุมระบบให้นิ่งแบบนี้ใน **LAB 4**
+- **[คลิก `03` แล้วกด `ลองกดสวิตช์ / มือถือ`]** **3. หลอดไฟ Smart Home:** สั่งเปิด–ปิดและหรี่ไฟจากมือถือได้ แถมเดินไปกดสวิตช์จริงหน้าจอก็เปลี่ยนตามตรงกัน — เราจะทำระบบซิงก์ 2 ทางนี้ใน **LAB 5–6**
+- **[คลิก `04` แล้วกด `อัปเดตค่าจากทุกจุด`]** **4. จอเช็กอากาศ / ค่า PM2.5 หลายจุด:** เคยเปิดแอปดูอากาศแต่ละมุมเมืองใช่ไหมครับ? เราจะให้บอร์ดทุกโต๊ะส่งค่ามารวมเก็บลง Google Sheets และโชว์เทียบกันบนจอใหญ่หน้าห้องใน **LAB 7**!
 
-ไม่ต้องกังวลว่าจะยากนะครับ เราจะเริ่มจาก **เปิดกล่องหยิบของจริงขึ้นมาดูทีละชิ้น** กันก่อนเลย!&quot;" aria-labelledby="heading-start" hidden=""><div class="canvas"><div class="slide-head"><span class="act-pill"><span class="act-dot"></span>โจทย์ใหญ่ของค่าย · ทำของจริงให้รอด</span><span class="time-tag">ปลดล็อก 4 ข้อใน 7 LAB</span></div><h1 id="heading-start">ถ้าอยากทำ "โคมไฟและเครื่องเฝ้าห้องอัตโนมัติ"<br>ต้องผ่านด่านอะไรบ้าง?</h1><div class="body"><div class="grid-2-wide" style="align-items:center">
-  <div style="display:grid;gap:.8cqw">
-    <p class="cover-lead">ฟังดูเหมือนง่าย แค่บอกว่า <strong>"มืดแล้วเปิดไฟ"</strong> — แต่พอทำของจริงบนโต๊ะ เราจะเจอ <strong>4 โจทย์นี้</strong> ที่ค่ายนี้จะพาน้องทำได้ครบทีละข้อ:</p>
-    <ol class="boss-list">
-      <li class="boss-item"><span class="boss-qnum">1</span><span><strong>วัดโลกจริงให้เป็นตัวเลข:</strong> รับแรงกด วัดความสว่างแสง และวัดอุณหภูมิห้องได้ยังไง?</span><span class="boss-tag">LAB 1–3</span></li>
-      <li class="boss-item"><span class="boss-qnum">2</span><span><strong>แก้ไฟกระพริบรัว:</strong> พอแสงอยู่ก้ำกึ่งตรงเส้นแบ่ง ทำไมไฟถึงติด–ดับรัวไม่หยุด?</span><span class="boss-tag">LAB 4</span></li>
-      <li class="boss-item"><span class="boss-qnum">3</span><span><strong>สั่งงานผ่านมือถือโดยไม่ง้อเน็ต:</strong> ให้บอร์ดปล่อย Wi-Fi เอง ดูกราฟ และกดคุมไฟ 2 ทางยังไง?</span><span class="boss-tag">LAB 5–6</span></li>
-      <li class="boss-item"><span class="boss-qnum">4</span><span><strong>ส่งค่าขึ้นจอใหญ่ + ไม่พังวันโชว์:</strong> รวมค่าทุกทีมขึ้นจอหน้าห้อง และทำยังไงให้เครื่องยังเตือนได้แม้ Wi-Fi หลุด?</span><span class="boss-tag">LAB 7</span></li>
-    </ol>
+เห็นภาพชัดแล้วนะครับว่าเรียนไปแล้วเอาไปทำของจริงอะไรได้บ้าง! งั้นเริ่มจาก **เปิดกล่องหยิบอุปกรณ์จริง 6 ชิ้นขึ้นมาดูพร้อมกันเลยครับ**&quot;" aria-labelledby="heading-start" hidden=""><div class="canvas"><div class="slide-head"><span class="act-pill"><span class="act-dot"></span>ภาพรวมค่าย · จากของใช้รอบตัว สู่ลงมือทำจริง</span><span class="time-tag">สร้างเองครบทั้ง 4 แบบใน 7 LAB</span></div><h1 id="heading-start">ของอัจฉริยะรอบตัวที่เราใช้ทุกวัน…<br>ทำงานได้ยังไง และเราจะทำเองได้ไหม?</h1><div class="body"><div class="grid-2-wide" style="align-items:stretch">
+  <div style="display:grid;gap:.58cqw;align-content:center">
+    <p class="cover-lead" style="font-size:.94em">อุปกรณ์ที่เราเห็นในชีวิตประจำวันไม่ได้ซับซ้อนเกินเอื้อม — 2 วันนี้เราจะลงมือสร้างระบบเบื้องหลังของ <strong>4 อย่างใกล้ตัวนี้</strong> ขึ้นมาเองทีละขั้น:</p>
+    <div class="myth-list" id="myth-list">
+      <button type="button" class="myth-btn active" data-myth="1">
+        <span class="boss-qnum">01</span>
+        <span class="myth-q"><strong>ไฟถนนเปิดเองตอนเย็น · เครื่องเตือนห้องร้อน</strong><br><small style="color:#94a3b8">อุปกรณ์รู้ได้ยังไงว่ามืดแล้วหรืออากาศร้อนเกินไป โดยไม่ต้องมีคนคอยเฝ้า?</small></span>
+        <span class="boss-tag">LAB 1–3</span>
+      </button>
+      <button type="button" class="myth-btn" data-myth="2">
+        <span class="boss-qnum">02</span>
+        <span class="myth-q"><strong>แอร์ห้องนอนที่ตั้งไว้ 25°C</strong><br><small style="color:#94a3b8">ทำไมแอร์ไม่ตัด–ต่อรัว ๆ ทุกวินาทีเวลาอุณหภูมิแกว่งอยู่แถว 25°C?</small></span>
+        <span class="boss-tag">LAB 4</span>
+      </button>
+      <button type="button" class="myth-btn" data-myth="3">
+        <span class="boss-qnum">03</span>
+        <span class="myth-q"><strong>หลอดไฟ Smart Home ที่สั่งจากมือถือได้</strong><br><small style="color:#94a3b8">ทำไมสั่งหรี่ไฟจากมือถือได้ แถมเดินไปกดสวิตช์จริงหน้าจอก็เปลี่ยนตาม?</small></span>
+        <span class="boss-tag">LAB 5–6</span>
+      </button>
+      <button type="button" class="myth-btn" data-myth="4">
+        <span class="boss-qnum">04</span>
+        <span class="myth-q"><strong>จอเช็กสภาพอากาศ / ค่า PM2.5 หลายจุด</strong><br><small style="color:#94a3b8">กล่องวัดค่าหลาย ๆ จุด ส่งข้อมูลมารวมเก็บและโชว์บนจอเดียวพร้อมกันได้ยังไง?</small></span>
+        <span class="boss-tag">LAB 7</span>
+      </button>
+    </div>
   </div>
-  <div class="lamp-stage" id="cover-lamp-stage">
-    
-<svg viewBox="0 0 540 310" role="img" aria-label="โคมไฟอ่านหนังสือพร้อมตัวรับแสงบนโต๊ะ">
-  <defs>
-    <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fde047" stop-opacity=".68"/>
-      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
-    </linearGradient>
-    <radialGradient id="bulbGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#fef9c3" stop-opacity="1"/>
-      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <!-- Desk surface -->
-  <line x1="24" y1="264" x2="516" y2="264" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
-  <!-- Lamp light cone (opacity 0 when off!) -->
-  <polygon class="lamp-beam" points="296,104 388,104 476,262 198,262" fill="url(#beamGrad)"/>
-  <circle class="lamp-glow" cx="342" cy="110" r="42" fill="url(#bulbGlow)"/>
-  <!-- Lamp stand & shade -->
-  <rect x="406" y="252" width="84" height="12" rx="6" fill="#475569"/>
-  <path d="M448 252 L448 104 C448 56 420 44 374 44 L342 44 L342 62" fill="none" stroke="#94a3b8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M316 58 H368 L394 104 H290 Z" fill="#ea580c" stroke="#fb923c" stroke-width="2"/>
-  <ellipse id="cover-bulb-core" cx="342" cy="105" rx="18" ry="7" fill="#334155"/>
-  <!-- Wire from board to lamp -->
-  <path d="M174 248 H196 V278 H442 V264" fill="none" stroke="#1e293b" stroke-width="4.5" stroke-linejoin="round"/>
-  <path id="cover-wire-pulse" d="M174 248 H196 V278 H442 V264" class="flow-wire amber paused"/>
-  <text id="cover-cmd-lbl" x="318" y="297" fill="#94a3b8" font-size="12" font-weight="600" text-anchor="middle">รอสัญญาณจากตัวรับแสง...</text>
-  <!-- Book on desk -->
-  <path d="M312 224 C284 211 252 213 224 220 V262 C252 255 284 254 312 265 C340 254 372 255 400 262 V220 C372 213 340 211 312 224 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
-  <line x1="312" y1="224" x2="312" y2="264" stroke="#94a3b8" stroke-width="2"/>
-  <path d="M240 234 Q272 230 298 238 M240 246 Q272 242 298 250 M326 238 Q352 230 384 234 M326 250 Q352 242 384 246" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/>
-  <!-- Board box -->
-  <rect x="34" y="226" width="150" height="38" rx="8" fill="#007a82" stroke="#38bdf8" stroke-width="1.8"/>
-  <text x="109" y="249" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">บอร์ดสมอง (Uno/ESP)</text>
-  <!-- Sensor stalk + LDR -->
-  <line x1="109" y1="226" x2="109" y2="196" stroke="#94a3b8" stroke-width="3.5"/>
-  <circle cx="109" cy="176" r="22" fill="#f59e0b" stroke="#fde68a" stroke-width="2.5"/>
-  <path d="M98 166 l22 4 -18 5 18 5 -18 5 18 4" fill="none" stroke="#78350f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Room light rays (visible when bright, fade when shaded) -->
-  <g id="cover-room-rays" stroke="#fde047" stroke-width="2.8" stroke-linecap="round" opacity=".85">
-    <line x1="68" y1="126" x2="88" y2="148"/>
-    <line x1="109" y1="118" x2="109" y2="142"/>
-    <line x1="150" y1="126" x2="130" y2="148"/>
-  </g>
-  <text x="109" y="106" fill="#7dd3fc" font-size="13.5" font-weight="700" text-anchor="middle">ตัวรับแสง (LDR)</text>
-  <!-- Hand shading LDR -->
-  <g class="lamp-shade-hand">
-    <path d="M44 128 C60 116 104 116 146 128 C162 133 160 148 142 148 H64 C48 148 36 136 44 128 Z" fill="#475569" stroke="#94a3b8" stroke-width="2"/>
-    <text x="104" y="139" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">มือบังแสง!</text>
-    <ellipse cx="109" cy="176" rx="34" ry="12" fill="rgba(2,6,23,.6)"/>
-  </g>
-</svg>
+
+  <!-- Right Interactive Everyday-Tech Stage -->
+  <div class="lamp-stage myth-stage" id="myth-stage">
+    <div class="myth-stage-head">
+      <span id="myth-pill" style="font:700 .78em var(--mono);color:#fbbf24">01 / 04 · ไฟถนน &amp; เซนเซอร์อัตโนมัติ</span>
+      <span id="myth-status-chip" class="lamp-badge">ตอนกลางวัน · ไฟถนนปิด</span>
+    </div>
+
+    <div class="myth-canvas-wrap">
+      <!-- Scene 1: Automatic Streetlight (Day <-> Evening) -->
+      <svg id="myth-svg-1" class="myth-svg" viewBox="0 0 460 230" role="img" aria-label="ไฟถนนเปิดอัตโนมัติเมื่อฟ้ามืดในตอนเย็น">
+        <defs>
+          <linearGradient id="stBeam" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fde047" stop-opacity=".62"/>
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <rect id="m1-sky" x="6" y="6" width="448" height="218" rx="12" fill="#1e3a5f" stroke="#38bdf8" stroke-width="1.4"/>
+        <!-- Sun / Moon -->
+        <circle id="m1-celestial" cx="78" cy="60" r="24" fill="#fbbf24"/>
+        <text id="m1-time-lbl" x="78" y="102" fill="#fde68a" font-size="13" font-weight="700" text-anchor="middle">กลางวัน (สว่าง)</text>
+        <!-- Road -->
+        <rect x="6" y="182" width="448" height="42" rx="0" fill="#1e293b"/>
+        <line x1="26" y1="203" x2="434" y2="203" stroke="#64748b" stroke-width="3" stroke-dasharray="18 14"/>
+        <!-- Streetlight Cone -->
+        <polygon id="m1-beam" points="236,74 282,74 338,184 180,184" fill="url(#stBeam)" opacity="0"/>
+        <!-- Streetlight Pole -->
+        <path d="M356 184 V56 C356 42 346 38 330 38 H258 V66" fill="none" stroke="#94a3b8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="234" y="62" width="50" height="14" rx="5" fill="#475569"/>
+        <ellipse id="m1-bulb" cx="259" cy="76" rx="16" ry="5" fill="#334155"/>
+        <!-- Sensor readout badge -->
+        <rect x="22" y="124" width="150" height="44" rx="9" fill="#07111f" stroke="#00878f" stroke-width="1.8"/>
+        <text id="m1-adc" x="97" y="143" fill="#7dd3fc" font-family="var(--mono)" font-size="12.5" font-weight="700" text-anchor="middle">ตัวรับแสง: 820</text>
+        <text id="m1-action" x="97" y="160" fill="#94a3b8" font-size="11.5" text-anchor="middle">สว่างพอ → ปิดไฟประหยัด</text>
+      </svg>
+
+      <!-- Scene 2: Bedroom Air Conditioner (25°C Stable vs Rapid On/Off) -->
+      <svg id="myth-svg-2" class="myth-svg" viewBox="0 0 460 230" style="display:none" role="img" aria-label="แอร์ห้องนอนตั้ง 25 องศา เปรียบเทียบแบบตัดต่อรัวกับแบบนิ่ง 2 เกณฑ์">
+        <rect x="6" y="6" width="448" height="218" rx="12" fill="#0d1d34" stroke="#1e3a5f"/>
+        <!-- Wall AC Unit -->
+        <rect x="112" y="22" width="236" height="62" rx="11" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="132" y="62" width="196" height="12" rx="4" fill="#334155"/>
+        <rect x="288" y="32" width="44" height="22" rx="5" fill="#0f172a"/>
+        <text x="310" y="47" fill="#38bdf8" font-family="var(--mono)" font-size="13" font-weight="700" text-anchor="middle">25°C</text>
+        <circle id="m2-led" cx="144" cy="42" r="6" fill="#10b981"/>
+        <text id="m2-ac-lbl" x="158" y="47" fill="#0f172a" font-size="12.5" font-weight="700">แอร์ทำงานอยู่</text>
+        <!-- Cold air waves -->
+        <g id="m2-wind" stroke="#38bdf8" stroke-width="2.6" fill="none" stroke-linecap="round">
+          <path d="M168 86 Q162 100 172 110"/><path d="M230 86 Q224 100 234 110"/><path d="M292 86 Q286 100 296 110"/>
+        </g>
+        <!-- Comparison box -->
+        <rect x="28" y="122" width="404" height="86" rx="10" fill="#07111f" stroke="#223c5e"/>
+        <text id="m2-mode-title" x="230" y="148" fill="#fca5a5" font-size="14" font-weight="700" text-anchor="middle">ถ้าใช้เกณฑ์เดียวเป๊ะ (25.0°C): 24.9°C ตัด · 25.1°C เปิดรัว!</text>
+        <text id="m2-mode-sub" x="230" y="172" fill="#cbd5e1" font-size="12.5" text-anchor="middle">คอมเพรสเซอร์กระชากติด–ดับทุกวินาที → ทั้งน่ารำคาญและพังไว</text>
+        <text id="m2-mode-hint" x="230" y="196" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">ลองกดปุ่มด้านล่าง เพื่อดูวิธีแก้แบบแอร์บ้านจริง (2 เกณฑ์) →</text>
+      </svg>
+
+      <!-- Scene 3: Smart Home Ceiling Light <-> Wall Switch <-> Phone -->
+      <svg id="myth-svg-3" class="myth-svg" viewBox="0 0 460 230" style="display:none" role="img" aria-label="หลอดไฟ Smart Home ที่กดได้ทั้งสวิตช์ผนังและมือถือโดยสถานะซิงก์ตรงกัน">
+        <rect x="6" y="6" width="448" height="218" rx="12" fill="#0d1d34" stroke="#1e3a5f"/>
+        <!-- Ceiling light at top center -->
+        <line x1="230" y1="6" x2="230" y2="30" stroke="#94a3b8" stroke-width="4"/>
+        <circle id="m3-halo" cx="230" cy="48" r="34" fill="#fbbf24" opacity="0"/>
+        <circle id="m3-led" cx="230" cy="48" r="20" fill="#334155" stroke="#64748b" stroke-width="2.5"/>
+        <text id="m3-light-lbl" x="230" y="86" fill="#94a3b8" font-size="12.5" font-weight="700" text-anchor="middle">ไฟห้อง: ปิดอยู่</text>
+        <!-- Left: Wall Switch -->
+        <rect x="30" y="108" width="136" height="94" rx="11" fill="#12263f" stroke="#00878f" stroke-width="2"/>
+        <text x="98" y="132" fill="#fff" font-size="13.5" font-weight="700" text-anchor="middle">สวิตช์จริงบนโต๊ะ</text>
+        <rect id="m3-sw" x="68" y="146" width="60" height="36" rx="7" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+        <text id="m3-sw-txt" x="98" y="169" fill="#7dd3fc" font-family="var(--mono)" font-size="12.5" font-weight="700" text-anchor="middle">OFF</text>
+        <!-- 2-way Sync Arrows -->
+        <path d="M174 142 H282" class="flow-wire" marker-end="url(#arr-teal)"/>
+        <path d="M286 168 H178" class="flow-wire amber" marker-end="url(#arr-amber)"/>
+        <text x="230" y="132" fill="#7dd3fc" font-size="11.5" font-weight="700" text-anchor="middle">ซิงก์ 2 ทาง</text>
+        <text x="230" y="186" fill="#fbbf24" font-size="11.5" font-weight="700" text-anchor="middle">ผ่าน Wi-Fi</text>
+        <!-- Right: Phone -->
+        <rect x="294" y="102" width="136" height="104" rx="14" fill="#07111f" stroke="#f59e0b" stroke-width="2"/>
+        <text x="362" y="128" fill="#fde68a" font-size="13.5" font-weight="700" text-anchor="middle">หน้าจอมือถือ</text>
+        <rect id="m3-pbtn" x="314" y="142" width="96" height="30" rx="7" fill="#1e293b" stroke="#475569"/>
+        <text id="m3-ptxt" x="362" y="162" fill="#e2e8f0" font-size="12" font-weight="700" text-anchor="middle">ไฟ: ปิดอยู่</text>
+        <text x="362" y="192" fill="#94a3b8" font-size="11" text-anchor="middle">หรี่ไฟ + ดูกราฟได้</text>
+      </svg>
+
+      <!-- Scene 4: Multi-Point Environment Monitor (Like PM2.5 / Weather Dashboard) -->
+      <svg id="myth-svg-4" class="myth-svg" viewBox="0 0 460 230" style="display:none" role="img" aria-label="จอรวมข้อมูลสภาพอากาศจากหลายจุดพร้อมกันคล้ายแอปดูฝุ่นและอุณหภูมิ">
+        <rect x="6" y="6" width="448" height="218" rx="12" fill="#0d1d34" stroke="#1e3a5f"/>
+        <text x="230" y="34" fill="#6ee7b7" font-size="13.5" font-weight="700" text-anchor="middle">รวมค่าจากหลายจุดขึ้นหน้าจอเดียว (เหมือนแอปเช็กอากาศ/PM2.5)</text>
+        <g id="m4-c1"><rect x="28" y="54" width="96" height="86" rx="9" fill="#12263f" stroke="#223c5e" stroke-width="2"/><text x="76" y="76" fill="#7dd3fc" font-size="12" font-weight="700" text-anchor="middle">มุมหน้าต่าง</text><text id="m4-t1" x="76" y="106" fill="#fff" font-family="var(--mono)" font-size="17" font-weight="700" text-anchor="middle">30.2°C</text><text x="76" y="128" fill="#fbbf24" font-size="11" text-anchor="middle">แสง 82%</text></g>
+        <g id="m4-c2"><rect x="132" y="54" width="96" height="86" rx="9" fill="#12263f" stroke="#223c5e" stroke-width="2"/><text x="180" y="76" fill="#7dd3fc" font-size="12" font-weight="700" text-anchor="middle">ใต้แอร์</text><text id="m4-t2" x="180" y="106" fill="#fff" font-family="var(--mono)" font-size="17" font-weight="700" text-anchor="middle">25.8°C</text><text x="180" y="128" fill="#fbbf24" font-size="11" text-anchor="middle">แสง 54%</text></g>
+        <g id="m4-c3"><rect x="236" y="54" width="96" height="86" rx="9" fill="#12263f" stroke="#223c5e" stroke-width="2"/><text x="284" y="76" fill="#7dd3fc" font-size="12" font-weight="700" text-anchor="middle">กลางห้อง</text><text id="m4-t3" x="284" y="106" fill="#fff" font-family="var(--mono)" font-size="17" font-weight="700" text-anchor="middle">27.9°C</text><text x="284" y="128" fill="#fbbf24" font-size="11" text-anchor="middle">แสง 65%</text></g>
+        <g id="m4-c4"><rect x="340" y="54" width="96" height="86" rx="9" fill="#12263f" stroke="#223c5e" stroke-width="2"/><text x="388" y="76" fill="#7dd3fc" font-size="12" font-weight="700" text-anchor="middle">หลังห้อง</text><text id="m4-t4" x="388" y="106" fill="#fff" font-family="var(--mono)" font-size="17" font-weight="700" text-anchor="middle">29.1°C</text><text x="388" y="128" fill="#fbbf24" font-size="11" text-anchor="middle">แสง 38%</text></g>
+        <rect x="28" y="158" width="408" height="44" rx="9" fill="#07111f" stroke="#1e3a5f"/>
+        <text id="m4-log" x="232" y="185" fill="#94a3b8" font-size="12.5" font-weight="600" text-anchor="middle">กดปุ่มด้านล่างเพื่อดูข้อมูลจาก 4 จุดไหลมารวมบนจอเดียว!</text>
+      </svg>
+    </div>
 
     <div class="lamp-hud">
-      <div class="lamp-readout">
-        <span>ค่าแสงตอนนี้: <strong id="cover-adc">810</strong></span>
-        <span class="lamp-badge" id="cover-led-badge">โคมไฟ: ปิดอยู่</span>
-      </div>
-      <button type="button" class="btn btn-amber" id="demo-cover-toggle">ลองเอามือบังแสง</button>
+      <span id="myth-teaser" style="color:#cbd5e1;font-size:.94em">เดี๋ยวเราจะสร้างระบบรับรู้แสง–อากาศแบบนี้เองใน LAB 1–3!</span>
+      <button type="button" class="btn btn-amber" id="myth-action-btn" style="flex:none">ลองเปลี่ยนเป็นตอนเย็น</button>
     </div>
   </div>
 </div></div><p class="folio">2 / 44</p></div></section>
@@ -2711,7 +2782,11 @@ WiFi.<span class="fn">softAP</span>(<span class="str">"ComCamp_T01"</span>, <spa
     <div class="wire-actions"><button type="button" class="code-trigger" data-open-code="Demo_ESP8266_OTA_Temperature.ino"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>เปิดดูโค้ดเต็ม Demo_ESP8266_OTA_Temperature.ino</span><kbd>C</kbd></button></div>
   </div>
 </div></div><p class="folio">34 / 44</p></div></section>
-<section class="slide" id="group-handoff" data-act="จบ 7 LAB · ส่งต่องานกลุ่มบ่ายวันที่ 2" data-notes="&quot;จำ 4 โจทย์ใหญ่จากเมื่อวานเช้าได้ไหมครับ? ดูแถบสีเขียวข้างบนเลย — **น้องปลดล็อกครบทั้ง 4 ข้อในวันครึ่งแล้ว!**
+<section class="slide" id="group-handoff" data-act="สร้างครบ 4 ระบบแล้ว · ลุยงานกลุ่มบ่ายวันที่ 2" data-notes="&quot;จำ **4 อย่างใกล้ตัว** ที่พี่ให้ดูเมื่อวานเช้าได้ไหมครับ? ดูแถบสีเขียวข้างบนเลย — วันครึ่งที่ผ่านมาน้องสร้างระบบเบื้องหลังของมันเองได้ครบหมดแล้ว:
+1. ระบบรับรู้ปุ่ม แสง และอุณหภูมิแทนคน (เหมือนไฟถนนและเครื่องเตือนอากาศ)
+2. ระบบ 2 เกณฑ์ที่ทำให้เครื่องนิ่งไม่ตัด–ต่อรัว (เหมือนแอร์ห้องนอน)
+3. ระบบคุมไฟผ่านมือถือที่ซิงก์กับสวิตช์จริง 2 ทาง (เหมือนหลอดไฟ Smart Home)
+4. ระบบรวมข้อมูลจากหลายจุดขึ้นจอเดียวและเก็บลง Google Sheets (เหมือนแอปเช็กอากาศ)
 
 บ่ายนี้ (`13.15–16.30 น.`) เป็นเวลาของกลุ่มเราเต็มที่ครับ แบ่งเวลาตามนี้จะได้ทำทันแน่นอน:
 - `13.15–13.45` (30 น.): เลือกโจทย์จาก 4 แนวนี้ หรือคิดเองจากของในกล่อง แล้วแบ่งหน้าที่ชัด ๆ — **คนต่อสาย / คนแก้โค้ด+ใช้ AI / คนทำสไลด์**
@@ -2719,11 +2794,11 @@ WiFi.<span class="fn">softAP</span>(<span class="str">"ComCamp_T01"</span>, <spa
 - `15.30–16.15` (45 น.): ทำสไลด์นำเสนอ 5 หน้า (อย่ามัวแก้โค้ดเพลินจนลืมทำสไลด์นะ!)
 - `16.15–16.30` (15 น.): เรียกพี่ TA มาตรวจความพร้อม 3 ด่าน
 
-ก่อนแยกย้าย พี่มีวิธีสั่ง AI ช่วยแต่งโค้ดโดยไม่ทำให้วงจรเราพังมาฝากครับ...&quot;" aria-labelledby="heading-group-handoff" hidden=""><div class="canvas"><div class="slide-head"><span class="act-pill lab-pill"><span class="act-dot"></span>จบ 7 LAB · ส่งต่องานกลุ่มบ่ายวันที่ 2</span><span class="time-tag">Day 2 · 13.15–16.30 น.</span></div><h1 id="heading-group-handoff">ปลดล็อกครบ 4 โจทย์แล้ว! บ่ายนี้ลุยทำต้นแบบ & สไลด์กลุ่ม</h1><div class="body"><div class="unlock-strip">
-  <div class="unlock-chip"><span class="u-ok">✓</span><span>1. วัดโลกจริง (LAB 1–3)</span></div>
-  <div class="unlock-chip"><span class="u-ok">✓</span><span>2. กันไฟกระพริบ (LAB 4)</span></div>
-  <div class="unlock-chip"><span class="u-ok">✓</span><span>3. Wi-Fi บอร์ด+2 ทาง (LAB 5–6)</span></div>
-  <div class="unlock-chip"><span class="u-ok">✓</span><span>4. จอใหญ่+ออฟไลน์ (LAB 7)</span></div>
+ก่อนแยกย้าย พี่มีวิธีสั่ง AI ช่วยแต่งโค้ดโดยไม่ทำให้วงจรเราพังมาฝากครับ...&quot;" aria-labelledby="heading-group-handoff" hidden=""><div class="canvas"><div class="slide-head"><span class="act-pill lab-pill"><span class="act-dot"></span>สร้างครบ 4 ระบบแล้ว · ลุยงานกลุ่มบ่ายวันที่ 2</span><span class="time-tag">Day 2 · 13.15–16.30 น.</span></div><h1 id="heading-group-handoff">สร้างเบื้องหลังของใช้รอบตัวครบ 4 แบบแล้ว! บ่ายนี้ลุยงานกลุ่ม</h1><div class="body"><div class="unlock-strip">
+  <div class="unlock-chip"><span class="u-ok">✓</span><span>1. รับรู้ปุ่ม แสง อากาศแทนคน (LAB 1–3)</span></div>
+  <div class="unlock-chip"><span class="u-ok">✓</span><span>2. คุมเครื่องให้นิ่งแบบแอร์บ้าน (LAB 4)</span></div>
+  <div class="unlock-chip"><span class="u-ok">✓</span><span>3. สวิตช์จริง ↔ มือถือ 2 ทาง (LAB 5–6)</span></div>
+  <div class="unlock-chip"><span class="u-ok">✓</span><span>4. รวมข้อมูลหลายจุดขึ้นจอเดียว (LAB 7)</span></div>
 </div>
 <div class="grid-4">
   <div class="card card-amber">
@@ -3305,29 +3380,104 @@ if (wMap) wMap.addEventListener('click', openMapModal);
 const wPres = document.getElementById('welcome-pres-btn');
 if (wPres) wPres.addEventListener('click', openPresenterPopup);
 
-// Cover Lamp (Truly dark when off, bright beam when shaded)
-const coverStage = document.getElementById('cover-lamp-stage');
-const coverToggle = document.getElementById('demo-cover-toggle');
-if (coverToggle && coverStage) {
-  let isDark = false;
-  coverToggle.addEventListener('click', () => {
-    isDark = !isDark;
-    coverStage.classList.toggle('is-dark', isDark);
-    document.getElementById('cover-adc').textContent = isDark ? '240' : '810';
-    document.getElementById('cover-led-badge').textContent = isDark ? 'โคมไฟ: เปิดอัตโนมัติ!' : 'โคมไฟ: ปิดอยู่';
-    coverToggle.textContent = isDark ? 'เอามือออก (กลับไปสว่าง)' : 'ลองเอามือบังแสง';
-    const pulse = document.getElementById('cover-wire-pulse');
-    if (pulse) pulse.classList.toggle('paused', !isDark);
-    const bulb = document.getElementById('cover-bulb-core');
-    if (bulb) bulb.setAttribute('fill', isDark ? '#fef08a' : '#334155');
-    const rays = document.getElementById('cover-room-rays');
-    if (rays) rays.setAttribute('opacity', isDark ? '0.12' : '0.85');
-    const cmd = document.getElementById('cover-cmd-lbl');
-    if (cmd) {
-      cmd.textContent = isDark ? 'มืดแล้ว! บอร์ดส่งไฟไปเปิดโคมไฟ →' : 'รอสัญญาณจากตัวรับแสง...';
-      cmd.setAttribute('fill', isDark ? '#fbbf24' : '#94a3b8');
+// Slide 2: Interactive 4 Everyday Smart Devices Stage
+const mythList = document.getElementById('myth-list');
+const mythActionBtn = document.getElementById('myth-action-btn');
+if (mythList && mythActionBtn) {
+  let curMyth = 1, m1Dark = false, m2Stable = false, m2Timer = null, m2Blink = false, m3LedOn = false;
+  const mythMeta = {
+    1: { pill:'01 / 04 · ไฟถนน & เซนเซอร์อัตโนมัติ', chip:'ตอนกลางวัน · ไฟถนนปิด', teaser:'เราจะสร้างระบบรับรู้ปุ่ม แสง และอุณหภูมิแบบนี้เองใน LAB 1–3', btn:'ลองเปลี่ยนเป็นตอนเย็น' },
+    2: { pill:'02 / 04 · แอร์ห้องนอน 25°C', chip:'แบบ 1 เกณฑ์: ตัด–ต่อรัว!', teaser:'เราจะเรียนรู้กติกา 2 เกณฑ์ (Hysteresis) ให้ระบบนิ่งใน LAB 4', btn:'ดูวิธีแบบแอร์บ้าน (2 เกณฑ์)' },
+    3: { pill:'03 / 04 · หลอดไฟ Smart Home', chip:'สวิตช์ ↔ มือถือ ซิงก์ตรงกัน', teaser:'เราจะทำระบบซิงก์ปุ่มจริงกับมือถือ 2 ทางใน LAB 5–6', btn:'ลองกดสวิตช์ / มือถือ' },
+    4: { pill:'04 / 04 · จอเช็กอากาศหลายจุด', chip:'รวมข้อมูลหลายจุดขึ้นจอเดียว', teaser:'เราจะส่งค่าทุกโต๊ะขึ้นจอใหญ่และ Google Sheets ใน LAB 7', btn:'อัปเดตค่าจากทุกจุด' }
+  };
+  const tickAcFlicker = () => {
+    if (m2Stable) return;
+    m2Blink = !m2Blink;
+    document.getElementById('m2-led')?.setAttribute('fill', m2Blink ? '#10b981' : '#ef4444');
+    const lbl = document.getElementById('m2-ac-lbl');
+    if (lbl) lbl.textContent = m2Blink ? 'แอร์ติด! (25.1°C)' : 'แอร์ตัด! (24.9°C)';
+    const wind = document.getElementById('m2-wind');
+    if (wind) wind.setAttribute('opacity', m2Blink ? '1' : '0.15');
+  };
+  const renderM2 = () => {
+    clearInterval(m2Timer);
+    const t = document.getElementById('m2-mode-title'), s = document.getElementById('m2-mode-sub'), h = document.getElementById('m2-mode-hint');
+    if (!m2Stable) {
+      if (t) { t.textContent = 'ถ้าใช้เกณฑ์เดียวเป๊ะ (25.0°C): 24.9°C ตัด · 25.1°C เปิดรัว!'; t.setAttribute('fill', '#fca5a5'); }
+      if (s) s.textContent = 'คอมเพรสเซอร์กระชากติด–ดับทุกวินาที → ทั้งน่ารำคาญและพังไว';
+      if (h) { h.textContent = 'ลองกดปุ่มด้านล่าง เพื่อดูวิธีแก้แบบแอร์บ้านจริง (2 เกณฑ์) →'; h.setAttribute('fill', '#fbbf24'); }
+      document.getElementById('myth-status-chip').textContent = 'แบบ 1 เกณฑ์: ตัด–ต่อรัว!';
+      mythActionBtn.textContent = 'ดูวิธีแบบแอร์บ้าน (2 เกณฑ์)';
+      tickAcFlicker();
+      m2Timer = setInterval(tickAcFlicker, 450);
+    } else {
+      document.getElementById('m2-led')?.setAttribute('fill', '#10b981');
+      const lbl = document.getElementById('m2-ac-lbl'); if (lbl) lbl.textContent = 'ทำงานนิ่ง (24–26°C)';
+      document.getElementById('m2-wind')?.setAttribute('opacity', '1');
+      if (t) { t.textContent = 'แบบแอร์บ้าน (2 เกณฑ์): เย็นถึง 24°C ค่อยตัด · ร้อนถึง 26°C ค่อยเปิดใหม่'; t.setAttribute('fill', '#6ee7b7'); }
+      if (s) s.textContent = 'ช่วง 24–26°C ให้เครื่องคงสถานะเดิมไว้ → ทำงานนิ่ง เงียบ และประหยัดไฟ';
+      if (h) { h.textContent = 'หลักการนี้เรียกว่า Hysteresis — เดี๋ยวเราเขียนเองใน LAB 4!'; h.setAttribute('fill', '#7dd3fc'); }
+      document.getElementById('myth-status-chip').textContent = 'แบบ 2 เกณฑ์: นิ่งสนิท!';
+      mythActionBtn.textContent = 'กลับไปดูแบบ 1 เกณฑ์';
+    }
+  };
+  const selectMyth = n => {
+    curMyth = Number(n);
+    mythList.querySelectorAll('.myth-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.myth) === curMyth));
+    [1,2,3,4].forEach(i => { const el = document.getElementById('myth-svg-' + i); if (el) el.style.display = (i === curMyth) ? '' : 'none'; });
+    const m = mythMeta[curMyth];
+    document.getElementById('myth-pill').textContent = m.pill;
+    document.getElementById('myth-status-chip').textContent = m.chip;
+    document.getElementById('myth-teaser').textContent = m.teaser;
+    mythActionBtn.textContent = m.btn;
+    clearInterval(m2Timer);
+    if (curMyth === 2) { m2Stable = false; renderM2(); }
+  };
+  mythList.addEventListener('click', e => { const b = e.target.closest('.myth-btn'); if (b) selectMyth(b.dataset.myth); });
+  mythActionBtn.addEventListener('click', () => {
+    if (curMyth === 1) {
+      m1Dark = !m1Dark;
+      document.getElementById('m1-sky')?.setAttribute('fill', m1Dark ? '#091322' : '#1e3a5f');
+      document.getElementById('m1-celestial')?.setAttribute('fill', m1Dark ? '#e2e8f0' : '#fbbf24');
+      document.getElementById('m1-time-lbl').textContent = m1Dark ? 'ตอนเย็น (ฟ้ามืด)' : 'กลางวัน (สว่าง)';
+      document.getElementById('m1-beam')?.setAttribute('opacity', m1Dark ? '0.95' : '0');
+      document.getElementById('m1-bulb')?.setAttribute('fill', m1Dark ? '#fef08a' : '#334155');
+      document.getElementById('m1-adc').textContent = m1Dark ? 'ตัวรับแสง: 210' : 'ตัวรับแสง: 820';
+      document.getElementById('m1-action').textContent = m1Dark ? 'มืดแล้ว → เปิดไฟอัตโนมัติ!' : 'สว่างพอ → ปิดไฟประหยัด';
+      document.getElementById('m1-action')?.setAttribute('fill', m1Dark ? '#fde68a' : '#94a3b8');
+      document.getElementById('myth-status-chip').textContent = m1Dark ? 'ฟ้ามืดแล้ว · ไฟถนนเปิดเอง!' : 'ตอนกลางวัน · ไฟถนนปิด';
+      mythActionBtn.textContent = m1Dark ? 'กลับเป็นกลางวัน' : 'ลองเปลี่ยนเป็นตอนเย็น';
+    } else if (curMyth === 2) {
+      m2Stable = !m2Stable;
+      renderM2();
+    } else if (curMyth === 3) {
+      m3LedOn = !m3LedOn;
+      document.getElementById('m3-halo')?.setAttribute('opacity', m3LedOn ? '0.42' : '0');
+      const led = document.getElementById('m3-led');
+      if (led) { led.setAttribute('fill', m3LedOn ? '#fbbf24' : '#334155'); led.setAttribute('stroke', m3LedOn ? '#fde68a' : '#64748b'); }
+      const ll = document.getElementById('m3-light-lbl');
+      if (ll) { ll.textContent = m3LedOn ? 'ไฟห้อง: เปิดสว่าง!' : 'ไฟห้อง: ปิดอยู่'; ll.setAttribute('fill', m3LedOn ? '#fde68a' : '#94a3b8'); }
+      const sw = document.getElementById('m3-sw'), swt = document.getElementById('m3-sw-txt');
+      if (sw) sw.setAttribute('fill', m3LedOn ? '#00878f' : '#1e293b');
+      if (swt) { swt.textContent = m3LedOn ? 'ON' : 'OFF'; swt.setAttribute('fill', m3LedOn ? '#fff' : '#7dd3fc'); }
+      const pb = document.getElementById('m3-pbtn'), pt = document.getElementById('m3-ptxt');
+      if (pb) pb.setAttribute('fill', m3LedOn ? '#ea580c' : '#1e293b');
+      if (pt) pt.textContent = m3LedOn ? 'ไฟ: เปิดอยู่' : 'ไฟ: ปิดอยู่';
+      document.getElementById('myth-status-chip').textContent = m3LedOn ? 'สวิตช์และมือถือเปลี่ยนเป็น ON พร้อมกัน!' : 'ซิงก์เป็น OFF ทั้งสองฝั่ง';
+    } else if (curMyth === 4) {
+      [1,2,3,4].forEach(i => {
+        const t = (25.5 + Math.random() * 5.2).toFixed(1);
+        const el = document.getElementById('m4-t' + i); if (el) el.textContent = t + '°C';
+        const r = document.querySelector('#m4-c' + i + ' rect');
+        if (r) { r.setAttribute('stroke', '#10b981'); setTimeout(() => r.setAttribute('stroke', '#223c5e'), 650); }
+      });
+      const lg = document.getElementById('m4-log');
+      if (lg) { lg.textContent = 'อัปเดตค่าจากทั้ง 4 จุดขึ้นจอเดียว + บันทึกลง Google Sheets เรียบร้อย!'; lg.setAttribute('fill', '#6ee7b7'); }
+      document.getElementById('myth-status-chip').textContent = 'เห็นภาพรวมทุกจุดพร้อมกัน!';
     }
   });
+  selectMyth(1);
 }
 
 // Uno Callouts
