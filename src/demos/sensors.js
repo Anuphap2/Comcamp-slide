@@ -1,0 +1,168 @@
+// Standalone Analog LDR Simulator
+const ldrSlider = document.getElementById('ldr-slider');
+if (ldrSlider) {
+  const updateLdr = (val) => {
+    const v = Number(val);
+    ldrSlider.value = v;
+    document.getElementById('ldr-adc-val').textContent = v;
+    document.getElementById('ldr-volt-val').textContent = ((v / 1023) * 5).toFixed(2) + ' V';
+    document.getElementById('ldr-bar').style.width = Math.round((v / 1023) * 100) + '%';
+    document.getElementById('ldr-svg-a0').textContent = 'A0 = ' + v;
+    document.getElementById('ldr-rays').setAttribute('opacity', Math.max(0.12, (v - 100) / 850).toFixed(2));
+    const tag = document.getElementById('ldr-env-tag');
+    if (v < 350) tag.textContent = 'มืด / มือบัง';
+    else if (v < 650) tag.textContent = 'สลัว / แสงบนโต๊ะ';
+    else tag.textContent = 'สว่าง / ใต้โคมไฟ';
+    document
+      .querySelectorAll('[data-ldr-preset]')
+      .forEach((b) => b.classList.toggle('active', Number(b.dataset.ldrPreset) === v));
+  };
+  ldrSlider.addEventListener('input', (e) => updateLdr(e.target.value));
+  document
+    .querySelectorAll('[data-ldr-preset]')
+    .forEach((b) => b.addEventListener('click', () => updateLdr(b.dataset.ldrPreset)));
+}
+
+// Interactive RGB PWM Square-Wave Simulator
+const pwmBtns = document.querySelectorAll('[data-pwm-preset]');
+if (pwmBtns.length) {
+  const pwmPresets = {
+    dark: {
+      r: 255,
+      g: 110,
+      b: 15,
+      bg: 'rgb(255,110,15)',
+      glow: '0 0 32px rgba(255,110,15,.85)',
+      title: 'ห้องมืด: เปิดแสงส้มอุ่นช่วยอ่านหนังสือ',
+    },
+    dim: {
+      r: 0,
+      g: 140,
+      b: 220,
+      bg: 'rgb(0,140,220)',
+      glow: '0 0 28px rgba(0,140,220,.65)',
+      title: 'แสงสลัว: เปิดแสงฟ้าอ่อนสบายตา',
+    },
+    bright: { r: 0, g: 0, b: 0, bg: '#e2e8f0', glow: 'none', title: 'ห้องสว่างแล้ว: ปิดไฟประหยัดพลังงาน' },
+  };
+  const makeWave = (val, yBase, yHigh) => {
+    const startX = 82,
+      period = 78,
+      cycles = 4;
+    if (val <= 2) return `M${startX} ${yBase} H${startX + period * cycles}`;
+    if (val >= 253) return `M${startX} ${yHigh} H${startX + period * cycles}`;
+    const onW = Math.max(5, Math.round((val / 255) * period));
+    let d = `M${startX} ${yBase}`;
+    for (let i = 0; i < cycles; i++) {
+      const x0 = startX + i * period;
+      d += ` V${yHigh} H${x0 + onW} V${yBase} H${x0 + period}`;
+    }
+    return d;
+  };
+  const setPwm = (key) => {
+    const p = pwmPresets[key] || pwmPresets.dim;
+    pwmBtns.forEach((b) => b.classList.toggle('active', b.dataset.pwmPreset === key));
+    const orb = document.getElementById('rgb-mood-orb');
+    orb.style.background = p.bg;
+    orb.style.boxShadow = p.glow;
+    document.getElementById('rgb-mood-title').textContent = p.title;
+    document.getElementById('rgb-mood-code').textContent = `R = ${p.r} · G = ${p.g} · B = ${p.b}`;
+    document.getElementById('pwm-code-r').textContent = p.r;
+    document.getElementById('pwm-code-g').textContent = p.g;
+    document.getElementById('pwm-code-b').textContent = p.b;
+    document.getElementById('pwm-pct-r').textContent = Math.round((p.r / 255) * 100) + '%';
+    document.getElementById('pwm-pct-g').textContent = Math.round((p.g / 255) * 100) + '%';
+    document.getElementById('pwm-pct-b').textContent = Math.round((p.b / 255) * 100) + '%';
+    document.getElementById('pwm-wave-r').setAttribute('d', makeWave(p.r, 54, 24));
+    document.getElementById('pwm-wave-g').setAttribute('d', makeWave(p.g, 122, 92));
+    document.getElementById('pwm-wave-b').setAttribute('d', makeWave(p.b, 190, 160));
+  };
+  pwmBtns.forEach((b) => b.addEventListener('click', () => setPwm(b.dataset.pwmPreset)));
+  setPwm('dim');
+}
+
+// Threshold Quiz Cards
+document
+  .querySelectorAll('[data-quiz-card]')
+  .forEach((c) => c.addEventListener('click', () => c.classList.toggle('revealed')));
+
+// Hysteresis Live Lab (Synced Left Graph + Right Panel!)
+const hystSim = document.getElementById('hyst-sim');
+if (hystSim) {
+  let hystMode = 'single',
+    jitterIdx = 0;
+  const jitterPts = [
+    { x: 78, y: 168, v: 296 },
+    { x: 138, y: 112, v: 305 },
+    { x: 198, y: 166, v: 297 },
+    { x: 258, y: 114, v: 304 },
+    { x: 318, y: 170, v: 295 },
+    { x: 378, y: 110, v: 306 },
+    { x: 438, y: 166, v: 298 },
+  ];
+  const dualSteps = [
+    { x: 92, y: 34, on: false, txt: '1) เริ่มที่ 470 (≥ 400) → ไฟดับ' },
+    { x: 196, y: 176, on: true, txt: '2) มืดลงเหลือ 280 (≤ 300) → เปิดไฟ! (บอร์ดจำว่าเปิดอยู่)' },
+    { x: 300, y: 108, on: true, txt: '3) ขยับมา 340 (อยู่ในโซนกันกระพริบ) → จำว่าเปิดอยู่ → ยังติด!' },
+    { x: 404, y: 54, on: false, txt: '4) สว่างขึ้นเป็น 420 (≥ 400) → ปิดไฟ! (บอร์ดจำว่าปิดอยู่)' },
+    { x: 508, y: 108, on: false, txt: '5) กลับมา 340 เท่าเดิม → จำว่าปิดอยู่ → ยังดับสนิท!' },
+  ];
+  const led = document.getElementById('hyst-led'),
+    ledTxt = document.getElementById('hyst-led-txt');
+  const setLed = (on) => {
+    led.classList.toggle('on', on);
+    ledTxt.textContent = on ? 'LED ติด!' : 'LED ดับ';
+  };
+  const selectDualStep = (i) => {
+    const s = dualSteps[i];
+    document
+      .querySelectorAll('#hyst-stepper .step-pill')
+      .forEach((p, idx) => p.classList.toggle('active', idx === i));
+    document.getElementById('hyst-active-ring').setAttribute('cx', s.x);
+    document.getElementById('hyst-active-ring').setAttribute('cy', s.y);
+    document.getElementById('hyst-step-note').textContent = s.txt;
+    if (hystMode === 'dual') setLed(s.on);
+  };
+  const setMode = (mode) => {
+    hystMode = mode;
+    hystSim
+      .querySelectorAll('[data-hyst-mode]')
+      .forEach((b) => b.classList.toggle('active', b.dataset.hystMode === mode));
+    const isDual = mode === 'dual';
+    ['hyst-band', 'hyst-band-lbl', 'hyst-line-400', 'hyst-lbl-400', 'hyst-dual-plot'].forEach(
+      (id) => (document.getElementById(id).style.display = isDual ? '' : 'none'),
+    );
+    document.getElementById('hyst-single-plot').style.display = isDual ? 'none' : '';
+    document.getElementById('hyst-right-single').style.display = isDual ? 'none' : 'grid';
+    document.getElementById('hyst-right-dual').style.display = isDual ? 'grid' : 'none';
+    if (isDual) selectDualStep(2);
+  };
+  hystSim
+    .querySelectorAll('[data-hyst-mode]')
+    .forEach((b) => b.addEventListener('click', () => setMode(b.dataset.hystMode)));
+  document.getElementById('hyst-goto-dual')?.addEventListener('click', () => setMode('dual'));
+  document.querySelectorAll('#hyst-stepper .step-pill').forEach((p) =>
+    p.addEventListener('click', () => {
+      setMode('dual');
+      selectDualStep(Number(p.dataset.hstep));
+    }),
+  );
+  const slide = hystSim.closest('.slide');
+  let timer;
+  function tick() {
+    if (hystMode !== 'single') return;
+    jitterIdx = (jitterIdx + 1) % jitterPts.length;
+    const pt = jitterPts[jitterIdx],
+      dot = document.getElementById('hyst-jitter-dot');
+    dot.setAttribute('cx', pt.x);
+    dot.setAttribute('cy', pt.y);
+    const on = pt.v < 300;
+    dot.setAttribute('fill', on ? '#ea580c' : '#64748b');
+    setLed(on);
+  }
+  slide.addEventListener('slideenter', () => {
+    clearInterval(timer);
+    timer = setInterval(tick, 540);
+  });
+  slide.addEventListener('slideleave', () => clearInterval(timer));
+}

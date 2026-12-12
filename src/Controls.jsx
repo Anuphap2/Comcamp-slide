@@ -1,0 +1,134 @@
+export function Controls({ count }) {
+  return (
+    <>
+      <div className="deck-progress" aria-hidden="true">
+        <div className="deck-progress-bar" id="deck-progress-bar" />
+      </div>
+      <nav className="hud-controls" aria-label="แถบควบคุมสไลด์">
+        <button type="button" className="hud-btn" id="hud-prev-btn" title="หน้าก่อนหน้า (←)">
+          ←
+        </button>
+        <button type="button" className="hud-btn" id="hud-next-btn" title="หน้าถัดไป (→)">
+          →
+        </button>
+        <span className="hud-sep" />
+        <button type="button" className="hud-btn" id="hud-map-btn" title="ดูสารบัญทุกหน้า (G)">
+          สารบัญ (G)
+        </button>
+        <button type="button" className="hud-btn" id="hud-code-btn" title="ดูโค้ดเต็มของแล็บนี้ (C)" hidden>
+          โค้ดเต็ม (C)
+        </button>
+        <button type="button" className="hud-btn" id="hud-pres-btn" title="เปิดบทพูดในหน้านี้ (กด S หรือ ห)">
+          บทพูด (S)
+        </button>
+        <button
+          type="button"
+          className="hud-btn"
+          id="hud-pop-btn"
+          title="เปิดหน้าต่างวิทยากรสำหรับ 2 จอ (กด P หรือ ย)"
+        >
+          2 จอ (P)
+        </button>
+        <button type="button" className="hud-btn" id="hud-fs-btn" title="เต็มจอ (F)">
+          เต็มจอ (F)
+        </button>
+      </nav>
+      <aside className="script-drawer" id="script-drawer" hidden aria-label="บทพูดสำหรับวิทยากร">
+        <div className="script-drawer-head">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+            <span className="script-drawer-title" id="script-drawer-title">
+              บทพูดวิทยากร
+            </span>
+            <span className="script-drawer-clocks">
+              <span className="sd-wall-clock" id="sd-wall-time">
+                --:--:-- น.
+              </span>
+              <span id="sd-all-time">รวม 00:00</span>
+              <span>·</span>
+              <span id="sd-slide-time">หน้านี้ 00:00</span>
+            </span>
+            <span className="script-notice" id="script-notice" />
+          </div>
+          <div className="script-drawer-actions">
+            <button type="button" className="sd-btn" id="sd-font-dec" title="ลดขนาดตัวอักษร">
+              A−
+            </button>
+            <button type="button" className="sd-btn" id="sd-font-inc" title="เพิ่มขนาดตัวอักษร">
+              A+
+            </button>
+            <button
+              type="button"
+              className="sd-btn sd-teal"
+              id="sd-popout-btn"
+              title="แยกเป็นหน้าต่างวิทยากรสำหรับต่อ 2 จอ"
+            >
+              แยกหน้าต่าง 2 จอ ↗
+            </button>
+            <button type="button" className="sd-btn" id="sd-close-btn">
+              ปิด (S / Esc)
+            </button>
+          </div>
+        </div>
+        <div className="script-drawer-body" id="script-drawer-body" />
+      </aside>
+      <div
+        className="modal-backdrop"
+        id="code-modal"
+        hidden
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="code-modal-title"
+      >
+        <div className="code-dialog">
+          <div className="code-dialog-head">
+            <div className="code-dialog-title" id="code-modal-title">
+              Code.ino
+            </div>
+            <div className="code-dialog-actions">
+              <button type="button" className="btn" id="code-save-btn">
+                ดาวน์โหลด .ino
+              </button>
+              <button type="button" className="btn" id="code-copy-btn">
+                คัดลอกโค้ด
+              </button>
+              <button
+                type="button"
+                className="btn btn-ghost"
+                id="code-close-btn"
+                style={{ background: '#1e293b', color: '#f1f5f9', borderColor: '#334155' }}
+              >
+                ปิด (Esc)
+              </button>
+            </div>
+          </div>
+          <pre className="code-dialog-body" id="code-modal-body" />
+        </div>
+      </div>
+      <div
+        className="modal-backdrop"
+        id="map-modal"
+        hidden
+        role="dialog"
+        aria-modal="true"
+        aria-label="สารบัญสไลด์ทั้งหมด"
+      >
+        <div className="map-dialog">
+          <div className="code-dialog-head">
+            <div className="code-dialog-title">
+              สารบัญสไลด์ทั้งหมด (<span id="slide-count">{count}</span> หน้า)
+            </div>
+            <button
+              type="button"
+              className="btn btn-ghost"
+              id="map-close-btn"
+              style={{ background: '#1e293b', color: '#f1f5f9', borderColor: '#334155' }}
+            >
+              ปิด (Esc)
+            </button>
+          </div>
+          <div className="map-grid" id="map-grid" />
+        </div>
+      </div>
+    </>
+  );
+}
