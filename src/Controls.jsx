@@ -1,4 +1,4 @@
-export function Controls({ count }) {
+export function Controls({ count, switchDeck }) {
   return (
     <>
       <div className="deck-progress" aria-hidden="true">
@@ -117,6 +117,11 @@ export function Controls({ count }) {
             <div className="code-dialog-title">
               สารบัญสไลด์ทั้งหมด (<span id="slide-count">{count}</span> หน้า)
             </div>
+            {switchDeck && (
+              <button type="button" className="btn" onClick={switchDeck.open}>
+                {switchDeck.label}
+              </button>
+            )}
             <button
               type="button"
               className="btn btn-ghost"

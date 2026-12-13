@@ -1,4 +1,6 @@
 import { RoomSequence } from './RoomSequence.jsx';
+import { useContext } from 'react';
+import { Playback } from './Playback.jsx';
 import { RoomArt } from './SmartRoom.jsx';
 import { Predict } from './HubSlides.jsx';
 import './styles/workshop.css';
@@ -69,7 +71,7 @@ function Sequence({ steps }) {
     <ol className="sequence">
       {steps.map(([head, text]) => (
         <li key={head}>
-          <h2>{head}</h2>
+          <h2>{head.replace(/^\d+ · /, '')}</h2>
           <p>{text}</p>
         </li>
       ))}
@@ -88,7 +90,8 @@ export function Workshop({ id, lesson }) {
   );
   const quiz = view?.type === Predict;
   let body;
-  if (id === 'room-demo' || id === 'room-twin') {
+  const autoplay = useContext(Playback);
+  if (autoplay && (id === 'room-demo' || id === 'room-twin')) {
     body = (
       <>
         {heading}

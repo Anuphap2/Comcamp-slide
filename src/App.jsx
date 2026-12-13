@@ -9,7 +9,17 @@ export const classic = new URLSearchParams(location.search).has('classic');
 const course = new URLSearchParams(location.search).has('queue') ? queueCourse : roomCourse;
 const full = new URLSearchParams(location.search).has('guide');
 const useFoundation = course === roomCourse && !classic && !full;
-const order = classic ? classicOrder : Object.keys(course);
+const options = new URLSearchParams(location.search);
+const autoplay = useFoundation && options.get('auto') === '1';
+const extra = new Set(
+  'lab-map bell-test calibrate uno-map rgb-pwm dht-signal timer-choice timer-code data-channel twin-lesson remote-hook remote-test handover network room-api rule-intro hysteresis rules-design rules-conflict room-fit team-brief plan'.split(
+    ' ',
+  ),
+);
+const expanded = options.get('all') === '1' || extra.has(location.hash.slice(1));
+const order = classic
+  ? classicOrder
+  : Object.keys(course).filter((id) => !useFoundation || expanded || !extra.has(id));
 if (useFoundation) {
   const start = order.indexOf('meet-board');
   order.splice(start, order.indexOf('bell-hook') - start, ...Object.keys(foundation));
@@ -68,7 +78,13 @@ function Slide({ id, number }) {
     <section
       id={id}
       hidden
-      className={['slide', intro && 'foundation', teaching && 'teaching', meta.className]
+      className={[
+        'slide',
+        intro && 'foundation',
+        teaching && 'teaching',
+        teaching && autoplay && 'autoplay',
+        meta.className,
+      ]
         .filter(Boolean)
         .join(' ')}
       aria-labelledby={'heading-' + id}
@@ -81,7 +97,7 @@ function Slide({ id, number }) {
       }
     >
       <div className="canvas">
-        <Playback.Provider value={teaching ? id : null}>
+        <Playback.Provider value={teaching && autoplay ? id : null}>
           <Page id={id} lesson={lesson} mission={mission} />
         </Playback.Provider>
         <p className="folio">
@@ -101,7 +117,26 @@ export function App() {
         ))}
       </main>
       <ArrowMarkers />
-      <Controls count={order.length} />
+      <Controls
+        count={order.length}
+        switchDeck={
+          useFoundation && {
+            label: expanded ? 'กลับชุดสอนหลัก' : 'เปิดชุดเต็มพร้อมบทเสริม',
+            open() {
+              const url = new URL(location.href);
+              const current = document.querySelector('.scene-on').id;
+              const index = order.indexOf(current);
+              url.hash = order
+                .slice(0, index + 1)
+                .reverse()
+                .find((id) => !extra.has(id));
+              if (expanded) url.searchParams.set('all', '0');
+              else url.searchParams.set('all', '1');
+              location.assign(url);
+            },
+          }
+        }
+      />
     </>
   );
 }

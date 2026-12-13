@@ -186,7 +186,7 @@ if (puBtn) {
       : 'ข้างในชิปมีตัวต้านทานเหมือน <strong>ยางยืดคอยดึงขา <code>D2</code> ขึ้นไปแตะ <code>5V</code></strong> ไว้ตลอด ค่าเลยนิ่งที่ <code>HIGH</code> ไม่เด้งมั่ว';
     puBtn.textContent = pressed ? 'ปล่อยปุ่ม (ยางยืดดึงกลับไป HIGH)' : 'ลองกดปุ่มลง (ดึงขา D2 ลง GND)';
   }
-  const slide = puBtn.closest('.teaching');
+  const slide = puBtn.closest('.autoplay');
   if (slide) followSlide(slide, 4500, (i) => drawButton(i % 2 === 1));
   else puBtn.addEventListener('click', () => drawButton(!pressed));
 }

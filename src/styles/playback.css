@@ -98,10 +98,10 @@
 .teaching .hub-quiz .quiz-result:empty {
   display: block;
 }
-.teaching #hyst-sim:has([data-hyst-mode='single'].active) .hyst-led:before {
+.autoplay #hyst-sim:has([data-hyst-mode='single'].active) .hyst-led:before {
   content: 'เกณฑ์เดียว　';
 }
-.teaching #hyst-sim:has([data-hyst-mode='dual'].active) .hyst-led:before {
+.autoplay #hyst-sim:has([data-hyst-mode='dual'].active) .hyst-led:before {
   content: 'สองเกณฑ์　';
 }
 .teaching .card[data-current] {
@@ -124,15 +124,15 @@
   border-bottom: 0.25cqw solid #00685e;
   border-radius: 0;
 }
-.teaching :is(#pu-toggle-btn, #ldr-slider, #hyst-goto-dual, .seg-group) {
+.autoplay :is(#pu-toggle-btn, #ldr-slider, #hyst-goto-dual, .seg-group) {
   display: none;
 }
-.teaching #hyst-stepper .step-pill {
+.autoplay #hyst-stepper .step-pill {
   pointer-events: none;
   border-radius: 0;
   border: none;
 }
-.teaching [data-pwm-preset],
-.teaching [data-ldr-preset] {
+.autoplay [data-pwm-preset],
+.autoplay [data-ldr-preset] {
   display: none;
 }
