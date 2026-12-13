@@ -3,6 +3,7 @@ import { useContext } from 'react';
 import { Playback } from './Playback.jsx';
 import { RoomArt } from './SmartRoom.jsx';
 import { Predict } from './HubSlides.jsx';
+import { AgendaLines, KeepTerms, Visual } from './SlideText.jsx';
 import './styles/workshop.css';
 
 export function Cover() {
@@ -10,7 +11,7 @@ export function Cover() {
     <>
       <div className="intro-label">ComCamp #25　/　มหาวิทยาลัยแม่โจ้</div>
       <div className="intro-stage">
-        <h1 id="heading-welcome">Smart Room Hub</h1>
+        <h1 id="heading-welcome">Smart Room <span>Hub</span></h1>
         <div className="intro-explain">
           <p>
             ถ้าเพื่อนกดกริ่งตอนเราอ่านหนังสือ
@@ -38,7 +39,7 @@ export function Cover() {
 function BellSignal() {
   return (
     <svg
-      viewBox="0 0 480 116"
+      viewBox="0 0 480 122"
       role="img"
       aria-label="ปล่อยปุ่มได้ HIGH กดค้างสามวินาทีได้ LOW หลายรอบ แล้วกลับเป็น HIGH เมื่อปล่อย"
     >
@@ -66,13 +67,14 @@ function BellSignal() {
   );
 }
 
-function Sequence({ steps }) {
+function Sequence({ steps, agenda = false }) {
+  const Description = agenda ? AgendaLines : KeepTerms;
   return (
     <ol className="sequence">
       {steps.map(([head, text]) => (
         <li key={head}>
           <h2>{head.replace(/^\d+ · /, '')}</h2>
-          <p>{text}</p>
+          <p><Description>{text}</Description></p>
         </li>
       ))}
     </ol>
@@ -81,8 +83,12 @@ function Sequence({ steps }) {
 
 export function Workshop({ id, lesson }) {
   const { act, title, view, steps, check, codeFile } = lesson;
-  const heading = <h1 id={'heading-' + id}>{title}</h1>;
-  const hint = <p className="lesson-hint">{check}</p>;
+  const heading = (
+    <h1 id={'heading-' + id}>
+      <KeepTerms>{title}</KeepTerms>
+    </h1>
+  );
+  const hint = <p className="lesson-hint"><KeepTerms>{check}</KeepTerms></p>;
   const source = codeFile && (
     <button className="code-trigger" data-open-code={codeFile}>
       เปิด {codeFile} <kbd>C</kbd>
@@ -108,21 +114,21 @@ export function Workshop({ id, lesson }) {
     );
   } else if (steps && id !== 'plan') {
     body = (
-      <div className="lesson-split">
+      <div className={view ? 'lesson-split' : 'lesson-split text-only'}>
         <div>
           {heading}
           {hint}
-          {view}
+          <Visual element={view} />
           {source}
         </div>
-        <Sequence steps={steps} />
+        <Sequence steps={steps} agenda={id === 'lab-map'} />
       </div>
     );
   } else {
     body = (
       <>
         {heading}
-        {steps ? <Sequence steps={steps} /> : view}
+        {steps ? <Sequence steps={steps} agenda /> : view}
         <div className="lesson-end">
           {hint}
           {source}

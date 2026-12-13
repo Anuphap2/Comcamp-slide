@@ -1,17 +1,18 @@
 import { Cue, useFrame, useSequence } from './Playback.jsx';
 import { useState } from 'react';
+import { KeepTerms, Syntax } from './SlideText.jsx';
 import './styles/hub.css';
 
 // Keep the teaching excerpts alongside the prediction and its explanation.
 export function Walk({ code, rows }) {
   return (
     <div className="grid-2 hub-walk">
-      <pre>{code}</pre>
+      <pre><Syntax>{code}</Syntax></pre>
       <div>
         {rows.map(([title, body]) => (
           <div key={title}>
             <strong>{title}</strong>
-            <p>{body}</p>
+            <p><KeepTerms>{body}</KeepTerms></p>
           </div>
         ))}
       </div>
@@ -27,7 +28,7 @@ export function Predict({ situation, choices, heading, visual }) {
     <div className="grid-2 hub-quiz">
       <div className="card card-accent">
         {heading || <h2>ลองทายก่อน</h2>}
-        <p>{situation}</p>
+        <p><KeepTerms>{situation}</KeepTerms></p>
         {!heading && (
           <div className="hub-answer" aria-live="polite">
             {answer === null ? 'เลือกคำตอบ แล้วลองพิสูจน์กับเพื่อน' : choices[answer][1]}

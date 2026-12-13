@@ -64,10 +64,10 @@ export default function Digital() {
                 strokeWidth="3.2"
                 strokeLinejoin="round"
               />
-              <text x="174" y="106" fill="#92400e" fontSize="12.5" fontWeight="700">
+              <text x="174" y="101" fill="#92400e" fontSize="12.5" fontWeight="700">
                 ตัวต้านทานดึงขึ้น
               </text>
-              <text x="174" y="122" fill="#64748b" fontSize="11.5">
+              <text x="174" y="122" fill="#425a72" fontSize="11.5">
                 (เหมือนยางยืดดึงขึ้น 5V)
               </text>
               {/*  Node D2 wire  */}

@@ -1,30 +1,86 @@
-.slide.foundation {
-  background: #fffdf8;
-  color: #0e2037;
+/* The interactive course and its opening electronics lessons share a page grid. */
+.slide:is(.foundation, .teaching) {
+  --ink: #10253d;
+  --ink-soft: #314860;
+  --muted: #526980;
+  --teal-dark: #006c6b;
+  --rule: #ccdadf;
+  --wash: #eef6f7;
+  --night: #0d223a;
+  --mint: #62e8cb;
+  --margin: 4.6cqw;
+  background: #fff;
+  color: var(--ink);
 }
-.foundation .canvas {
-  padding: 4cqw 5.5cqw;
+:is(.foundation, .teaching) .canvas {
+  padding: 2.65cqw var(--margin) 4.1cqw;
+}
+.intro-label,
+.teaching .act-pill {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 1cqw;
+  margin-right: 7.8cqw;
+  font: 600 1.72cqw/1.35 var(--plain);
+  white-space: pre;
+  color: var(--teal-dark);
+  padding: 0;
+  background: none;
+  border: 0;
 }
 .intro-label {
-  font-size: 2cqw;
-  font-weight: 600;
-  color: #00685e;
-  line-height: 1.2;
-  white-space: pre;
+  flex: none;
 }
-.intro-label:before {
+.intro-label::before,
+.teaching .act-pill::before {
   content: '';
-  display: inline-block;
-  background: currentColor;
-  width: 3cqw;
-  height: 0.34cqw;
-  vertical-align: middle;
-  margin-right: 1cqw;
+  width: 0.42cqw;
+  height: 1.48cqw;
+  background: var(--teal);
 }
+.intro-label::after,
+.teaching .act-pill::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  margin-left: 0.55cqw;
+  background: var(--rule);
+}
+:is(.foundation, .teaching) .folio {
+  top: 2.65cqw;
+  bottom: auto;
+  right: var(--margin);
+  color: var(--muted);
+  font: 500 1.2cqw/2.32cqw var(--mono);
+}
+body:has(:is(.foundation, .teaching).scene-on) .hud-controls:not(:hover):not(:focus-within) {
+  opacity: 0;
+}
+body:has(:is(.foundation, .teaching).scene-on) .deck-progress {
+  background: #7094a535;
+}
+body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
+  background: var(--teal);
+}
+:is(.foundation, .teaching) :is(button, a, input):focus-visible {
+  outline: 0.24cqw solid #ef8a19;
+  outline-offset: 0.22cqw;
+}
+:is(.foundation, .teaching) h1 {
+  margin: 0;
+  letter-spacing: -0.018em;
+  line-height: 1.23;
+}
+:is(.foundation, .teaching) :is(h2, p, figcaption) {
+  text-wrap: pretty;
+}
+
+/* Explanations and their matching diagrams stay on the same horizontal axis. */
 .intro-stage {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-  gap: 2.6cqw;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  gap: 2.1cqw 3.4cqw;
   align-content: center;
   flex: 1;
   min-height: 0;
@@ -32,40 +88,70 @@
 .intro-stage h1 {
   white-space: pre-line;
   text-wrap: initial;
-  font-size: 4.3cqw;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
-  margin: 0;
+  font-size: 4.2cqw;
   align-self: end;
 }
 .intro-explain {
   white-space: pre-line;
-  font-size: 2.55cqw;
-  line-height: 1.43;
+  text-wrap: balance;
+  font-size: 2.36cqw;
+  line-height: 1.46;
   font-weight: 500;
   align-self: start;
+  color: var(--ink-soft);
+}
+.intro-explain a {
+  color: var(--teal-dark);
+}
+.intro-explain .paragraph-gap {
+  display: block;
+  white-space: normal;
+  width: 4cqw;
+  border-top: 0.25cqw solid var(--teal);
+  margin-block: 1.45cqw;
 }
 .intro-stage figure {
   grid-area: 1 / 2 / 3 / 3;
   align-self: center;
+  min-width: 0;
 }
 .intro-stage svg {
   width: 100%;
   display: block;
 }
-.intro-stage pre {
-  font: 600 2.1cqw/1.44 var(--mono);
-  background: #102743;
+.foundation .canvas {
+  background: linear-gradient(to right, white 49%, var(--wash) 49%);
+}
+.foundation:has(pre) .canvas {
+  background: linear-gradient(to right, white 49%, var(--night) 49%);
+}
+.foundation:has(pre) .folio {
+  color: #c5dce9;
+}
+.foundation:has(pre) .intro-label::after {
+  background: #94aeba69;
+}
+.foundation:where(#sense-button, #tinkercad-demo, #code-basics) h1 {
+  font-size: 3.78cqw;
+}
+.foundation:where(#sense-button, #meet-board, #first-path, #tinkercad-demo) .intro-explain {
+  font-size: 2.17cqw;
+}
+.foundation#tinkercad-demo .intro-explain {
+  text-wrap: pretty;
+  font-size: 2.04cqw;
+}
+.foundation#circuit-closed .intro-explain > .caution {
+  color: #ad3316;
+  font-weight: 600;
+}
+.foundation pre {
+  font: 500 2.04cqw/1.54 var(--mono), var(--plain);
   color: white;
-  border-left: 0.58cqw solid #008479;
-  padding: 1.45cqw;
+  padding-left: 1.2cqw;
 }
-#first-run.foundation pre {
-  font-size: 3.2cqw;
-}
-.intro-explain a {
-  color: #00685e;
-}
-body:has(.foundation.scene-on) .hud-controls:not(:hover):not(:focus-within) {
-  opacity: 0;
-}
+:is(.foundation, .teaching) .syntax-comment { color: #adc6d9; }
+:is(.foundation, .teaching) .syntax-string { color: #ffbc92; }
+:is(.foundation, .teaching) .syntax-keyword { color: #8bcdff; }
+:is(.foundation, .teaching) .syntax-function { color: #ffd578; }
+:is(.foundation, .teaching) .syntax-value { color: var(--mint); }

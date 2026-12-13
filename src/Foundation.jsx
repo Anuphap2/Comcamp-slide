@@ -1,4 +1,5 @@
 import './styles/foundation.css';
+import { KeepTerms, Visual } from './SlideText.jsx';
 function Board() {
   const points = [
     [195, 204, 118, 86, 'USB'],
@@ -196,13 +197,13 @@ function Parts({ electric = false }) {
       <text x="137" y="295" fontSize="34">
         LED
       </text>
-      <text x="137" y="339">
+      <text x="137" y="346">
         หลอดไฟ
       </text>
       <text x="393" y="295" fontSize="34">
         330 Ω
       </text>
-      <text x="393" y="339">
+      <text x="393" y="346">
         ตัวต้านทาน
       </text>
     </Picture>
@@ -276,10 +277,10 @@ function Circuit({ closed }) {
         <circle key={x} cx={x} cy="297" r="10" />
       ))}
       {closed && <path d="M164 91l19 13-19 13Z" fill={red} />}
-      <text x="370" y="180" fontSize="34" fill={red}>
+      <text x="370" y="172" fontSize="32" fill={red}>
         +
       </text>
-      <text x="370" y="220" fontSize="34">
+      <text x="370" y="226" fontSize="32">
         −
       </text>
       <text x="270" y="360" fill={closed ? green : red} fontSize="30">
@@ -295,10 +296,10 @@ function Rails() {
       <rect x="329" y="20" width="22" height="296" fill="#9eaab7" />
       <path stroke={red} strokeWidth={6} d="M82 40V296" />
       <path stroke="#174878" strokeWidth={6} d="M152 40V296" />
-      <text x="37" y="82" fill={red} fontSize="42">
+      <text x="37" y="76" fill={red} fontSize="40">
         +
       </text>
-      <text x="37" y="136" fill="#174878" fontSize="42">
+      <text x="37" y="145" fill="#174878" fontSize="40">
         −
       </text>
       {[103, 131].map((x, i) => (
@@ -559,8 +560,18 @@ export function Foundation({ id, lesson }) {
       </div>
       <div className="intro-stage">
         <h1 id={'heading-' + id}>{lesson.title}</h1>
-        <div className="intro-explain">{lesson.body}</div>
-        <figure>{lesson.visual}</figure>
+        <div className="intro-explain">
+          {typeof lesson.body === 'string'
+            ? lesson.body.split(/(\n\n)/).map((part, i) =>
+                i % 2 ? <span key={i} className="paragraph-gap">{part}</span> : (
+                  <span key={i} className={id === 'circuit-closed' && i === 2 ? 'caution' : undefined}>
+                    <KeepTerms>{part}</KeepTerms>
+                  </span>
+                ),
+              )
+            : lesson.body}
+        </div>
+        <figure><Visual element={lesson.visual} /></figure>
       </div>
     </>
   );

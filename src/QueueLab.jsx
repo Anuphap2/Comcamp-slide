@@ -128,7 +128,7 @@ export function Wiring({ esp = false, second = false, room = false }) {
             );
           })}
           {[11, 12, 13, 14, 15].map((n) => (
-            <text key={n} x="54" y={80 + (n - 11) * 49} fontSize="18">
+              <text key={n} x="54" y={(step >= 1 && n === 12 ? 63 : 80) + (n - 11) * 49} fontSize="18">
               {n + offset}
             </text>
           ))}

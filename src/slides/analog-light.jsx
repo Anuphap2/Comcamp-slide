@@ -128,10 +128,10 @@ export default function AnalogLight() {
                 strokeWidth="2.5"
                 strokeLinecap="round"
               />
-              <text x="230" y="102" fill="#92400e" fontSize="15" fontWeight="700">
+              <text x="230" y="98" fill="#92400e" fontSize="15" fontWeight="700">
                 LDR
               </text>
-              <text x="230" y="120" fill="#64748b" fontSize="12">
+              <text x="230" y="120" fill="#425a72" fontSize="12">
                 ตัวรับแสง
               </text>
               {/*  Junction to A0  */}
@@ -142,14 +142,14 @@ export default function AnalogLight() {
                 วัดแรงดันจุดกลาง
               </text>
               {/*  A0 Pin Box  */}
-              <rect x="316" y="130" width="132" height="52" rx="10" fill="#0f172a" />
-              <text x="382" y="152" fill="#94a3b8" fontSize="11" textAnchor="middle">
+              <rect x="316" y="125" width="132" height="62" rx="10" fill="#0f172a" />
+              <text x="382" y="147" fill="#c5dce9" fontSize="12" textAnchor="middle">
                 ขา Analog บอร์ด
               </text>
               <text
                 id="ldr-svg-a0"
                 x="382"
-                y="172"
+                y="174"
                 fill="#7dd3fc"
                 fontFamily="var(--mono)"
                 fontSize="17"

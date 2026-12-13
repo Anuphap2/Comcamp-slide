@@ -2,6 +2,7 @@ import './styles/index.css';
 import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import { App, classic } from './App.jsx';
+import './styles/course-portrait.css';
 
 // Existing demos bind to their controls once, after React commits the deck.
 const root = createRoot(document.getElementById('root'));

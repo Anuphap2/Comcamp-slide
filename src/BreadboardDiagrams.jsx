@@ -1,4 +1,5 @@
 import { Cue, useSequence } from './Playback.jsx';
+import { KeepTerms } from './SlideText.jsx';
 
 const INK = '#132a43';
 const TEAL = '#00878f';
@@ -12,9 +13,9 @@ const SLATE = '#334155';
 
 function StepLayout({ label, caption, steps, active, onSelect, children }) {
   return (
-    <div className="grid-2">
+    <div className="grid-2 board-steps">
       <figure className="card">
-        <svg viewBox="0 0 560 355" width="100%" role="img" aria-label={label}>
+        <svg viewBox="0 0 560 362" width="100%" role="img" aria-label={label}>
           {children}
         </svg>
         <figcaption>{caption}</figcaption>
@@ -36,9 +37,9 @@ function StepLayout({ label, caption, steps, active, onSelect, children }) {
             }}
           >
             <strong>
-              {i + 1} · {title}
+              {i + 1} · <KeepTerms>{title}</KeepTerms>
             </strong>
-            <p style={{ fontSize: '.86em' }}>{text}</p>
+            <p><KeepTerms>{text}</KeepTerms></p>
           </Cue>
         ))}
       </div>
@@ -74,7 +75,7 @@ function Rails({ x = 22, y = 26, h = 304, plus = '5V', showPlus = true }) {
         −
       </text>
       {Array.from({ length: 8 }, (_, i) => {
-        const cy = y + 36 + i * 35;
+        const cy = y + 36 + i * Math.min(35, (h - 50) / 7);
         return (
           <g key={i}>
             {showPlus && <circle cx={x + 12} cy={cy} r="4.5" fill="white" stroke={RED} strokeWidth="1.8" />}
@@ -83,18 +84,18 @@ function Rails({ x = 22, y = 26, h = 304, plus = '5V', showPlus = true }) {
         );
       })}
       {showPlus && (
-        <text x={x + 12} y={y + h + 15} textAnchor="middle" fill={RED} fontSize="12" fontWeight="700">
+        <text x={x + 10} y={350} textAnchor="middle" fill={RED} fontSize="13" fontWeight="700">
           {plus}
         </text>
       )}
-      <text x={x + 40} y={y + h + 15} textAnchor="middle" fill={SLATE} fontSize="12" fontWeight="700">
+      <text x={x + 44} y={350} textAnchor="middle" fill={SLATE} fontSize="13" fontWeight="700">
         GND
       </text>
     </g>
   );
 }
 
-function HoleGrid({ x = 104, y = 44, rows = [12, 14, 16, 18, 20], cols = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'], rowGap = 48, colGap = 28, trenchGap = 24, highlightRow = null, highlightHalf = 'left' }) {
+function HoleGrid({ x = 104, y = 44, rows = [12, 14, 16, 18, 20], cols = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'], rowGap = 48, colGap = 28, trenchGap = 24, highlightRow = null, highlightHalf = 'left', outsideLabels = false }) {
   const half = Math.min(5, cols.length);
   const w = (cols.length - 1) * colGap + (cols.length > 5 ? trenchGap : 0) + 52;
   const h = (rows.length - 1) * rowGap + 56;
@@ -132,7 +133,7 @@ function HoleGrid({ x = 104, y = 44, rows = [12, 14, 16, 18, 20], cols = ['a', '
       ))}
       {rows.map((r, ri) => (
         <g key={r}>
-          <text x={x + 15} y={rowY(ri) + 5} textAnchor="middle" fontSize="13" fontWeight="700" fill={SLATE}>
+          <text x={x + (outsideLabels ? -12 : 15)} y={rowY(ri) + 5} textAnchor="middle" fontSize="13" fontWeight="700" fill={SLATE}>
             {r}
           </text>
           {cols.map((c, ci) => (
@@ -152,7 +153,6 @@ export function DoorbellBoard() {
     ['เพิ่มปุ่มเงียบที่ D3', 'วางปุ่มที่สองคร่อมร่องแถว 20–22 ต่อ a20 ไป D3 และ j22 ลงรางลบ (−) ไม่ต้องต่อ 5V'],
     ['เพิ่ม Piezo ที่ D8', 'เสียบตัวส่งเสียงคนละแถว ขา + ไป D8 ขา − ลงรางลบ (−) แล้วต่อรางลบกลับ Uno GND'],
   ];
-  const dim = (i) => (step >= i ? 1 : 0.22);
   return (
     <StepLayout
       label="ผังเบรดบอร์ด LAB 1 ต่อปุ่ม D2 ปุ่ม D3 และตัวส่งเสียง Piezo D8 บน Uno จริง"
@@ -165,33 +165,33 @@ export function DoorbellBoard() {
       <HoleGrid x={92} y={24} rows={[12, 14, 17, 20, 22]} rowGap={52} colGap={26} trenchGap={22} />
 
       {/* GND link from rail */}
-      <path d="M54 314 V334 H132" fill="none" stroke={SLATE} strokeWidth="5" strokeLinecap="round" />
+      <path d="M54 305 V334 H132" fill="none" stroke={SLATE} strokeWidth="5" strokeLinecap="round" />
       <PinBadge x={170} y={334} text="Uno GND" color={SLATE} w={86} />
 
       {/* Button 1 (D2) rows 12-14 */}
-      <g opacity={dim(0)}>
+      <g>
         <rect x={222} y={46} width={64} height={64} rx={10} fill="#1e293b" />
         <circle cx={254} cy={78} r={19} fill="#f59e0b" stroke="#b45309" strokeWidth="3" />
         <path d="M128 54 H232" stroke={TEAL} strokeOpacity=".35" strokeWidth="14" />
-        <path d="M128 54 H96 V14 H485" fill="none" stroke={TEAL} strokeWidth="5" strokeLinecap="round" />
+        <path d="M128 54 H115 V14 H485" fill="none" stroke={TEAL} strokeWidth="5" strokeLinecap="round" />
         <PinBadge x={515} y={16} text="D2" color={TEAL_DARK} w={56} />
         <path d="M276 106 H386" stroke={SLATE} strokeOpacity=".35" strokeWidth="14" />
         <path d="M386 106 H420 V142 H54" fill="none" stroke={SLATE} strokeWidth="4.5" strokeLinecap="round" />
       </g>
 
       {/* Button 2 (D3) rows 20-22 */}
-      <g opacity={dim(1)}>
+      <g className={step < 1 ? 'upcoming' : undefined}>
         <rect x={222} y={202} width={64} height={64} rx={10} fill="#1e293b" />
         <circle cx={254} cy={234} r={19} fill="#38bdf8" stroke="#0369a1" strokeWidth="3" />
         <path d="M128 210 H232" stroke={PURPLE} strokeOpacity=".35" strokeWidth="14" />
-        <path d="M128 210 H96 V185 H485" fill="none" stroke={PURPLE} strokeWidth="5" strokeLinecap="round" />
+        <path d="M128 210 V185 H485" fill="none" stroke={PURPLE} strokeWidth="5" strokeLinecap="round" />
         <PinBadge x={515} y={185} text="D3" color={PURPLE} w={56} />
         <path d="M276 262 H386" stroke={SLATE} strokeOpacity=".35" strokeWidth="14" />
         <path d="M386 262 H420 V290 H54" fill="none" stroke={SLATE} strokeWidth="4.5" strokeLinecap="round" />
       </g>
 
       {/* Piezo (D8) */}
-      <g opacity={dim(2)}>
+      <g className={step < 2 ? 'upcoming' : undefined}>
         <circle cx={496} cy={276} r={34} fill="#111827" stroke="#475569" strokeWidth="3" />
         <circle cx={496} cy={276} r={8} fill="#020617" />
         <text x={476} y={266} fill="#f87171" fontSize="16" fontWeight="700">
@@ -200,7 +200,7 @@ export function DoorbellBoard() {
         <text x={510} y={266} fill="#94a3b8" fontSize="16" fontWeight="700">
           −
         </text>
-        <text x={450} y={282} textAnchor="end" fill={INK} fontSize="14" fontWeight="700">
+        <text x={453} y={239} textAnchor="middle" fill={INK} fontSize="14" fontWeight="700">
           Piezo
         </text>
         <path d="M476 244 V120 H492" fill="none" stroke={AMBER} strokeWidth="5" strokeLinecap="round" />
@@ -219,7 +219,6 @@ export function LampBoard() {
     ['เสียบตัวหมุน 10 kΩ → A1', 'เสียบ 3 ขาลงคนละแถว (แถว 3, 4, 5) ขาริมลงราง + และ − ส่วนขากลาง (แถว 4) ไปขา A1'],
     ['ต่อโมดูล RGB → D9, D10, D11', 'ดูป้ายบนโมดูล: R → D9, G → D10, B → D11 และขาลบร่วม (−) ลงราง −'],
   ];
-  const dim = (i) => (step >= i ? 1 : 0.22);
   return (
     <StepLayout
       label="ผังต่อสาย LAB 2 เพิ่มตัวหมุน A1 และโมดูล RGB D9 D10 D11 บน Uno จริง"
@@ -229,26 +228,26 @@ export function LampBoard() {
       onSelect={setStep}
     >
       <Rails x={16} y={24} h={295} plus="5V" />
-      <HoleGrid x={94} y={24} rows={[3, 4, 5, 7, 8]} cols={['a', 'b', 'c', 'd', 'e']} rowGap={48} colGap={28} />
+      <HoleGrid outsideLabels x={94} y={24} rows={[3, 4, 5, 7, 8]} cols={['a', 'b', 'c', 'd', 'e']} rowGap={48} colGap={28} />
 
       {/* Power from Uno */}
-      <g opacity={dim(0)}>
+      <g>
         <PinBadge x={148} y={336} text="Uno 5V" color={RED} w={76} />
         <PinBadge x={244} y={336} text="Uno GND" color={SLATE} w={84} />
-        <path d="M28 314 V336 H110" fill="none" stroke={RED} strokeWidth="4.5" />
-        <path d="M56 314 V324 H244 V321" fill="none" stroke={SLATE} strokeWidth="4.5" />
+        <path d="M28 305 V336 H110" fill="none" stroke={RED} strokeWidth="4.5" />
+        <path d="M56 305 V314 H244 V321" fill="none" stroke={SLATE} strokeWidth="4.5" />
       </g>
 
       {/* Potentiometer on rows 3,4,5 */}
-      <g opacity={dim(1)}>
-        <rect x={115} y={40} width={34} height={122} rx={10} fill="#475569" stroke={INK} strokeWidth="2.5" />
+      <g className={step < 1 ? 'upcoming' : undefined}>
+        <rect x={115} y={46} width={34} height={114} rx={10} fill="#475569" stroke={INK} strokeWidth="2.5" />
         <circle cx={132} cy={101} r={22} fill="#1e293b" stroke="#94a3b8" strokeWidth="3" />
         <line x1={132} y1={101} x2={119} y2={85} stroke="white" strokeWidth="4" strokeLinecap="round" />
         <text x={294} y={62} fontSize="14" fontWeight="700" fill={INK}>
           ตัวหมุน 10 kΩ (แถว 3–5)
         </text>
         {/* Row 3 -> +5V */}
-        <path d="M158 54 H214 V12 H28 V60" fill="none" stroke={RED} strokeWidth="4.5" strokeLinecap="round" />
+        <path d="M158 54 H227 V12 H7 V60 H28" fill="none" stroke={RED} strokeWidth="4.5" strokeLinecap="round" />
         {/* Row 5 -> GND */}
         <path d="M158 150 H214 V166 H56" fill="none" stroke={SLATE} strokeWidth="4.5" strokeLinecap="round" />
         {/* Middle Row 4 -> A1 */}
@@ -258,7 +257,7 @@ export function LampBoard() {
       </g>
 
       {/* RGB Module */}
-      <g opacity={dim(2)}>
+      <g className={step < 2 ? 'upcoming' : undefined}>
         <rect x={312} y={168} width={104} height={116} rx={12} fill="#1e293b" stroke="#64748b" strokeWidth="2.5" />
         <circle cx={364} cy={205} r={22} fill="url(#rgb-glow)" stroke="white" strokeWidth="2.5" />
         <defs>
@@ -296,7 +295,6 @@ export function LdrBoard() {
     ['เสียบ R 10 kΩ ที่แถว 34 กับ 38', 'ตัวต้านทาน 10 kΩ ไม่มีขั้ว เสียบที่ b34 กับ b38 แล้วโยง c38 ลงราง − (GND)'],
     ['อ่านค่าจากจุดร่วมแถว 34 → A0', 'รู a34, b34, c34 เชื่อมกันใต้แผง! โยงสายจาก c34 ไปเข้าขา A0 ของ Uno'],
   ];
-  const dim = (i) => (step >= i ? 1 : 0.22);
   return (
     <StepLayout
       label="ผังเบรดบอร์ดวงจรแบ่งแรงดัน LDR กับตัวต้านทาน 10 กิโลโอห์ม เข้าขา A0"
@@ -307,6 +305,7 @@ export function LdrBoard() {
     >
       <Rails x={18} y={26} h={295} plus="5V" />
       <HoleGrid
+        outsideLabels
         x={106}
         y={26}
         rows={[30, 32, 34, 36, 38]}
@@ -317,18 +316,18 @@ export function LdrBoard() {
       />
 
       {/* Step 1: LDR a30-a34 + c30->5V */}
-      <g opacity={dim(0)}>
+      <g>
         <line x1={142} y1={56} x2={142} y2={164} stroke="#92400e" strokeWidth="5" />
         <circle cx={142} cy={110} r={22} fill="#fde68a" stroke="#b45309" strokeWidth="3.5" />
         <path d="M128 110 h6 l4 -9 l6 18 l6 -18 l5 9 h5" fill="none" stroke="#92400e" strokeWidth="2.8" />
-        <path d="M218 56 H240 V12 H30 V62" fill="none" stroke={RED} strokeWidth="5" strokeLinecap="round" />
+        <path d="M218 56 H240 V12 H7 V62 H30" fill="none" stroke={RED} strokeWidth="5" strokeLinecap="round" />
         <text x={346} y={50} fill={RED} fontSize="14" fontWeight="700">
           c30 → ราง + (5V) · LDR (a30–a34)
         </text>
       </g>
 
       {/* Step 2: R 10k b34-b38 + c38->GND */}
-      <g opacity={dim(1)}>
+      <g className={step < 1 ? 'upcoming' : undefined}>
         <line x1={180} y1={164} x2={180} y2={272} stroke="#475569" strokeWidth="5" />
         <rect x={166} y={190} width={28} height={56} rx={8} fill="#edc788" stroke="#926b32" strokeWidth="2.5" />
         <rect x={166} y={199} width={28} height={7} fill="#78350f" />
@@ -344,7 +343,7 @@ export function LdrBoard() {
       </g>
 
       {/* Step 3: Row 34 common node -> A0 */}
-      <g opacity={dim(2)}>
+      <g className={step < 2 ? 'upcoming' : undefined}>
         <path d="M218 164 H452" fill="none" stroke={TEAL} strokeWidth="6" strokeLinecap="round" />
         <circle cx={218} cy={164} r="8" fill={TEAL} stroke="white" strokeWidth="2.5" />
         <PinBadge x={496} y={164} text="Uno A0" color={TEAL_DARK} w={84} />
@@ -365,7 +364,6 @@ export function DhtBoard() {
     ['ต่อไฟเลี้ยง + และ − ให้ตรงป้าย', 'อ่านป้าย + / VCC และ − / GND บนโมดูลจริง (ห้ามเดาจากสีสาย) โยงลงราง + และ −'],
     ['ต่อขาข้อมูล DATA / S → D4', 'โยงขาข้อมูล (ป้าย out / DATA / S) ไปเสียบที่ขา D4 ของ Uno เสร็จแล้วให้พี่ตรวจ'],
   ];
-  const dim = (i) => (step >= i ? 1 : 0.22);
   return (
     <StepLayout
       label="ผังต่อสาย LAB 3 เพิ่มโมดูล DHT11 เพียง 3 เส้นลงบนแผงเดิม"
@@ -383,7 +381,7 @@ export function DhtBoard() {
       </text>
 
       {/* DHT11 Module */}
-      <g opacity={dim(0)}>
+      <g>
         <rect x={380} y={96} width={100} height={144} rx={10} fill="#0284c7" stroke="#0369a1" strokeWidth="3" />
         <g fill="#bae6fd" opacity=".8">
           {[0, 1, 2].map((r) =>
@@ -408,13 +406,13 @@ export function DhtBoard() {
       </g>
 
       {/* Step 2: VCC + GND */}
-      <g opacity={dim(1)}>
-        <path d="M380 132 H242 V92 H30" fill="none" stroke={RED} strokeWidth="5" strokeLinecap="round" />
-        <path d="M380 224 H242 V276 H58" fill="none" stroke={SLATE} strokeWidth="5" strokeLinecap="round" />
+      <g className={step < 1 ? 'upcoming' : undefined}>
+        <path d="M380 132 H242 V106 H86 V92 H30" fill="none" stroke={RED} strokeWidth="5" strokeLinecap="round" />
+        <path d="M380 224 H242 V295 H86 V276 H58" fill="none" stroke={SLATE} strokeWidth="5" strokeLinecap="round" />
       </g>
 
       {/* Step 3: DATA -> D4 */}
-      <g opacity={dim(2)}>
+      <g className={step < 2 ? 'upcoming' : undefined}>
         <path d="M380 178 H274 V276 H472" fill="none" stroke={TEAL} strokeWidth="5.5" strokeLinecap="round" />
         <PinBadge x={508} y={276} text="Uno D4" color={TEAL_DARK} w={84} />
       </g>
@@ -430,7 +428,6 @@ export function IrBoard() {
     ['ต่อ VCC (5V) และ GND ตามผังรุ่นจริง', 'สำคัญมาก: ตัวรับ IR ต่างรุ่นเรียงขาต่างกัน ให้ดูป้าย/ผังรุ่นจริงจากพี่ก่อนเสียบไฟ!'],
     ['ต่อขา OUT / S → D7', 'โยงขาสัญญาณไปขา D7 ของ Uno (ขา A0 ยังใช้กับ LDR เดิม) ถ้าไม่มีตัวรับใช้ปุ่ม D3 ต่อได้'],
   ];
-  const dim = (i) => (step >= i ? 1 : 0.22);
   return (
     <StepLayout
       label="ผังต่อสาย LAB 4 เพิ่มตัวรับสัญญาณรีโมต IR ที่ขา D7"
@@ -448,7 +445,7 @@ export function IrBoard() {
       </text>
 
       {/* IR receiver body */}
-      <g opacity={dim(0)}>
+      <g>
         <rect x={378} y={96} width={76} height={100} rx={10} fill="#1e293b" stroke="#475569" strokeWidth="3" />
         <circle cx={416} cy={146} r={22} fill="#0f172a" stroke="#64748b" strokeWidth="3" />
         <text x={416} y={216} textAnchor="middle" fill={INK} fontSize="14" fontWeight="700">
@@ -465,12 +462,12 @@ export function IrBoard() {
         </text>
       </g>
 
-      <g opacity={dim(1)}>
-        <path d="M378 184 H242 V276 H30" fill="none" stroke={RED} strokeWidth="5" strokeLinecap="round" />
+      <g className={step < 1 ? 'upcoming' : undefined}>
+        <path d="M378 184 H242 V295 H86 V276 H30" fill="none" stroke={RED} strokeWidth="5" strokeLinecap="round" />
         <path d="M378 150 H210 V246 H58" fill="none" stroke={SLATE} strokeWidth="5" strokeLinecap="round" />
       </g>
 
-      <g opacity={dim(2)}>
+      <g className={step < 2 ? 'upcoming' : undefined}>
         <path d="M378 116 H274 V276 H472" fill="none" stroke={TEAL} strokeWidth="5.5" strokeLinecap="round" />
         <PinBadge x={508} y={276} text="Uno D7" color={TEAL_DARK} w={84} />
       </g>
@@ -487,7 +484,6 @@ export function EspRoomBoard() {
     ['ต่อโมดูล DHT11 → D6', 'ใช้ DHT11 รุ่น 3.3V ต่อ VCC เข้าราง +, GND เข้าราง − และขา DATA ไป D6'],
     ['ต่อโมดูล RGB → D1, D2, D5', 'ต่อ R → D1, G → D2, B → D5 และขาลบร่วม (−) ลงราง − (ปุ่ม D7 จะเติมหน้าถัดไป)'],
   ];
-  const dim = (i) => (step >= i ? 1 : 0.22);
   return (
     <StepLayout
       label="ผังเบรดบอร์ด LAB 5 ต่อ NodeMCU 3.3V กับ LDR A0, DHT11 D6 และ RGB D1 D2 D5"
@@ -514,27 +510,27 @@ export function EspRoomBoard() {
       />
 
       {/* Step 1: 3V3 + GND from NodeMCU */}
-      <g opacity={dim(0)}>
+      <g>
         <PinBadge x={136} y={336} text="ESP 3V3" color={RED} w={82} />
         <PinBadge x={236} y={336} text="ESP GND" color={SLATE} w={84} />
-        <path d="M28 322 V336 H95" fill="none" stroke={RED} strokeWidth="4.5" />
-        <path d="M56 322 V328 H236 V321" fill="none" stroke={SLATE} strokeWidth="4.5" />
+        <path d="M28 314 V336 H95" fill="none" stroke={RED} strokeWidth="4.5" />
+        <path d="M56 322 V311 H236 V321" fill="none" stroke={SLATE} strokeWidth="4.5" />
       </g>
 
       {/* Step 2: LDR + 10kΩ -> A0 */}
-      <g opacity={dim(1)}>
+      <g className={step < 1 ? 'upcoming' : undefined}>
         <line x1={128} y1={78} x2={128} y2={132} stroke="#92400e" strokeWidth="4.5" />
         <circle cx={128} cy={105} r={15} fill="#fde68a" stroke="#b45309" strokeWidth="2.8" />
         <line x1={156} y1={132} x2={156} y2={186} stroke="#475569" strokeWidth="4.5" />
         <rect x={147} y={145} width={18} height={28} rx={4} fill="#edc788" stroke="#926b32" strokeWidth="2" />
-        <path d="M184 78 V44 H28 V72" fill="none" stroke={RED} strokeWidth="4" />
+        <path d="M184 78 H198 V44 H7 V72 H28" fill="none" stroke={RED} strokeWidth="4" />
         <path d="M184 186 V218 H56" fill="none" stroke={SLATE} strokeWidth="4" />
         <path d="M184 132 H302" fill="none" stroke={TEAL} strokeWidth="5" />
         <PinBadge x={340} y={132} text="ESP A0" color={TEAL_DARK} w={76} />
       </g>
 
       {/* Step 3: DHT11 -> D6 */}
-      <g opacity={dim(2)}>
+      <g className={step < 2 ? 'upcoming' : undefined}>
         <rect x={302} y={208} width={120} height={82} rx={10} fill="#0284c7" stroke="#0369a1" strokeWidth="2.5" />
         <text x={362} y={248} textAnchor="middle" fill="white" fontSize="15" fontWeight="700">
           DHT11
@@ -549,7 +545,7 @@ export function EspRoomBoard() {
       </g>
 
       {/* Step 4: RGB -> D1 / D2 / D5 */}
-      <g opacity={dim(3)}>
+      <g className={step < 3 ? 'upcoming' : undefined}>
         <rect x={398} y={62} width={150} height={116} rx={12} fill="#1e293b" stroke="#64748b" strokeWidth="2.5" />
         <text x={473} y={88} textAnchor="middle" fill="white" fontSize="14" fontWeight="700">
           โมดูล RGB

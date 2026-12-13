@@ -1,0 +1,116 @@
+/* Give each diagram a full row on phones. Slides remain 16:9 for projection and print. */
+@media screen and (max-width: 680px) and (orientation: portrait) {
+  .slide:is(.teaching, .foundation) .canvas {
+    min-height: 100dvh;
+    padding-block: 24px 72px;
+    gap: 24px;
+  }
+  .foundation.slide .canvas,
+  .teaching.slide:has(.lesson-split) .canvas {
+    background: white;
+  }
+  .teaching:has(.text-only) .intro-label {
+    color: var(--teal-dark);
+    --teal: #00878f;
+  }
+  .teaching .text-only h1 { color: var(--ink); }
+  .teaching .text-only .lesson-hint { color: var(--ink-soft); }
+  .teaching .text-only .code-trigger { color: var(--teal-dark); }
+  .intro-label, .teaching .act-pill {
+    margin-right: 17cqw;
+    white-space: normal;
+    font-size: 3.8cqw;
+    gap: 2cqw;
+  }
+  .intro-label::before, .teaching .act-pill::before {
+    height: 1em;
+    width: 3px;
+    flex: none;
+  }
+  :is(.foundation, .teaching).slide .folio {
+    top: 24px;
+    font-size: 3cqw;
+    line-height: 5cqw;
+    color: var(--muted);
+  }
+  .intro-stage, #welcome.teaching .intro-stage, .lesson-split,
+  .teaching .hub-quiz, .teaching .room-demo, .teaching#plan .sequence,
+  .teaching#timer-choice .hub-walk, .teaching#room-check .grid-2-wide,
+  .teaching .grid-2-wide:has(> .diagram-box:first-child) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5cqw;
+  }
+  .intro-stage figure, .teaching .hub-walk pre,
+  .teaching .lesson-stage > .grid-2 > figure:first-child,
+  .teaching .grid-2-wide > .diagram-box:first-child,
+  .teaching .room-stage {
+    grid-area: auto;
+  }
+  .teaching .lesson-stage figure.card svg,
+  .teaching .room-stage .room-art, #welcome.teaching .room-art {
+    height: auto;
+    max-height: 55cqw;
+  }
+  .teaching#meet-wifi figure svg { height: 52cqw !important; }
+  #welcome.teaching figure { margin: 0; }
+  #welcome.teaching h1 { font-size: 12cqw; }
+  #welcome.teaching h1 span { display: inline; }
+  #welcome.teaching .intro-explain { font-size: 5.4cqw; }
+  .cover-topic { font-size: 4.4cqw; margin-block: 4cqw; }
+  #welcome.teaching .cover-credit { font-size: 3.6cqw; text-wrap: balance; }
+  .teaching nav { gap: 4cqw; }
+  .teaching #welcome-start-btn { padding: 2.3cqw 3cqw; border-radius: 5px; }
+  .teaching nav button, .teaching .code-trigger { font-size: 4cqw; }
+  .teaching .canvas h1, .teaching#kit-parts h1, .teaching:is(#timer, #day-one) .lesson-split h1,
+  .slide.foundation .intro-stage h1 { font-size: 7.2cqw; }
+  .teaching .body, .lesson-stage, .slide.foundation .intro-explain,
+  .slide.foundation#tinkercad-demo .intro-explain,
+  .teaching .lesson-split .lesson-hint, .teaching .hub-quiz .card p,
+  .teaching .room-net, .teaching .hub-quiz .room-net, .film-text {
+    font-size: 4.6cqw;
+  }
+  .foundation pre, .teaching .hub-walk pre, .teaching#timer-choice .hub-walk pre, .lesson-split .snippet {
+    background: var(--night);
+    padding: 3.4cqw;
+    font-size: 3.54cqw;
+    border-radius: 6px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .foundation pre { font-size: 4cqw; }
+  .sequence h2, .teaching .hub-quiz h2, .teaching .hub-walk strong,
+  .film-text h2, .film-light b { font-size: 5.3cqw; }
+  .sequence p, .teaching#plan .sequence p, .lesson-hint, .teaching .hub-quiz .quiz-result,
+  .teaching .lesson-stage figcaption, .teaching .hub-walk p, .teaching .room-demo,
+  .film-rgb > div { font-size: 4.15cqw; }
+  .lesson-split li + li { padding-top: 3.5cqw; margin-top: 3.5cqw; }
+  .sequence li { padding-left: 10cqw; }
+  .sequence li::before { font-size: 5.2cqw; }
+  .teaching .hub-quiz > div:last-child, .teaching .hub-walk > div,
+  .teaching .room-tuning, .lesson-split > div { gap: 3cqw; }
+  .lesson-stage, .teaching .body { gap: 5cqw; flex: auto; }
+  .lesson-end { flex-wrap: wrap; }
+  .lesson-end, .lesson-stage > .lesson-hint { padding-top: 3cqw; }
+  .teaching .lesson-stage .card:is(button, [data-current]),
+  .teaching .hub-quiz .room-net { padding: 2.5cqw; border-left-width: 3px; }
+  .teaching .room-tuning input[type='color'] { width: 12cqw; height: 9cqw; }
+  .teaching .room-stage { padding: 3cqw; }
+  .teaching#room-check h2 { font-size: 6cqw; }
+  .teaching#room-check .card-accent { padding: 0; border: 0; }
+  .teaching .board-steps .card p { font-size: 4.15cqw; }
+  .teaching .board-steps strong { display: block; text-wrap: balance; }
+  .teaching .lesson-stage :is(button, input) { scroll-margin-block: 16px 72px; }
+  body:has(:is(.teaching, .foundation).scene-on) .hud-controls {
+    width: 100%;
+    max-width: none;
+    justify-content: center;
+    bottom: 4px;
+    padding-block: 8px;
+    border: 0;
+    border-radius: 0;
+    background: var(--dark-panel);
+  }
+  body:has(:is(.teaching, .foundation).scene-on) .hud-controls:not(:hover):not(:focus-within) {
+    opacity: 1;
+  }
+}

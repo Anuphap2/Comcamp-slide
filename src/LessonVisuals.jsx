@@ -154,13 +154,13 @@ export function DeskLampModesVisual() {
       </text>
 
       {/* Switch badge */}
+      <rect x={274} y={14} width={238} height={166} rx={16} fill={AMBER_BG} stroke={AMBER} strokeWidth="2.5" />
       <rect x={232} y={76} width={56} height={36} rx={18} fill={NAVY} />
       <text x={260} y={99} textAnchor="middle" fill="white" fontSize="15" fontWeight="700" fontFamily="var(--mono)">
         D3
       </text>
 
       {/* AUTO */}
-      <rect x={274} y={14} width={238} height={166} rx={16} fill={AMBER_BG} stroke={AMBER} strokeWidth="2.5" />
       <rect x={290} y={28} width={96} height={28} rx={14} fill={AMBER} />
       <text x={338} y={47} textAnchor="middle" fill="white" fontSize="14.5" fontWeight="700" fontFamily="var(--mono)">
         AUTO
@@ -172,7 +172,7 @@ export function DeskLampModesVisual() {
       </text>
       <path d="M366 112 H406" stroke={AMBER} strokeWidth="4" markerEnd="url(#arr-amber)" />
       <circle cx={456} cy={112} r={30} fill="#f59e0b" stroke="#b45309" strokeWidth="3" />
-      <text x={456} y={117} textAnchor="middle" fill="white" fontSize="15" fontWeight="700">
+      <text x={456} y={117} textAnchor="middle" fill={NAVY} fontSize="15" fontWeight="700">
         ON
       </text>
       <text x={456} y={160} textAnchor="middle" fill={NAVY} fontSize="14" fontWeight="700">
@@ -227,11 +227,11 @@ export function CalibrateLimitVisual() {
         เช่น 220
       </text>
 
-      <rect x={212} y={58} width={96} height={64} rx={12} fill={TEAL} />
-      <text x={260} y={86} textAnchor="middle" fill="white" fontSize="15" fontWeight="700">
+      <rect x={212} y={54} width={96} height={72} rx={12} fill={TEAL} />
+      <text x={260} y={82} textAnchor="middle" fill="white" fontSize="15" fontWeight="700">
         ตั้ง LIMIT
       </text>
-      <text x={260} y={108} textAnchor="middle" fill="#ccfbf1" fontSize="17" fontWeight="700" fontFamily="var(--mono)">
+      <text x={260} y={110} textAnchor="middle" fill="white" fontSize="17" fontWeight="700" fontFamily="var(--mono)">
         400
       </text>
 
