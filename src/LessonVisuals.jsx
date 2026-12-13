@@ -1,0 +1,576 @@
+// Crisp, projector-readable visual diagrams for every hands-on teaching slide.
+// Designed for 16:9 left-column slots in Workshop.jsx (zero text overflow, zero emoji).
+
+const NAVY = '#10263e';
+const TEAL = '#007d73';
+const TEAL_BG = '#e3f6f4';
+const AMBER = '#c2410c';
+const AMBER_BG = '#fff3e8';
+const BLUE = '#1d4ed8';
+const BLUE_BG = '#eff6ff';
+const GREEN = '#047857';
+const GREEN_BG = '#ecfdf5';
+const RED = '#b91c1c';
+const RED_BG = '#fef2f2';
+const SLATE = '#475569';
+const LINE = '#cbd5e1';
+
+function Box({ label, children, h = 210 }) {
+  return (
+    <svg viewBox={`0 0 520 ${h}`} width="100%" role="img" aria-label={label} style={{ display: 'block' }}>
+      {children}
+    </svg>
+  );
+}
+
+// 1. two-builds: 3-day camp journey visual
+export function CampRoadmapVisual() {
+  const cols = [
+    ['วันที่ 1', 'Arduino Uno', 'กริ่ง · โคมไฟ · จับเวลา', TEAL_BG, TEAL],
+    ['วันที่ 2 เช้า', 'ESP8266 Wi-Fi', 'คุมห้องผ่านมือถือ', BLUE_BG, BLUE],
+    ['วันที่ 2 บ่าย–3', 'โปรเจกต์กลุ่ม', 'ต่อยอด + ขึ้นเวทีโชว์', AMBER_BG, AMBER],
+  ];
+  return (
+    <Box label="แผนภาพ 3 วัน จาก Uno จริง สู่ ESP8266 คุมมือถือ และโปรเจกต์กลุ่ม" h={175}>
+      {cols.map(([day, title, sub, bg, fg], i) => {
+        const x = 6 + i * 174;
+        return (
+          <g key={day}>
+            <rect x={x} y={14} width={160} height={146} rx={16} fill={bg} stroke={fg} strokeWidth="2.5" />
+            <rect x={x + 14} y={28} width={132} height={28} rx={14} fill={fg} />
+            <text x={x + 80} y={47} textAnchor="middle" fill="white" fontSize="15" fontWeight="700">
+              {day}
+            </text>
+            <text x={x + 80} y={96} textAnchor="middle" fill={NAVY} fontSize="19" fontWeight="700">
+              {title}
+            </text>
+            <text x={x + 80} y={128} textAnchor="middle" fill={SLATE} fontSize="14.5" fontWeight="600">
+              {sub}
+            </text>
+            {i < 2 && (
+              <path
+                d={`M${x + 162} 87 H${x + 172}`}
+                stroke={NAVY}
+                strokeWidth="4"
+                markerEnd="url(#arr-slate)"
+              />
+            )}
+          </g>
+        );
+      })}
+    </Box>
+  );
+}
+
+// 2. first-boot: Uno -> USB -> Serial Monitor visual
+export function FirstBootVisual() {
+  return (
+    <Box label="ส่งโค้ด FirstBoot ผ่าน USB แล้วอ่านชื่อตัวเองบน Serial Monitor 9600" h={185}>
+      <rect x={8} y={32} width={138} height={112} rx={14} fill={TEAL_BG} stroke={TEAL} strokeWidth="2.5" />
+      <text x={77} y={78} textAnchor="middle" fill={TEAL} fontSize="19" fontWeight="700">
+        Uno R3
+      </text>
+      <text x={77} y={108} textAnchor="middle" fill={NAVY} fontSize="15" fontWeight="600">
+        เสียบสาย USB
+      </text>
+
+      <path d="M150 88 H212" stroke={TEAL} strokeWidth="5" markerEnd="url(#arr-teal)" />
+      <text x={181} y={74} textAnchor="middle" fill={TEAL} fontSize="14" fontWeight="700">
+        Upload
+      </text>
+
+      <rect x={222} y={14} width={290} height={154} rx={14} fill={NAVY} />
+      <rect x={222} y={14} width={290} height={34} rx={14} fill="#1d3857" />
+      <text x={240} y={36} fill="#9ef3df" fontSize="14" fontWeight="700" fontFamily="var(--mono)">
+        Serial Monitor · 9600
+      </text>
+      <text x={244} y={82} fill="#fbbf24" fontSize="22" fontWeight="700" fontFamily="var(--mono)">
+        TON  &lt;── ชื่อเรา
+      </text>
+      <text x={244} y={114} fill="#e2e8f0" fontSize="20" fontWeight="600" fontFamily="var(--mono)">
+        READY
+      </text>
+      <text x={244} y={144} fill="#94a3b8" fontSize="20" fontWeight="600" fontFamily="var(--mono)">
+        READY ... (ทุก 1 วิ)
+      </text>
+    </Box>
+  );
+}
+
+// 3. lab1: Doorbell 3-step visual flow
+export function DoorbellFlowVisual() {
+  const steps = [
+    ['กด D2', 'RING', 'กริ่งดังปกติ', TEAL_BG, TEAL],
+    ['กด D3', 'QUIET', 'เงียบ · นับคนกด', AMBER_BG, AMBER],
+    ['กด D3 อีกที', 'missed:3', 'สรุปยอดที่พลาด', GREEN_BG, GREEN],
+  ];
+  return (
+    <Box label="จังหวะการทำงานของกริ่ง 3 ขั้น: RING, QUIET และ missed:3" h={170}>
+      {steps.map(([btn, out, desc, bg, fg], i) => {
+        const x = 6 + i * 174;
+        return (
+          <g key={btn}>
+            <rect x={x} y={12} width={158} height={144} rx={16} fill={bg} stroke={fg} strokeWidth="2.5" />
+            <text x={x + 79} y={44} textAnchor="middle" fill={fg} fontSize="16" fontWeight="700">
+              {btn}
+            </text>
+            <rect x={x + 18} y={58} width={122} height={42} rx={10} fill={NAVY} />
+            <text x={x + 79} y={86} textAnchor="middle" fill="#7ef2d4" fontSize="19" fontWeight="700" fontFamily="var(--mono)">
+              {out}
+            </text>
+            <text x={x + 79} y={132} textAnchor="middle" fill={NAVY} fontSize="15" fontWeight="600">
+              {desc}
+            </text>
+            {i < 2 && <path d={`M${x + 160} 84 H${x + 170}`} stroke={NAVY} strokeWidth="4" />}
+          </g>
+        );
+      })}
+    </Box>
+  );
+}
+
+// 4. controller & threshold: Smart Desk Lamp 2 modes
+export function DeskLampModesVisual() {
+  return (
+    <Box label="โคมไฟโต๊ะ 2 โหมด: MANUAL หมุนหรี่เองด้วย A1 และ AUTO เปิดไฟส้มเมื่อแสง A0 มืดกว่าเกณฑ์" h={195}>
+      {/* MANUAL */}
+      <rect x={8} y={14} width={238} height={166} rx={16} fill={BLUE_BG} stroke={BLUE} strokeWidth="2.5" />
+      <rect x={24} y={28} width={114} height={28} rx={14} fill={BLUE} />
+      <text x={81} y={47} textAnchor="middle" fill="white" fontSize="14.5" fontWeight="700" fontFamily="var(--mono)">
+        MANUAL
+      </text>
+      <circle cx={66} cy={112} r={28} fill="#1e293b" stroke="#64748b" strokeWidth="4" />
+      <line x1={66} y1={112} x2={82} y2={94} stroke="white" strokeWidth="4" strokeLinecap="round" />
+      <text x={66} y={160} textAnchor="middle" fill={NAVY} fontSize="14" fontWeight="700">
+        หมุน A1
+      </text>
+      <path d="M102 112 H142" stroke={BLUE} strokeWidth="4" markerEnd="url(#arr-teal)" />
+      <circle cx={190} cy={112} r={30} fill="#fb923c" fillOpacity=".75" stroke={AMBER} strokeWidth="3" />
+      <text x={190} y={117} textAnchor="middle" fill={NAVY} fontSize="15" fontWeight="700">
+        0–255
+      </text>
+      <text x={190} y={160} textAnchor="middle" fill={NAVY} fontSize="14" fontWeight="700">
+        หรี่ไฟ RGB
+      </text>
+
+      {/* Switch badge */}
+      <rect x={232} y={76} width={56} height={36} rx={18} fill={NAVY} />
+      <text x={260} y={99} textAnchor="middle" fill="white" fontSize="15" fontWeight="700" fontFamily="var(--mono)">
+        D3
+      </text>
+
+      {/* AUTO */}
+      <rect x={274} y={14} width={238} height={166} rx={16} fill={AMBER_BG} stroke={AMBER} strokeWidth="2.5" />
+      <rect x={290} y={28} width={96} height={28} rx={14} fill={AMBER} />
+      <text x={338} y={47} textAnchor="middle" fill="white" fontSize="14.5" fontWeight="700" fontFamily="var(--mono)">
+        AUTO
+      </text>
+      <circle cx={332} cy={112} r={26} fill="#fde68a" stroke="#b45309" strokeWidth="3.5" />
+      <path d="M318 112 h5 l4 -8 l5 16 l5 -16 l4 8 h5" fill="none" stroke="#92400e" strokeWidth="2.5" />
+      <text x={332} y={160} textAnchor="middle" fill={NAVY} fontSize="14" fontWeight="700">
+        มืด &lt; 450
+      </text>
+      <path d="M366 112 H406" stroke={AMBER} strokeWidth="4" markerEnd="url(#arr-amber)" />
+      <circle cx={456} cy={112} r={30} fill="#f59e0b" stroke="#b45309" strokeWidth="3" />
+      <text x={456} y={117} textAnchor="middle" fill="white" fontSize="15" fontWeight="700">
+        ON
+      </text>
+      <text x={456} y={160} textAnchor="middle" fill={NAVY} fontSize="14" fontWeight="700">
+        เปิดส้มอุ่น
+      </text>
+    </Box>
+  );
+}
+
+// 5. desk-check: 3-point quick hardware verification
+export function DeskCheckVisual() {
+  const items = [
+    ['หมุน A1', 'ไฟแดง D9 สว่างตาม', RED_BG, RED],
+    ['กด D3 ค้าง', 'start: 1 → 0', TEAL_BG, TEAL],
+    ['กด D2 สั้น', 'Piezo D8 ส่งเสียง', AMBER_BG, AMBER],
+  ];
+  return (
+    <Box label="เช็ก 3 จุดบนบอร์ด: หมุน A1, กด D3, กด D2" h={155}>
+      {items.map(([k, v, bg, fg], i) => {
+        const x = 6 + i * 174;
+        return (
+          <g key={k}>
+            <rect x={x} y={14} width={160} height={126} rx={16} fill={bg} stroke={fg} strokeWidth="2.5" />
+            <circle cx={x + 80} cy={48} r={18} fill={fg} />
+            <text x={x + 80} y={54} textAnchor="middle" fill="white" fontSize="18" fontWeight="700">
+              {i + 1}
+            </text>
+            <text x={x + 80} y={92} textAnchor="middle" fill={NAVY} fontSize="18" fontWeight="700">
+              {k}
+            </text>
+            <text x={x + 80} y={120} textAnchor="middle" fill={fg} fontSize="14.5" fontWeight="700">
+              {v}
+            </text>
+          </g>
+        );
+      })}
+    </Box>
+  );
+}
+
+// 6. curtain-test: Calibrating LIMIT between dark and bright
+export function CalibrateLimitVisual() {
+  return (
+    <Box label="วิธีตั้งค่า LIMIT ให้อยู่กึ่งกลางระหว่างตอนเอามือบังกับตอนเปิดมือ" h={175}>
+      <rect x={10} y={18} width={500} height={140} rx={16} fill="#f8fafc" stroke={LINE} strokeWidth="2" />
+      <line x1={48} y1={90} x2={472} y2={90} stroke={NAVY} strokeWidth="6" strokeLinecap="round" />
+      <circle cx={108} cy={90} r={16} fill={AMBER} />
+      <text x={108} y={56} textAnchor="middle" fill={AMBER} fontSize="16" fontWeight="700">
+        มือบัง (มืด)
+      </text>
+      <text x={108} y={134} textAnchor="middle" fill={NAVY} fontSize="17" fontWeight="700" fontFamily="var(--mono)">
+        เช่น 220
+      </text>
+
+      <rect x={212} y={58} width={96} height={64} rx={12} fill={TEAL} />
+      <text x={260} y={86} textAnchor="middle" fill="white" fontSize="15" fontWeight="700">
+        ตั้ง LIMIT
+      </text>
+      <text x={260} y={108} textAnchor="middle" fill="#ccfbf1" fontSize="17" fontWeight="700" fontFamily="var(--mono)">
+        400
+      </text>
+
+      <circle cx={412} cy={90} r={16} fill="#eab308" stroke="#a16207" strokeWidth="2.5" />
+      <text x={412} y={56} textAnchor="middle" fill="#a16207" fontSize="16" fontWeight="700">
+        เปิดมือ (สว่าง)
+      </text>
+      <text x={412} y={134} textAnchor="middle" fill={NAVY} fontSize="17" fontWeight="700" fontFamily="var(--mono)">
+        เช่น 580
+      </text>
+    </Box>
+  );
+}
+
+// 7. kit-parts: Afternoon Day 1 — 80% already wired + just 3 wires for DHT11!
+export function AfternoonAddVisual() {
+  return (
+    <Box label="แผงเช้ามีครบแล้ว 80 เปอร์เซ็นต์ บ่ายนี้เติมแค่ DHT11 สามเส้น" h={175}>
+      <rect x={8} y={20} width={220} height={134} rx={16} fill={GREEN_BG} stroke={GREEN} strokeWidth="2.5" />
+      <text x={118} y={54} textAnchor="middle" fill={GREEN} fontSize="17" fontWeight="700">
+        แผงเช้าอยู่ครบแล้ว
+      </text>
+      <text x={118} y={88} textAnchor="middle" fill={NAVY} fontSize="15.5" fontWeight="600">
+        ปุ่ม D2, D3 · เสียง D8
+      </text>
+      <text x={118} y={114} textAnchor="middle" fill={NAVY} fontSize="15.5" fontWeight="600">
+        ตัวหมุน A1 · RGB · แสง A0
+      </text>
+
+      <text x={256} y={96} textAnchor="middle" fill={NAVY} fontSize="34" fontWeight="700">
+        +
+      </text>
+
+      <rect x={284} y={20} width={228} height={134} rx={16} fill={BLUE_BG} stroke={BLUE} strokeWidth="2.5" />
+      <rect x={302} y={42} width={52} height={64} rx={8} fill="#0284c7" />
+      <text x={328} y={80} textAnchor="middle" fill="white" fontSize="13" fontWeight="700">
+        DHT11
+      </text>
+      <text x={430} y={64} textAnchor="middle" fill={BLUE} fontSize="18" fontWeight="700">
+        เติมแค่ 3 เส้น!
+      </text>
+      <text x={430} y={94} textAnchor="middle" fill={NAVY} fontSize="15" fontWeight="600" fontFamily="var(--mono)">
+        5V · GND · D4
+      </text>
+      <text x={430} y={124} textAnchor="middle" fill={SLATE} fontSize="14.5" fontWeight="600">
+        วัด °C และ %RH
+      </text>
+    </Box>
+  );
+}
+
+// 8. timer: 3 RGB status colors for FocusHub
+export function FocusColorsVisual() {
+  const states = [
+    ['เขียว', 'พร้อมเริ่ม', 'หมุน A1 ตั้งเวลา', '#16a34a', GREEN_BG],
+    ['น้ำเงิน', 'กำลังอ่าน', 'จับเวลา · กริ่งเงียบ', '#2563eb', BLUE_BG],
+    ['แดง', 'เตือนห้อง', 'มืด หรือ ร้อนเกินไป', '#dc2626', RED_BG],
+  ];
+  return (
+    <Box label="ความหมายของไฟ 3 สีบนโต๊ะอ่านหนังสือ: เขียวพร้อม น้ำเงินกำลังอ่าน แดงเตือน" h={175}>
+      {states.map(([name, title, sub, color, bg], i) => {
+        const x = 6 + i * 174;
+        return (
+          <g key={name}>
+            <rect x={x} y={14} width={160} height={146} rx={16} fill={bg} stroke={color} strokeWidth="2.5" />
+            <circle cx={x + 80} cy={56} r={24} fill={color} stroke="white" strokeWidth="4" />
+            <text x={x + 80} y={108} textAnchor="middle" fill={NAVY} fontSize="18" fontWeight="700">
+              {title}
+            </text>
+            <text x={x + 80} y={136} textAnchor="middle" fill={SLATE} fontSize="14.5" fontWeight="600">
+              {sub}
+            </text>
+          </g>
+        );
+      })}
+    </Box>
+  );
+}
+
+// 9. silent-test: Timeline of quiet study + 3 missed bells
+export function SilentTestVisual() {
+  return (
+    <Box label="ลำดับทดสอบคืนก่อนสอบ: เริ่มจับเวลา กดกริ่ง 3 ครั้งเงียบ จบรอบขึ้น missed 3" h={175}>
+      <rect x={8} y={22} width={504} height={130} rx={16} fill="#f8fafc" stroke={LINE} strokeWidth="2" />
+      <line x1={48} y1={86} x2={472} y2={86} stroke={TEAL} strokeWidth="5" />
+      {[
+        [72, 'กด D3', 'เริ่ม 20s', BLUE],
+        [208, 'กด D2 × 3', 'เงียบสนิท', AMBER],
+        [344, 'บัง LDR', 'ไฟเตือนแดง', RED],
+        [456, 'ครบเวลา', 'missed:3', GREEN],
+      ].map(([x, top, bot, c]) => (
+        <g key={top}>
+          <circle cx={x} cy={86} r={14} fill={c} stroke="white" strokeWidth="3" />
+          <text x={x} y={54} textAnchor="middle" fill={c} fontSize="15" fontWeight="700">
+            {top}
+          </text>
+          <text x={x} y={124} textAnchor="middle" fill={NAVY} fontSize="14.5" fontWeight="700">
+            {bot}
+          </text>
+        </g>
+      ))}
+    </Box>
+  );
+}
+
+// 10. day-one: Standalone desk check without Serial screen
+export function DayOneWrapVisual() {
+  return (
+    <Box label="ปิดจอคอมแล้ว บอร์ด Uno ยังทำงานเองได้จากไฟ USB" h={160}>
+      <rect x={16} y={20} width={210} height={120} rx={16} fill="#f1f5f9" stroke="#94a3b8" strokeWidth="2" strokeDasharray="6 4" />
+      <text x={121} y={72} textAnchor="middle" fill={SLATE} fontSize="18" fontWeight="700">
+        ปิดหน้าจอ Serial
+      </text>
+      <text x={121} y={102} textAnchor="middle" fill={SLATE} fontSize="15">
+        เสียบ USB จ่ายไฟไว้
+      </text>
+
+      <path d="M234 80 H282" stroke={TEAL} strokeWidth="5" markerEnd="url(#arr-teal)" />
+
+      <rect x={294} y={20} width={210} height={120} rx={16} fill={TEAL_BG} stroke={TEAL} strokeWidth="2.5" />
+      <text x={399} y={66} textAnchor="middle" fill={TEAL} fontSize="18" fontWeight="700">
+        โต๊ะยังทำงานครบ!
+      </text>
+      <text x={399} y={98} textAnchor="middle" fill={NAVY} fontSize="15" fontWeight="600">
+        ปุ่ม · รีโมต · ไฟ 3 สี · เสียง
+      </text>
+    </Box>
+  );
+}
+
+// 11. room-power: 3 safety checks before wiring NodeMCU 3.3V
+export function EspSafetyVisual() {
+  const checks = [
+    ['ใช้ 3V3 เท่านั้น', 'ห้าม VIN / 5V', RED_BG, RED],
+    ['ตรวจ DHT + RGB', 'รองรับ 3.3V', TEAL_BG, TEAL],
+    ['เก็บ Uno ออก', 'ห้ามสายข้ามบอร์ด', AMBER_BG, AMBER],
+  ];
+  return (
+    <Box label="กฎเหล็ก 3 ข้อก่อนต่อสาย NodeMCU: ใช้ 3V3 เท่านั้น ตรวจเซนเซอร์ 3.3V และเก็บ Uno ออก" h={155}>
+      {checks.map(([a, b, bg, fg], i) => {
+        const x = 6 + i * 174;
+        return (
+          <g key={a}>
+            <rect x={x} y={14} width={160} height={126} rx={16} fill={bg} stroke={fg} strokeWidth="2.5" />
+            <text x={x + 80} y={66} textAnchor="middle" fill={fg} fontSize="17" fontWeight="700">
+              {a}
+            </text>
+            <text x={x + 80} y={102} textAnchor="middle" fill={NAVY} fontSize="15" fontWeight="600">
+              {b}
+            </text>
+          </g>
+        );
+      })}
+    </Box>
+  );
+}
+
+// 12. room-connect: 3 must-remember steps on Day 2 morning
+export function EspConnectVisual() {
+  const steps = [
+    ['1 · เปลี่ยนบอร์ด', 'NodeMCU 1.0', BLUE_BG, BLUE],
+    ['2 · Serial Monitor', '115200', AMBER_BG, AMBER],
+    ['3 · เปิดเว็บ', '192.168.4.1', TEAL_BG, TEAL],
+  ];
+  return (
+    <Box label="3 จุดห้ามลืมเช้าวันที่ 2: เปลี่ยนบอร์ดเป็น NodeMCU, ตั้ง Serial 115200, เปิด http 192.168.4.1" h={160}>
+      {steps.map(([k, v, bg, fg], i) => {
+        const x = 6 + i * 174;
+        return (
+          <g key={k}>
+            <rect x={x} y={16} width={160} height={126} rx={16} fill={bg} stroke={fg} strokeWidth="2.5" />
+            <text x={x + 80} y={56} textAnchor="middle" fill={NAVY} fontSize="16" fontWeight="700">
+              {k}
+            </text>
+            <rect x={x + 14} y={76} width={132} height={42} rx={10} fill={NAVY} />
+            <text x={x + 80} y={103} textAnchor="middle" fill="#7ef2d4" fontSize="16" fontWeight="700" fontFamily="var(--mono)">
+              {v}
+            </text>
+          </g>
+        );
+      })}
+    </Box>
+  );
+}
+
+// 13. network: Phone <-> Board Local Wi-Fi (no internet needed!)
+export function LocalWifiVisual() {
+  return (
+    <Box label="มือถือเชื่อมต่อ Wi-Fi ของบอร์ดโดยตรงที่ 192.168.4.1 โดยไม่ต้องออกอินเทอร์เน็ต" h={180}>
+      <rect x={12} y={32} width={136} height={116} rx={18} fill={NAVY} />
+      <text x={80} y={82} textAnchor="middle" fill="white" fontSize="18" fontWeight="700">
+        มือถือเรา
+      </text>
+      <text x={80} y={110} textAnchor="middle" fill="#9ef3df" fontSize="13.5" fontFamily="var(--mono)">
+        192.168.4.1
+      </text>
+
+      <path d="M156 76 H244" stroke={TEAL} strokeWidth="5" markerEnd="url(#arr-teal)" />
+      <path d="M244 106 H156" stroke={AMBER} strokeWidth="5" markerEnd="url(#arr-amber)" />
+      <text x={200} y={62} textAnchor="middle" fill={TEAL} fontSize="14" fontWeight="700">
+        Wi-Fi บอร์ด
+      </text>
+
+      <rect x={254} y={32} width={144} height={116} rx={16} fill={TEAL_BG} stroke={TEAL} strokeWidth="2.5" />
+      <text x={326} y={78} textAnchor="middle" fill={TEAL} fontSize="18" fontWeight="700">
+        NodeMCU
+      </text>
+      <text x={326} y={108} textAnchor="middle" fill={NAVY} fontSize="14.5" fontWeight="600">
+        เป็นเว็บเซิร์ฟเวอร์
+      </text>
+
+      {/* Crossed internet cloud */}
+      <line x1={404} y1={90} x2={428} y2={90} stroke="#cbd5e1" strokeWidth="4" strokeDasharray="5 5" />
+      <rect x={432} y={48} width={80} height={84} rx={14} fill="#f1f5f9" stroke="#cbd5e1" strokeWidth="2" />
+      <text x={472} y={84} textAnchor="middle" fill="#94a3b8" fontSize="14" fontWeight="700">
+        เน็ตนอก
+      </text>
+      <text x={472} y={110} textAnchor="middle" fill={RED} fontSize="15" fontWeight="700">
+        ไม่ต้องใช้
+      </text>
+    </Box>
+  );
+}
+
+// 14. room-scenes: 6 color mode swatches
+export function SixModesVisual() {
+  const modes = [
+    ['Auto', 'ติด/ดับตามแสง', '#f59e0b'],
+    ['Focus', 'หรี่อ่านหนังสือ', '#38bdf8'],
+    ['Gaming', 'สลับสีวนลูป', '#a855f7'],
+    ['Sleep', 'ค่อย ๆ ดับ 10s', '#ea580c'],
+    ['Morning', 'ค่อย ๆ สว่าง 10s', '#eab308'],
+    ['Custom', 'เลือกสีเอง', '#14b8a6'],
+  ];
+  return (
+    <Box label="6 โหมดสีของ Smart Room: Auto, Focus, Gaming, Sleep, Morning, Custom" h={195}>
+      {modes.map(([name, desc, color], i) => {
+        const col = i % 3;
+        const row = Math.floor(i / 3);
+        const x = 6 + col * 172;
+        const y = 10 + row * 92;
+        return (
+          <g key={name}>
+            <rect x={x} y={y} width={160} height={80} rx={14} fill="white" stroke={color} strokeWidth="2.5" />
+            <circle cx={x + 26} cy={y + 40} r={14} fill={color} />
+            <text x={x + 48} y={y + 34} fill={NAVY} fontSize="16" fontWeight="700">
+              {name}
+            </text>
+            <text x={x + 48} y={y + 58} fill={SLATE} fontSize="13.5" fontWeight="600">
+              {desc}
+            </text>
+          </g>
+        );
+      })}
+    </Box>
+  );
+}
+
+// 15. timer-offline: Phone drops Wi-Fi, board still counts down!
+export function OfflineTimerVisual() {
+  return (
+    <Box label="มือถือปิด Wi-Fi ระหว่างจับเวลา บอร์ดยังนับต่อเองจนครบ 20 วินาทีและบันทึก Time up" h={175}>
+      {[
+        ['1 · กดเริ่ม 20s', 'มือถือส่งคำสั่ง', BLUE_BG, BLUE],
+        ['2 · ปิด Wi-Fi', 'บอร์ดนับต่อเอง!', AMBER_BG, AMBER],
+        ['3 · เชื่อมกลับ', 'เห็น Time up ✓', GREEN_BG, GREEN],
+      ].map(([t, s, bg, fg], i) => {
+        const x = 6 + i * 174;
+        return (
+          <g key={t}>
+            <rect x={x} y={18} width={158} height={136} rx={16} fill={bg} stroke={fg} strokeWidth="2.5" />
+            <text x={x + 79} y={72} textAnchor="middle" fill={fg} fontSize="17" fontWeight="700">
+              {t}
+            </text>
+            <text x={x + 79} y={108} textAnchor="middle" fill={NAVY} fontSize="15.5" fontWeight="600">
+              {s}
+            </text>
+            {i < 2 && <path d={`M${x + 160} 86 H${x + 170}`} stroke={NAVY} strokeWidth="4" />}
+          </g>
+        );
+      })}
+    </Box>
+  );
+}
+
+// 16. room-rule: Hysteresis ±30 number line
+export function DeadbandVisual() {
+  return (
+    <Box label="เส้นจำนวนเกณฑ์ Auto 400 บวกลบ 30: ต่ำกว่า 370 เปิด เกิน 430 ดับ ระหว่างกลางคงเดิม" h={175}>
+      <rect x={8} y={18} width={504} height={140} rx={16} fill="#f8fafc" stroke={LINE} strokeWidth="2" />
+      <rect x={30} y={64} width={150} height={46} rx={10} fill="#ffedd5" stroke={AMBER} strokeWidth="2" />
+      <text x={105} y={93} textAnchor="middle" fill={AMBER} fontSize="16" fontWeight="700">
+        &lt; 370 เปิดไฟ
+      </text>
+
+      <rect x={188} y={64} width={144} height={46} rx={10} fill={TEAL_BG} stroke={TEAL} strokeWidth="2" />
+      <text x={260} y={93} textAnchor="middle" fill={TEAL} fontSize="16" fontWeight="700">
+        370–430 คงเดิม
+      </text>
+
+      <rect x={340} y={64} width={150} height={46} rx={10} fill="#e2e8f0" stroke={SLATE} strokeWidth="2" />
+      <text x={415} y={93} textAnchor="middle" fill={NAVY} fontSize="16" fontWeight="700">
+        &gt; 430 ดับไฟ
+      </text>
+
+      <text x={260} y={48} textAnchor="middle" fill={NAVY} fontSize="15.5" fontWeight="700">
+        เกณฑ์กลาง 400 (±30 กันไฟกะพริบ)
+      </text>
+      <text x={260} y={140} textAnchor="middle" fill={SLATE} fontSize="14.5" fontWeight="600">
+        ช่วงกลางจำสถานะเดิมไว้ → แสงแกว่งนิดเดียวไฟไม่ติดดับรัว
+      </text>
+    </Box>
+  );
+}
+
+// 17. ota-bonus: Wireless OTA 3-step visual flow
+export function OtaFlowVisual() {
+  return (
+    <Box label="ขั้นตอนอัปเดตไร้สาย OTA: แก้ v2 แล้ว Export bin ส่งผ่าน Wi-Fi หน้า /update บอร์ดรีบูตเป็น v2" h={175}>
+      {[
+        ['1 · Export .bin', 'แก้เป็น "v2"', BLUE_BG, BLUE],
+        ['2 · ส่งผ่าน Wi-Fi', '/update', AMBER_BG, AMBER],
+        ['3 · รีบูต 10 วิ', 'ขึ้น v2 ทันที!', GREEN_BG, GREEN],
+      ].map(([t, s, bg, fg], i) => {
+        const x = 6 + i * 174;
+        return (
+          <g key={t}>
+            <rect x={x} y={18} width={158} height={136} rx={16} fill={bg} stroke={fg} strokeWidth="2.5" />
+            <text x={x + 79} y={66} textAnchor="middle" fill={NAVY} fontSize="16.5" fontWeight="700">
+              {t}
+            </text>
+            <rect x={x + 18} y={84} width={122} height={40} rx={10} fill={NAVY} />
+            <text x={x + 79} y={110} textAnchor="middle" fill="#7ef2d4" fontSize="16" fontWeight="700" fontFamily="var(--mono)">
+              {s}
+            </text>
+            {i < 2 && <path d={`M${x + 160} 86 H${x + 170}`} stroke={NAVY} strokeWidth="4" />}
+          </g>
+        );
+      })}
+    </Box>
+  );
+}

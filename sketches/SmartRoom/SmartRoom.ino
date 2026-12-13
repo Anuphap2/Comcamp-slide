@@ -1,16 +1,20 @@
-// Smart Living Lab | NodeMCU 1.0 | USB only | D7 button to GND
-// D1 D2 D5: current-limited common cathode RGB. D6: 3.3V-compatible DHT11 module.
-// A0: verified 3.3V-range NodeMCU boards ONLY. Never connect Uno 5V.
+// LAB 5 | NodeMCU 1.0 | USB เดียว | ปุ่ม D7 ลง GND
+// D1 D2 D5: RGB ขาลบร่วมมีตัวต้านทานแยกสี | D6: DHT11 (3.3V) | A0: LDR+10kΩ (เฉพาะบอร์ดที่รับ 3.3V)
 #include <ESP8266WiFi.h>
 #include <ESP8266WebServer.h>
+#include <ESP8266HTTPUpdateServer.h>
 #include <DHT.h>
 
-const char* TEAM = "Room_01";  // Change 01 to your team number
-int limit = 400;              // Auto: turn on below limit-30, off above limit+30
-const int FADE_SECONDS = 10;
+// === ส่วนที่ลองแก้ได้ (Safe Edit Zone) ===
+const char* ROOM_NAME = "Room_Name"; // เปลี่ยน Name เป็นชื่อเล่นอังกฤษของตัวเอง (ห้ามเว้นวรรค เช่น Room_Ton)
+const char* FW_VER = "v1";           // ส่วนเสริม OTA: เปลี่ยนเป็น "v2" แล้ว Export Compiled Binary
+int limit = 400;                     // เกณฑ์ Auto: เปิดเมื่อ < limit-30 · ดับเมื่อ > limit+30
+const int FADE_SECONDS = 10;         // ระยะเวลาหรี่แสงของโหมด Sleep / Morning (วินาที)
+// ==========================================
 const int R = D1, G = D2, B = D5, KEY = D7;
 DHT climate(D6, DHT11);
 ESP8266WebServer web(80);
+ESP8266HTTPUpdateServer otaUpdater;
 enum Scene { AUTO_ROOM, FOCUS, GAME, SLEEP_ROOM, MORNING, CUSTOM };
 unsigned long focusMs = 0;
 int scene = AUTO_ROOM;
@@ -387,8 +391,8 @@ poll();
 
 void statusPage() {
   String out;
-  out.reserve(700);
-  out = "{\"team\":\""; out += TEAM;
+  out.reserve(720);
+  out = "{\"team\":\""; out += ROOM_NAME; out += " · "; out += FW_VER;
   out += "\",\"temp\":"; out += isnan(temp) ? "null" : String(temp,1);
   out += ",\"hum\":"; out += isnan(hum) ? "null" : String(hum,0);
   out += ",\"light\":"; out += light;
@@ -429,12 +433,15 @@ void setup(){
   climate.begin();
   WiFi.mode(WIFI_AP);
   String pass="R"+String(ESP.random()|0x10000000,HEX);
-  if(!WiFi.softAP(TEAM,pass.c_str())) { Serial.println("Wi-Fi error"); return; }
+  if(!WiFi.softAP(ROOM_NAME,pass.c_str())) { Serial.println("Wi-Fi error"); return; }
   web.on("/",HTTP_GET,[](){web.send_P(200,"text/html; charset=utf-8",PAGE);});
   web.on("/status",HTTP_GET,statusPage);
   web.on("/control",HTTP_POST,control);
+  otaUpdater.setup(&web, "/update", "admin", pass.c_str()); // ส่วนเสริม OTA: http://192.168.4.1/update
   web.begin();
-  Serial.println(TEAM); Serial.println("Password: "+pass); Serial.println(WiFi.softAPIP());
+  Serial.println(String(ROOM_NAME) + " (" + FW_VER + ")");
+  Serial.println("Password: " + pass);
+  Serial.println("Web: http://192.168.4.1  |  OTA: http://192.168.4.1/update (user: admin)");
   choose(AUTO_ROOM,"Boot");
 }
 void loop(){

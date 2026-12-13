@@ -1,13 +1,13 @@
 import './styles/foundation.css';
-import firstBoot from '../sketches/FirstBoot/FirstBoot.ino';
 function Board() {
   const points = [
-    [195, 204, 103, 80, 'USB'],
-    [767, 76, 875, 217, 'D2'],
-    [444, 77, 435, 252, 'GND'],
+    [195, 204, 118, 86, 'USB'],
+    [720, 76, 755, 210, 'D2–13'],
+    [444, 77, 435, 210, 'GND'],
+    [785, 575, 760, 425, 'A0–A5'],
   ];
   return (
-    <svg viewBox="0 0 980 653" role="img" aria-label="Arduino Uno R3">
+    <svg viewBox="0 0 980 653" role="img" aria-label="Arduino Uno R3 แสดงช่อง USB, ขา Digital D2 ถึง 13, GND และ Analog A0 ถึง A5">
       <image href="./images/uno.webp" width="980" height="645" />
       {points.map(([x, y, a, b, label]) => (
         <g key={label}>
@@ -15,16 +15,16 @@ function Board() {
           <path d={`M${x} ${y}L${a} ${b}`} stroke="#bb3a09" strokeWidth="12" />
           <circle cx={x} cy={y} r="16" stroke="white" strokeWidth="6" fill="#bb3a09" />
           <rect
-            x={a - 90}
-            y={b - 50}
-            width="180"
-            height="100"
+            x={a - 108}
+            y={b - 46}
+            width="216"
+            height="92"
             rx="16"
             fill="#9a3412"
             stroke="white"
             strokeWidth="6"
           />
-          <text x={a} y={b + 23} fill="white" fontSize="68" textAnchor="middle" fontWeight="700">
+          <text x={a} y={b + 20} fill="white" fontSize="54" textAnchor="middle" fontWeight="700">
             {label}
           </text>
         </g>
@@ -35,34 +35,53 @@ function Board() {
 
 function Strip() {
   return (
-    <svg viewBox="0 0 520 340" role="img" aria-label="แถว 12 รู a ถึง e เชื่อมกัน ร่องกลางแยกจาก f ถึง j">
-      <rect x="0" y="48" width="520" height="266" rx="20" fill="#e1e8eb" />
-      <rect x="248" y="48" width="24" height="266" fill="#a8b7c4" />
-      <rect x="41" y="156" width="202" height="46" rx="23" fill="#007166" />
+    <svg viewBox="0 0 540 385" role="img" aria-label="แถว 12 รู a ถึง e เชื่อมกัน ร่องกลางแยกจาก f ถึง j และแถว 13 ไม่เชื่อมกับแถว 12">
+      <rect x="10" y="46" width="520" height="266" rx="20" fill="#e1e8eb" />
+      <rect x="258" y="46" width="24" height="266" fill="#a8b7c4" />
+      <rect x="51" y="154" width="202" height="46" rx="23" fill="#007166" />
       {Array.from('abcdefghij', (s, i) => {
-        const x = 62 + i * 40 + (i >= 5 ? 36 : 0);
+        const x = 72 + i * 40 + (i >= 5 ? 36 : 0);
         return (
           <g key={i}>
-            <text x={x} y="31" textAnchor="middle" fontSize="27" fontWeight="600">
+            <text x={x} y="31" textAnchor="middle" fontSize="25" fontWeight="700" fill="#132a43">
               {s}
             </text>
             {[0, 1, 2, 3, 4].map((j) => (
               <circle
                 key={j}
                 cx={x}
-                cy={79 + j * 50}
+                cy={77 + j * 50}
                 r="10"
-                fill={j === 2 && i < 5 ? 'white' : j === 2 && i === 5 ? '#c83900' : '#44566b'}
+                fill={
+                  j === 2 && i < 5
+                    ? 'white'
+                    : (j === 2 && i === 5) || (j === 3 && i === 0)
+                      ? '#c83900'
+                      : '#44566b'
+                }
               />
             ))}
           </g>
         );
       })}
       {[10, 11, 12, 13, 14].map((n, i) => (
-        <text key={n} y={88 + i * 50} x="3" fontSize="25" fontWeight="700">
+        <text key={n} y={86 + i * 50} x="16" fontSize="22" fontWeight="700" fill="#132a43">
           {n}
         </text>
       ))}
+      {/* Clear direct visual callouts */}
+      <rect x="34" y="330" width="174" height="42" rx="10" fill="#007166" />
+      <text x="121" y="357" textAnchor="middle" fill="white" fontSize="21" fontWeight="700">
+        a12–e12 ต่อถึง ✓
+      </text>
+      <rect x="224" y="330" width="144" height="42" rx="10" fill="#b91c1c" />
+      <text x="296" y="357" textAnchor="middle" fill="white" fontSize="20" fontWeight="700">
+        ข้ามร่อง ✕
+      </text>
+      <rect x="382" y="330" width="144" height="42" rx="10" fill="#475569" />
+      <text x="454" y="357" textAnchor="middle" fill="white" fontSize="20" fontWeight="700">
+        คนละแถว ✕
+      </text>
     </svg>
   );
 }
@@ -271,27 +290,35 @@ function Circuit({ closed }) {
 }
 function Rails() {
   return (
-    <Picture label="รางบวกและลบแยกกัน แถวกลางเชื่อมด้านละห้ารู">
-      <rect x="70" y="32" width="452" height="320" rx="14" fill="#e1e8eb" />
-      <rect x="329" y="32" width="22" height="320" fill="#9eaab7" />
-      <path stroke={red} strokeWidth={6} d="M82 55V331" />
-      <path stroke="#174878" strokeWidth={6} d="M152 55V331" />
-      <text x="37" y="94" fill={red} fontSize="44">
+    <Picture label="รางบวกและลบต่อยาวตามแนวตั้ง แถวกลางเชื่อมแนวนอนด้านละห้ารู">
+      <rect x="70" y="20" width="452" height="296" rx="14" fill="#e1e8eb" />
+      <rect x="329" y="20" width="22" height="296" fill="#9eaab7" />
+      <path stroke={red} strokeWidth={6} d="M82 40V296" />
+      <path stroke="#174878" strokeWidth={6} d="M152 40V296" />
+      <text x="37" y="82" fill={red} fontSize="42">
         +
       </text>
-      <text x="37" y="149" fill="#174878" fontSize="44">
+      <text x="37" y="136" fill="#174878" fontSize="42">
         −
       </text>
       {[103, 131].map((x, i) => (
-        <rect key={x} x={x - 11} y={53} width={22} height={276} rx={11} fill={i ? '#174878' : red} />
+        <rect key={x} x={x - 11} y={38} width={22} height={258} rx={11} fill={i ? '#174878' : red} />
       ))}
-      {Array.from({ length: 9 }, (_, j) => (
+      {Array.from({ length: 8 }, (_, j) => (
         <g key={j}>
           {[103, 131, 188, 219, 250, 281, 312, 368, 399, 430, 461, 492].map((x, i) => (
-            <circle key={x} cx={x} cy={63 + j * 32} r={7} fill={i < 2 ? 'white' : navy} />
+            <circle key={x} cx={x} cy={52 + j * 32} r={7} fill={i < 2 ? 'white' : navy} />
           ))}
         </g>
       ))}
+      <rect x="70" y="330" width="212" height="44" rx="10" fill={red} />
+      <text x="176" y="360" fill="white" fontSize="21">
+        ราง + / − ต่อแนวตั้ง
+      </text>
+      <rect x="296" y="330" width="226" height="44" rx="10" fill={green} />
+      <text x="409" y="360" fill="white" fontSize="21">
+        รูกลางต่อแนวนอน
+      </text>
     </Picture>
   );
 }
@@ -369,13 +396,43 @@ function Signals() {
 }
 function Toolbar() {
   return (
-    <Picture label="ปุ่ม Code และ Start Simulation ใน Tinkercad">
-      <svg x="0" y="100" width="540" height="84" viewBox="400 0 187 29">
-        <image href="./images/toolbar.webp" width="700" height="394" />
-      </svg>
-      <svg x="0" y="216" width="540" height="86" viewBox="225 35 184 29">
-        <image href="./images/toolbar.webp" width="700" height="394" />
-      </svg>
+    <Picture label="จำลองหน้าจอ Tinkercad Circuits สำหรับออกแบบและทดลองวงจรร่วมกันบนจอใหญ่">
+      {/* Window frame */}
+      <rect x="14" y="14" width="512" height="362" rx="18" fill="#f8fafc" stroke="#94a3b8" strokeWidth="3" />
+      <rect x="14" y="14" width="512" height="54" rx="18" fill="#10263e" />
+      <rect x="14" y="50" width="512" height="18" fill="#10263e" />
+      <text x="128" y="49" fill="white" fontSize="22" fontWeight="700">
+        Tinkercad Circuits
+      </text>
+      <rect x="330" y="25" width="178" height="32" rx="16" fill="#059669" />
+      <text x="419" y="47" fill="white" fontSize="18" fontWeight="700">
+        ▶ Start Simulation
+      </text>
+      {/* Mini Uno + Breadboard demo area */}
+      <rect x="44" y="96" width="184" height="130" rx="12" fill="#007d73" />
+      <rect x="30" y="128" width="28" height="44" rx="4" fill="#cbd5e1" />
+      <text x="138" y="168" fill="white" fontSize="24" fontWeight="700">
+        UNO R3
+      </text>
+      {/* Wire from Uno to LED */}
+      <path d="M228 134 H316 V154" fill="none" stroke={red} strokeWidth="7" strokeLinecap="round" />
+      <path d="M228 192 H374 V180" fill="none" stroke={navy} strokeWidth="7" strokeLinecap="round" />
+      {/* Mini Breadboard + LED */}
+      <rect x="282" y="96" width="212" height="130" rx="12" fill="#e2e8f0" stroke="#94a3b8" strokeWidth="2" />
+      <g transform="translate(345 150) scale(0.75)">
+        <Lamp lit />
+      </g>
+      <text x="435" y="162" fill={navy} fontSize="21" fontWeight="700">
+        ทดลองสด
+      </text>
+      {/* Question bar */}
+      <rect x="44" y="256" width="450" height="94" rx="14" fill="#e3f6f4" stroke={green} strokeWidth="2.5" />
+      <text x="269" y="294" fill={green} fontSize="22" fontWeight="700">
+        ชวนทายผลร่วมกันทั้งห้องก่อนจับของจริง
+      </text>
+      <text x="269" y="330" fill={navy} fontSize="20" fontWeight="600">
+        ถอด GND · กลับขา LED · ดูไฟติด–ดับ
+      </text>
     </Picture>
   );
 }
@@ -386,9 +443,9 @@ export const foundation = {
   'meet-board': step(
     'Arduino Uno R3',
     'เจอชิ้นนี้ในกล่องไหม?',
-    'Uno คือคอมพิวเตอร์ขนาดเล็ก\nเราสั่งให้มันอ่านปุ่มแล้วส่งเสียงได้\n\nจับขอบบอร์ด หันช่อง USB ไปซ้าย\nตอนนี้ยังไม่ต้องเสียบสาย',
+    'แถวบน DIGITAL (2–13) · แถวล่างขวา ANALOG (A0–A5)\nแถวล่างซ้าย POWER (5V / GND)\n\nจับขอบบอร์ด หันช่อง USB ไปซ้าย\nห้ามเสียบสายที่ขา 0 กับ 1 (ใช้คุยกับ USB)',
     <Board />,
-    '**09.15–09.18** ให้หยิบ Uno R3 วางบนโต๊ะแห้ง เทียบด้านที่มีช่อง USB กับรูป ชี้ว่ารูสีดำเรียกว่าขา ใช้รับหรือส่งสัญญาณและจ่ายไฟได้ตามหน้าที่ของแต่ละขา ชวนเด็กชี้เลข 2 ฝั่ง DIGITAL และ GND ให้เพื่อนดู',
+    '**09.15–09.18** ให้หยิบ Uno R3 วางบนโต๊ะแห้ง ชี้ครบ 3 โซน: แถวบน DIGITAL 2–13 (ย้ำห้ามใช้ขา 0 กับ 1 เพราะชนสาย USB), แถวล่างซ้าย POWER (5V/GND), แถวล่างขวา ANALOG IN (A0–A5) ชวนเด็กชี้ขา 2, GND และ A0 ให้เพื่อนดู',
   ),
   'kit-basics': step(
     'เปิดกล่อง',
@@ -447,47 +504,50 @@ export const foundation = {
     '**09.35–09.37** แผงเปล่าไม่มีไฟ ชี้รางทั้งสองโดยยังไม่เสียบ USB บางรุ่นรางขาดช่วงกลาง ใช้ช่วงเดียวกันที่พี่ตรวจแล้ว อย่าต่อรางสองสีเข้าหากัน สีเป็นเพียงเครื่องหมายกำกับ ตำแหน่งจริงให้ดูบนแผง',
   ),
   'sense-button': step(
-    'ขาสัญญาณ D2',
-    'แล้วบอร์ดรู้ได้อย่างไร\nว่าเรากดปุ่ม?',
-    'เราต่อปุ่มระหว่าง D2 กับ GND\nแล้วตั้ง D2 เป็น INPUT_PULLUP\n\nปล่อยปุ่ม → บอร์ดอ่านได้ 1 (HIGH)\nกดปุ่ม → D2 ต่อถึง GND อ่านได้ 0 (LOW)',
+    'ขาสัญญาณ D2 · รับค่า (Input)',
+    'ทำไมปุ่มกดไม่ต้องต่อ 5V\nเหมือนหลอด LED?',
+    'วงจร LED ก่อนหน้าคือจ่ายไฟออก (Output)\nแต่ปุ่มกดคือรับสัญญาณเข้า (Input)\n\nตั้ง D2 เป็น INPUT_PULLUP บอร์ดดึงไฟขึ้นไว้ข้างใน\nปล่อยปุ่ม → อ่าน 1 (HIGH) · กดปุ่ม → อ่าน 0 (LOW)',
     <ReadButton />,
-    '**09.37–09.40** แยกวงจรสาธิต LED ออกจากวงจรอ่านปุ่ม D2 เป็นขารับสัญญาณ เมื่อตั้ง INPUT_PULLUP ตัวต้านทานภายในช่วยดึงขาไป HIGH ตอนปล่อยปุ่ม กดแล้วอ่าน LOW ไม่ต้องต่อ 5V ที่ปุ่ม ให้คู่หนึ่งชูนิ้ว 1 และกำมือเป็น 0 ตามจังหวะกด',
+    '**09.32–09.36** เคลียร์จุดที่มือใหม่สับสนบ่อยที่สุด: วงจร LED คือ Output ที่ต้องมี 5V + ตัวต้านทาน ส่วนปุ่มกดคือ Input ที่ต่อแค่ D2 → ปุ่ม → GND ไม่ต้องต่อ 5V เพราะข้างใน Uno มีตัวต้านทานดึงขึ้น (INPUT_PULLUP) ให้อยู่แล้ว ปล่อยได้ 1 กดได้ 0 ให้คู่หนึ่งชูนิ้ว 1 และกำมือเป็น 0 ตามจังหวะกด',
   ),
   'first-path': step(
-    'อ่านโปรแกรมแรก',
-    'ชื่อทีมขึ้นครั้งเดียว\nทำไม READY ขึ้นซ้ำ?',
-    'setup พิมพ์ชื่อทีมตอนเปิดบอร์ด\nloop พิมพ์ READY แล้ววนกลับมาทำซ้ำ\n\ndelay(1000) ให้รอ 1 วินาที\nถ้าเปลี่ยนเป็น 500 จะเร็วขึ้นไหม?',
-    <pre>{firstBoot.slice(firstBoot.indexOf('void setup')).trim()}</pre>,
-    '**09.40–09.45** ให้คนหนึ่งเป็น setup พูดชื่อทีมครั้งเดียว อีกคนเป็น loop พูด READY ทุกวินาที ลองสั่งรีเซ็ตให้เริ่มใหม่ ชี้ปีกกาที่ครอบแต่ละส่วนและ ; ที่ท้ายคำสั่ง Serial.begin(9600) เปิดช่องคุยกับคอม println พิมพ์แล้วขึ้นบรรทัดใหม่ 500 มิลลิวินาทีเท่ากับครึ่งวินาที',
+    'อ่านโปรแกรมแรก · Input → Rule → Output',
+    'ชื่อเราขึ้นครั้งเดียว\nทำไม READY ขึ้นซ้ำ?',
+    'setup ทำงานครั้งเดียวตอนเปิดบอร์ด\nloop วนซ้ำ: รับค่า → ตัดสินใจ → สั่งงาน\n\nลองดูกรอบ Safe Edit Zone ด้านบน\nเปลี่ยนเป็นชื่อเล่นตัวเองหรือ 500 ได้ทันที',
+    <pre>
+      {'const char* MY_NAME = "COMCAMP";\nconst int WAIT_MS = 1000;\n\nvoid setup() {\n  Serial.begin(9600);\n  Serial.println(MY_NAME);\n}\nvoid loop() {\n  Serial.println("READY");\n  delay(WAIT_MS);\n}'}
+    </pre>,
+    '**09.36–09.40** ปูโครงหลักของทุกแล็บในค่าย: setup ทำงานครั้งเดียว และ loop วนรับค่า → ตัดสินใจ → สั่งงาน ชี้กรอบด้านบนที่น้องแก้เป็นชื่อเล่นตัวเองได้โดยไม่ทำให้โค้ดพัง ให้คนหนึ่งเป็น setup พูดชื่อตัวเอง อีกคนเป็น loop พูด READY ทุกวินาที',
     'FirstBoot.ino',
   ),
+  'code-basics': step(
+    '3 คำในโค้ดที่เจอทุกแล็บ',
+    'ไม่เคยเขียนโค้ดมาก่อน\nอ่านแค่ 3 บล็อกนี้ก็พอ',
+    'int = กล่องเก็บเลข · bool = จริง/เท็จ\nif / else = ถ้าเงื่อนไขจริงทำด้านบน\n\nระวัง 2 เครื่องหมายนี้:\n= คือใส่ค่าลงกล่อง · == คือเทียบเท่ากัน',
+    <pre>
+      {'int missed = 0;      // ตัวเลข\nbool quiet = false;  // จริง/เท็จ\n\nif (btn == LOW) {    // เทียบค่า\n  missed = missed + 1;\n} else {\n  Serial.println("OK");\n}'}
+    </pre>,
+    '**09.40–09.43** ปูพื้นฐานโค้ดสั้น ๆ 3 นาทีสำหรับมือใหม่ที่ไม่เคยเขียน C มาก่อน ย้ำความต่างระหว่าง = (ใส่ค่าลงกล่อง) กับ == (ถามว่าเท่ากันไหม) และชี้ว่าทุกแล็บในค่ายใช้แค่ 3 โครงสร้างนี้ซ้ำกันทั้งหมด',
+  ),
   'tinkercad-demo': step(
-    'Tinkercad Circuits',
-    'ลองบนจอก่อน\nยังไม่ต้องเสียบ USB',
+    'ออกแบบร่วมกันบน Tinkercad',
+    'ลองต่อบนจอใหญ่ด้วยกัน\nก่อนจับ Uno จริง',
     <>
-      เปิด{' '}
+      วิทยากรเปิด{' '}
       <a href="https://www.tinkercad.com/" target="_blank" rel="noopener">
         Tinkercad
       </a>{' '}
-      เลือก Circuits
+      ต่อให้ดูบนจอ
       <br />
-      สร้างวงจร วาง Uno และแผงเสียบ
+      ช่วยกันทาย: สลับขา LED / ถอด GND เกิดอะไรขึ้น?
       <br />
       <br />
-      กด C บนสไลด์ คัดลอก FirstBoot
+      เข้าใจเส้นทางไฟแล้ว → หน้าถัดไป
       <br />
-      เลือก Code → Text แล้ววางโค้ด
+      ลงมือทำ LAB 1 บน Uno จริงพร้อมกัน!
     </>,
     <Toolbar />,
-    '**09.45–09.53** เปิดบัญชีที่เตรียมไว้ ใน Circuits สร้างวงจรใหม่ ให้คนหนึ่งหา Uno R3 อีกคนหา Breadboard เปลี่ยนเป็น Text แล้วยืนยัน วางโค้ดแทนตัวอย่างเดิมทั้งหมด ตรวจวงเล็บและเครื่องหมายคำพูดก่อนเริ่ม',
-    'FirstBoot.ino',
-  ),
-  'first-run': step(
-    'ทดสอบโปรแกรม',
-    'ลองให้บอร์ด\nทักทายทีมของเรา',
-    'กด Start Simulation\nเปิด Serial Monitor เพื่ออ่านคำตอบ\n\nกด Stop แล้วเปลี่ยน 07 เป็นเลขทีม\nเริ่มใหม่ ชื่อทีมเปลี่ยนตามไหม?',
-    <pre>{'TEAM 07\nREADY\nREADY\nREADY'}</pre>,
-    '**09.53–10.00** ให้อีกคนแก้ 1000 เป็น 500 แล้วสังเกตความถี่ ตรวจข้อความแสดงข้อผิดพลาดบรรทัดแรกหากไม่เห็น READY สรุปว่าบอร์ดทำตามโค้ด แล้วชวนต่อปุ่มเพื่อให้โปรแกรมตอบสนองต่อคน หยุด Simulation ก่อนต่อสาย',
+    '**09.43–09.55** วิทยากรต่อวงจรจำลองบน Tinkercad ฉายจอใหญ่และถามให้น้องช่วยทายทีละขั้น (ไม่ต้องเสียเวลาให้น้อง 20–30 คนล็อกอินเอง) ทดลองตัด GND และกลับขา LED ให้เห็นผลจริงบนจอ แล้วเข้าสู่ LAB 1 ต่อปุ่มบน Uno จริง',
     'FirstBoot.ino',
   ),
 };

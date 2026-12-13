@@ -5,6 +5,7 @@ import { roomCourse } from './roomCourse.jsx';
 import { foundation, Foundation } from './Foundation.jsx';
 import { QueueLesson } from './QueueLab.jsx';
 import { Workshop, Cover } from './Workshop.jsx';
+import { speakerScripts } from './speakerScripts.js';
 export const classic = new URLSearchParams(location.search).has('classic');
 const course = new URLSearchParams(location.search).has('queue') ? queueCourse : roomCourse;
 const full = new URLSearchParams(location.search).has('guide');
@@ -12,7 +13,7 @@ const useFoundation = course === roomCourse && !classic && !full;
 const options = new URLSearchParams(location.search);
 const autoplay = useFoundation && options.get('auto') === '1';
 const extra = new Set(
-  'lab-map bell-test calibrate uno-map rgb-pwm dht-signal timer-choice timer-code data-channel twin-lesson remote-hook remote-test handover network room-api rule-intro hysteresis rules-design rules-conflict room-fit team-brief plan'.split(
+  'lab-map bell-test calibrate uno-map desk-input desk-output timer-choice data-channel twin-lesson remote-hook remote-test handover room-api rule-intro rules-design rules-conflict room-fit team-brief plan'.split(
     ' ',
   ),
 );
@@ -91,9 +92,10 @@ function Slide({ id, number }) {
       data-act={meta.act}
       data-code-file={meta.codeFile}
       data-notes={
-        teaching && lesson.time
+        speakerScripts[id] ||
+        (teaching && lesson.time
           ? '**' + lesson.time + '** ' + lesson.notes
-          : (lesson?.notes ?? require('./notes/' + id + '.md'))
+          : (lesson?.notes ?? require('./notes/' + id + '.md')))
       }
     >
       <div className="canvas">

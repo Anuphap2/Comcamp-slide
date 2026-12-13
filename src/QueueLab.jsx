@@ -160,7 +160,7 @@ export function Wiring({ esp = false, second = false, room = false }) {
           ))}
           <circle cx="270" cy="171" r="33" fill="#fbbf24" stroke="#e49709" strokeWidth="5" />
         </svg>
-        <figcaption>มองจากด้านบน · หัน a ไว้ซ้าย j ไว้ขวา ดูเลขแถวบนแผงของทีม</figcaption>
+        <figcaption>มองจากด้านบน · หัน a ไว้ซ้าย j ไว้ขวา ดูเลขแถวบนแผงจริง</figcaption>
       </figure>
       <div style={{ display: 'grid', gap: '.55em' }}>
         {steps.map(([title, text], i) => (

@@ -1,10 +1,12 @@
-// LAB 3–4 | Uno. See slide #uno-map. Passive piezo only.
-// 0 = buttons, 1 = also listen for IR commands (Arduino-IRremote 4.4.1)
-#define USE_REMOTE 0
-const int REMOTE_KEY = -1;   // replace with the decimal command you observed
-const unsigned long UNIT_MS = 1000UL; // 60000UL for real minutes
-const int LIGHT_LIMIT = 400;
-const int HOT = 30;
+// LAB 3–4 | Uno จริง (ต่อเพิ่มแค่ DHT11 ที่ D4 และตัวรับ IR ที่ D7 จากแผง LAB 2)
+// === ส่วนที่ลองแก้ได้ (Safe Edit Zone) ===
+#define USE_REMOTE 0                    // 0 = ใช้ปุ่ม D3 · 1 = เปิดรับรีโมต IR ที่ D7
+const int REMOTE_KEY = -1;              // แทน -1 ด้วยรหัสฐานสิบที่อ่านได้จาก Serial
+const unsigned long UNIT_MS = 1000UL;   // 1000UL = หน่วยวินาที (ทดลอง) · 60000UL = นาทีจริง
+const int LIGHT_LIMIT = 400;            // แสงต่ำกว่านี้ -> ไฟเตือนสีแดง
+const int HOT = 30;                     // อุณหภูมิสูงกว่านี้ (°C) -> ไฟเตือนสีแดง
+// ==========================================
+
 #include <DHT.h>
 #if USE_REMOTE
 #include <IRremote.hpp>
@@ -27,10 +29,10 @@ void setup() {
   Serial.println("READY");
 }
 
-// Short software chirp to avoid sharing the IR receiver's timer.
+// ส่งเสียงสั้นแบบไม่ชน Timer ของตัวรับ IR
 void chirp() {
   pinMode(8, OUTPUT);
-  for (int i=0; i<80; i++) {
+  for (int i = 0; i < 80; i++) {
     digitalWrite(8, HIGH); delayMicroseconds(500);
     digitalWrite(8, LOW); delayMicroseconds(500);
   }
@@ -44,9 +46,19 @@ void finishSession() {
 }
 
 void loop() {
+  // 1) รับค่า (Input)
   bool start = digitalRead(3);
   bool bell = digitalRead(2);
   bool toggle = start == LOW && oldStart == HIGH;
+  // ส่วนเสริม Web Serial: รับคำสั่งจากหน้าเว็บผ่านสาย USB ('T'=เริ่ม/หยุด, 'B'=กดกริ่ง)
+  if (Serial.available()) {
+    char cmd = Serial.read();
+    if (cmd == 'T' || cmd == 't') toggle = true;
+    if (cmd == 'B' || cmd == 'b') {
+      if (focus) missed++;
+      else chirp();
+    }
+  }
 #if USE_REMOTE
   if (IrReceiver.decode()) {
     if (IrReceiver.decodedIRData.protocol != UNKNOWN &&
@@ -60,6 +72,8 @@ void loop() {
 #endif
   int units = map(analogRead(A1), 0, 1023, 5, 25);
   unsigned long now = millis();
+
+  // 2) ตัดสินใจ (Rule + State)
   if (toggle) {
     if (focus) finishSession();
     else {
@@ -84,9 +98,12 @@ void loop() {
   }
   int light = analogRead(A0);
   bool warn = (light < LIGHT_LIMIT || temp > HOT);
+
+  // 3) สั่งงาน (Output)
   digitalWrite(9, focus && warn);
   digitalWrite(10, !focus);
   digitalWrite(11, focus && !warn);
+
   if (now - lastReport >= 500) {
     lastReport = now;
     Serial.print("light:"); Serial.print(light);
