@@ -1,13 +1,13 @@
-// LAB 1 | Smart Doorbell Display (Uno R3 · USB 5V เดียว)
-// อุปกรณ์: LCD 1602 I2C (A4=SDA, A5=SCL, 5V, GND) · ปุ่ม D2 (กริ่ง) · ปุ่ม D3 (DND) · Buzzer D8 · LED เขียว D5 · LED แดง A2
-// ไลบรารีที่ต้องติดตั้ง: LiquidCrystal I2C (by Frank de Brabander)
+// LAB 1 (Tinkercad) | Smart Doorbell Display (LCD 1602 I2C + ปุ่ม D2/D3 + Buzzer D8 + LED D5/A2)
+// สำหรับรุ่นที่ยังไม่ได้บัดกรีจอ I2C: รันจำลองใน Tinkercad Circuits ได้เลย! (เช็ก I2C Address: จริง=0x27/0x3F · Tinkercad PCF8574=0x20)
+// ถ้าต่อบอร์ดจริงที่บัดกรีจอแล้ว ติดตั้งไลบรารี LiquidCrystal I2C (by Frank de Brabander)
 
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
 
 // === ส่วนที่ลองแก้ได้ (Safe Edit Zone) ===
-const char* ROOM_LABEL = "SMART HOME #01"; // เปลี่ยนชื่อห้องของคู่เรา (ไม่เกิน 16 ตัวอักษร)
-const uint8_t LCD_ADDR = 0x27;             // ถ้าจอไม่ขึ้นข้อความ ลองเปลี่ยนเป็น 0x3F
+const char* ROOM_LABEL = "ROOM #01";       // เปลี่ยนชื่อห้องของคู่เรา (ไม่เกิน 16 ตัวอักษร)
+const uint8_t LCD_ADDR = 0x27;             // Tinkercad (PCF8574) มักใช้ 0x20 · บอร์ดจริง 0x27 หรือ 0x3F
 const bool BUZZER_PASSIVE = true;          // true = Buzzer พาสซีฟ, false = Buzzer แอกทีฟ
 const int RING_HZ = 880;                   // ความถี่เสียงกริ่ง (Hz)
 const unsigned long COOLDOWN_MS = 1000UL;  // กันกดกริ่งรัว (มิลลิวินาที)

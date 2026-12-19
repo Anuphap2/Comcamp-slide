@@ -79,7 +79,7 @@ export function TryQueue() {
 }
 
 export function Wiring({ esp = false, second = false, room = false }) {
-  const [step, setStep] = useSequence(3);
+  const step = 2;
   const pin = room ? 'D7' : second ? 'D5' : esp ? 'D6' : '2';
   const offset = room ? 12 : second ? 8 : 0;
   const steps = [
@@ -164,25 +164,12 @@ export function Wiring({ esp = false, second = false, room = false }) {
       </figure>
       <div style={{ display: 'grid', gap: '.55em' }}>
         {steps.map(([title, text], i) => (
-          <Cue
-            key={title}
-            onClick={() => setStep(i)}
-            aria-pressed={i === step}
-            className="card"
-            style={{
-              cursor: 'pointer',
-              font: 'inherit',
-              textAlign: 'left',
-              color: 'var(--ink)',
-              background: step === i ? '#def5f3' : 'white',
-              borderColor: step === i ? 'var(--teal)' : 'var(--line)',
-            }}
-          >
+          <div key={title} className="card static-step">
             <strong>
               {i + 1} · {title}
             </strong>
-            <p style={{ fontSize: '.87em' }}>{text}</p>
-          </Cue>
+            <p style={{ fontSize: '.9em' }}>{text}</p>
+          </div>
         ))}
       </div>
     </div>

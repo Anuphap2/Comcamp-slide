@@ -20,40 +20,21 @@ export function Walk({ code, rows }) {
   );
 }
 export function Predict({ situation, choices, heading, visual }) {
-  const [manual, pick] = useState(null);
-  const frame = useFrame(8000);
-  const answer = frame === null ? manual : (frame % (choices.length + 1)) - 1;
-  const showing = answer !== null && answer >= 0;
   return (
     <div className="grid-2 hub-quiz">
       <div className="card card-accent">
-        {heading || <h2>ลองทายก่อน</h2>}
+        {heading || <h2>ชวนคิดก่อนลงมือ</h2>}
         <p><KeepTerms>{situation}</KeepTerms></p>
-        {!heading && (
-          <div className="hub-answer" aria-live="polite">
-            {answer === null ? 'เลือกคำตอบ แล้วลองพิสูจน์กับเพื่อน' : choices[answer][1]}
-          </div>
-        )}
       </div>
       <div>
-        {heading && <h2>{showing ? 'ถ้าเลือกข้อ ' + (answer + 1) : 'ลองทายก่อน'}</h2>}
+        <h2>ยกมือเลือกคำตอบ</h2>
         {visual}
         {choices.map(([choice], i) => (
-          <Cue
-            className="room-net"
-            key={choice}
-            aria-pressed={i === answer}
-            onClick={() => pick(answer === i ? null : i)}
-          >
+          <div className="room-net choice-item" key={choice}>
             <b>{i + 1}</b>
-            {choice}
-          </Cue>
+            <span>{choice}</span>
+          </div>
         ))}
-        {heading && (
-          <p className="quiz-result" aria-live="polite">
-            {showing && choices[answer][1]}
-          </p>
-        )}
       </div>
     </div>
   );

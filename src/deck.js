@@ -47,22 +47,96 @@ function fromHash() {
   showSlide(target < 0 ? 0 : target, false);
 }
 
-// 4. Slide Map Drawer (G)
+// 4. Slide Map Drawer (G) — grouped by Day / LAB with direct slide-number jump
 const mapModal = document.getElementById('map-modal');
 const mapGrid = document.getElementById('map-grid');
+const mapTabs = document.getElementById('map-tabs');
+const mapJumpForm = document.getElementById('map-jump-form');
+const mapJumpInput = document.getElementById('map-jump-input');
+
+const MAP_GROUPS = [
+  ['เปิดค่าย & พื้นฐาน', ['welcome', 'night-before', 'two-builds', 'meet-board', 'kit-basics', 'kit-sensors', 'uno-power', 'led-parts', 'circuit-path', 'circuit-closed', 'breadboard', 'power-rails', 'sense-button', 'first-path', 'code-basics', 'tinkercad-demo']],
+  ['วันแรก · LAB 1 (ปุ่ม + LCD)', ['bell-hook', 'button-map', 'digital', 'arduino-ide-steps', 'first-boot', 'button-peek', 'i2c-spi', 'bell-wires', 'lab1', 'bell-code', 'bell-state']],
+  ['วันแรก · LAB 2 (RFID + Servo)', ['servo-pwm', 'rfid-hook', 'rfid-wires', 'rfid-lab', 'timer-code']],
+  ['วันแรก · LAB 3 (อากาศ & ม่าน)', ['analog-light', 'dht-signal', 'curtain-wires', 'hysteresis', 'curtain-lab']],
+  ['วันแรก · LAB 4 & สรุป', ['security-wires', 'security-lab', 'day-one', 'uno-web']],
+  ['วันที่ 2 เช้า · LAB 5 (ESP8266)', ['meet-wifi', 'room-power', 'rgb-pwm', 'map-math', 'room-wiring', 'room-button', 'room-api', 'room-connect', 'network', 'room-twin', 'room-scenes', 'timer-offline', 'rule-predict', 'room-rule', 'ota-bonus']],
+  ['วันที่ 2 บ่าย–3 · Hackathon', ['transfer', 'ai-prompting', 'room-project', 'team-test', 'room-pitch', 'room-show', 'portfolio-takeaways']],
+  ['ภาคอ้างอิง', ['room-help', 'board-photo-credits']],
+];
+
+function groupSlides() {
+  const used = new Set();
+  const groups = [];
+  MAP_GROUPS.forEach(([label, ids]) => {
+    const idSet = new Set(ids);
+    const items = slides
+      .map((s, idx) => ({ s, idx }))
+      .filter(({ s }) => idSet.has(s.id));
+    if (items.length) {
+      items.forEach(({ idx }) => used.add(idx));
+      groups.push({ label, items });
+    }
+  });
+  const rest = slides.map((s, idx) => ({ s, idx })).filter(({ idx }) => !used.has(idx));
+  if (rest.length) groups.push({ label: 'สไลด์เพิ่มเติม', items: rest });
+  return groups;
+}
+
+function renderMapCard({ s, idx }) {
+  const h1El = s.querySelector('h1');
+  const h1 = (h1El?.getAttribute('aria-label') || h1El?.textContent || s.id).replace(/\s+/g, ' ').trim();
+  const act = (s.querySelector('.act-pill')?.textContent || s.dataset.act || '').trim();
+  const kind = s.classList.contains('slide-quiz')
+    ? 'quiz'
+    : s.classList.contains('slide-lab')
+      ? 'lab'
+      : 'concept';
+  const badge = kind === 'quiz' ? 'QUIZ' : kind === 'lab' ? 'LAB' : '';
+  return `<button type="button" class="map-item map-kind-${kind}${idx === state.index ? ' current' : ''}" data-jump="${idx}"><small>${idx + 1} / ${slides.length}${badge ? ` · ${badge}` : ''}${act ? ` · ${escapeHtml(act)}` : ''}</small><strong>${escapeHtml(h1)}</strong></button>`;
+}
+
 function openMapModal() {
-  mapGrid.innerHTML = slides
-    .map((s, idx) => {
-      const h1El = s.querySelector('h1');
-      const h1 = (h1El?.getAttribute('aria-label') || h1El?.textContent || s.id).replace(/\s+/g, ' ').trim();
-      const act = (s.querySelector('.act-pill')?.textContent || s.dataset.act || '').trim();
-      return `<button type="button" class="map-item${idx === state.index ? ' current' : ''}" data-jump="${idx}"><small>${idx + 1} / ${slides.length} · ${escapeHtml(act)}</small><strong>${escapeHtml(h1)}</strong></button>`;
-    })
+  const groups = groupSlides();
+  if (mapTabs) {
+    mapTabs.innerHTML = groups
+      .map((g, gi) => `<button type="button" class="map-tab" data-scroll-group="mg-${gi}">${escapeHtml(g.label)} <small>${g.items[0].idx + 1}–${g.items[g.items.length - 1].idx + 1}</small></button>`)
+      .join('');
+  }
+  mapGrid.innerHTML = groups
+    .map(
+      (g, gi) =>
+        `<section class="map-group" id="mg-${gi}"><h3 class="map-group-title">${escapeHtml(g.label)} <span>หน้า ${g.items[0].idx + 1}–${g.items[g.items.length - 1].idx + 1}</span></h3><div class="map-grid">${g.items.map(renderMapCard).join('')}</div></section>`,
+    )
     .join('');
   mapModal.hidden = false;
+  if (mapJumpInput) {
+    mapJumpInput.max = String(slides.length);
+    mapJumpInput.value = '';
+    setTimeout(() => mapJumpInput.focus(), 20);
+  }
+  const cur = mapGrid.querySelector('.map-item.current');
+  if (cur) cur.scrollIntoView({ block: 'center' });
 }
 function closeMapModal() {
   mapModal.hidden = true;
+}
+if (mapJumpForm && mapJumpInput) {
+  mapJumpForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const num = Number(mapJumpInput.value);
+    if (!Number.isFinite(num) || num < 1) return;
+    closeMapModal();
+    showSlide(Math.min(slides.length, Math.max(1, Math.round(num))) - 1);
+  });
+}
+if (mapTabs) {
+  mapTabs.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-scroll-group]');
+    if (!t) return;
+    const target = document.getElementById(t.dataset.scrollGroup);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 }
 mapGrid.addEventListener('click', (e) => {
   const b = e.target.closest('[data-jump]');

@@ -11,7 +11,7 @@
   }
   .teaching:has(.text-only) .intro-label {
     color: var(--teal-dark);
-    --teal: #00878f;
+    --teal: #03b800;
   }
   .teaching .text-only h1 { color: var(--ink); }
   .teaching .text-only .lesson-hint { color: var(--ink-soft); }

@@ -2,16 +2,25 @@
 
 แตก ZIP แล้วเปิด `build/index.html` ใน Chrome หรือ Edge กด `F` เต็มจอ ลูกศรเปลี่ยนหน้า `G` เลือกบท `S` ดูบทพูด `P` แยกจอวิทยากร `C` ดู/ดาวน์โหลดโค้ด `.ino` ในหน้าที่มีไฟล์ (กดปุ่ม `เปิดชุดเต็มพร้อมบทเสริม` หรือเติม `?all=1` หากต้องการดูสไลด์สำรองรุ่นเดิม)
 
-## เตรียมล่วงหน้าต่อคู่ (10–15 คู่ · ไม่ต้องซื้อเพิ่ม!)
+## กติกาสีสไลด์ (ดูสีก็รู้ทันทีว่าต้องทำอะไร!)
 
-- คอม 1 เครื่อง + มือถือ 1 เครื่อง + **Arduino Uno R3** + **NodeMCU 1.0 (ESP8266)** พร้อมสาย USB ที่ส่งข้อมูลได้ (ใช้ทีละบอร์ด ถอด USB ก่อนย้ายสายเสมอ ไม่ใช้ถ่าน 9V)
-- **อุปกรณ์จากกล่อง Arduino Upgraded Learning Kit:** `LCD 1602 with IIC`, `RC522 RFID` (+ การ์ดขาว & พวงกุญแจ), `9G Servo`, `DHT11`, `LDR + R 10 kΩ`, `RGB Module`, `Buzzer`, `ปุ่มกด 4 ขา 2 ตัว`, `LED + R 220 Ω`, `Flame Sensor`, `Sound Sensor`, `Water Level Sensor`, `4×4 Keypad` (โบนัสกลุ่มประตูหน้าบ้าน)
+- **พื้นขาว / เทาอ่อน (`#FFFFFF` / `#F4F4F6`)** → ฟังคอนเซปต์ & ดูผังต่อสาย
+- **พื้นน้ำเงิน (`#1A4BB3` → `#102E70`)** → **Quiz!** ชวนน้องยกมือโหวตหรือทายกับเพื่อน
+- **พื้นดำ (`#0B0F19` + เขียว `#22D31E`)** → **LAB!** ถึงเวลาหยิบอุปกรณ์จริงลงมือทำ / อัปโหลดโค้ด
+
+## เตรียมล่วงหน้า (50 คน / 10 ทีม หรือ 10–15 คู่ · ไม่ต้องบัดกรีจอ I2C!)
+
+- **บัดกรีเตรียมก่อนเปิดค่ายเฉพาะ `RC522 RFID` (7–8 ขา/ชุด + ชุดสำรองอย่างน้อย 2 ชุด!)**
+  - ส่วน **`LCD 1602 I2C` ไม่ต้องบัดกรี** — ใช้ทำ **LAB 1 บน Tinkercad Circuits** (เตรียม **Tinkercad Classroom + Class Join Link** เข้าด้วยชื่อเล่น ไม่ต้องสมัครอีเมล! เช็ก `PCF8574` address มักเป็น `0x20` และลอง Simulate ล่วงหน้า 1 รอบ)
+  - ในโค้ด **`SmartDoorRFID.ino`, `SmartCurtain.ino`, `SmartSecurity.ino`** ตั้ง **`#define USE_LCD 0`** เป็นค่าเริ่มต้น → **รันบน Uno จริงได้ 100% ด้วย `Serial Monitor/Plotter + LED เขียว D5 / แดง A2 + Buzzer D8`** (หากทีมใดบัดกรีจอจริงแล้ว แค่เปลี่ยนเป็น `1`)
+- คอม + มือถือ + **Arduino Uno R3** + **NodeMCU 1.0 (ESP8266)** พร้อมสาย USB ที่ส่งข้อมูลได้ (ใช้ทีละบอร์ด ถอด USB ก่อนย้ายสายเสมอ ไม่ใช้ถ่าน 9V)
+- **อุปกรณ์จากกล่อง Arduino Upgraded Learning Kit:** `RC522 RFID` (+ การ์ดขาว & พวงกุญแจ), `9G Servo`, `DHT11`, `LDR + R 10 kΩ`, `RGB Module`, `Buzzer`, `ปุ่มกด 4 ขา 2 ตัว`, `LED + R 220 Ω`, `Flame Sensor`, `Sound Sensor`, `Water Level Sensor`, `4×4 Keypad` (โบนัสกลุ่มประตูหน้าบ้าน)
 - **ไลบรารี Arduino IDE ที่ต้องติดตั้งล่วงหน้า:**
-  - `LiquidCrystal I2C` (by Frank de Brabander)
   - `MFRC522` (by GithubCommunity)
   - `Servo` (built-in)
   - `DHT sensor library` (by Adafruit) + `Adafruit Unified Sensor`
-  - `Keypad` (by Mark Stanley, Alexander Brevig) — สำหรับทีมโบนัสประตูหน้าบ้าน
+  - `Keypad` (by Mark Stanley, Alexander Brevig) — สำหรับทีมโบนัส
+  - `LiquidCrystal I2C` (by Frank de Brabander) — เฉพาะกรณีเปลี่ยน `USE_LCD` เป็น `1`
   - `esp8266` board package `3.1.2`
 - **จุดตรวจความปลอดภัย 4 จุดก่อนวันค่าย:**
   1. **`RC522 RFID` ต้องใช้ไฟ `3.3V` เท่านั้น** (ห้ามเสียบ `5V`!)

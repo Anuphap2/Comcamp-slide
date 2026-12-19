@@ -1,52 +1,54 @@
-/* Opening page */
+/* Opening page — unified with comcamp.csmju.com dark theme */
 #welcome.teaching .canvas {
-  background: radial-gradient(ellipse 47% 84% at 76% 48%, #214766, var(--night) 75%);
-  color: white;
-  --muted: #bad2e1;
-  --teal: var(--mint);
-  --teal-dark: var(--mint);
-  --rule: #ffffff38;
+  background:
+    radial-gradient(ellipse 50% 80% at 78% 48%, #182542 0%, rgba(11, 15, 25, 0) 70%),
+    var(--night);
+  color: #f5f4ef;
+  --muted: #9a9ca1;
+  --teal: #03b800;
+  --teal-dark: #22d31e;
+  --rule: rgba(255, 255, 255, 0.14);
 }
 #welcome.teaching .intro-stage {
-  grid-template-columns: 42% 1fr;
+  grid-template-columns: 44% 1fr;
   gap: 1.7cqw 0;
 }
 #welcome.teaching h1 {
-  font-size: 6.4cqw;
-  color: white;
-  line-height: 1;
-  letter-spacing: -0.04em;
+  font-size: 5.5cqw;
+  color: #f5f4ef;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
 }
 #welcome.teaching h1 span {
   display: block;
-  color: var(--mint);
+  color: #7fa8ff;
 }
 #welcome.teaching .intro-explain {
-  font-size: 2.27cqw;
-  color: #f3faff;
-  line-height: 1.4;
+  font-size: 2.08cqw;
+  color: #e2e4e9;
+  line-height: 1.45;
 }
 #welcome.teaching figure {
   margin-right: -1.5cqw;
 }
 #welcome.teaching .room-art {
   max-height: 41cqw;
-  filter: drop-shadow(0 1.6cqw 1.4cqw #03132270);
+  filter: drop-shadow(0 1.6cqw 1.8cqw rgba(0, 0, 0, 0.55));
 }
 .cover-topic {
-  color: #ffcc83;
-  font-size: 1.81cqw;
+  color: #f2b23e;
+  font-size: 1.68cqw;
   font-weight: 600;
-  margin: 1.55cqw 0;
+  margin: 1.45cqw 0;
 }
 .cover-credit {
-  color: #c1d5e5;
-  font-size: 1.39cqw;
+  color: #9a9ca1;
+  font-size: 1.32cqw;
 }
 .teaching nav {
   display: flex;
   align-items: center;
-  gap: 1.65cqw;
+  gap: 1.4cqw;
 }
 .teaching nav button,
 .teaching .code-trigger {
@@ -56,24 +58,38 @@
   padding: 0;
   color: inherit;
   cursor: pointer;
-  font: 600 1.55cqw/1.4 var(--plain);
+  font: 600 1.52cqw/1.4 var(--plain);
 }
 .teaching nav button:hover {
-  color: var(--mint);
+  color: #22d31e;
 }
 .teaching #welcome-start-btn {
-  background: var(--mint);
-  color: var(--night);
-  padding: 0.74cqw 1.35cqw;
-  border-radius: 0.5cqw;
+  background: #03b800;
+  color: #121316;
+  font-weight: 700;
+  padding: 0.72cqw 1.6cqw;
+  border-radius: 9999px;
 }
 .teaching #welcome-start-btn:hover {
-  background: #b5ffef;
+  background: #22d31e;
+  color: #121316;
+}
+#welcome.teaching #welcome-map-btn,
+#welcome.teaching #welcome-pres-btn {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 9999px;
+  padding: 0.62cqw 1.25cqw;
+  color: #f4f4f6;
+}
+#welcome.teaching #welcome-map-btn:hover,
+#welcome.teaching #welcome-pres-btn:hover {
+  border-color: #22d31e;
+  color: #22d31e;
 }
 .teaching .code-trigger {
   color: var(--teal-dark);
   gap: 0.7cqw;
-  font-size: 1.53cqw;
+  font-size: 1.68cqw;
   white-space: nowrap;
 }
 .teaching .code-trigger kbd {
@@ -110,9 +126,9 @@
 }
 .lesson-hint {
   color: var(--teal-dark);
-  font-size: 1.75cqw;
+  font-size: 1.92cqw;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.38;
 }
 .lesson-end,
 .lesson-stage > .lesson-hint {
@@ -179,10 +195,129 @@
 }
 .lesson-split .snippet {
   width: 100%;
-  font: 500 1.47cqw/1.52 var(--mono), var(--plain);
+  font: 500 1.62cqw/1.5 var(--mono), var(--plain);
   background: var(--night);
   border: 0;
 }
+/* Color-code presentation rule (unmistakable from back row):
+   White = Concept & Wiring | Cobalt Blue = Quiz | Obsidian Black = Lab Action */
+.teaching.slide-quiz .canvas {
+  background:
+    radial-gradient(ellipse 55% 75% at 88% 15%, rgba(242, 178, 62, 0.14), transparent 60%),
+    linear-gradient(155deg, #1a4bb3 0%, #102e70 100%) !important;
+  color: #ffffff;
+  --teal: #ffd166;
+  --teal-dark: #ffd166;
+  --ink: #ffffff;
+  --ink-soft: #e6eeff;
+  --muted: #cfe0ff;
+  --rule: rgba(255, 255, 255, 0.24);
+}
+.teaching.slide-quiz .intro-label,
+.teaching.slide-quiz .act-pill,
+.teaching.slide-quiz .lesson-hint,
+.teaching.slide-quiz .hub-quiz h2 {
+  color: #ffd166;
+}
+.teaching.slide-quiz .intro-label::before,
+.teaching.slide-quiz .act-pill::before {
+  background: #ffd166;
+}
+.teaching.slide-quiz .hub-quiz .choice-item {
+  background: rgba(11, 21, 48, 0.55);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+.teaching.slide-quiz .hub-quiz .choice-item:hover {
+  background: rgba(11, 21, 48, 0.55);
+}
+.teaching.slide-quiz .hub-quiz .choice-item b {
+  color: #ffd166;
+}
+.teaching.slide-quiz .folio {
+  color: #cfe0ff;
+}
+.teaching.slide-lab .canvas {
+  background:
+    radial-gradient(ellipse 46% 70% at 8% 12%, rgba(3, 184, 0, 0.12), transparent 65%),
+    var(--night) !important;
+  color: #f5f4ef;
+  --ink: #f5f4ef;
+  --ink-soft: #d5d9e2;
+  --muted: #a6b0c3;
+  --teal: #03b800;
+  --teal-dark: #22d31e;
+  --rule: #273244;
+}
+.teaching.slide-lab .intro-label,
+.teaching.slide-lab .act-pill,
+.teaching.slide-lab .lesson-hint,
+.teaching.slide-lab .code-trigger {
+  color: #22d31e;
+}
+.teaching.slide-lab .code-trigger kbd {
+  background: #03b800;
+  color: #121316;
+  font-weight: 700;
+}
+.teaching.slide-lab .sequence li::before {
+  color: #22d31e;
+}
+.teaching.slide-lab .sequence h2,
+.teaching.slide-lab h1,
+.teaching.slide-lab .hub-walk strong {
+  color: #f5f4ef;
+}
+.teaching.slide-lab .sequence p,
+.teaching.slide-lab .hub-walk p {
+  color: #d5d9e2;
+}
+.teaching.slide-lab .hub-walk pre {
+  background: #141a29;
+  border: 1px solid #2b3648;
+}
+.teaching.slide-lab .lesson-split .lesson-hint {
+  color: #b7f5b4;
+}
+.teaching.slide-lab .folio {
+  color: #a6b0c3;
+}
+/* Keep non-quiz/non-lab text-only slides cleanly on white/alabaster */
+.teaching:not(.slide-lab):not(.slide-quiz):has(.text-only) .canvas {
+  background: linear-gradient(to right, var(--wash) 46%, white 46%);
+}
+.teaching:not(.slide-lab):not(.slide-quiz) .text-only h1 {
+  color: var(--ink);
+}
+.teaching:not(.slide-lab):not(.slide-quiz) .text-only .lesson-hint {
+  color: var(--ink-soft);
+}
+.teaching:not(.slide-lab):not(.slide-quiz) .text-only .code-trigger {
+  color: var(--teal-dark);
+}
+.teaching:not(.slide-lab):not(.slide-quiz):has(.text-only) .intro-label {
+  color: var(--teal-dark);
+  --teal: #03b800;
+  --rule: var(--rule);
+}
+.slide-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75cqw;
+  margin-top: 0.5cqw;
+}
+.slide-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45cqw;
+  font-size: 1.38cqw;
+  font-weight: 700;
+  padding: 0.32cqw 0.85cqw;
+  border-radius: 9999px;
+}
+.slide-legend .lg-concept { background: #fff; color: #121316; border: 1.5px solid #c8ccd4; }
+.slide-legend .lg-quiz { background: #1a4bb3; color: #ffd166; }
+.slide-legend .lg-lab { background: #0b0f19; color: #22d31e; }
 .teaching:has(.text-only) .canvas {
   background: linear-gradient(to right, var(--night) 46%, white 46%);
 }
@@ -227,15 +362,15 @@
 }
 .sequence h2,
 .teaching .hub-quiz h2 {
-  font-size: 2.22cqw;
-  margin: 0 0 0.4cqw;
+  font-size: 2.36cqw;
+  margin: 0 0 0.36cqw;
 }
 .sequence p {
   white-space: pre-line;
   font-weight: 500;
   color: var(--ink-soft);
-  font-size: 1.82cqw;
-  line-height: 1.42;
+  font-size: 1.96cqw;
+  line-height: 1.4;
 }
 .sequence .agenda-line {
   display: grid;
@@ -342,13 +477,55 @@
   background: var(--wash);
   color: var(--teal-dark);
 }
+.teaching .hub-quiz .choice-item {
+  display: flex;
+  align-items: baseline;
+  gap: 1.1cqw;
+  padding: 0.9cqw 1.3cqw;
+  font-size: 2.15cqw;
+  font-weight: 600;
+  background: #182032;
+  color: #f5f4ef;
+  border: 0.12cqw solid #334155;
+  border-radius: 0.65cqw;
+  cursor: default;
+}
+.teaching .hub-quiz .choice-item b {
+  color: #f2b23e;
+  font-family: var(--mono);
+  min-width: 1.1em;
+}
+.teaching .hub-quiz .choice-item:hover {
+  background: #182032;
+  color: #f5f4ef;
+}
+.teaching#room-check .choice-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.95cqw;
+  padding: 0.52em 0.45em;
+  border-bottom: 1px solid var(--rule);
+  font-size: 1.92cqw;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: default;
+}
+.teaching#room-check .choice-item b {
+  color: var(--teal-dark);
+  font-family: var(--mono);
+  min-width: 1.35em;
+}
+.teaching#room-check .choice-item:hover {
+  background: none;
+  color: var(--ink);
+}
 .teaching .hub-quiz .room-net {
-  padding: 0.8cqw 1.15cqw;
-  font-size: 2.06cqw;
-  background: #193550;
+  padding: 0.85cqw 1.2cqw;
+  font-size: 2.1cqw;
+  background: #182032;
   color: white;
-  border: 0.12cqw solid #375772;
-  border-radius: 0.5cqw;
+  border: 0.12cqw solid #334155;
+  border-radius: 0.55cqw;
 }
 .teaching .hub-quiz .room-net b {
   color: #ffc879;
@@ -399,18 +576,18 @@
   border-radius: 0.8cqw;
   padding: 1.8cqw;
   background: var(--night);
-  font: 500 1.61cqw/1.55 var(--mono), var(--plain);
+  font: 500 1.76cqw/1.52 var(--mono), var(--plain);
 }
 .teaching .hub-walk > div {
-  gap: 1.25cqw;
+  gap: 1.2cqw;
 }
 .teaching .hub-walk strong {
-  font-size: 1.99cqw;
+  font-size: 2.12cqw;
   color: var(--teal-dark);
 }
 .teaching .hub-walk p {
   font-weight: 500;
-  font-size: 1.76cqw;
+  font-size: 1.9cqw;
   margin-top: 0.2cqw;
   color: var(--ink-soft);
   text-wrap: balance;
@@ -433,33 +610,46 @@
   height: 28cqw;
 }
 .teaching .board-steps .card p {
-  font-size: 0.86em;
+  font-size: 0.94em;
   text-wrap: balance;
 }
 /* Leave pin names readable while the next connections are still muted. */
 @media screen {
   .teaching .board-steps svg > .upcoming {
-    filter: saturate(0.48);
+    filter: saturate(0.58);
   }
   .teaching .board-steps svg > .upcoming > :is(path, line, circle) {
-    opacity: 0.46;
+    opacity: 0.56;
   }
 }
 .teaching .lesson-stage figcaption {
-  font-size: 1.56cqw;
+  font-size: 1.7cqw;
   color: var(--ink-soft);
-  font-weight: 500;
+  font-weight: 600;
   text-align: center;
   margin-top: 0.65cqw;
   text-wrap: balance;
 }
+.teaching .lesson-stage .static-step {
+  background: transparent;
+  padding: 0.48cqw 0 0.48cqw 1.15cqw;
+  border-left: 0.36cqw solid var(--teal);
+  color: var(--ink);
+  text-align: left;
+}
+.teaching .lesson-stage .static-step strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.04em;
+  margin-bottom: 0.14em;
+}
 .teaching .lesson-stage .card:is(button, [data-current]) {
   background: transparent !important;
-  padding: 0.5cqw 1cqw;
-  border-left: 0.32cqw solid var(--line);
+  padding: 0.55cqw 1.05cqw;
+  border-left: 0.36cqw solid var(--line);
 }
 .teaching .lesson-stage .card:is(button:hover, [aria-pressed='true'], [data-current='true']) {
-  background: #e1f5f2 !important;
+  background: #eafbe9 !important;
   border-left-color: var(--teal) !important;
 }
 .teaching .card:is([aria-pressed='true'], [data-current='true']) strong {
@@ -479,7 +669,7 @@
   text-wrap: balance;
 }
 .teaching#room-check .room-net:is([aria-pressed='true'], [data-current='true']) {
-  background: #e1f5f2;
+  background: #eafbe9;
 }
 .teaching#room-check .card-accent {
   border-left: 1px solid var(--rule);
@@ -492,7 +682,7 @@
 }
 .teaching .room-stage {
   border-radius: 0.75cqw;
-  background: radial-gradient(ellipse, #28506c, var(--night) 78%);
+  background: radial-gradient(ellipse, #182542, var(--night) 78%);
 }
 .teaching .room-tuning {
   justify-content: space-evenly;

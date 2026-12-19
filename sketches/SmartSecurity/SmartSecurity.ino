@@ -1,10 +1,14 @@
-// LAB 4 | Smart Security Sensor Lab (Uno R3 · เลือกเซนเซอร์ได้ 1 จาก 3!)
+// LAB 4 | Smart Security Sensor Lab (Uno R3 · เลือกเซนเซอร์ได้ 1 จาก 3 · ไม่บังคับจอ LCD!)
 // เลือกโหมดด้านล่าง: 1=Flame Sensor (ไฟไหม้), 2=Sound Sensor (ปรบมือ/เสียงดัง), 3=Water Level (น้ำรั่ว/ล้น)
-// ต่อสัญญาณอนาล็อก (AO/S) เข้าขา A1 · LCD I2C (A4/A5) · ปุ่ม D3 (Mute/Acknowledge) · Buzzer D8 · LED แดง A2 / เขียว D5
+// ต่อสัญญาณอนาล็อก (AO/S) เข้าขา A1 · ปุ่ม D3 (Mute/Acknowledge) · Buzzer D8 · LED แดง A2 / เขียว D5
 // (โบนัส: ต่อตัวรับ IR ที่ D7 หรือใช้ 4x4 Keypad ในรอบงานกลุ่มได้โดยไม่ชน Timer!)
 
+#define USE_LCD 0  // 0 = ใช้ Serial Plotter + LED + Buzzer (ไม่ต้องมีจอ!) · 1 = เปิดจอ LCD I2C
+
+#if USE_LCD
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
+#endif
 
 // === ส่วนที่ลองแก้ได้ (Safe Edit Zone) ===
 #define SENSOR_MODE 1           // 1 = Flame (ไฟไหม้), 2 = Sound (เสียง), 3 = Water (น้ำรั่ว)
@@ -20,7 +24,9 @@ const int LED_OK     = 5;
 const int LED_WARN   = A2;
 const int BUZZER     = 8;
 
+#if USE_LCD
 LiquidCrystal_I2C lcd(LCD_ADDR, 16, 2);
+#endif
 
 int hitStreak = 0;
 bool alarmLatched = false;
@@ -40,10 +46,15 @@ void chirp(int freqHz, int ms) {
 }
 
 void printLine(uint8_t row, const String& text) {
+#if USE_LCD
   lcd.setCursor(0, row);
   String out = text;
   while (out.length() < 16) out += ' ';
   lcd.print(out.substring(0, 16));
+#else
+  (void)row;
+  (void)text;
+#endif
 }
 
 const char* sensorTitle() {
@@ -72,8 +83,10 @@ void setup() {
   pinMode(LED_WARN, OUTPUT);
   pinMode(BUZZER,   OUTPUT);
 
+#if USE_LCD
   lcd.init();
   lcd.backlight();
+#endif
   printLine(0, sensorTitle());
   printLine(1, "Monitoring...");
   Serial.print("LAB4 READY: ");

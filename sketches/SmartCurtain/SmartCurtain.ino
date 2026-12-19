@@ -1,12 +1,16 @@
-// LAB 3 | Smart Climate & Auto-Curtain (Uno R3 · ต่อเพิ่มจากแผง LAB 1–2)
-// เติมแค่ DHT11 (DATA->D4, 5V, GND) และ LDR+10kΩ (->A0) · Servo=D6 · LCD I2C=A4/A5
-// ปุ่ม D2: สลับหน้าจอ LCD (หน้า 1 อากาศ / หน้า 2 กฎม่าน) · ปุ่ม D3: สลับ AUTO / MANUAL
-// ไลบรารี: LiquidCrystal I2C, DHT sensor library (Adafruit), Adafruit Unified Sensor, Servo
+// LAB 3 | Smart Climate & Auto-Curtain (Uno R3 · ไม่บังคับจอ LCD!)
+// ต่อ DHT11 (DATA->D4, 5V, GND) และ LDR+10kΩ (->A0) · Servo=D6 · LED เขียว=D5 / แดง=A2
+// ปุ่ม D2: สลับหน้าข้อมูล · ปุ่ม D3: สลับ AUTO / MANUAL
+// ไลบรารี: DHT sensor library (Adafruit), Adafruit Unified Sensor, Servo
 
-#include <Wire.h>
-#include <LiquidCrystal_I2C.h>
+#define USE_LCD 0  // 0 = ใช้ Serial Monitor/Plotter + LED + Servo (ไม่ต้องมีจอ!) · 1 = เปิดจอ LCD I2C
+
 #include <DHT.h>
 #include <Servo.h>
+#if USE_LCD
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+#endif
 
 // === ส่วนที่ลองแก้ได้ (Safe Edit Zone) ===
 const uint8_t LCD_ADDR = 0x27;        // ถ้าไม่ขึ้นข้อความ ลอง 0x3F
@@ -27,7 +31,9 @@ const int LED_WARN  = A2;
 const int BUZZER    = 8;
 
 DHT dht(DHT_PIN, DHT11);
+#if USE_LCD
 LiquidCrystal_I2C lcd(LCD_ADDR, 16, 2);
+#endif
 Servo curtainServo;
 
 float tempC = NAN, humPct = NAN;
@@ -41,10 +47,15 @@ bool servoActive = false;
 bool lastPageBtn = HIGH, lastModeBtn = HIGH;
 
 void printLine(uint8_t row, const String& text) {
+#if USE_LCD
   lcd.setCursor(0, row);
   String out = text;
   while (out.length() < 16) out += ' ';
   lcd.print(out.substring(0, 16));
+#else
+  (void)row;
+  (void)text;
+#endif
 }
 
 void setCurtain(bool closeIt) {
@@ -78,8 +89,10 @@ void setup() {
   pinMode(BUZZER,   OUTPUT);
 
   dht.begin();
+#if USE_LCD
   lcd.init();
   lcd.backlight();
+#endif
   printLine(0, "Smart Climate");
   printLine(1, "Init sensors...");
   curtainServo.attach(SERVO_PIN);

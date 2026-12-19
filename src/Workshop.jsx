@@ -9,29 +9,27 @@ import './styles/workshop.css';
 export function Cover() {
   return (
     <>
-      <div className="intro-label">ComCamp #25　/　มหาวิทยาลัยแม่โจ้</div>
+      <div className="intro-label">ComCamp #25　·　CS MJU</div>
       <div className="intro-stage">
-        <h1 id="heading-welcome">Smart Room <span>Hub</span></h1>
+        <h1 id="heading-welcome">Sense. Decide. <span>Act.</span></h1>
         <div className="intro-explain">
           <p>
-            ถ้าเพื่อนกดกริ่งตอนเราอ่านหนังสือ
+            จะเกิดอะไรขึ้นถ้าของธรรมดาบนโต๊ะ
             <br />
-            ห้องจะบอกเราได้ยังไง
+            เริ่มรับรู้ ตัดสินใจ
             <br />
-            โดยไม่ขัดจังหวะ?
+            และตอบสนองเองได้?
           </p>
-          <p className="cover-topic">Arduino และ IoT　·　5–7 ก.พ. 2570</p>
+          <p className="cover-topic">Arduino &amp; IoT　·　5–7 ก.พ. 2570 (3 วัน 2 คืน)</p>
           <nav>
             <button id="welcome-start-btn">เริ่มบทเรียน →</button>
-            <button id="welcome-map-btn">สารบัญ</button>
-            <button id="welcome-pres-btn">โหมดวิทยากร</button>
           </nav>
         </div>
         <figure>
           <RoomArt />
         </figure>
       </div>
-      <p className="cover-credit">สาขาวิทยาการคอมพิวเตอร์ คณะวิทยาศาสตร์ มหาวิทยาลัยแม่โจ้</p>
+      <p className="cover-credit">ค่ายยุวชนคอมพิวเตอร์ ครั้งที่ 25 · สาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยแม่โจ้</p>
     </>
   );
 }

@@ -1,14 +1,19 @@
 /* The interactive course and its opening electronics lessons share a page grid. */
 .slide:is(.foundation, .teaching) {
-  --ink: #10253d;
-  --ink-soft: #314860;
-  --muted: #526980;
-  --teal-dark: #006c6b;
-  --rule: #ccdadf;
-  --wash: #eef6f7;
-  --night: #0d223a;
-  --mint: #62e8cb;
-  --margin: 4.6cqw;
+  --ink: #121316;
+  --ink-soft: #272a30;
+  --muted: #4b5059;
+  --teal: #03b800;
+  --teal-dark: #027f00;
+  --brand-blue: #1a5fe0;
+  --brand-blue-soft: #eaf1ff;
+  --brand-amber: #b45309;
+  --brand-gold: #f2b23e;
+  --rule: #c8ccd4;
+  --wash: #f4f4f6;
+  --night: #0b0f19;
+  --mint: #22d31e;
+  --margin: 4.4cqw;
   background: #fff;
   color: var(--ink);
 }
@@ -22,7 +27,7 @@
   flex: 1;
   gap: 1cqw;
   margin-right: 7.8cqw;
-  font: 600 1.72cqw/1.35 var(--plain);
+  font: 600 1.85cqw/1.35 var(--plain);
   white-space: pre;
   color: var(--teal-dark);
   padding: 0;
@@ -35,9 +40,11 @@
 .intro-label::before,
 .teaching .act-pill::before {
   content: '';
-  width: 0.42cqw;
-  height: 1.48cqw;
+  width: 0.62cqw;
+  height: 0.62cqw;
+  border-radius: 9999px;
   background: var(--teal);
+  flex: none;
 }
 .intro-label::after,
 .teaching .act-pill::after {
@@ -52,10 +59,10 @@
   bottom: auto;
   right: var(--margin);
   color: var(--muted);
-  font: 500 1.2cqw/2.32cqw var(--mono);
+  font: 600 1.42cqw/2.32cqw var(--mono);
 }
-body:has(:is(.foundation, .teaching).scene-on) .hud-controls:not(:hover):not(:focus-within) {
-  opacity: 0;
+body:has(:is(.foundation, .teaching).scene-on) .hud-controls {
+  display: none !important;
 }
 body:has(:is(.foundation, .teaching).scene-on) .deck-progress {
   background: #7094a535;
@@ -146,12 +153,12 @@ body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
   font-weight: 600;
 }
 .foundation pre {
-  font: 500 2.04cqw/1.54 var(--mono), var(--plain);
-  color: white;
+  font: 500 2.12cqw/1.54 var(--mono), var(--plain);
+  color: #f8fafc;
   padding-left: 1.2cqw;
 }
-:is(.foundation, .teaching) .syntax-comment { color: #adc6d9; }
-:is(.foundation, .teaching) .syntax-string { color: #ffbc92; }
-:is(.foundation, .teaching) .syntax-keyword { color: #8bcdff; }
-:is(.foundation, .teaching) .syntax-function { color: #ffd578; }
+:is(.foundation, .teaching) .syntax-comment { color: #cbd5e1; }
+:is(.foundation, .teaching) .syntax-string { color: #fdba74; }
+:is(.foundation, .teaching) .syntax-keyword { color: #93c5fd; }
+:is(.foundation, .teaching) .syntax-function { color: #fcd34d; }
 :is(.foundation, .teaching) .syntax-value { color: var(--mint); }

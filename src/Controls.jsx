@@ -115,8 +115,22 @@ export function Controls({ count, switchDeck }) {
         <div className="map-dialog">
           <div className="code-dialog-head">
             <div className="code-dialog-title">
-              สารบัญสไลด์ทั้งหมด (<span id="slide-count">{count}</span> หน้า)
+              สารบัญสไลด์ (<span id="slide-count">{count}</span> หน้า)
             </div>
+            <form id="map-jump-form" className="map-jump-form" autoComplete="off">
+              <label htmlFor="map-jump-input">ไปหน้า</label>
+              <input
+                id="map-jump-input"
+                type="number"
+                min="1"
+                max={count}
+                inputMode="numeric"
+                placeholder={`1–${count}`}
+              />
+              <button type="submit" className="btn map-go-btn">
+                ไป ↵
+              </button>
+            </form>
             {switchDeck && (
               <button type="button" className="btn" onClick={switchDeck.open}>
                 {switchDeck.label}
@@ -131,7 +145,8 @@ export function Controls({ count, switchDeck }) {
               ปิด (Esc)
             </button>
           </div>
-          <div className="map-grid" id="map-grid" />
+          <div className="map-tabs" id="map-tabs" />
+          <div className="map-body" id="map-grid" />
         </div>
       </div>
     </>

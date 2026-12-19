@@ -1,14 +1,19 @@
-// LAB 2 | Smart Door Lock ด้วย RFID + 9G Servo + LCD (Uno R3 · USB เดียว)
-// [!] กฎเหล็ก: RC522 ใช้ไฟ 3.3V เท่านั้น! (ห้ามต่อ 5V!) · LCD และ Servo ใช้ 5V
+// LAB 2 | Smart Door Lock ด้วย RFID + 9G Servo (Uno R3 · USB เดียว · ไม่บังคับจอ LCD!)
+// [!] กฎเหล็ก: RC522 ใช้ไฟ 3.3V เท่านั้น! (ห้ามต่อ 5V!) · Servo ใช้ 5V
 // ขา Uno: RC522 (RST=D9, SS=D10, MOSI=D11, MISO=D12, SCK=D13)
-//         LCD I2C (SDA=A4, SCL=A5) · Servo=D6 · ปุ่มออกในบ้าน=D2 · Buzzer=D8 · เขียว=D5 · แดง=A2
-// ไลบรารี: LiquidCrystal I2C, MFRC522 (by GithubCommunity), Servo (มีมาในตัว)
+//         Servo=D6 · ปุ่มออกในบ้าน=D2 · Buzzer=D8 · LED เขียว=D5 · LED แดง=A2
+//         (ถ้าบัดกรีจอ LCD I2C แล้ว ให้เปลี่ยน USE_LCD เป็น 1 แล้วต่อ A4=SDA, A5=SCL)
+// ไลบรารี: MFRC522 (by GithubCommunity), Servo (มีมาในตัว)
+
+#define USE_LCD 0  // 0 = ใช้ Serial + LED + Buzzer (ไม่ต้องมีจอจริง!) · 1 = เปิดจอ LCD I2C
 
 #include <SPI.h>
 #include <MFRC522.h>
+#include <Servo.h>
+#if USE_LCD
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
-#include <Servo.h>
+#endif
 
 // === ส่วนที่ลองแก้ได้ (Safe Edit Zone) ===
 const uint8_t LCD_ADDR = 0x27;             // ถ้าจอไม่ขึ้นข้อความ ลอง 0x3F
@@ -36,7 +41,9 @@ const int LED_WARN = A2;
 const int BUZZER   = 8;
 
 MFRC522 rfid(SS_PIN, RST_PIN);
+#if USE_LCD
 LiquidCrystal_I2C lcd(LCD_ADDR, 16, 2);
+#endif
 Servo doorServo;
 
 bool doorOpen = false;
@@ -61,10 +68,15 @@ void chirp(int freqHz, int ms) {
 }
 
 void printLine(uint8_t row, const String& text) {
+#if USE_LCD
   lcd.setCursor(0, row);
   String out = text;
   while (out.length() < 16) out += ' ';
   lcd.print(out.substring(0, 16));
+#else
+  (void)row;
+  Serial.println("[DISPLAY] " + text);
+#endif
 }
 
 // หมุน Servo แล้วปลดสัญญาณหลัง 700 ms เพื่อไม่ให้มอเตอร์สั่นหรือกินกระแสค้าง
@@ -125,8 +137,10 @@ void setup() {
 
   SPI.begin();
   rfid.PCD_Init();
+#if USE_LCD
   lcd.init();
   lcd.backlight();
+#endif
   lockDoor();
   Serial.println("LAB2 RFID READY - Tap any card to see its UID!");
 }

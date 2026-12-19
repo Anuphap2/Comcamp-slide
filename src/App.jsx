@@ -13,15 +13,36 @@ const useFoundation = course === roomCourse && !classic && !full;
 const options = new URLSearchParams(location.search);
 const autoplay = useFoundation && options.get('auto') === '1';
 const extra = new Set(
-  'lab-map bell-test controller dial-wiring desk-check light-wire threshold calibrate curtain-test kit-parts desk-air climate timer silent-test ir-wire ir-scan ir-command uno-map desk-input desk-output timer-choice data-channel twin-lesson remote-hook remote-test handover room-api rule-intro rules-design rules-conflict room-fit team-brief plan'.split(
+  'lab-map bell-test controller dial-wiring desk-check light-wire threshold calibrate curtain-test kit-parts desk-air climate timer silent-test ir-wire ir-scan ir-command uno-map desk-input desk-output timer-choice data-channel twin-lesson remote-hook remote-test handover rule-intro rules-design rules-conflict room-fit team-brief room-starter team-rule team-web plan'.split(
     ' ',
   ),
 );
 const expanded = options.get('all') === '1' || extra.has(location.hash.slice(1));
+const quizSlides = new Set(['night-before', 'bell-hook', 'rule-predict']);
+const labSlides = new Set([
+  'first-boot', 'button-peek', 'lab1', 'rfid-lab', 'curtain-lab', 'security-lab',
+  'room-connect', 'room-rule', 'ota-bonus', 'room-project', 'team-test', 'room-show',
+]);
+const smartHomeOrder = [
+  'welcome', 'night-before', 'two-builds',
+  ...Object.keys(foundation),
+  'bell-hook', 'button-map', 'digital', 'arduino-ide-steps', 'first-boot', 'button-peek',
+  'i2c-spi', 'bell-wires', 'lab1', 'bell-code', 'bell-state',
+  'servo-pwm', 'rfid-hook', 'rfid-wires', 'rfid-lab', 'timer-code',
+  'analog-light', 'dht-signal', 'curtain-wires', 'hysteresis', 'curtain-lab',
+  'security-wires', 'security-lab', 'day-one', 'uno-web',
+  'meet-wifi', 'room-power', 'rgb-pwm', 'map-math', 'room-wiring', 'room-button',
+  'room-api', 'room-connect', 'network', 'room-twin', 'room-scenes', 'timer-offline',
+  'rule-predict', 'room-rule', 'ota-bonus',
+  'transfer', 'ai-prompting', 'room-project', 'team-test', 'room-pitch', 'room-show',
+  'portfolio-takeaways', 'room-help', 'board-photo-credits',
+];
 const order = classic
   ? classicOrder
-  : Object.keys(course).filter((id) => !useFoundation || expanded || !extra.has(id));
-if (useFoundation) {
+  : useFoundation && !expanded
+    ? smartHomeOrder.filter((id) => foundation[id] || course[id])
+    : Object.keys(course).filter((id) => !useFoundation || expanded || !extra.has(id));
+if (useFoundation && expanded) {
   const start = order.indexOf('meet-board');
   order.splice(start, order.indexOf('bell-hook') - start, ...Object.keys(foundation));
 }
@@ -84,6 +105,8 @@ function Slide({ id, number }) {
         intro && 'foundation',
         teaching && 'teaching',
         teaching && autoplay && 'autoplay',
+        teaching && quizSlides.has(id) && 'slide-quiz',
+        teaching && labSlides.has(id) && 'slide-lab',
         meta.className,
       ]
         .filter(Boolean)

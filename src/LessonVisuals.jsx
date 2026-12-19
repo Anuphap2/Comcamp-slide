@@ -1,9 +1,9 @@
 // Crisp, projector-readable visual diagrams for every hands-on teaching slide.
 // Designed for 16:9 left-column slots in Workshop.jsx (zero text overflow, zero emoji).
 
-const NAVY = '#10263e';
-const TEAL = '#007d73';
-const TEAL_BG = '#e3f6f4';
+const NAVY = '#0b0f19';
+const TEAL = '#027f00';
+const TEAL_BG = '#eafbe9';
 const AMBER = '#c2410c';
 const AMBER_BG = '#fff3e8';
 const BLUE = '#1d4ed8';
@@ -578,12 +578,12 @@ export function OtaFlowVisual() {
 // 18. Upgraded Smart Home 3-Day Roadmap
 export function SmartHomeRoadmapVisual() {
   const cols = [
-    ['วันที่ 1 · Uno จริง', 'LCD + RFID + Servo', 'ประตู · ม่าน · กันภัย', TEAL_BG, TEAL],
-    ['วันที่ 2 เช้า · ESP8266', 'API + IF-THEN + OTA', 'เว็บมือถือคุมได้จริง', BLUE_BG, BLUE],
-    ['วันที่ 2 บ่าย–3', 'Smart Home Tour', 'ทีมละ 1 โซนของบ้าน', AMBER_BG, AMBER],
+    ['วันที่ 1 · Uno จริง', 'ต่อจริงทีละชิ้น', 'จอ · มอเตอร์ · เซนเซอร์', TEAL_BG, TEAL],
+    ['วันที่ 2 เช้า · Wi-Fi', 'เชื่อมขึ้นมือถือ', 'API · กฎอัตโนมัติ · OTA', BLUE_BG, BLUE],
+    ['วันที่ 2 บ่าย–3', 'ภารกิจลับ!', 'รวมทีมสร้าง & ขึ้นเวที', AMBER_BG, AMBER],
   ];
   return (
-    <Box label="แผนการสร้าง Smart Home 3 วัน: วันที่ 1 Uno พร้อม LCD RFID Servo, วันที่ 2 เช้า ESP8266 API IF-THEN OTA, วันที่ 2 บ่ายถึง 3 งานกลุ่มแยกโซน" h={175}>
+    <Box label="แผนการเดินทาง 3 วัน: วันที่ 1 ต่อจริงทีละชิ้นบน Uno, วันที่ 2 เช้า เชื่อมขึ้นมือถือผ่าน Wi-Fi, วันที่ 2 บ่ายถึง 3 ภารกิจลับรวมทีมขึ้นเวที" h={175}>
       {cols.map(([day, title, sub, bg, fg], i) => {
         const x = 6 + i * 174;
         return (
@@ -617,7 +617,7 @@ export function RfidAuthFlowVisual() {
             <text x={x + 79} y={56} textAnchor="middle" fill={fg} fontSize="15.5" fontWeight="700">{t}</text>
             <rect x={x + 14} y={76} width={130} height={42} rx={10} fill={NAVY} />
             <text x={x + 79} y={103} textAnchor="middle" fill="#7ef2d4" fontSize="14" fontWeight="700">{s}</text>
-            <text x={x + 79} y={142} textAnchor="middle" fill={SLATE} fontSize="12.5" fontWeight="600">
+            <text x={x + 79} y={142} textAnchor="middle" fill={SLATE} fontSize="13.5" fontWeight="600">
               {i === 0 ? 'ไฟเลี้ยง 3.3V!' : i === 1 ? 'auto-lock 3.5 วิ' : 'กันเดารหัส/สุ่มบัตร'}
             </text>
             {i < 2 && <path d={`M${x + 160} 89 H${x + 170}`} stroke={NAVY} strokeWidth="4" />}
@@ -637,19 +637,19 @@ export function IfThenRuleVisual() {
         IF-THEN RULE ENGINE (ทำงานบน ESP8266!)
       </text>
       <rect x={28} y={62} width={128} height={54} rx={10} fill="#1d4ed8" />
-      <text x={92} y={85} textAnchor="middle" fill="#bfdbfe" fontSize="12.5" fontWeight="700">IF (เซนเซอร์)</text>
+      <text x={92} y={85} textAnchor="middle" fill="#bfdbfe" fontSize="13.5" fontWeight="700">IF (เซนเซอร์)</text>
       <text x={92} y={106} textAnchor="middle" fill="white" fontSize="15" fontWeight="700" fontFamily="var(--mono)">Temp &gt; 30°C</text>
 
       <path d="M160 89 H192" stroke="#7ef2d4" strokeWidth="4" markerEnd="url(#arr-teal)" />
 
       <rect x={196} y={62} width={128} height={54} rx={10} fill="#0f766e" />
-      <text x={260} y={85} textAnchor="middle" fill="#99f6e4" fontSize="12.5" fontWeight="700">Hysteresis</text>
+      <text x={260} y={85} textAnchor="middle" fill="#99f6e4" fontSize="13.5" fontWeight="700">Hysteresis</text>
       <text x={260} y={106} textAnchor="middle" fill="white" fontSize="14.5" fontWeight="700" fontFamily="var(--mono)">±0.8°C / ±25</text>
 
       <path d="M328 89 H360" stroke="#7ef2d4" strokeWidth="4" markerEnd="url(#arr-teal)" />
 
       <rect x={364} y={62} width={128} height={54} rx={10} fill="#b91c1c" />
-      <text x={428} y={85} textAnchor="middle" fill="#fecaca" fontSize="12.5" fontWeight="700">THEN (สั่งงาน)</text>
+      <text x={428} y={85} textAnchor="middle" fill="#fecaca" fontSize="13.5" fontWeight="700">THEN (สั่งงาน)</text>
       <text x={428} y={106} textAnchor="middle" fill="white" fontSize="15" fontWeight="700">เตือนสีแดง!</text>
 
       <text x={260} y={146} textAnchor="middle" fill="#cbd5e1" fontSize="13.5" fontWeight="600">
@@ -720,7 +720,7 @@ export function IdeaWallVisual() {
             <text x={x + 79} y={52} textAnchor="middle" fill={fg} fontSize="15.5" fontWeight="700">{t}</text>
             <rect x={x + 14} y={70} width={130} height={42} rx={10} fill={NAVY} />
             <text x={x + 79} y={96} textAnchor="middle" fill="#7ef2d4" fontSize="13.5" fontWeight="700">{s}</text>
-            <text x={x + 79} y={140} textAnchor="middle" fill={SLATE} fontSize="12.5" fontWeight="600">{sub}</text>
+            <text x={x + 79} y={140} textAnchor="middle" fill={SLATE} fontSize="13.5" fontWeight="600">{sub}</text>
             {i < 2 && <path d={`M${x + 160} 91 H${x + 170}`} stroke={NAVY} strokeWidth="4" />}
           </g>
         );
@@ -747,14 +747,112 @@ export function SharkTankVisual() {
           <g key={t}>
             <rect x={x} y={58} width={144} height={70} rx={12} fill={bg} />
             <text x={x + 72} y={88} textAnchor="middle" fill="white" fontSize="15" fontWeight="700">{t}</text>
-            <text x={x + 72} y={113} textAnchor="middle" fill={fg} fontSize="12" fontWeight="600">{s}</text>
+            <text x={x + 72} y={113} textAnchor="middle" fill={fg} fontSize="13" fontWeight="600">{s}</text>
             {i < 2 && <path d={`M${x + 146} 93 H${x + 162}`} stroke="#7ef2d4" strokeWidth="3.5" />}
           </g>
         );
       })}
-      <text x={260} y={154} textAnchor="middle" fill="#cbd5e1" fontSize="12.5" fontWeight="600">
+      <text x={260} y={154} textAnchor="middle" fill="#cbd5e1" fontSize="13.5" fontWeight="600">
         ของพังหน้าเวที = ลูกค้าขอชะลอ/คืนเงิน! (เตรียมคลิปสำรอง 30 วิกันพลาด)
       </text>
+    </Box>
+  );
+}
+
+// 25. I2C vs SPI quick visual for high schoolers
+export function I2cSpiVisual() {
+  return (
+    <Box label="เปรียบเทียบการคุยกันของอุปกรณ์: I2C ใช้ 2 เส้นสัญญาณ A4/A5 ไฟ 5V กับ SPI ใช้ 4-5 เส้น D9 ถึง D13 และ RC522 ใช้ไฟ 3.3V" h={192}>
+      <rect x={8} y={12} width={246} height={168} rx={14} fill="#eaf1ff" stroke="#1a5fe0" strokeWidth="2.5" />
+      <text x={131} y={42} textAnchor="middle" fill="#1a5fe0" fontSize="18" fontWeight="700">I2C · จอ LCD 1602</text>
+      <rect x={26} y={56} width={210} height={36} rx={8} fill="#0b0f19" />
+      <text x={131} y={79} textAnchor="middle" fill="#7fa8ff" fontSize="14.5" fontWeight="700" fontFamily="var(--mono)">SDA=A4 · SCL=A5</text>
+      <text x={131} y={118} textAnchor="middle" fill="#121316" fontSize="13.5" fontWeight="600">• แค่ 2 เส้นสัญญาณ (รวมไฟ = 4)</text>
+      <text x={131} y={142} textAnchor="middle" fill="#121316" fontSize="13.5" fontWeight="600">• ต่อพ่วงหลายตัวด้วย Address</text>
+      <text x={131} y={165} textAnchor="middle" fill="#027f00" fontSize="13.5" fontWeight="700">เช่น 0x27 หรือ 0x3F · ไฟ 5V</text>
+
+      <rect x={266} y={12} width={246} height={168} rx={14} fill="#effdf0" stroke="#027f00" strokeWidth="2.5" />
+      <text x={389} y={42} textAnchor="middle" fill="#027f00" fontSize="18" fontWeight="700">SPI · RC522 RFID</text>
+      <rect x={284} y={56} width={210} height={36} rx={8} fill="#0b0f19" />
+      <text x={389} y={79} textAnchor="middle" fill="#22d31e" fontSize="14" fontWeight="700" fontFamily="var(--mono)">D9–D13 (เร็วสูง!)</text>
+      <text x={389} y={118} textAnchor="middle" fill="#121316" fontSize="13.5" fontWeight="600">• แยกสายรับ/ส่ง/นาฬิกา/เลือกชิป</text>
+      <text x={389} y={142} textAnchor="middle" fill="#121316" fontSize="13.5" fontWeight="600">• ส่งข้อมูลไว เหมาะกับบัตร RFID</text>
+      <text x={389} y={165} textAnchor="middle" fill="#b91c1c" fontSize="13.5" fontWeight="700">ระวัง! VCC = 3.3V เท่านั้น!</text>
+    </Box>
+  );
+}
+
+// 26. Servo angle + detach() engineering trick visual
+export function ServoDetachVisual() {
+  return (
+    <Box label="หลักการทำงานของ 9G Servo: หมุน 0 ถึง 180 องศา ด้วยสัญญาณ PWM ขา D6 และใช้คำสั่ง detach เพื่อตัดสัญญาณหลังหมุนเสร็จกันร้อน" h={184}>
+      <rect x={8} y={12} width={504} height={160} rx={16} fill="#0b0f19" />
+      <text x={260} y={40} textAnchor="middle" fill="#22d31e" fontSize="15.5" fontWeight="700" fontFamily="var(--mono)">
+        9G SERVO · PWM ANGLE CONTROL (ขา D6)
+      </text>
+      <path d="M138 128 A 76 76 0 0 1 290 128" fill="none" stroke="#334155" strokeWidth="10" strokeLinecap="round" />
+      <path d="M138 128 A 76 76 0 0 1 214 52" fill="none" stroke="#03b800" strokeWidth="10" strokeLinecap="round" />
+      <line x1={214} y1={128} x2={214} y2={60} stroke="#f2b23e" strokeWidth="6" strokeLinecap="round" />
+      <circle cx={214} cy={128} r={10} fill="#f5f4ef" />
+      <text x={118} y={148} textAnchor="middle" fill="#94a3b8" fontSize="13" fontWeight="700" fontFamily="var(--mono)">0° ล็อก</text>
+      <text x={214} y={156} textAnchor="middle" fill="#f2b23e" fontSize="13" fontWeight="700" fontFamily="var(--mono)">90° เปิด</text>
+      <text x={306} y={148} textAnchor="middle" fill="#94a3b8" fontSize="13" fontWeight="700" fontFamily="var(--mono)">180°</text>
+
+      <rect x={324} y={56} width={172} height={96} rx={12} fill="#182032" stroke="#7fa8ff" strokeWidth="1.8" />
+      <text x={410} y={82} textAnchor="middle" fill="#7fa8ff" fontSize="13.5" fontWeight="700">ทริกมือโปร</text>
+      <text x={410} y={108} textAnchor="middle" fill="#f5f4ef" fontSize="13.5" fontWeight="700" fontFamily="var(--mono)">servo.detach();</text>
+      <text x={410} y={131} textAnchor="middle" fill="#cbd5e1" fontSize="12">ตัดสัญญาณหลัง 0.7 วิ</text>
+      <text x={410} y={146} textAnchor="middle" fill="#22d31e" fontSize="12">ไม่สั่น · ไม่ร้อน · ประหยัด USB</text>
+    </Box>
+  );
+}
+
+// 27. AI-Assisted Hardware Prompting 4-part formula
+export function AiPromptVisual() {
+  const parts = [
+    ['1 · Hardware & Pins', 'ESP8266 · DHT11=D6 · A0=LDR', '#eaf1ff', '#1a5fe0'],
+    ['2 · Voltage Safety', 'USB เดียว · 3.3V / 5V', '#fef2f2', '#b91c1c'],
+    ['3 · Logic Rule', 'ไม่ใช้ delay() · มี Hysteresis', '#effdf0', '#027f00'],
+    ['4 · Verify 2 Cases', 'เทสปกติ + เคสหลอก/ออฟไลน์', '#fff4ec', '#b45309'],
+  ];
+  return (
+    <Box label="สูตร Prompt 4 ส่วนสำหรับงานฮาร์ดแวร์: ระบุบอร์ดและขา, ระบุแรงดันไฟปลอดภัย, ระบุเงื่อนไขไม่ใช้ delay และมี Hysteresis, และตรวจสอบจริง 2 เคส" h={184}>
+      {parts.map(([t, s, bg, fg], i) => {
+        const x = i % 2 === 0 ? 8 : 266;
+        const y = i < 2 ? 12 : 98;
+        return (
+          <g key={t}>
+            <rect x={x} y={y} width={246} height={74} rx={12} fill={bg} stroke={fg} strokeWidth="2.2" />
+            <text x={x + 123} y={y + 30} textAnchor="middle" fill={fg} fontSize="15.5" fontWeight="700">{t}</text>
+            <text x={x + 123} y={y + 56} textAnchor="middle" fill="#121316" fontSize="13.5" fontWeight="600" fontFamily="var(--mono)">{s}</text>
+          </g>
+        );
+      })}
+    </Box>
+  );
+}
+
+// 28. Portfolio & TCAS Takeaways Visual
+export function PortfolioVisual() {
+  const items = [
+    ['Embedded C++', 'millis() · State · Debounce', '#1a5fe0', '#eaf1ff'],
+    ['Hardware Bus', 'I2C · SPI · PWM · 3.3V/5V', '#027f00', '#effdf0'],
+    ['IoT & Cloud', 'JSON API · IF-THEN · OTA', '#b45309', '#fff4ec'],
+    ['Product Pitch', 'QC Test · Demo · Shark Tank', '#0b0f19', '#f1f5f9'],
+  ];
+  return (
+    <Box label="4 ทักษะจริงที่ใส่พอร์ต TCAS ได้หลังจบ ComCamp #25: Embedded C++, Hardware Bus, IoT และ OTA, และ Product Pitch" h={184}>
+      {items.map(([t, s, fg, bg], i) => {
+        const x = i % 2 === 0 ? 8 : 266;
+        const y = i < 2 ? 12 : 98;
+        return (
+          <g key={t}>
+            <rect x={x} y={y} width={246} height={74} rx={12} fill={bg} stroke={fg} strokeWidth="2.4" />
+            <text x={x + 123} y={y + 31} textAnchor="middle" fill={fg} fontSize="17" fontWeight="700">{t}</text>
+            <text x={x + 123} y={y + 56} textAnchor="middle" fill="#3e4148" fontSize="13.5" fontWeight="600" fontFamily="var(--mono)">{s}</text>
+          </g>
+        );
+      })}
     </Box>
   );
 }

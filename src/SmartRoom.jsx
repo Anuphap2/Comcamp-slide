@@ -253,31 +253,19 @@ const tests = [
   'จับเวลา Focus จบแล้วกลับ Auto เก็บคลิปและโค้ด ทุกคนอธิบายส่วนที่ทำได้',
 ];
 export function RoomCheck() {
-  const [done, set] = useState([]);
-  const frame = useFrame(6000);
   return (
     <div className="grid-2-wide">
       <div style={{ display: 'grid', gap: '.42em' }}>
         {tests.map((v, i) => (
-          <Cue
-            className="room-net"
-            key={i}
-            aria-pressed={frame === null ? done.includes(i) : frame % tests.length === i}
-            onClick={() => set(done.includes(i) ? done.filter((x) => x !== i) : [...done, i])}
-          >
-            <b>{done.includes(i) ? '✓' : i + 1}</b> {v}
-          </Cue>
+          <div className="room-net choice-item" key={i}>
+            <b>{i + 1}</b>
+            <span>{v}</span>
+          </div>
         ))}
       </div>
       <div className="card card-accent">
-        <h2 aria-live="polite">{frame === null ? 'ตรวจแล้ว ' + done.length + ' / 6 ข้อ' : 'สาธิตให้ครบ 6 ข้อ'}</h2>
-        <p>ให้เพื่อนที่ไม่ได้ต่อสายเป็นคนทดลอง แล้วให้พี่ดูการทำงานจริงก่อนเปลี่ยนโปรแกรม</p>
-        <br />
-        {frame === null && (
-          <button className="btn" onClick={() => set([])}>
-            เริ่มตรวจคนถัดไป
-          </button>
-        )}
+        <h2>สาธิตให้ครบ 6 ข้อ</h2>
+        <p>ให้เพื่อนที่ไม่ได้ต่อสายเป็นคนทดลอง แล้วให้พี่ TA ตรวจการทำงานจริงก่อนเริ่มงานกลุ่มช่วงบ่าย</p>
       </div>
     </div>
   );
