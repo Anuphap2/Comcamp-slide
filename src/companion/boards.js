@@ -3,6 +3,7 @@ export const boards = {
     image: 'images/uno.webp',
     width: 1400,
     height: 921,
+    usb: { x: 275, y: 296 }, // USB-B connector (safety "unplug USB" step)
     pins: {
       '3V3': { x: 763, y: 804, label: '3.3V' },
       '5V': { x: 800, y: 804, label: '5V' },
@@ -30,6 +31,7 @@ export const boards = {
     image: 'images/esp-top.webp',
     width: 1400,
     height: 875,
+    usb: { x: 1292, y: 440 }, // micro-USB connector
     pins: {
       '3V3': { x: 591, y: 135, label: '3V3' },
       GND: { x: 645, y: 135, label: 'GND' },

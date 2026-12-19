@@ -100,13 +100,13 @@ export function WiringPlayer({ item }) {
     );
   }
 
-  const pin = board.pins[step.pin] || {};
+  const isSafety = step.from === 'USB';
+  const pin = board.pins[step.pin] || (isSafety && board.usb) || {};
   const pinPoint = {
     x: typeof pin.x === 'number' ? pin.x : W / 2,
     y: typeof pin.y === 'number' ? pin.y : H / 2,
   };
   const color = step.color || FALLBACK_COLOR;
-  const isSafety = step.from === 'USB';
   const chip = chipSpot(pinPoint.x, pinPoint.y, W, H);
   const currentPath = isSafety ? null : wirePath(chip, pinPoint);
   const pxPct = (pinPoint.x / W) * 100;
@@ -128,8 +128,10 @@ export function WiringPlayer({ item }) {
       pins3.push({ key: s.pin, label: s.pin, color: s.color || FALLBACK_COLOR });
     }
   }
-  if (step.pin) {
-    const cur = pins3.find((p) => p.key === step.pin);
+  if (steps.some((s) => s.from === 'USB')) pins3.push({ key: 'USB', label: 'USB', color: 'red' });
+  const focus3 = step.pin || (isSafety ? 'USB' : null);
+  if (focus3) {
+    const cur = pins3.find((p) => p.key === focus3);
     if (cur) cur.color = color;
   }
 
@@ -199,7 +201,7 @@ export function WiringPlayer({ item }) {
                 key={item?.board}
                 board={item?.board === 'esp' ? 'esp' : 'uno'}
                 pins={pins3}
-                focus={step.pin || null}
+                focus={focus3}
                 label={`${boardName} แบบ 3 มิติ`}
               />
             </div>

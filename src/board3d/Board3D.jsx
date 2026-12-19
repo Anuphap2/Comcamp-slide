@@ -164,7 +164,12 @@ export function Board3D({ board, pins = [], focus = null, dark = false, label })
     const p = focus && table[focus] ? toViewer(board, table[focus]) : null;
     if (p) {
       el.cameraTarget = `${p[0]}m ${p[1]}m ${p[2]}m`;
-      const side = p[2] >= 0 ? 0 : 180; // look from the header's own side
+      // Look from the nearest board edge: header pins from their long side, USB from the end.
+      const d = el.getDimensions();
+      const c = el.getBoundingBoxCenter();
+      const ex = (p[0] - c.x) / (d.x / 2);
+      const ez = (p[2] - c.z) / (d.z / 2);
+      const side = Math.abs(ex) > Math.abs(ez) ? (ex >= 0 ? 90 : -90) : ez >= 0 ? 0 : 180;
       el.cameraOrbit = `${side}deg 42deg ${(radius.current ?? 10) * FOCUS_RADIUS}m`;
     } else {
       const [t, ph] = DEFAULT_ORBIT[board] ?? [28, 52];

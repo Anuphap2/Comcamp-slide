@@ -2,6 +2,8 @@
 // Keys match src/companion/boards.js pin keys.
 export const pins3d = {
   uno: {
+    // USB-B shroud centre, from ArduinoR3_refined.blend (Blender x,y,z -> glTF x,z,-y).
+    USB: [-3.27, 1.0, -1.143],
     "5V": [0.381, 1.0132, 2.413],
     "3V3": [0.127, 1.0132, 2.413],
     GND: [0.635, 1.0132, 2.413],
@@ -27,6 +29,8 @@ export const pins3d = {
     A5: [2.921, 1.0132, 2.413],
   },
   esp: {
+    // Micro-USB, projected from esp-top.webp via the D0/3V3 and top/bottom header rows.
+    USB: [-2.75, 0.2, 0],
     "3V3": [-1.778, 0.2824, 1.397],
     GND: [-1.524, 0.2706, 1.397],
     VIN: [-1.778, 0.2819, -1.397],
