@@ -1,3 +1,5 @@
 Old/*
 node_modules/
 build/
+.commandcode/
+firebase-debug.log

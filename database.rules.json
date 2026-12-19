@@ -1,0 +1,12 @@
+{
+  "rules": {
+    "presenterKey": { ".read": false, ".write": false },
+    "sessions": {
+      "$sid": {
+        ".write": "newData.exists() && newData.child('k').isString() && newData.child('k').val().beginsWith(root.child('presenterKey').val() + ':') && newData.child('k').val() !== data.child('k').val()",
+        "state": { ".read": true },
+        "deck": { ".read": true }
+      }
+    }
+  }
+}

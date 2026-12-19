@@ -1,6 +1,8 @@
 import { slides } from './lessons.js';
 import { createPresenter } from './presenter.js';
 import { codeModal, openCodeModal, closeCodeModal, escapeHtml } from './code.js';
+import { publishSlide, getSession } from './live/sync.js';
+import { createQrOverlay } from './live/qr.js';
 
 // 2. Slide engine, HUD, Presenter Mode & Slide Map
 
@@ -13,6 +15,7 @@ const { scriptDrawer, toggleScriptDrawer, openPresenterPopup, refreshPresenter }
   handleKeys,
   toggleMap: () => (mapModal.hidden ? openMapModal() : closeMapModal()),
 });
+const qrOverlay = createQrOverlay();
 
 function showSlide(target, updateAddress = true) {
   const next = Math.min(slides.length - 1, Math.max(0, target));
@@ -40,6 +43,7 @@ function showSlide(target, updateAddress = true) {
   }
   if (updateAddress) history.replaceState(null, '', '#' + slide.id);
   refreshPresenter();
+  publishSlide(state);
 }
 
 function fromHash() {
@@ -154,6 +158,7 @@ document.getElementById('hud-prev-btn').addEventListener('click', () => showSlid
 document.getElementById('hud-next-btn').addEventListener('click', () => showSlide(state.index + 1));
 document.getElementById('hud-pres-btn').addEventListener('click', () => toggleScriptDrawer());
 document.getElementById('hud-fs-btn').addEventListener('click', () => toggleFullScreen());
+document.getElementById('hud-qr-btn')?.addEventListener('click', () => qrOverlay.toggle());
 
 // 5. Interactive Teaching Demos
 const wStart = document.getElementById('welcome-start-btn');
@@ -177,6 +182,10 @@ function handleKeys(event) {
       closeCodeModal();
       return;
     }
+    if (qrOverlay.isOpen()) {
+      qrOverlay.close();
+      return;
+    }
     if (!mapModal.hidden) {
       closeMapModal();
       return;
@@ -188,6 +197,11 @@ function handleKeys(event) {
   }
   if (!codeModal.hidden || !mapModal.hidden) return;
   if (event.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName)) return;
+  if ((key.toLowerCase() === 'q' || key === 'ๆ' || code === 'KeyQ') && !event.repeat) {
+    qrOverlay.toggle();
+    return;
+  }
+  if (qrOverlay.isOpen()) return;
   if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(key)) {
     if (key === ' ' && event.target && event.target.tagName === 'BUTTON') return;
     event.preventDefault();
@@ -241,5 +255,6 @@ document.addEventListener(
 );
 window.addEventListener('hashchange', fromHash);
 export function startDeck() {
+  getSession();
   fromHash();
 }

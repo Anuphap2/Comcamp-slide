@@ -15,6 +15,9 @@ export function Controls({ count, switchDeck }) {
         <button type="button" className="hud-btn" id="hud-map-btn" title="ดูสารบัญทุกหน้า (G)">
           สารบัญ (G)
         </button>
+        <button type="button" className="hud-btn" id="hud-qr-btn" title="QR มือถือ">
+          ▦ QR (Q)
+        </button>
         <button type="button" className="hud-btn" id="hud-code-btn" title="ดูโค้ดเต็มของแล็บนี้ (C)" hidden>
           โค้ดเต็ม (C)
         </button>
