@@ -703,3 +703,58 @@ export function SecurityFlowVisual() {
     </Box>
   );
 }
+
+// 23. Free Idea + Idea Wall Claim Flow (50 students / 10 teams)
+export function IdeaWallVisual() {
+  return (
+    <Box label="ขั้นตอน Free Idea และ Idea Wall: คิดอิสระในทีม, จองคอนเซปต์บนกระดานกันซ้ำ, ให้พี่ TA เช็กสโคปใน 2 นาที" h={184}>
+      {[
+        ['1 · คิดอิสระ', '5–10 นาที', BLUE_BG, BLUE, 'ไม่บังคับหัวข้อ'],
+        ['2 · Idea Wall', 'มาก่อนจองก่อน!', AMBER_BG, AMBER, 'กันปัญหา+กลไกซ้ำ'],
+        ['3 · Scope Check', 'TA 2 นาที', GREEN_BG, GREEN, 'ของครบ · ทันเวลา'],
+      ].map(([t, s, bg, fg, sub], i) => {
+        const x = 6 + i * 174;
+        return (
+          <g key={t}>
+            <rect x={x} y={14} width={158} height={154} rx={16} fill={bg} stroke={fg} strokeWidth="2.5" />
+            <text x={x + 79} y={52} textAnchor="middle" fill={fg} fontSize="15.5" fontWeight="700">{t}</text>
+            <rect x={x + 14} y={70} width={130} height={42} rx={10} fill={NAVY} />
+            <text x={x + 79} y={96} textAnchor="middle" fill="#7ef2d4" fontSize="13.5" fontWeight="700">{s}</text>
+            <text x={x + 79} y={140} textAnchor="middle" fill={SLATE} fontSize="12.5" fontWeight="600">{sub}</text>
+            {i < 2 && <path d={`M${x + 160} 91 H${x + 170}`} stroke={NAVY} strokeWidth="4" />}
+          </g>
+        );
+      })}
+    </Box>
+  );
+}
+
+// 24. ComCamp Shark Tank / Sales Pitch Visual (Judges-Only Buyers)
+export function SharkTankVisual() {
+  return (
+    <Box label="กติกา ComCamp Shark Tank: ผ่าน QC 3 ตรา, ขึ้นเสนอขาย 2 นาทีและซักถาม 1.5 นาที, กรรมการถือเงินจำลองคนละ 10,000 บาทปิดดีลสด" h={184}>
+      <rect x={8} y={12} width={504} height={160} rx={16} fill={NAVY} />
+      <text x={260} y={40} textAnchor="middle" fill="#fbbf24" fontSize="15.5" fontWeight="700">
+        COMCAMP SHARK TANK · กรรมการ = ผู้ซื้อตัวจริง!
+      </text>
+      {[
+        ['QC 3 ตรา', 'ก่อนขึ้นเวที', '#0f766e', '#99f6e4'],
+        ['Pitch 2 + 1.5', 'โชว์จริง + ตอบคำถาม', '#1d4ed8', '#bfdbfe'],
+        ['งบ 10,000฿', '≤4,000/ทีม · ≥3 ทีม', '#b45309', '#fde68a'],
+      ].map(([t, s, bg, fg], i) => {
+        const x = 24 + i * 164;
+        return (
+          <g key={t}>
+            <rect x={x} y={58} width={144} height={70} rx={12} fill={bg} />
+            <text x={x + 72} y={88} textAnchor="middle" fill="white" fontSize="15" fontWeight="700">{t}</text>
+            <text x={x + 72} y={113} textAnchor="middle" fill={fg} fontSize="12" fontWeight="600">{s}</text>
+            {i < 2 && <path d={`M${x + 146} 93 H${x + 162}`} stroke="#7ef2d4" strokeWidth="3.5" />}
+          </g>
+        );
+      })}
+      <text x={260} y={154} textAnchor="middle" fill="#cbd5e1" fontSize="12.5" fontWeight="600">
+        ของพังหน้าเวที = ลูกค้าขอชะลอ/คืนเงิน! (เตรียมคลิปสำรอง 30 วิกันพลาด)
+      </text>
+    </Box>
+  );
+}

@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ComCamp #25 · Shark Tank Printable Kit (50 คน / 10 ทีม)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+  <style>
+    :root {
+      --navy: #0e2238;
+      --teal: #007d73;
+      --teal-soft: #e6f6f4;
+      --amber: #c2410c;
+      --amber-soft: #fff4ec;
+      --line: #cbd5e1;
+      --muted: #475569;
+      --ink: #0f172a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "IBM Plex Sans Thai", system-ui, sans-serif;
+      color: var(--ink);
+      background: #e2e8f0;
+      padding: 20px;
+      line-height: 1.45;
+    }
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+    }
+    .toolbar button {
+      background: #2dd4bf;
+      color: #062b2b;
+      border: 0;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font: 700 14px "IBM Plex Sans Thai", sans-serif;
+      cursor: pointer;
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      background: #fff;
+      margin: 0 auto 20px;
+      padding: 14mm 15mm;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, .12);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--teal);
+      letter-spacing: .04em;
+      border-left: 4px solid var(--teal);
+      padding-left: 8px;
+    }
+    h1 { font-size: 24px; color: var(--navy); margin-top: 4px; }
+    h2 { font-size: 16px; color: var(--navy); margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 13px; }
+    .card {
+      border: 1.6px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field {
+      border-bottom: 1.5px dashed #94a3b8;
+      min-height: 26px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      padding-bottom: 3px;
+    }
+    .field b { color: var(--navy); white-space: nowrap; }
+    .stamp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+    .stamp-box {
+      border: 2px dashed var(--teal);
+      background: var(--teal-soft);
+      border-radius: 10px;
+      padding: 10px;
+      min-height: 110px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stamp-box strong { color: var(--teal); font-size: 14px; }
+    .stamp-box p { font-size: 11.5px; color: var(--ink); }
+    .stamp-box small { font-size: 10.5px; color: var(--muted); border-top: 1px dashed #64748b; padding-top: 4px; }
+    .idea-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .chip {
+      font-size: 11.5px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 3px 8px;
+      border-radius: 99px;
+      color: var(--navy);
+    }
+    /* Banknotes Page */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7mm;
+      margin-top: 4px;
+    }
+    .bill {
+      border: 2px solid var(--navy);
+      border-radius: 10px;
+      padding: 10px 12px;
+      height: 44mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 55%, #eff6ff 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .bill::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px dashed #94a3b8;
+      border-radius: 7px;
+      pointer-events: none;
+    }
+    .bill-top, .bill-bot { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
+    .bill-brand { font-size: 10px; font-weight: 700; color: var(--teal); }
+    .bill-serial { font: 700 9.5px "JetBrains Mono", monospace; color: #64748b; }
+    .bill-mid { text-align: center; position: relative; z-index: 1; }
+    .bill-amt { font: 700 30px/1 "JetBrains Mono", monospace; color: var(--navy); letter-spacing: -.02em; }
+    .bill-label { font-size: 10.5px; font-weight: 600; color: var(--amber); margin-top: 3px; }
+    .bill-bot { font-size: 9.5px; color: var(--muted); }
+    .bill-line { border-bottom: 1px solid #64748b; min-width: 72px; display: inline-block; }
+    /* Judge Score Table */
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { border: 1.3px solid #94a3b8; padding: 7px 8px; text-align: left; }
+    th { background: var(--navy); color: #fff; font-weight: 600; }
+    td.num { text-align: center; font-family: "JetBrains Mono", monospace; width: 42px; }
+    .q-list { padding-left: 18px; font-size: 12.5px; display: grid; gap: 4px; }
+    .awards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .award {
+      background: var(--amber-soft);
+      border: 1.5px solid #fdba74;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+    }
+    .award b { color: var(--amber); display: block; margin-bottom: 3px; }
+    .note-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--navy);
+      padding: 8px 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .page { box-shadow: none; margin: 0; page-break-after: always; }
+      .page:last-child { page-break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div>
+      <strong>ComCamp #25 · Shark Tank Printable Kit</strong>
+      <div style="font-size:12px;color:#cbd5e1">หน้า 1 พิมพ์ 10 ชุด (ต่อทีม) · หน้า 2 พิมพ์ชุดละ 1 แผ่นต่อกรรมการ 1 คน · หน้า 3 พิมพ์ให้กรรมการคนละ 1 แผ่น</div>
+    </div>
+    <button onclick="window.print()">สั่งพิมพ์ / บันทึก PDF</button>
+  </div>
+
+  <!-- PAGE 1: Team Idea Wall + TA Scope Check + QC 3 Stamps -->
+  <section class="page">
+    <div>
+      <div class="eyebrow">ComCamp #25 · Smart Home Hackathon (50 คน / 10 ทีม)</div>
+      <h1>ใบจองไอเดีย + ใบตรวจ QC 3 ตรา (“มอก. ComCamp”)</h1>
+      <p class="sub">ทำภารกิจแบบ <b>1 บ้าน 2 สมอง (Uno + ESP8266 ไม่ต่อสายข้ามกัน)</b> · <b>15:10 น. Hard Stop หยุดเพิ่มฟีเจอร์!</b></p>
+    </div>
+
+    <div class="card">
+      <h2>1 · ข้อมูลทีม &amp; ใบจอง Idea Wall (13:15–13:30 น.)</h2>
+      <div class="grid-2">
+        <div class="field"><b>หมายเลขทีม:</b></div>
+        <div class="field"><b>ชื่อสินค้า/แบรนด์:</b></div>
+      </div>
+      <div class="field"><b>แก้ปัญหาให้ใคร / ปัญหาคืออะไร?</b></div>
+      <div class="field"><b>ท่าไม้ตายที่ทีมคิดเอง (1 อย่าง):</b></div>
+      <div class="grid-2">
+        <div class="field"><b>Squad Uno (2 คน):</b></div>
+        <div class="field"><b>Squad ESP8266 (2 คน):</b></div>
+      </div>
+      <div class="field"><b>Product / QA / Pitch Lead (1 คน):</b></div>
+      <div class="note-box">
+        <b>เมนูจุดประกาย (ไม่บังคับเลือก!):</b>
+        <div class="idea-chips">
+          <span class="chip">กล่องรับพัสดุกันขโมย</span>
+          <span class="chip">ราวตากผ้า/หลังคาหนีฝน</span>
+          <span class="chip">ครัวกันไฟไหม้+ปิดวาล์ว</span>
+          <span class="chip">ตู้เซฟรหัสผ่านเด็กหอ</span>
+          <span class="chip">มุมสัตว์เลี้ยง/เตือนน้ำหมด</span>
+          <span class="chip">ป้ายเตือนเสียงห้องสมุด</span>
+          <span class="chip">ห้องนอนปรบมือ</span>
+          <span class="chip">SOS ผู้สูงอายุ</span>
+          <span class="chip">ช่องลมประหยัดค่าไฟ</span>
+          <span class="chip">ไม้กั้นโรงรถอัจฉริยะ</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2 · TA Scope Check (13:30–13:45 น. · ใช้เวลา 2 นาที)</h2>
+      <div style="font-size:13px; display:grid; gap:6px; margin-bottom:10px;">
+        <label>☐ ไม่ซ้ำกับทีมอื่นบนกระดาน Idea Wall (เปลี่ยนผู้ใช้หรือกลไกแล้ว)</label>
+        <label>☐ อุปกรณ์ครบจากกล่องที่มีจริง (ไม่ใช้ถ่าน 9V / ไม่ต่อสายไฟข้าม Uno ↔ ESP8266)</label>
+        <label>☐ มีแผนโชว์ <b>2 เคสสด</b> ใน 2 นาที (1 เคสปกติ + 1 เคสหลอก/ปิด Wi-Fi)</label>
+      </div>
+      <div class="grid-2">
+        <div class="field"><b>กลไก Uno ที่ใช้:</b></div>
+        <div class="field"><b>ลายเซ็นพี่ TA อนุมัติ:</b></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3 · ตราประทับ QC 3 ด่าน ก่อนขึ้นขายบนเวที Shark Tank (15:10–15:40 น.)</h2>
+      <p class="sub">ต้องผ่านครบทั้ง 3 ตราจึงจะได้สิทธิ์ “รับประกันสินค้า” บนเวที · ของพังหน้าเวที = กรรมการขอชะลอ/คืนเงินได้!</p>
+      <div class="stamp-grid">
+        <div class="stamp-box">
+          <div>
+            <strong>ตราที่ 1 · ปลอดภัย</strong>
+            <p>สายไฟแน่น ไม่มีช็อต<br>RC522 = <b>3.3V</b><br>ESP8266 = <b>3V3</b></p>
+          </div>
+          <small>พี่ TA ประทับ / เซ็น: ________</small>
+        </div>
+        <div class="stamp-box">
+          <div>
+            <strong>ตราที่ 2 · ใช้งานจริง</strong>
+            <p>สมอง Uno (กลไก) และ<br>ESP8266 (เว็บมือถือ + กฎ)<br>ทำงานครบทั้งคู่</p>
+          </div>
+          <small>พี่ TA ประทับ / เซ็น: ________</small>
+        </div>
+        <div class="stamp-box">
+          <div>
+            <strong>ตราที่ 3 · ทนมือลูกค้า</strong>
+            <p>ผ่านสด 2 เคส (ปกติ + แกล้ง/ปิด Wi-Fi) และมี<b>คลิปสำรอง 30 วิ</b></p>
+          </div>
+          <small>พี่ TA ประทับ / เซ็น: ________</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4 · โครงสร้าง Sales Pitch 2 นาที (ซ้อม 16:10 น.)</h2>
+      <div style="font-size:12.5px; display:grid; gap:4px;">
+        <div><b>0:00–0:30</b> · เปิดปัญหาลูกค้าจริง (ทำไมของเดิมยังไม่เวิร์ก?)</div>
+        <div><b>0:30–1:30</b> · สาธิตของจริงทั้ง Uno (กลไก) + เว็บมือถือ ESP8266 (กฎ IF-THEN)</div>
+        <div><b>1:30–2:00</b> · จุดเด่นที่ควรซื้อ &amp; เตรียมตอบคำถามกรรมการ (1.5 นาที)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: Judge Cash Bills (10 x 1,000 THB = 10,000 THB per Judge) -->
+  <section class="page">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+      <div>
+        <div class="eyebrow">ComCamp Shark Tank · สำหรับกรรมการ (พิมพ์ 1 แผ่นต่อกรรมการ 1 ท่าน)</div>
+        <h1>เงินสดจำลองสำหรับซื้อสินค้า · รวม 10,000฿ / ท่าน</h1>
+      </div>
+      <div style="font-size:11.5px;color:var(--amber);font-weight:700;text-align:right;">
+        กติกา: ซื้อทีมเดียว ≤ 4,000฿<br>และต้องซื้ออย่างน้อย 3 ทีม!
+      </div>
+    </div>
+
+    <div class="notes-grid">
+      <div class="bill"><div class="bill-top"><span class="bill-brand">COMCAMP #25 · MJU CS</span><span class="bill-serial">CC25-01</span></div><div class="bill-mid"><div class="bill-amt">1,000 ฿</div><div class="bill-label">คูปองปิดดีล Shark Tank</div></div><div class="bill-bot"><span>ซื้อทีม: <span class="bill-line"></span></span><span>กรรมการ: <span class="bill-line"></span></span></div></div>
+      <div class="bill"><div class="bill-top"><span class="bill-brand">COMCAMP #25 · MJU CS</span><span class="bill-serial">CC25-02</span></div><div class="bill-mid"><div class="bill-amt">1,000 ฿</div><div class="bill-label">คูปองปิดดีล Shark Tank</div></div><div class="bill-bot"><span>ซื้อทีม: <span class="bill-line"></span></span><span>กรรมการ: <span class="bill-line"></span></span></div></div>
+      <div class="bill"><div class="bill-top"><span class="bill-brand">COMCAMP #25 · MJU CS</span><span class="bill-serial">CC25-03</span></div><div class="bill-mid"><div class="bill-amt">1,000 ฿</div><div class="bill-label">คูปองปิดดีล Shark Tank</div></div><div class="bill-bot"><span>ซื้อทีม: <span class="bill-line"></span></span><span>กรรมการ: <span class="bill-line"></span></span></div></div>
+      <div class="bill"><div class="bill-top"><span class="bill-brand">COMCAMP #25 · MJU CS</span><span class="bill-serial">CC25-04</span></div><div class="bill-mid"><div class="bill-amt">1,000 ฿</div><div class="bill-label">คูปองปิดดีล Shark Tank</div></div><div class="bill-bot"><span>ซื้อทีม: <span class="bill-line"></span></span><span>กรรมการ: <span class="bill-line"></span></span></div></div>
+      <div class="bill"><div class="bill-top"><span class="bill-brand">COMCAMP #25 · MJU CS</span><span class="bill-serial">CC25-05</span></div><div class="bill-mid"><div class="bill-amt">1,000 ฿</div><div class="bill-label">คูปองปิดดีล Shark Tank</div></div><div class="bill-bot"><span>ซื้อทีม: <span class="bill-line"></span></span><span>กรรมการ: <span class="bill-line"></span></span></div></div>
+      <div class="bill"><div class="bill-top"><span class="bill-brand">COMCAMP #25 · MJU CS</span><span class="bill-serial">CC25-06</span></div><div class="bill-mid"><div class="bill-amt">1,000 ฿</div><div class="bill-label">คูปองปิดดีล Shark Tank</div></div><div class="bill-bot"><span>ซื้อทีม: <span class="bill-line"></span></span><span>กรรมการ: <span class="bill-line"></span></span></div></div>
+      <div class="bill"><div class="bill-top"><span class="bill-brand">COMCAMP #25 · MJU CS</span><span class="bill-serial">CC25-07</span></div><div class="bill-mid"><div class="bill-amt">1,000 ฿</div><div class="bill-label">คูปองปิดดีล Shark Tank</div></div><div class="bill-bot"><span>ซื้อทีม: <span class="bill-line"></span></span><span>กรรมการ: <span class="bill-line"></span></span></div></div>
+      <div class="bill"><div class="bill-top"><span class="bill-brand">COMCAMP #25 · MJU CS</span><span class="bill-serial">CC25-08</span></div><div class="bill-mid"><div class="bill-amt">1,000 ฿</div><div class="bill-label">คูปองปิดดีล Shark Tank</div></div><div class="bill-bot"><span>ซื้อทีม: <span class="bill-line"></span></span><span>กรรมการ: <span class="bill-line"></span></span></div></div>
+      <div class="bill"><div class="bill-top"><span class="bill-brand">COMCAMP #25 · MJU CS</span><span class="bill-serial">CC25-09</span></div><div class="bill-mid"><div class="bill-amt">1,000 ฿</div><div class="bill-label">คูปองปิดดีล Shark Tank</div></div><div class="bill-bot"><span>ซื้อทีม: <span class="bill-line"></span></span><span>กรรมการ: <span class="bill-line"></span></span></div></div>
+      <div class="bill"><div class="bill-top"><span class="bill-brand">COMCAMP #25 · MJU CS</span><span class="bill-serial">CC25-10</span></div><div class="bill-mid"><div class="bill-amt">1,000 ฿</div><div class="bill-label">คูปองปิดดีล Shark Tank</div></div><div class="bill-bot"><span>ซื้อทีม: <span class="bill-line"></span></span><span>กรรมการ: <span class="bill-line"></span></span></div></div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: Judge Buyer Log & Questions -->
+  <section class="page">
+    <div>
+      <div class="eyebrow">ComCamp Shark Tank · ใบสรุปการตัดสินสำหรับกรรมการ</div>
+      <h1>ตารางบันทึกการซื้อ &amp; คำถามแบบลูกค้าจริง</h1>
+      <div class="field" style="margin-top:8px;"><b>ชื่อกรรมการ:</b></div>
+    </div>
+
+    <div class="card">
+      <h2>4 คำถามจับโป๊ะแบบคนซื้อจริง (เลือกถาม 1–2 ข้อต่อทีม)</h2>
+      <ol class="q-list">
+        <li><b>“ถ้าบ้านพี่ Wi-Fi ล่มกลางดึก ของน้องจะยังทำงานได้ไหม? ลองปิดให้ดูหน่อย!”</b> <i>(วัด Offline Safe)</i></li>
+        <li><b>“ถ้าเด็กหรือแมวมากดรัว ๆ / บังแสงกึ่ง ๆ มันจะรวนไหม?”</b> <i>(วัด Debounce / Hysteresis / Lockout)</i></li>
+        <li><b>“สมมติพี่อยากเปลี่ยนเกณฑ์เองในมือถือ ทำยังไง?”</b> <i>(วัด Rule Builder &amp; เข้าใจโค้ดจริง)</i></li>
+        <li><b>“ทำไมพี่ต้องซื้อของน้องแทนที่จะไปซื้อของร้านข้าง ๆ?”</b> <i>(วัดอินไซต์ปัญหา &amp; ความต่าง)</i></li>
+      </ol>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:48px;text-align:center;">ทีม</th>
+          <th>ชื่อสินค้า / ปัญหาที่แก้</th>
+          <th style="width:74px;text-align:center;">QC 3 ตรา</th>
+          <th style="width:94px;text-align:center;">ซื้อกี่บาท (฿)</th>
+          <th style="width:160px;">จุดเด่น / จุดที่ต้องแก้</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">01</td><td></td><td class="num">☐☐☐</td><td></td><td></td></tr>
+        <tr><td class="num">02</td><td></td><td class="num">☐☐☐</td><td></td><td></td></tr>
+        <tr><td class="num">03</td><td></td><td class="num">☐☐☐</td><td></td><td></td></tr>
+        <tr><td class="num">04</td><td></td><td class="num">☐☐☐</td><td></td><td></td></tr>
+        <tr><td class="num">05</td><td></td><td class="num">☐☐☐</td><td></td><td></td></tr>
+        <tr><td class="num">06</td><td></td><td class="num">☐☐☐</td><td></td><td></td></tr>
+        <tr><td class="num">07</td><td></td><td class="num">☐☐☐</td><td></td><td></td></tr>
+        <tr><td class="num">08</td><td></td><td class="num">☐☐☐</td><td></td><td></td></tr>
+        <tr><td class="num">09</td><td></td><td class="num">☐☐☐</td><td></td><td></td></tr>
+        <tr><td class="num">10</td><td></td><td class="num">☐☐☐</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+
+    <div class="card">
+      <h2>เสนอชื่อรางวัลพิเศษ (กรรมการโหวตหลังจบครบ 10 ทีม)</h2>
+      <div class="awards">
+        <div class="award"><b>Best Seller (ยอดขายรวมสูงสุด)</b>นับจากแบงก์จำลองรวมทุกกรรมการ</div>
+        <div class="award"><b>Best Pitch &amp; Deal</b>ทีมที่ขายของ/ตอบคำถามขาดสุด: ____________</div>
+        <div class="award"><b>Zero-Defect Warranty</b>ผ่าน QC 3 ตรา + ทนมือสุด: ____________</div>
+        <div class="award"><b>Most Creative Product</b>ไอเดียสร้างสรรค์สุด: ____________</div>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <b>นโยบายกันทีมขายฝัน:</b> งบซื้อรวมต้องไม่เกิน <b>10,000฿</b> (ทีมเดียวสูงสุด <b>4,000฿</b> · อย่างน้อย <b>3 ทีม</b>) หากทีมไหนสาธิตสดพังหน้าเวที กรรมการมีสิทธิ์ชะลอการจ่ายเงินหรือขอให้เปิดคลิปสำรองยืนยันก่อนปิดดีล!
+    </div>
+  </section>
+</body>
+</html>
