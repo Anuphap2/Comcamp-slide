@@ -92,18 +92,13 @@ export function Controls({ count, switchDeck }) {
               Code.ino
             </div>
             <div className="code-dialog-actions">
-              <button type="button" className="btn" id="code-save-btn">
+              <button type="button" className="dlg-btn dlg-btn-filled" id="code-save-btn">
                 ดาวน์โหลด .ino
               </button>
-              <button type="button" className="btn" id="code-copy-btn">
+              <button type="button" className="dlg-btn dlg-btn-tonal" id="code-copy-btn">
                 คัดลอกโค้ด
               </button>
-              <button
-                type="button"
-                className="btn btn-ghost"
-                id="code-close-btn"
-                style={{ background: '#1e293b', color: '#f1f5f9', borderColor: '#334155' }}
-              >
+              <button type="button" className="dlg-btn dlg-btn-text" id="code-close-btn">
                 ปิด (Esc)
               </button>
             </div>
@@ -120,8 +115,8 @@ export function Controls({ count, switchDeck }) {
         aria-label="สารบัญสไลด์ทั้งหมด"
       >
         <div className="map-dialog">
-          <div className="code-dialog-head">
-            <div className="code-dialog-title">
+          <div className="map-dialog-head">
+            <div className="map-dialog-title">
               สารบัญสไลด์ (<span id="slide-count">{count}</span> หน้า)
             </div>
             <form id="map-jump-form" className="map-jump-form" autoComplete="off">
@@ -134,21 +129,16 @@ export function Controls({ count, switchDeck }) {
                 inputMode="numeric"
                 placeholder={`1–${count}`}
               />
-              <button type="submit" className="btn map-go-btn">
+              <button type="submit" className="map-go-btn">
                 ไป ↵
               </button>
             </form>
             {switchDeck && (
-              <button type="button" className="btn" onClick={switchDeck.open}>
+              <button type="button" className="dlg-btn dlg-btn-tonal" onClick={switchDeck.open}>
                 {switchDeck.label}
               </button>
             )}
-            <button
-              type="button"
-              className="btn btn-ghost"
-              id="map-close-btn"
-              style={{ background: '#1e293b', color: '#f1f5f9', borderColor: '#334155' }}
-            >
+            <button type="button" className="dlg-btn dlg-btn-text" id="map-close-btn">
               ปิด (Esc)
             </button>
           </div>

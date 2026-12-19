@@ -19,7 +19,7 @@
 }
 .film-index,
 .film-light b {
-  color: #00685e;
+  color: var(--md-primary);
   font-weight: 600;
 }
 .film-light b {
@@ -29,7 +29,7 @@
 .film-rgb span,
 .film-track {
   display: block;
-  background: #dae5e4;
+  background: var(--md-surface-container-highest);
   height: 0.96cqw;
   margin: 0.6cqw 0;
 }
@@ -39,7 +39,7 @@
 }
 .film i {
   display: block;
-  background: #00847c;
+  background: var(--md-primary);
   height: 100%;
   transition: width 0.1s linear;
 }
@@ -66,7 +66,7 @@
   right: 0;
   margin: 0;
   height: 0.26cqw;
-  background: linear-gradient(to right, #dbe4e4 99%, transparent 99%) 0 0/25% 100%;
+  background: linear-gradient(to right, var(--md-surface-container-highest) 99%, transparent 99%) 0 0/25% 100%;
 }
 .teaching [data-current] {
   cursor: default !important;
@@ -77,12 +77,12 @@
 .teaching .room-net[data-current='true'],
 .teaching .card[data-current='true'] strong,
 .teaching figure [data-current='true'] {
-  color: #00685e;
+  color: var(--md-primary);
   font-weight: 700;
 }
 .teaching .room-net[data-current='true'] b {
-  background: #00685e;
-  color: white !important;
+  background: var(--md-primary);
+  color: var(--md-on-primary) !important;
   text-align: center;
 }
 .teaching .hub-quiz .room-net {
@@ -110,18 +110,18 @@
   padding-left: 1cqw;
 }
 .teaching .card[data-current='true'] {
-  border-left-color: #008479 !important;
+  border-left-color: var(--md-primary) !important;
 }
 .teaching figure [data-current] {
   background: none;
   border: none;
   box-shadow: none;
-  color: #475569;
+  color: var(--md-on-surface-variant);
   font-size: 1.7cqw;
   padding: 0 0.6em;
 }
 .teaching figure [data-current='true'] {
-  border-bottom: 0.25cqw solid #00685e;
+  border-bottom: 0.25cqw solid var(--md-primary);
   border-radius: 0;
 }
 .autoplay :is(#pu-toggle-btn, #ldr-slider, #hyst-goto-dual, .seg-group) {
@@ -135,4 +135,11 @@
 .autoplay [data-pwm-preset],
 .autoplay [data-ldr-preset] {
   display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .film i,
+  .film-rgb i,
+  .teaching [data-current] {
+    transition: none;
+  }
 }

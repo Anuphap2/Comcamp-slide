@@ -9,10 +9,14 @@
   grid-template-columns: 1.16fr 1fr;
   gap: 1.5cqw;
   font-size: 0.91em;
+  background: var(--md-surface-container-low);
+  color: var(--md-on-surface);
+  border-radius: var(--md-shape-xl);
+  padding: 0.6cqw;
 }
 .room-stage,
 .room-tuning {
-  border-radius: 1.4cqw;
+  border-radius: var(--md-shape-lg);
   padding: 1.45cqw;
   display: flex;
   flex-direction: column;
@@ -20,8 +24,8 @@
   gap: 0.64cqw;
 }
 .room-stage {
-  background: radial-gradient(ellipse at 50% 44%, #39577f, #0c1d36 70%);
-  color: #fff;
+  background: var(--md-inverse-surface);
+  color: var(--md-inverse-on-surface);
 }
 .room-stage .room-art {
   height: 24.2cqw;
@@ -34,105 +38,198 @@
   gap: 1em;
 }
 .room-stage .room-caption span {
-  color: #b8d1ed;
+  color: color-mix(in srgb, var(--md-inverse-on-surface) 80%, var(--md-inverse-surface));
   font-size: 0.88em;
 }
 .room-stage .room-caption strong {
-  letter-spacing: 0.12em;
-  color: #7cf4d3;
+  letter-spacing: normal;
+  color: var(--md-inverse-primary);
   font-family: var(--mono);
 }
 .room-tuning {
-  background: white;
-  border: 1px solid var(--line);
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface);
+  border: 0;
 }
-.room-demo button,
-.room-net {
+.room-demo button {
   font: inherit;
   font-weight: 600;
-  border: 1px solid var(--line);
-  border-radius: 0.7cqw;
+  border: 0;
+  border-radius: var(--md-shape-full);
   padding: 0.48em 0.6em;
   cursor: pointer;
-  color: var(--ink);
-  background: #f4f8fa;
+  color: var(--md-on-secondary-container);
+  background: var(--md-secondary-container);
+  position: relative;
+  overflow: hidden;
+  transition:
+    background-color var(--md-dur-short) var(--md-ease-standard),
+    color var(--md-dur-short) var(--md-ease-standard);
 }
-.room-demo button:hover,
-.room-net:hover {
-  border-color: #00878f;
+.room-demo button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--md-dur-short) var(--md-ease-standard);
+}
+.room-demo button:not(:disabled):hover::after {
+  opacity: var(--md-state-hover);
+}
+.room-demo button:not(:disabled):focus-visible::after {
+  opacity: var(--md-state-focus);
+}
+.room-demo button:not(:disabled):active::after {
+  opacity: var(--md-state-pressed);
+}
+.room-demo button:focus-visible {
+  outline: 3px solid var(--md-primary);
+  outline-offset: 2px;
 }
 .room-demo button[aria-pressed='true'] {
-  background: #00686e;
-  color: white;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
 }
 /* Prerequisite action (connect) reads as primary; send buttons stay muted until usable. */
 .room-demo .btn:not(.btn-ghost):not(.btn-amber):not(:disabled):not([aria-pressed='true']) {
-  background: var(--teal);
-  border-color: var(--teal);
-  color: #121316;
+  background: var(--md-primary-container);
+  border-color: transparent;
+  color: var(--md-on-primary-container);
 }
 .room-demo .btn.btn-amber:not(:disabled) {
-  background: var(--amber);
-  border-color: var(--amber);
-  color: #121316;
+  background: var(--md-tertiary);
+  border-color: transparent;
+  color: var(--md-on-tertiary);
+}
+.room-demo .btn.btn-amber:hover:not(:disabled) {
+  background: var(--md-tertiary);
+  border-color: transparent;
+  color: var(--md-on-tertiary);
 }
 .room-demo .btn:disabled {
-  background: transparent;
-  color: var(--muted);
+  background: color-mix(in srgb, var(--md-on-surface) 12%, transparent);
+  border-color: transparent;
+  color: color-mix(in srgb, var(--md-on-surface) 38%, transparent);
   cursor: not-allowed;
+}
+.room-demo .btn {
+  border-radius: var(--md-shape-full);
+}
+.room-demo .btn.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--md-outline);
+  color: var(--md-primary);
+}
+.room-demo .btn.btn-ghost:hover:not(:disabled) {
+  border-color: var(--md-primary);
+  color: var(--md-primary);
+}
+.room-demo .btn.btn-ghost[aria-pressed='true'] {
+  background: var(--md-secondary-container);
+  border-color: transparent;
+  color: var(--md-on-secondary-container);
 }
 .room-buttons,
 .room-metrics {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.5cqw;
+  background: var(--md-surface-container-low);
+  border-radius: var(--md-shape-md);
+  padding: 0.45cqw;
 }
 .room-metrics span {
   text-align: center;
-  color: #506078;
+  color: var(--md-on-surface-variant);
   font-size: 0.9em;
 }
 .room-metrics b {
   display: block;
   font: 700 1.5em var(--mono);
-  color: var(--ink);
+  color: var(--md-primary);
 }
 .room-tuning input[type='range'] {
   width: 57%;
-  accent-color: #00878f;
+  accent-color: var(--md-tertiary);
 }
 .room-tuning input[type='color'] {
   width: 4.4cqw;
   height: 2.7cqw;
   cursor: pointer;
   border: none;
+  border-radius: var(--md-shape-xs);
+  background: none;
+  padding: 0;
 }
 .room-tuning p {
   font-size: 0.88em;
-  color: var(--teal-dark);
+  color: var(--md-on-surface-variant);
 }
 .room-net {
+  font: inherit;
+  font-weight: 500;
   font-size: 0.9em;
   text-align: left;
-  font-weight: 500;
-  background: white;
+  border: 0;
+  border-radius: var(--md-shape-md);
   padding: 0.6em 0.75em;
+  color: var(--md-on-surface);
+  background: var(--md-surface-container-lowest);
+  position: relative;
+  transition:
+    background-color var(--md-dur-short) var(--md-ease-standard),
+    color var(--md-dur-short) var(--md-ease-standard);
+}
+button.room-net {
+  cursor: pointer;
+  overflow: hidden;
+}
+button.room-net::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--md-dur-short) var(--md-ease-standard);
+}
+button.room-net:hover::after {
+  opacity: var(--md-state-hover);
+}
+button.room-net:focus-visible::after {
+  opacity: var(--md-state-focus);
+}
+button.room-net:active::after {
+  opacity: var(--md-state-pressed);
+}
+button.room-net:focus-visible {
+  outline: 3px solid var(--md-primary);
+  outline-offset: 2px;
 }
 .room-net b {
   display: inline-block;
   min-width: 2em;
   font-family: var(--mono);
   margin-right: 0.5em;
+  color: var(--md-primary);
 }
-.room-net[aria-pressed='true'] {
-  background: #d9f5ec;
-  border-color: #00878f;
+.room-net:is([aria-pressed='true'], [data-current='true']) {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+.room-net:is([aria-pressed='true'], [data-current='true']) b {
+  color: var(--md-on-secondary-container);
 }
 .room-poster {
   width: 100%;
-  background: radial-gradient(ellipse, #42649a, #10203b 68%);
-  border-radius: 2cqw;
-  box-shadow: 0 15px 30px #0f27462b;
+  background: var(--md-inverse-surface);
+  color: var(--md-inverse-on-surface);
+  border-radius: var(--md-shape-xl);
+  box-shadow: none;
   padding: 2.5cqw 1cqw;
 }
 .room-poster .room-art {
@@ -141,6 +238,44 @@
 .room-poster p {
   font: 600 1.2cqw var(--mono);
   text-align: center;
-  letter-spacing: 0.1em;
-  color: #92f7e1;
+  letter-spacing: normal;
+  color: var(--md-inverse-primary);
+}
+.teaching .room-demo .room-tuning {
+  background: var(--md-surface-container-high);
+  border: 0;
+  border-radius: var(--md-shape-lg);
+  padding: 0.8cqw;
+}
+.teaching .room-demo .room-metrics b {
+  color: var(--md-primary);
+}
+.teaching .room-demo .room-buttons button,
+.teaching .room-demo .room-caption button {
+  background: var(--md-secondary-container);
+  border: 1px solid transparent;
+  color: var(--md-on-secondary-container);
+}
+.teaching .room-demo .room-buttons button:hover,
+.teaching .room-demo .room-caption button:hover {
+  background: var(--md-secondary-container);
+  border-color: transparent;
+  color: var(--md-on-secondary-container);
+}
+.teaching .room-demo .room-buttons button[aria-pressed='true'],
+.teaching .room-demo .room-caption button[aria-pressed='true'],
+.teaching .room-demo .room-buttons button[aria-pressed='true']:hover,
+.teaching .room-demo .room-caption button[aria-pressed='true']:hover {
+  background: var(--md-primary-container);
+  border-color: transparent;
+  color: var(--md-on-primary-container);
+}
+@media (prefers-reduced-motion: reduce) {
+  .room-demo button,
+  .room-demo button::after,
+  .room-net,
+  button.room-net::after,
+  .room-demo .btn {
+    transition: none;
+  }
 }

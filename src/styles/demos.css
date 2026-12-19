@@ -6,36 +6,40 @@
   align-items: center;
 }
 .ipo-node {
-  background: var(--surface);
-  border: 2px solid var(--line);
-  border-radius: 14px;
+  background: var(--md-surface-container-low);
+  color: var(--md-on-surface);
+  border-radius: var(--md-shape-lg);
   padding: 1.25cqw 1.1cqw;
   display: grid;
   gap: 0.35em;
   text-align: center;
-  transition: all 0.25s;
+  transition:
+    background-color var(--md-dur-short) var(--md-ease-standard),
+    color var(--md-dur-short) var(--md-ease-standard);
 }
 .ipo-node .ipo-tag {
   font: 700 0.72em var(--mono);
-  color: var(--muted);
+  color: var(--md-on-surface-variant);
 }
 .ipo-node strong {
   font-size: 1.2em;
-  color: var(--ink);
+  color: var(--md-on-surface);
 }
 .ipo-node span {
   font-size: 0.84em;
-  color: var(--ink-soft);
+  color: var(--md-on-surface-variant);
 }
 .ipo-node.lit {
-  border-color: var(--teal);
-  box-shadow: 0 0 0 4px rgba(0, 135, 143, 0.16);
-  transform: translateY(-3px);
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
 }
 .ipo-node.lit-amber {
-  border-color: var(--amber);
-  box-shadow: 0 0 24px rgba(234, 88, 12, 0.32);
-  transform: translateY(-3px);
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+}
+.ipo-node.lit :is(.ipo-tag, strong, span),
+.ipo-node.lit-amber :is(.ipo-tag, strong, span) {
+  color: inherit;
 }
 .ipo-arrow {
   width: 3.4cqw;
@@ -44,21 +48,20 @@
 }
 .ipo-arrow path {
   fill: none;
-  stroke: var(--line);
+  stroke: var(--md-outline-variant);
   stroke-width: 3;
   stroke-linecap: round;
 }
 .ipo-arrow.lit path {
-  stroke: var(--teal);
+  stroke: var(--md-primary);
   stroke-dasharray: 6 5;
   animation: flow-dash 0.6s linear infinite;
 }
 
 /* Animated Diagrams */
 .diagram-box {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  background: var(--md-surface-container-low);
+  border-radius: var(--md-shape-lg);
   padding: 0.8cqw;
 }
 .diagram-box svg {
@@ -195,17 +198,16 @@
 .bb-status {
   font-size: 0.82em;
   font-weight: 600;
-  color: var(--teal-dark);
+  color: var(--md-primary);
   min-height: 1.5em;
 }
 
 /* Analog + RGB Mood Lamp */
 .analog-bar-wrap {
-  background: var(--surface-alt);
+  background: var(--md-surface-container-high);
   border-radius: 999px;
   height: 1.15cqw;
   overflow: hidden;
-  border: 1px solid var(--line);
 }
 .analog-bar-fill {
   height: 100%;
@@ -214,11 +216,11 @@
 }
 .big-mono {
   font: 700 clamp(24px, 3.2cqw, 54px)/1.05 var(--mono);
-  color: var(--teal-dark);
+  color: var(--md-primary);
 }
 .range-slider {
   width: 100%;
-  accent-color: var(--teal);
+  accent-color: var(--md-primary);
   height: 1.15em;
   cursor: pointer;
 }
@@ -226,7 +228,7 @@
   width: 5.2cqw;
   height: 5.2cqw;
   border-radius: 50%;
-  border: 3px solid #e2e8f0;
+  border: 3px solid var(--md-outline-variant);
   transition:
     background 0.25s ease,
     box-shadow 0.25s ease;
@@ -240,33 +242,33 @@
   gap: 1.3cqw;
 }
 .quiz-card {
-  background: var(--surface);
-  border: 2px solid var(--line);
-  border-radius: 14px;
+  background: var(--md-surface-container-low);
+  color: var(--md-on-surface);
+  border: 0;
+  border-radius: var(--md-shape-lg);
   padding: 1.15cqw;
   text-align: center;
   cursor: pointer;
   display: grid;
   gap: 0.35em;
-  transition: all 0.16s;
+  transition: background-color var(--md-dur-short) var(--md-ease-standard);
 }
 .quiz-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--teal);
+  background: color-mix(in srgb, var(--md-on-surface) 8%, var(--md-surface-container-low));
 }
 .quiz-card .q-num {
   font: 700 clamp(28px, 3.5cqw, 56px)/1 var(--mono);
-  color: var(--ink);
+  color: var(--md-on-surface);
 }
 .quiz-card .q-hint {
   font-size: 0.8em;
-  color: var(--muted);
+  color: var(--md-on-surface-variant);
 }
 .quiz-card .q-ans {
   font-size: 0.94em;
   font-weight: 700;
   padding: 0.24em 0.6em;
-  border-radius: 999px;
+  border-radius: var(--md-shape-full);
   display: none;
 }
 .quiz-card.revealed .q-hint {
@@ -276,20 +278,20 @@
   display: inline-block;
 }
 .quiz-card.revealed.is-on {
-  background: var(--amber-soft);
-  border-color: var(--amber);
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
 }
 .quiz-card.revealed.is-on .q-ans {
-  background: var(--amber);
-  color: #fff;
+  background: var(--md-tertiary);
+  color: var(--md-on-tertiary);
 }
 .quiz-card.revealed.is-off {
-  background: var(--surface-alt);
-  border-color: #94a3b8;
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface);
 }
 .quiz-card.revealed.is-off .q-ans {
-  background: #475569;
-  color: #fff;
+  background: var(--md-surface-container-highest);
+  color: var(--md-on-surface);
 }
 
 /* Hysteresis Live Lab */
@@ -298,28 +300,32 @@
   align-items: center;
   gap: 0.45em;
   padding: 0.24em 0.72em;
-  border-radius: 999px;
+  border-radius: var(--md-shape-full);
   font: 700 0.84em var(--plain);
-  border: 2px solid var(--line);
-  background: var(--surface-alt);
-  color: var(--muted);
-  transition: all 0.12s;
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface-variant);
+  transition:
+    background-color var(--md-dur-short) var(--md-ease-standard),
+    color var(--md-dur-short) var(--md-ease-standard);
 }
 .hyst-led .dot {
   width: 0.75em;
   height: 0.75em;
   border-radius: 50%;
-  background: #94a3b8;
+  background: var(--md-outline);
 }
 .hyst-led.on {
-  background: var(--amber-soft);
-  border-color: var(--amber);
-  color: #9a3412;
-  box-shadow: 0 0 18px rgba(234, 88, 12, 0.3);
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
 }
 .hyst-led.on .dot {
-  background: var(--amber);
-  box-shadow: 0 0 10px var(--amber);
+  background: var(--md-tertiary);
+}
+#hyst-band-lbl {
+  paint-order: stroke fill;
+  stroke: #f8fafc;
+  stroke-width: 5px;
+  stroke-linejoin: round;
 }
 .step-pills {
   display: flex;
@@ -330,26 +336,29 @@
 .step-pill {
   font: 600 0.78em var(--mono);
   padding: 0.32em 0.68em;
-  border-radius: 8px;
+  border-radius: var(--md-shape-sm);
   cursor: pointer;
-  border: 1.5px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-  transition: all 0.15s;
+  border: 1px solid var(--md-outline);
+  background: transparent;
+  color: var(--md-on-surface);
+  transition:
+    background-color var(--md-dur-short) var(--md-ease-standard),
+    border-color var(--md-dur-short) var(--md-ease-standard),
+    color var(--md-dur-short) var(--md-ease-standard);
 }
 .step-pill.active {
-  border-color: var(--teal);
-  background: var(--teal);
-  color: #121316;
-  transform: translateY(-2px);
+  border-color: transparent;
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
 }
 .step-pill.dup {
   border-style: dashed;
-  border-color: var(--amber);
+  border-color: var(--md-tertiary);
 }
 .step-pill.dup.active {
-  background: var(--amber);
-  border-color: var(--amber);
+  background: var(--md-tertiary);
+  border-color: var(--md-tertiary);
+  color: var(--md-on-tertiary);
 }
 
 /* Interactive Smartphone 2-Way Dashboard Simulator (Slide 27) */
@@ -548,4 +557,70 @@
   .wall-foot strong { width:100%; }
   .wall-bar-track { height:7px; }
   #wall-api-log { white-space:normal; line-height:1.5; }
+}
+
+.bb-hole:focus-visible,
+.quiz-card:focus-visible,
+.step-pill:focus-visible,
+.p-btn:focus-visible {
+  outline: 3px solid var(--md-primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 680px) {
+  #hysteresis .seg-group {
+    display: grid;
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+  #hysteresis .seg-group > .seg-btn {
+    border-left: 0;
+    border-radius: 0;
+    padding: 0.55em 0.9em;
+    min-height: 44px;
+    white-space: nowrap;
+  }
+  #hysteresis .seg-group > :not(:first-child) {
+    border-left: 0;
+    border-top: 1px solid var(--md-outline);
+  }
+  #hysteresis .seg-group > :first-child {
+    border-radius: var(--md-shape-full) var(--md-shape-full) 0 0;
+  }
+  #hysteresis .seg-group > :last-child {
+    border-radius: 0 0 var(--md-shape-full) var(--md-shape-full);
+  }
+  .step-pills {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0.35em;
+  }
+  .step-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.3em 0.12em;
+    font-size: 0.72em;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ipo-node,
+  .bb-hole,
+  .analog-bar-fill,
+  .rgb-orb,
+  .quiz-card,
+  .hyst-led,
+  .step-pill,
+  .p-btn,
+  .hw-push-btn,
+  .wall-card,
+  .wall-bar-fill {
+    transition: none;
+  }
 }

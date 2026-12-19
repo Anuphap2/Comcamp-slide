@@ -1,9 +1,9 @@
 .hub-walk pre,
 .hub-diagram {
-  background: #102740;
-  border-radius: 1cqw;
+  background: var(--md-inverse-surface);
+  border-radius: var(--md-shape-lg);
   padding: 1.35cqw;
-  color: #eff6ff;
+  color: var(--md-inverse-on-surface);
   margin: 0;
 }
 .hub-walk pre {
@@ -20,23 +20,24 @@
 }
 .hub-walk > div > div {
   padding: 0.58em 0.85em;
-  background: white;
-  border-left: 0.28cqw solid #00878f;
-  border-radius: 0.6cqw;
+  background: var(--md-surface-container-low);
+  border: 0;
+  border-radius: var(--md-shape-md);
 }
 .hub-walk strong {
-  color: #00686e;
+  color: var(--md-primary);
 }
 .hub-walk p {
   margin: 0;
   font-size: 0.93em;
+  color: var(--md-on-surface-variant);
 }
 .hub-answer {
   margin-top: 1em;
-  color: #075c5f;
-  background: #e3f6f4;
+  color: var(--md-on-secondary-container);
+  background: var(--md-secondary-container);
   padding: 0.85em;
-  border-radius: 0.7em;
+  border-radius: var(--md-shape-md);
 }
 .hub-links .room-net,
 .hub-quiz .room-net {
@@ -53,15 +54,15 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.9em;
-  color: #ccdbeb;
+  color: color-mix(in srgb, var(--md-inverse-on-surface) 88%, var(--md-inverse-surface));
   font-weight: 600;
 }
 .hub-diagram > div:first-child {
-  color: #93b2c6;
+  color: color-mix(in srgb, var(--md-inverse-on-surface) 68%, var(--md-inverse-surface));
   font-size: 0.82em;
 }
 .hub-diagram > div.selected {
-  color: #72f3d3;
+  color: var(--md-inverse-primary);
 }
 .hub-diagram i {
   flex: 1;
@@ -81,4 +82,59 @@
 }
 .hub-diagram i:after {
   right: 0;
+}
+
+/* Predict: M3 tonal quiz card and choice rows (base skin) */
+.hub-quiz .card {
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface);
+  border: 0;
+  border-radius: var(--md-shape-lg);
+  box-shadow: none;
+  padding: 1.4cqw;
+}
+.hub-quiz .card h2,
+.hub-quiz h2 {
+  color: var(--md-primary);
+}
+.hub-quiz .card p {
+  color: var(--md-on-surface-variant);
+}
+.hub-quiz .choice-item,
+.hub-quiz .room-net {
+  background: var(--md-surface-container-lowest);
+  color: var(--md-on-surface);
+  border: 0;
+  border-radius: var(--md-shape-md);
+}
+.hub-quiz .choice-item b,
+.hub-quiz .room-net b {
+  color: var(--md-primary);
+}
+.hub-quiz .choice-item:hover {
+  background: var(--md-surface-container-lowest);
+  color: var(--md-on-surface);
+}
+.hub-quiz button.room-net:hover,
+.hub-quiz .room-net:is([aria-pressed='true'], [data-current='true']) {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+.hub-quiz .room-net:is([aria-pressed='true'], [data-current='true']) b {
+  background: none;
+  color: var(--md-on-secondary-container);
+}
+.hub-quiz button.room-net:focus-visible {
+  outline: 3px solid var(--md-primary);
+  outline-offset: 2px;
+}
+
+/* Walk code blocks in teaching slides: M3 inverse surface / dark container */
+.teaching:not(.slide-lab) .grid-2.hub-walk pre {
+  background: var(--md-inverse-surface);
+  color: var(--md-inverse-on-surface);
+  border-radius: var(--md-shape-lg);
+}
+.teaching.slide-lab .grid-2.hub-walk pre {
+  color: var(--md-on-surface);
 }

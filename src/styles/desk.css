@@ -16,35 +16,59 @@
   margin-top: 1em;
 }
 .desk-controls button {
-  color: white;
+  position: relative;
+  overflow: hidden;
+  color: var(--md-on-secondary-container);
   font: 600 .95em var(--plain);
-  background: var(--dark-panel);
-  border: 1px solid #56718d;
+  background: var(--md-secondary-container);
+  border: 1px solid transparent;
   padding: .5em 1em;
-  border-radius: .5em;
+  border-radius: var(--md-shape-full);
   cursor: pointer;
+  transition:
+    background-color var(--md-dur-short) var(--md-ease-standard),
+    color var(--md-dur-short) var(--md-ease-standard);
 }
+.desk-controls button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--md-dur-short) var(--md-ease-standard);
+}
+.desk-controls button:hover::after { opacity: var(--md-state-hover); }
+.desk-controls button:focus-visible::after { opacity: var(--md-state-focus); }
+.desk-controls button:active::after { opacity: var(--md-state-pressed); }
+.desk-controls button:focus-visible { outline: 3px solid var(--md-primary); outline-offset: 2px; }
 .desk-controls button[aria-pressed=true] {
-  background: #ffb066;
-  color: #321805;
-  border-color: #ffb066;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border-color: transparent;
 }
-.desk-controls button:hover { border-color: white; }
 .desk-report { font-size: 1.28em; }
 .desk-report h2 { margin: .4em 0 0; }
-.desk-report small { display: block; font-size: .7em; color: #a7c1d6; margin-top: 1.4em; }
+.desk-report small { display: block; font-size: .7em; color: var(--md-on-surface-variant); margin-top: 1.4em; }
 .desk-reading {
   display: flex;
   align-items: center;
   gap: 1.35em;
-  color: #6ee7b7;
+  color: var(--md-primary);
   padding: .55em 0;
-  border-block: 1px solid #31516d;
+  border-block: 1px solid var(--md-outline-variant);
   margin: 1em 0;
 }
 .desk-reading strong { font: 700 2.75em var(--mono); }
 @media (prefers-reduced-motion: no-preference) {
-  .desk-book { transition: transform .3s ease-in-out; }
+  .desk-book { transition: transform var(--md-dur-medium) var(--md-ease-standard); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .desk-controls button,
+  .desk-controls button::after {
+    transition: none;
+  }
 }
 @media screen and (max-width: 680px) and (orientation: portrait) {
   .desk-case { grid-template-columns: 1fr; gap: 1.5em; }

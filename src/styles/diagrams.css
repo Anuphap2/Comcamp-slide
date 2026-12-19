@@ -13,29 +13,36 @@
   width: 100%;
   font-family: var(--plain);
   cursor: pointer;
-  background: rgba(18, 38, 63, 0.82);
-  border: 1.5px solid var(--dark-line);
-  border-left: 4px solid #475569;
-  border-radius: 10px;
+  background: var(--md-surface-container);
+  border: 0;
+  border-radius: var(--md-shape-md);
   padding: 0.52em 0.78em;
   font-size: 0.8em;
-  color: #cbd5e1;
-  transition: all 0.16s ease;
+  color: var(--md-on-surface-variant);
+  transition:
+    background-color var(--md-dur-short) var(--md-ease-standard),
+    color var(--md-dur-short) var(--md-ease-standard);
 }
 .myth-btn:hover {
-  border-color: #38bdf8;
-  background: rgba(24, 52, 86, 0.95);
-  transform: translateX(3px);
+  background: color-mix(in srgb, var(--md-on-surface) 8%, var(--md-surface-container));
+  color: var(--md-on-surface);
 }
 .myth-btn.active {
-  background: rgba(0, 135, 143, 0.22);
-  border-color: #38bdf8;
-  border-left-color: var(--amber-bright);
-  color: #fff;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+.myth-btn:focus-visible {
+  outline: 3px solid var(--md-primary);
+  outline-offset: 2px;
 }
 .myth-q strong {
-  color: #fff;
+  color: var(--md-on-surface);
+}
+.myth-btn.active .myth-q strong {
+  color: var(--md-on-secondary-container);
+}
+.myth-btn.active small {
+  color: var(--md-on-secondary-container) !important;
 }
 .myth-stage {
   display: flex;
@@ -70,14 +77,13 @@
   align-items: stretch;
 }
 .part-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  background: var(--md-surface-container-low);
+  color: var(--md-on-surface);
+  border-radius: var(--md-shape-lg);
   padding: 0.75cqw 0.95cqw;
   display: grid;
   gap: 0.32cqw;
   align-content: start;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
 .part-ico {
   display: block;
@@ -88,12 +94,12 @@
 }
 .part-card strong {
   font-size: 0.9em;
-  color: var(--teal-dark);
+  color: var(--md-primary);
   line-height: 1.25;
 }
 .part-card span {
   font-size: 0.77em;
-  color: var(--ink-soft);
+  color: var(--md-on-surface-variant);
   line-height: 1.38;
 }
 
@@ -241,5 +247,12 @@
 @media (max-width: 680px) and (orientation: portrait) {
   .parts-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .myth-btn,
+  .twin-bridge {
+    transition: none;
   }
 }

@@ -5,18 +5,20 @@
     padding-block: 24px 72px;
     gap: 24px;
   }
-  .foundation.slide .canvas,
-  .teaching.slide:has(.lesson-split) .canvas {
+  .foundation.slide .canvas {
     background: white;
   }
-  .teaching:has(.text-only) .intro-label {
-    color: var(--teal-dark);
-    --teal: #03b800;
+  .teaching.slide:not(.slide-lab):not(.slide-quiz):has(.lesson-split) .canvas {
+    background: var(--md-surface);
   }
-  .teaching .text-only h1 { color: var(--ink); }
-  .teaching .text-only .lesson-hint { color: var(--ink-soft); }
-  .teaching .text-only .code-trigger { color: var(--teal-dark); }
-  .intro-label, .teaching .act-pill {
+  .teaching:has(.text-only) .intro-label {
+    color: var(--md-primary);
+    --teal: var(--md-primary);
+  }
+  .teaching .text-only h1 { color: var(--md-on-surface); }
+  .teaching .text-only .lesson-hint { color: var(--md-on-surface-variant); }
+  .teaching .text-only .code-trigger { color: var(--md-primary); }
+  .intro-label, .teaching .intro-label, .teaching .act-pill {
     margin-right: 17cqw;
     white-space: normal;
     font-size: 3.8cqw;
@@ -59,7 +61,7 @@
   .cover-topic { font-size: 4.4cqw; margin-block: 4cqw; }
   #welcome.teaching .cover-credit { font-size: 3.6cqw; text-wrap: balance; }
   .teaching nav { gap: 4cqw; }
-  .teaching #welcome-start-btn { padding: 2.3cqw 3cqw; border-radius: 5px; }
+  .teaching #welcome-start-btn { padding: 2.3cqw 3cqw; }
   .teaching nav button, .teaching .code-trigger { font-size: 4cqw; }
   .teaching .canvas h1, .teaching#kit-parts h1, .teaching:is(#timer, #day-one) .lesson-split h1,
   .slide.foundation .intro-stage h1 { font-size: 7.2cqw; }
@@ -92,7 +94,7 @@
   .lesson-end { flex-wrap: wrap; }
   .lesson-end, .lesson-stage > .lesson-hint { padding-top: 3cqw; }
   .teaching .lesson-stage .card:is(button, [data-current]),
-  .teaching .hub-quiz .room-net { padding: 2.5cqw; border-left-width: 3px; }
+  .teaching .hub-quiz .room-net { padding: 2.5cqw; }
   .teaching .room-tuning input[type='color'] { width: 12cqw; height: 9cqw; }
   .teaching .room-stage { padding: 3cqw; }
   .teaching#room-check h2 { font-size: 6cqw; }

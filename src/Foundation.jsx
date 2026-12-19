@@ -1,31 +1,54 @@
 import './styles/foundation.css';
 import { KeepTerms, Visual } from './SlideText.jsx';
 function Board() {
-  const points = [
-    [195, 204, 118, 86, 'USB'],
-    [720, 76, 755, 210, 'D2–13'],
-    [444, 77, 435, 210, 'GND'],
-    [785, 575, 760, 425, 'A0–A5'],
+  const labels = [
+    [84, 354, 160, 'USB'],
+    [532, 60, 176, 'GND'],
+    [804, 60, 250, 'D2–13'],
+    [947, 884, 250, 'A0–A5'],
   ];
   return (
-    <svg viewBox="0 0 980 653" role="img" aria-label="Arduino Uno R3 แสดงช่อง USB, ขา Digital D2 ถึง 13, GND และ Analog A0 ถึง A5">
-      <image href="./images/uno.webp" width="980" height="645" />
-      {points.map(([x, y, a, b, label]) => (
+    <svg viewBox="0 0 1320 950" role="img" aria-label="Arduino Uno R3 แสดงช่อง USB, ขา Digital D2 ถึง 13, GND และ Analog A0 ถึง A5">
+      <defs>
+        <clipPath id="uno-board-clip">
+          <rect x="190" y="150" width="980" height="645" rx="22" />
+        </clipPath>
+      </defs>
+      <rect className="uno-photo-frame" x="170" y="130" width="1020" height="685" rx="36" />
+      <image
+        href="./images/uno.webp"
+        x="190"
+        y="150"
+        width="980"
+        height="645"
+        clipPath="url(#uno-board-clip)"
+      />
+      <g>
+        <path className="uno-call-halo" d="M164 354H385" />
+        <path className="uno-call-leader" d="M164 354H385" />
+        <path className="uno-call-halo" d="M634 227V60H620" />
+        <path className="uno-call-leader" d="M634 227V60H620" />
+        <path className="uno-call-halo" d="M804 108V118" />
+        <path className="uno-call-leader" d="M804 108V118" />
+        <path className="uno-call-halo" d="M648 202V118H960V202" />
+        <path className="uno-call-bracket" d="M648 202V118H960V202" />
+        <path className="uno-call-halo" d="M947 822V836" />
+        <path className="uno-call-leader" d="M947 822V836" />
+        <path className="uno-call-halo" d="M870 756V822H1024V756" />
+        <path className="uno-call-bracket" d="M870 756V822H1024V756" />
+      </g>
+      <g>
+        <circle className="uno-call-dot" cx="385" cy="354" r="9" />
+        <circle className="uno-call-dot" cx="634" cy="227" r="9" />
+        <circle className="uno-call-dot" cx="648" cy="202" r="7" />
+        <circle className="uno-call-dot" cx="960" cy="202" r="7" />
+        <circle className="uno-call-dot" cx="870" cy="756" r="7" />
+        <circle className="uno-call-dot" cx="1024" cy="756" r="7" />
+      </g>
+      {labels.map(([x, y, w, label]) => (
         <g key={label}>
-          <path d={`M${x} ${y}L${a} ${b}`} stroke="white" strokeWidth="22" />
-          <path d={`M${x} ${y}L${a} ${b}`} stroke="#bb3a09" strokeWidth="12" />
-          <circle cx={x} cy={y} r="16" stroke="white" strokeWidth="6" fill="#bb3a09" />
-          <rect
-            x={a - 108}
-            y={b - 46}
-            width="216"
-            height="92"
-            rx="16"
-            fill="#9a3412"
-            stroke="white"
-            strokeWidth="6"
-          />
-          <text x={a} y={b + 20} fill="white" fontSize="54" textAnchor="middle" fontWeight="700">
+          <rect className="uno-call-pill" x={x - w / 2} y={y - 48} width={w} height="96" rx="48" />
+          <text className="uno-call-text" x={x} y={y + 20}>
             {label}
           </text>
         </g>
@@ -444,7 +467,15 @@ export const foundation = {
   'meet-board': step(
     'Arduino Uno R3',
     'เจอชิ้นนี้ในกล่องไหม?',
-    'แถวบน DIGITAL (2–13) · แถวล่างขวา ANALOG (A0–A5)\nแถวล่างซ้าย POWER (5V / GND)\n\nจับขอบบอร์ด หันช่อง USB ไปซ้าย\nห้ามเสียบสายที่ขา 0 กับ 1 (ใช้คุยกับ USB)',
+    <>
+      <span>
+        {'แถวบน DIGITAL (2–13) · '}
+        <span className="nw">{'แถวล่างขวา'}</span>
+        {' ANALOG (A0–A5)\nแถวล่างซ้าย POWER (5V / GND)'}
+      </span>
+      <span className="paragraph-gap">{'\n\n'}</span>
+      <span>{'จับขอบบอร์ด หันช่อง USB ไปซ้าย\nห้ามเสียบสายที่ขา 0 กับ 1 (ใช้คุยกับ USB)'}</span>
+    </>,
     <Board />,
     '**09.15–09.18** ให้หยิบ Uno R3 วางบนโต๊ะแห้ง ชี้ครบ 3 โซน: แถวบน DIGITAL 2–13 (ย้ำห้ามใช้ขา 0 กับ 1 เพราะชนสาย USB), แถวล่างซ้าย POWER (5V/GND), แถวล่างขวา ANALOG IN (A0–A5) ชวนเด็กชี้ขา 2, GND และ A0 ให้เพื่อนดู',
   ),

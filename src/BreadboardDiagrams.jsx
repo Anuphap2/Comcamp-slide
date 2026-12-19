@@ -20,7 +20,7 @@ function StepLayout({ label, caption, steps, children }) {
         </svg>
         <figcaption>{caption}</figcaption>
       </figure>
-      <div style={{ display: 'grid', gap: '.48em', alignContent: 'center' }}>
+      <div style={{ display: 'grid', gap: '.32em', alignContent: 'center' }}>
         {steps.map(([title, text], i) => (
           <div key={title} className="card static-step">
             <strong>

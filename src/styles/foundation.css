@@ -14,8 +14,12 @@
   --night: #0b0f19;
   --mint: #22d31e;
   --margin: 4.4cqw;
-  background: #fff;
-  color: var(--ink);
+  background: var(--md-surface);
+  color: var(--md-on-surface);
+  --focus-ring: var(--md-primary);
+}
+.slide:is(.foundation, .teaching).slide-quiz {
+  --focus-ring: var(--md-quiz-accent);
 }
 :is(.foundation, .teaching) .canvas {
   padding: 2.65cqw var(--margin) 4.1cqw;
@@ -29,7 +33,7 @@
   margin-right: 7.8cqw;
   font: 600 1.85cqw/1.35 var(--plain);
   white-space: pre;
-  color: var(--teal-dark);
+  color: var(--md-primary);
   padding: 0;
   background: none;
   border: 0;
@@ -43,7 +47,7 @@
   width: 0.62cqw;
   height: 0.62cqw;
   border-radius: 9999px;
-  background: var(--teal);
+  background: var(--md-primary);
   flex: none;
 }
 .intro-label::after,
@@ -52,26 +56,27 @@
   height: 1px;
   flex: 1;
   margin-left: 0.55cqw;
-  background: var(--rule);
+  background: var(--md-outline-variant);
 }
 :is(.foundation, .teaching) .folio {
   top: 2.65cqw;
   bottom: auto;
   right: var(--margin);
-  color: var(--muted);
-  font: 600 1.42cqw/2.32cqw var(--mono);
+  color: var(--md-on-surface-variant);
+  font: 500 1.42cqw/2.32cqw var(--plain);
+  font-variant-numeric: tabular-nums;
 }
 body:has(:is(.foundation, .teaching).scene-on) .hud-controls {
   display: none !important;
 }
 body:has(:is(.foundation, .teaching).scene-on) .deck-progress {
-  background: #7094a535;
+  background: var(--md-surface-container-highest);
 }
 body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
-  background: var(--teal);
+  background: var(--md-primary);
 }
 :is(.foundation, .teaching) :is(button, a, input):focus-visible {
-  outline: 0.24cqw solid #ef8a19;
+  outline: 0.24cqw solid var(--focus-ring);
   outline-offset: 0.22cqw;
 }
 :is(.foundation, .teaching) h1 {
@@ -105,16 +110,18 @@ body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
   line-height: 1.46;
   font-weight: 500;
   align-self: start;
-  color: var(--ink-soft);
+  color: var(--md-on-surface);
 }
 .intro-explain a {
-  color: var(--teal-dark);
+  color: var(--md-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
 }
 .intro-explain .paragraph-gap {
   display: block;
   white-space: normal;
   width: 4cqw;
-  border-top: 0.25cqw solid var(--teal);
+  border-top: 0.25cqw solid var(--md-outline);
   margin-block: 1.45cqw;
 }
 .intro-stage figure {
@@ -127,16 +134,7 @@ body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
   display: block;
 }
 .foundation .canvas {
-  background: linear-gradient(to right, white 49%, var(--wash) 49%);
-}
-.foundation:has(pre) .canvas {
-  background: linear-gradient(to right, white 49%, var(--night) 49%);
-}
-.foundation:has(pre) .folio {
-  color: #c5dce9;
-}
-.foundation:has(pre) .intro-label::after {
-  background: #94aeba69;
+  background: var(--md-surface);
 }
 .foundation:where(#sense-button, #tinkercad-demo, #code-basics) h1 {
   font-size: 3.78cqw;
@@ -149,16 +147,55 @@ body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
   font-size: 2.04cqw;
 }
 .foundation#circuit-closed .intro-explain > .caution {
-  color: #ad3316;
+  color: var(--md-error);
   font-weight: 600;
 }
 .foundation pre {
   font: 500 2.12cqw/1.54 var(--mono), var(--plain);
-  color: #f8fafc;
-  padding-left: 1.2cqw;
+  color: var(--md-inverse-on-surface);
+  background: var(--md-inverse-surface);
+  padding: 1.1cqw 1.1cqw 1.1cqw 1.2cqw;
+  border-radius: 0.7cqw;
 }
 :is(.foundation, .teaching) .syntax-comment { color: #cbd5e1; }
 :is(.foundation, .teaching) .syntax-string { color: #fdba74; }
 :is(.foundation, .teaching) .syntax-keyword { color: #93c5fd; }
 :is(.foundation, .teaching) .syntax-function { color: #fcd34d; }
 :is(.foundation, .teaching) .syntax-value { color: var(--mint); }
+
+.nw {
+  white-space: nowrap;
+}
+
+/* Slide 4 (#meet-board): photo on a tonal surface container with margin callouts. */
+.uno-photo-frame {
+  fill: var(--md-surface-container-lowest);
+}
+.uno-call-halo {
+  fill: none;
+  stroke: var(--md-surface-container-lowest);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.uno-call-leader,
+.uno-call-bracket {
+  fill: none;
+  stroke: var(--md-tertiary);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.uno-call-dot {
+  fill: var(--md-tertiary);
+  stroke: var(--md-surface-container-lowest);
+  stroke-width: 3.5;
+}
+.uno-call-pill {
+  fill: var(--md-tertiary);
+}
+.uno-call-text {
+  fill: var(--md-on-tertiary);
+  font: 700 58px var(--plain);
+  text-anchor: middle;
+}
