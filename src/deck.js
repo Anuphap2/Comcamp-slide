@@ -9,7 +9,6 @@ import { createAudienceTracker } from './live/audience.js';
 
 const progressBar = document.getElementById('deck-progress-bar');
 const state = { index: 0, lastSlideChange: Date.now() };
-let touchStart = null;
 const audience = createAudienceTracker({ slides, state, showSlide });
 const { scriptDrawer, toggleScriptDrawer, openPresenterPopup, refreshPresenter } = createPresenter({
   state,
@@ -241,32 +240,6 @@ function handleKeys(event) {
 }
 
 document.addEventListener('keydown', handleKeys);
-document.addEventListener(
-  'touchstart',
-  (e) => {
-    if (e.touches.length !== 1 || e.target.closest('pre,input')) return;
-    touchStart = [e.touches[0].clientX, e.touches[0].clientY];
-  },
-  { passive: true },
-);
-document.addEventListener(
-  'touchend',
-  (e) => {
-    if (!touchStart || !e.changedTouches.length) return;
-    const dx = e.changedTouches[0].clientX - touchStart[0],
-      dy = e.changedTouches[0].clientY - touchStart[1];
-    touchStart = null;
-    if (Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.6) showSlide(state.index + (dx < 0 ? 1 : -1));
-  },
-  { passive: true },
-);
-document.addEventListener(
-  'touchcancel',
-  () => {
-    touchStart = null;
-  },
-  { passive: true },
-);
 window.addEventListener('hashchange', fromHash);
 export function startDeck() {
   getSession();

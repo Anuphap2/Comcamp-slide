@@ -7,7 +7,6 @@ import { Icon } from './icons.jsx';
 
 const BASE_BACKOFF = 1000;
 const MAX_BACKOFF = 15000;
-const SWIPE_MIN = 48;
 const CID_STORAGE = 'companion.cid';
 const CID_CHARS = 'abcdefghijklmnopqrstuvwxyz0123456789';
 const HEARTBEAT_MS = 20000;
@@ -428,30 +427,6 @@ function Companion({ sid }) {
     setManualIndex(target >= presenterIndex ? null : target);
   };
 
-  const touchStart = useRef(null);
-  const onTouchStart = (event) => {
-    if (event.touches.length !== 1) {
-      touchStart.current = null;
-      return;
-    }
-    const touch = event.touches[0];
-    touchStart.current = { x: touch.clientX, y: touch.clientY };
-  };
-  const onTouchEnd = (event) => {
-    const start = touchStart.current;
-    touchStart.current = null;
-    if (!start || event.changedTouches.length !== 1) return;
-    const touch = event.changedTouches[0];
-    const dx = touch.clientX - start.x;
-    const dy = touch.clientY - start.y;
-    if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) < Math.abs(dy) * 1.2) return;
-    if (dx < 0) goNext();
-    else goPrev();
-  };
-  const onTouchCancel = () => {
-    touchStart.current = null;
-  };
-
   const stateStatus = stateStream.status;
   const deckStatus = deckStream.status;
   const connection =
@@ -488,12 +463,7 @@ function Companion({ sid }) {
         />
       </header>
 
-      <main
-        className="cmp-main"
-        onTouchStart={onTouchStart}
-        onTouchEnd={onTouchEnd}
-        onTouchCancel={onTouchCancel}
-      >
+      <main className="cmp-main">
         {!hasLive ? (
           <section className="cmp-waiting" role="status">
             <LoadingIndicator />
