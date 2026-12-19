@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import './board3d.css';
 import { loadModelViewer } from './loadModelViewer.js';
 import { pins3d } from './pins3d.js';
+import resetSvg from '@material-symbols/svg-500/rounded/restart_alt.svg';
 
 const DEFAULT_ORBIT = { uno: [28, 52], esp: [28, 52] }; // theta°, phi° (radius auto)
 // Focus camera distance as a fraction of model-viewer's own auto radius (not the fitted
@@ -12,6 +13,10 @@ const FOCUS_RADIUS = 0.62;
 const BOARD_MARGIN = 0.07;
 const PILL_MARGIN = 0.03;
 const FALLBACK = 'เปิดโมเดล 3 มิติไม่ได้ในเครื่องนี้ ใช้ภาพ 2 มิติแทน';
+// Strip the fixed 48px size so CSS sizes it (trusted build-time markup).
+const resetIcon = resetSvg
+  .replace(/\s(width|height)="[^"]*"/g, '')
+  .replace('<svg', '<svg aria-hidden="true" focusable="false"');
 
 // Single place that maps a pins3d position to model-viewer model space.
 // pins3d is already glTF Y-up in the GLB's own units (verified against the
@@ -90,6 +95,8 @@ export function Board3D({ board, pins = [], focus = null, dark = false, label })
   const radius = useRef(null);
   const [state, setState] = useState('loading'); // loading | ready | failed
   const [width, setWidth] = useState(0); // stage width: the overview fit depends on the aspect
+  const [moved, setMoved] = useState(false); // user orbited/zoomed away from the framed view
+  const [resets, setResets] = useState(0); // bump to re-apply the framed view
   const table = pins3d[board] ?? {};
   const pinKeys = pins.map((q) => q.key).join(',');
 
@@ -122,11 +129,16 @@ export function Board3D({ board, pins = [], focus = null, dark = false, label })
       setState('ready');
     };
     const onError = () => setState('failed');
+    const onCamera = (e) => {
+      if (e.detail?.source === 'user-interaction') setMoved(true);
+    };
     el.addEventListener('load', onLoad);
     el.addEventListener('error', onError);
+    el.addEventListener('camera-change', onCamera);
     return () => {
       el.removeEventListener('load', onLoad);
       el.removeEventListener('error', onError);
+      el.removeEventListener('camera-change', onCamera);
     };
   });
 
@@ -134,6 +146,8 @@ export function Board3D({ board, pins = [], focus = null, dark = false, label })
   useEffect(() => {
     const el = ref.current;
     if (!el || state !== 'ready') return;
+    setMoved(false);
+    el.fieldOfView = 'auto'; // undo user zoom
     const p = focus && table[focus] ? toViewer(board, table[focus]) : null;
     if (p) {
       el.cameraTarget = `${p[0]}m ${p[1]}m ${p[2]}m`;
@@ -146,7 +160,7 @@ export function Board3D({ board, pins = [], focus = null, dark = false, label })
       el.cameraOrbit = `${t}deg ${ph}deg ${r ? `${r}m` : 'auto'}`;
     }
     if (reducedMotion()) el.jumpCameraToGoal();
-  }, [focus, state, board, pinKeys, width]);
+  }, [focus, state, board, pinKeys, width, resets]);
 
   if (state === 'failed') {
     return (
@@ -211,6 +225,20 @@ export function Board3D({ board, pins = [], focus = null, dark = false, label })
           );
         })}
       </model-viewer>
+      <button
+        type="button"
+        className={`b3d-reset${moved ? ' is-shown' : ''}`}
+        aria-label="กลับมุมมองเริ่มต้น"
+        title="กลับมุมมองเริ่มต้น"
+        aria-hidden={!moved}
+        tabIndex={moved ? 0 : -1}
+        onClick={(e) => {
+          setResets((n) => n + 1);
+          // Hand keyboard focus back to the page so slide arrows keep working.
+          if (e.detail) e.currentTarget.blur();
+        }}
+        dangerouslySetInnerHTML={{ __html: resetIcon }}
+      />
       {state === 'loading' && (
         <div className="b3d-loading" role="status">
           <span className="b3d-spin" aria-hidden="true" />
