@@ -12,8 +12,10 @@ export function createPresenter({ state, showSlide, handleKeys, toggleMap, audie
   const scriptAllClock = document.getElementById('sd-all-time');
   const scriptSlideClock = document.getElementById('sd-slide-time');
   const scriptNotice = document.getElementById('script-notice');
+  const scriptAudBar = document.getElementById('sd-aud-bar');
   let drawerOpenedAt = null,
     drawerTimer = null,
+    drawerAudUnsub = null,
     scriptFontSize = 18,
     presenterFontSize = 20;
 
@@ -97,11 +99,32 @@ export function createPresenter({ state, showSlide, handleKeys, toggleMap, audie
       if (!drawerOpenedAt) drawerOpenedAt = Date.now();
       if (!drawerTimer) drawerTimer = setInterval(tickDrawerClock, 1000);
       if (scriptNotice) scriptNotice.textContent = '';
+      if (audience && scriptAudBar && !drawerAudUnsub) {
+        drawerAudUnsub = audience.subscribe((snap) => {
+          if (scriptDrawer.hidden) return;
+          scriptAudBar.innerHTML = audience.renderPresenterHtml(snap);
+        });
+      }
       refreshScriptDrawer();
     } else {
       clearInterval(drawerTimer);
       drawerTimer = null;
+      if (drawerAudUnsub) {
+        drawerAudUnsub();
+        drawerAudUnsub = null;
+      }
     }
+  }
+
+  if (scriptAudBar) {
+    scriptAudBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-aud-jump]');
+      if (btn) showSlide(Number(btn.dataset.audJump));
+    });
+  }
+  const sdAudBtn = document.getElementById('sd-aud-btn');
+  if (sdAudBtn && audience) {
+    sdAudBtn.addEventListener('click', () => audience.toggle());
   }
 
   document.getElementById('sd-close-btn').addEventListener('click', () => toggleScriptDrawer(false));
@@ -126,7 +149,6 @@ export function createPresenter({ state, showSlide, handleKeys, toggleMap, audie
     if (presenter.popup.closed) {
       clearInterval(presenter.timer);
       if (presenter.observer) presenter.observer.disconnect();
-      if (presenter.audUnsub) presenter.audUnsub();
       presenter = null;
       return;
     }
@@ -307,7 +329,6 @@ export function createPresenter({ state, showSlide, handleKeys, toggleMap, audie
         </div>
       </div>
       <div class="p-tools">
-        <button type="button" class="p-ctl" id="p-aud-btn">ผู้ชม (A)</button>
         <button type="button" class="p-ctl" id="p-map-btn">สารบัญ</button>
         <button type="button" class="p-ctl" id="p-code-btn" hidden>โค้ดเต็ม</button>
         <button type="button" class="p-ctl" id="p-theme-btn">โหมดมืด</button>
@@ -332,13 +353,6 @@ export function createPresenter({ state, showSlide, handleKeys, toggleMap, audie
             <small>สไลด์ถัดไป (คลิกเพื่อเลื่อนหน้า)</small>
             <strong id="p-next-title">-</strong>
           </div>
-        </div>
-        <div class="p-aud-card" id="p-aud-card">
-          <div class="p-aud-head">
-            <span>สถานะน้อง ๆ บนมือถือ</span>
-            <button type="button" class="p-ctl" id="p-aud-open">ดูเต็ม</button>
-          </div>
-          <div id="p-aud-body"><p class="p-aud-empty">ยังไม่มีมือถือออนไลน์</p></div>
         </div>
       </div>
       <section class="p-script-col">
@@ -368,26 +382,7 @@ export function createPresenter({ state, showSlide, handleKeys, toggleMap, audie
       observer: null,
       syncTimer: null,
       dragging: false,
-      audUnsub: null,
     };
-
-    if (audience) {
-      const pAudBody = doc.getElementById('p-aud-body');
-      presenter.audUnsub = audience.subscribe((snap) => {
-        if (!presenter || presenter.popup.closed || !pAudBody) return;
-        pAudBody.innerHTML = audience.renderPresenterHtml(snap);
-      });
-      if (pAudBody) {
-        pAudBody.addEventListener('click', (e) => {
-          const btn = e.target.closest('[data-aud-jump]');
-          if (btn) showSlide(Number(btn.dataset.audJump));
-        });
-      }
-      const pAudOpen = doc.getElementById('p-aud-open');
-      if (pAudOpen) pAudOpen.addEventListener('click', () => audience.open());
-      const pAudBtn = doc.getElementById('p-aud-btn');
-      if (pAudBtn) pAudBtn.addEventListener('click', () => audience.toggle());
-    }
 
     // Wire presenter navigation & theme buttons
     doc.getElementById('p-prev-btn').addEventListener('click', () => showSlide(state.index - 1));

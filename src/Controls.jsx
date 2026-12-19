@@ -53,6 +53,9 @@ export function Controls({ count, switchDeck }) {
             <span className="script-notice" id="script-notice" />
           </div>
           <div className="script-drawer-actions">
+            <button type="button" className="sd-btn" id="sd-aud-btn" title="ดูจำนวนน้องแต่ละหน้าแบบเต็ม (A)">
+              ผู้ชม (A)
+            </button>
             <button type="button" className="sd-btn" id="sd-font-dec" title="ลดขนาดตัวอักษร">
               A−
             </button>
@@ -72,6 +75,7 @@ export function Controls({ count, switchDeck }) {
             </button>
           </div>
         </div>
+        <div className="sd-aud-bar" id="sd-aud-bar" aria-live="polite" />
         <div className="script-drawer-body" id="script-drawer-body" />
       </aside>
       <div
