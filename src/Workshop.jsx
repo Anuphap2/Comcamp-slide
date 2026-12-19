@@ -4,6 +4,7 @@ import { Playback } from './Playback.jsx';
 import { RoomArt } from './SmartRoom.jsx';
 import { Predict } from './HubSlides.jsx';
 import { AgendaLines, KeepTerms, Visual } from './SlideText.jsx';
+import { thaiKeep, thaiTree } from './thaiWrap.js';
 import './styles/workshop.css';
 
 export function Cover() {
@@ -14,22 +15,22 @@ export function Cover() {
         <h1 id="heading-welcome">Sense. Decide. <span>Act.</span></h1>
         <div className="intro-explain">
           <p>
-            จะเกิดอะไรขึ้นถ้าของธรรมดาบนโต๊ะ
+            {thaiKeep('จะเกิดอะไรขึ้นถ้าของธรรมดาบนโต๊ะ')}
             <br />
-            เริ่มรับรู้ ตัดสินใจ
+            {thaiKeep('เริ่มรับรู้ ตัดสินใจ')}
             <br />
-            และตอบสนองเองได้?
+            {thaiKeep('และตอบสนองเองได้?')}
           </p>
-          <p className="cover-topic">Arduino &amp; IoT　·　5–7 ก.พ. 2570 (3 วัน 2 คืน)</p>
+          <p className="cover-topic">{thaiKeep('Arduino & IoT　·　5–7 ก.พ. 2570 (3 วัน 2 คืน)')}</p>
           <nav>
-            <button id="welcome-start-btn">เริ่มบทเรียน →</button>
+            <button id="welcome-start-btn">{thaiKeep('เริ่มบทเรียน →')}</button>
           </nav>
         </div>
         <figure>
           <RoomArt />
         </figure>
       </div>
-      <p className="cover-credit">ค่ายยุวชนคอมพิวเตอร์ ครั้งที่ 25 · สาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยแม่โจ้</p>
+      <p className="cover-credit">{thaiKeep('ค่ายยุวชนคอมพิวเตอร์ ครั้งที่ 25 · สาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยแม่โจ้')}</p>
     </>
   );
 }
@@ -71,8 +72,8 @@ function Sequence({ steps, agenda = false }) {
     <ol className="sequence">
       {steps.map(([head, text]) => (
         <li key={head}>
-          <h2>{head.replace(/^\d+ · /, '')}</h2>
-          <p><Description>{text}</Description></p>
+          <h2>{thaiKeep(head.replace(/^\d+ · /, ''))}</h2>
+          <p><Description>{thaiKeep(text)}</Description></p>
         </li>
       ))}
     </ol>
@@ -81,15 +82,16 @@ function Sequence({ steps, agenda = false }) {
 
 export function Workshop({ id, lesson }) {
   const { act, title, view, steps, check, codeFile } = lesson;
+  const readyView = thaiTree(view);
   const heading = (
     <h1 id={'heading-' + id}>
-      <KeepTerms>{title}</KeepTerms>
+      <KeepTerms>{thaiKeep(title)}</KeepTerms>
     </h1>
   );
-  const hint = <p className="lesson-hint"><KeepTerms>{check}</KeepTerms></p>;
+  const hint = <p className="lesson-hint"><KeepTerms>{thaiKeep(check)}</KeepTerms></p>;
   const source = codeFile && (
     <button className="code-trigger" data-open-code={codeFile}>
-      เปิด {codeFile} <kbd>C</kbd>
+      เปิด {thaiKeep(codeFile)} <kbd>C</kbd>
     </button>
   );
   const quiz = view?.type === Predict;
@@ -106,7 +108,7 @@ export function Workshop({ id, lesson }) {
   } else if (quiz) {
     body = (
       <>
-        <Predict {...view.props} heading={heading} visual={id === 'bell-hook' && <BellSignal />} />
+        <Predict {...readyView.props} heading={heading} visual={id === 'bell-hook' && <BellSignal />} />
         {hint}
       </>
     );
@@ -116,7 +118,7 @@ export function Workshop({ id, lesson }) {
         <div>
           {heading}
           {hint}
-          <Visual element={view} />
+          <Visual element={readyView} />
           {source}
         </div>
         <Sequence steps={steps} agenda={id === 'lab-map'} />
@@ -126,7 +128,7 @@ export function Workshop({ id, lesson }) {
     body = (
       <>
         {heading}
-        {steps ? <Sequence steps={steps} agenda /> : view}
+        {steps ? <Sequence steps={steps} agenda /> : readyView}
         <div className="lesson-end">
           {hint}
           {source}
@@ -136,7 +138,7 @@ export function Workshop({ id, lesson }) {
   }
   return (
     <>
-      <div className="intro-label">{act}</div>
+      <div className="intro-label">{thaiKeep(act)}</div>
       <div className="lesson-stage">{body}</div>
     </>
   );

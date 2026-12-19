@@ -1,5 +1,6 @@
 import './styles/foundation.css';
 import { KeepTerms, Visual } from './SlideText.jsx';
+import { thaiKeep, thaiTree } from './thaiWrap.js';
 function Board() {
   const labels = [
     [84, 354, 160, 'USB'],
@@ -587,20 +588,20 @@ export function Foundation({ id, lesson }) {
   return (
     <>
       <div className="intro-label">
-        พื้นฐาน {Object.keys(foundation).indexOf(id) + 1} / {lesson.act}
+        พื้นฐาน {Object.keys(foundation).indexOf(id) + 1} / {thaiKeep(lesson.act)}
       </div>
       <div className="intro-stage">
-        <h1 id={'heading-' + id}>{lesson.title}</h1>
+        <h1 id={'heading-' + id}>{thaiKeep(lesson.title)}</h1>
         <div className="intro-explain">
           {typeof lesson.body === 'string'
-            ? lesson.body.split(/(\n\n)/).map((part, i) =>
+            ? thaiKeep(lesson.body).split(/(\n\n)/).map((part, i) =>
                 i % 2 ? <span key={i} className="paragraph-gap">{part}</span> : (
                   <span key={i} className={id === 'circuit-closed' && i === 2 ? 'caution' : undefined}>
                     <KeepTerms>{part}</KeepTerms>
                   </span>
                 ),
               )
-            : lesson.body}
+            : thaiTree(lesson.body)}
         </div>
         <figure><Visual element={lesson.visual} /></figure>
       </div>

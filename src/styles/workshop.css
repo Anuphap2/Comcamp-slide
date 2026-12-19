@@ -842,3 +842,62 @@
     transition: none;
   }
 }
+
+/* lesson-visuals M3 */
+.lesson-visual {
+  --lv-ok-container: var(--md-secondary-container);
+  --lv-ok-on: var(--md-on-secondary-container);
+  --lv-ok-accent: var(--md-primary);
+  --lv-ok-solid: var(--md-primary-container);
+  --lv-ok-on-solid: var(--md-on-primary-container);
+  --lv-warn-container: var(--md-tertiary-container);
+  --lv-warn-on: var(--md-on-tertiary-container);
+  --lv-warn-accent: #9a3412;
+  --lv-warn-solid: var(--md-tertiary);
+  --lv-warn-on-solid: var(--md-on-tertiary);
+  --lv-danger-container: var(--md-error-container);
+  --lv-danger-on: var(--md-on-error-container);
+  --lv-danger-accent: var(--md-error);
+  --lv-danger-solid: var(--md-error);
+  --lv-danger-on-solid: var(--md-on-error);
+  --lv-info-container: #dbe1ff;
+  --lv-info-on: #002979;
+  --lv-info-accent: #1d4ed8;
+  --lv-info-solid: #1d4ed8;
+  --lv-info-on-solid: #ffffff;
+  --lv-neutral-container: var(--md-surface-container);
+  --lv-neutral-container-high: var(--md-surface-container-high);
+  --lv-neutral-panel: var(--md-surface-container-low);
+  --lv-neutral-on: var(--md-on-surface);
+  --lv-neutral-on-variant: var(--md-on-surface-variant);
+  --lv-outline: var(--md-outline-variant);
+  --lv-code-bg: var(--md-inverse-surface);
+  --lv-code-header: #3b4658;
+  --lv-code-text: var(--md-inverse-on-surface);
+  --lv-code-mint: #9ef3df;
+  --lv-code-green: #22d31e;
+  --lv-code-amber: #fbbf24;
+  --lv-code-blue: #a8c7ff;
+  --lv-code-dim: #b9c3d4;
+  --lv-code-track: #556277;
+  --lv-knob: #334155;
+  --lv-knob-rim: #64748b;
+  --lv-knob-needle: #ffffff;
+}
+.dark-slide .lesson-visual,
+.teaching.slide-lab .canvas .lesson-visual,
+#welcome.teaching .canvas .lesson-visual {
+  --lv-warn-accent: var(--md-tertiary);
+  --lv-info-container: var(--md-quiz-container);
+  --lv-info-on: var(--md-quiz-on-variant);
+  --lv-info-accent: var(--md-quiz-outline);
+  --lv-info-solid: var(--md-quiz-outline);
+  --lv-info-on-solid: var(--md-quiz-surface);
+  --lv-code-bg: var(--md-surface-container-high);
+  --lv-code-header: var(--md-surface-container-highest);
+  --lv-code-text: var(--md-on-surface);
+  --lv-code-dim: #c4c8d2;
+  --lv-knob: #c4c8d2;
+  --lv-knob-rim: var(--md-outline);
+  --lv-knob-needle: #121316;
+}
