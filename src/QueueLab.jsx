@@ -1,4 +1,5 @@
 import { Cue, useSequence } from './Playback.jsx';
+import { thaiTree } from './thaiWrap.js';
 import { useState } from 'react';
 
 export function TryQueue() {
@@ -6,7 +7,7 @@ export function TryQueue() {
   const [now, call] = useState(0);
   const [paused, pause] = useState(false);
   const [message, say] = useState('ให้เพื่อนสองคนผลัดกันรับคิว');
-  return (
+  return thaiTree(
     <div className="grid-2">
       <div
         className="card"
@@ -103,7 +104,7 @@ export function Wiring({ esp = false, second = false, room = false }) {
         : 'เสียบรู j ที่เลขเดียวกับขาขวาล่าง อีกปลายไป GND บนบอร์ด อ่านตามป้ายจริง',
     ],
   ];
-  return (
+  return thaiTree(
     <div className="grid-2">
       <figure className="card">
         <svg
@@ -178,7 +179,7 @@ export function Wiring({ esp = false, second = false, room = false }) {
 
 export function QueueLesson({ id, lesson }) {
   const { act, time, title, view, steps, check, codeFile } = lesson;
-  return (
+  return thaiTree(
     <>
       <div className="slide-head">
         <span className="act-pill lab-pill">{act}</span>
@@ -238,7 +239,7 @@ export function BoardGuide({ esp = false, smart = false }) {
           ['GND', 444, 77, 410, 240],
         ];
   const [name, x, y, tx, ty] = points[selected];
-  return (
+  return thaiTree(
     <figure style={{ textAlign: 'center' }}>
       <svg
         viewBox={esp ? '0 0 980 653' : '0 0 980 645'}

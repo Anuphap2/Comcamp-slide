@@ -26,6 +26,75 @@
   background: var(--md-sys-color-surface-container-lowest);
 }
 
+/* M3 segmented button: 2D | 3D */
+.wp-seg {
+  display: inline-flex;
+  justify-self: start;
+  overflow: hidden;
+  border-radius: var(--md-shape-full);
+  box-shadow: inset 0 0 0 1px var(--md-sys-color-outline);
+}
+
+.wp-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 72px;
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  transition: background-color var(--md-dur-effects) var(--md-spring-fast-effects);
+}
+
+.wp-seg-btn + .wp-seg-btn {
+  box-shadow: inset 1px 0 0 var(--md-sys-color-outline);
+}
+
+.wp-seg-btn .md-icon {
+  width: 0;
+  height: 18px;
+  margin-right: -8px;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    width var(--md-dur-effects) var(--md-spring-fast-effects),
+    margin var(--md-dur-effects) var(--md-spring-fast-effects),
+    opacity var(--md-dur-effects) var(--md-spring-fast-effects);
+}
+
+.wp-seg-btn[aria-checked='true'] {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.wp-seg-btn[aria-checked='true'] .md-icon {
+  width: 18px;
+  margin-right: 0;
+  opacity: 1;
+}
+
+/* 3D stage: Board3D fills it (needs a definite height) and reads the deck's --md-* tokens */
+.wp-stage--3d {
+  aspect-ratio: 4 / 3;
+  --md-primary: var(--md-sys-color-primary);
+  --md-on-surface: var(--md-sys-color-on-surface);
+  --md-on-surface-variant: var(--md-sys-color-on-surface-variant);
+  --md-outline-variant: var(--md-sys-color-outline-variant);
+  --md-surface-container-low: var(--md-sys-color-surface-container-low);
+  --md-surface-container-high: var(--md-sys-color-surface-container-high);
+  --md-inverse-surface: var(--md-sys-color-inverse-surface);
+  --md-inverse-on-surface: var(--md-sys-color-inverse-on-surface);
+  --md-dur-short: 200ms;
+  --md-dur-medium: 300ms;
+  --md-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
 .wp-board {
   position: absolute;
   inset: 0;
@@ -116,6 +185,18 @@
 
 .wp-chip--safety {
   border-color: var(--md-sys-color-error);
+}
+
+/* 3D view: same chip, laid out under the board instead of floating on the photo */
+.wp-chip--inline {
+  position: static;
+  transform: none;
+  flex-direction: row;
+  align-items: baseline;
+  justify-self: start;
+  gap: 8px;
+  max-width: 100%;
+  font-size: 14px;
 }
 
 .wp-chip-icon {
@@ -429,6 +510,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .wp-seg-btn,
+  .wp-seg-btn .md-icon,
   .wp-board,
   .wp-progress span,
   .wp-btn,

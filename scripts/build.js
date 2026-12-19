@@ -7,6 +7,7 @@ const options = {
   entryPoints: {
     deck: 'src/main.jsx',
     companion: 'src/companion/main.jsx',
+    'model-viewer': 'src/board3d/mv-entry.js',
   },
   bundle: true,
   charset: 'utf8',

@@ -1,6 +1,8 @@
+import { thaiTree } from '../thaiWrap.js';
+
 export const meta = { act: 'เตรียมบอร์ด · Uno จริง · วิธีใช้โปรแกรม' };
 export default function ArduinoIdeSteps() {
-  return (
+  return thaiTree(
     <>
       <div className="slide-head">
         <span className="act-pill lab-pill">
@@ -65,6 +67,6 @@ export default function ArduinoIdeSteps() {
           </div>
         </div>
       </div>
-    </>
+    </>,
   );
 }

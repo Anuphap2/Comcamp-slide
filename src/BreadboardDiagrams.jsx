@@ -1,5 +1,7 @@
 import { Cue, useSequence } from './Playback.jsx';
 import { KeepTerms } from './SlideText.jsx';
+import { thaiKeep } from './thaiWrap.js';
+import { BoardSwitch, SlideBoard3D, useBoard3D } from './board3d/SlideBoard3D.jsx';
 
 const INK = '#132a43';
 const TEAL = '#00878f';
@@ -11,14 +13,21 @@ const AMBER = '#d95b0c';
 const PURPLE = '#6d28d9';
 const SLATE = '#334155';
 
-function StepLayout({ label, caption, steps, children }) {
+// `wiringId` (a key of companion wiring.js) adds the 2D | 3D switch to the figure.
+function StepLayout({ label, caption, steps, children, wiringId }) {
+  const { ref, mode, setMode, dark } = useBoard3D();
   return (
     <div className="grid-2 board-steps">
-      <figure className="card">
-        <svg viewBox="0 0 560 362" width="100%" role="img" aria-label={label}>
-          {children}
-        </svg>
-        <figcaption>{caption}</figcaption>
+      <figure className="card" ref={ref}>
+        {wiringId && <BoardSwitch mode={mode} onChange={setMode} />}
+        {wiringId && mode === '3d' ? (
+          <SlideBoard3D id={wiringId} dark={dark} />
+        ) : (
+          <svg viewBox="0 0 560 362" width="100%" role="img" aria-label={label}>
+            {children}
+          </svg>
+        )}
+        <figcaption>{thaiKeep(caption)}</figcaption>
       </figure>
       <div style={{ display: 'grid', gap: '.32em', alignContent: 'center' }}>
         {steps.map(([title, text], i) => (
@@ -468,6 +477,7 @@ export function EspRoomBoard() {
   ];
   return (
     <StepLayout
+      wiringId="room-wiring"
       label="ผังเบรดบอร์ด LAB 5 ต่อ NodeMCU 3.3V กับ LDR A0, DHT11 D6 และ RGB D1 D2 D5"
       caption="กฎเหล็กวันที่ 2: ใช้ไฟ 3V3 จาก NodeMCU เท่านั้น · ห้ามต่อสายข้ามบอร์ดกับ Uno · ให้พี่ตรวจก่อนเสียบ USB"
       steps={steps}
@@ -556,6 +566,7 @@ export function SmartDisplayBoard() {
   ];
   return (
     <StepLayout
+      wiringId="bell-wires"
       label="ผังต่อสาย LAB 1 Smart Doorbell Display: LCD 1602 I2C A4/A5, ปุ่ม D2/D3, Buzzer D8 และ LED D5/A2"
       caption="ถอด USB ก่อนเสียบสายเสมอ · จอ I2C ใช้แค่ 4 เส้น ประหยัดขาไปแล็บถัดไปได้อีกเพียบ!"
       steps={steps}
@@ -641,6 +652,7 @@ export function RfidDoorBoard() {
   ];
   return (
     <StepLayout
+      wiringId="rfid-wires"
       label="ผังต่อสาย LAB 2 Smart Door Lock: RC522 RFID ที่ไฟ 3.3V และขา D9–D13, Servo 9G ที่ขา D6 และ LCD I2C"
       caption="กฎเหล็ก: ช่อง VCC ของ RC522 ต้องเสียบขา 3.3V ของ Uno เท่านั้น! (ให้พี่ TA เช็กก่อนเสียบ USB)"
       steps={steps}
@@ -696,6 +708,7 @@ export function SmartCurtainBoard() {
   ];
   return (
     <StepLayout
+      wiringId="curtain-wires"
       label="ผังเพิ่มเซนเซอร์ LAB 3 Smart Climate & Auto-Curtain: DHT11 ที่ D4 และ LDR+10kΩ ที่ A0"
       caption="ต่อเพิ่มแค่ 2 ตัวบนแผงเดิม: ใช้ R 10 kΩ คู่ LDR เท่านั้น (อย่าสลับกับ R 220 Ω)"
       steps={steps}
@@ -743,6 +756,7 @@ export function SecuritySensorBoard() {
   ];
   return (
     <StepLayout
+      wiringId="security-wires"
       label="ผัง LAB 4 Smart Security Sensor: เลือก Flame, Sound หรือ Water Level ต่อเข้า A1 บน Uno"
       caption="เปลี่ยนเซนเซอร์เข้าขา A1 เพียงเส้นเดียว · กดปุ่ม D3 เพื่อปิด/รับทราบสัญญาณเตือน"
       steps={steps}

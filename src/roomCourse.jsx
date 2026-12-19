@@ -3,6 +3,7 @@ import { BoardGuide, Wiring } from './QueueLab.jsx';
 import { Walk, Predict } from './HubSlides.jsx';
 import { DoorbellBoard, LampBoard, LdrBoard, DhtBoard, IrBoard, EspRoomBoard, SmartDisplayBoard, RfidDoorBoard, SmartCurtainBoard, SecuritySensorBoard } from './BreadboardDiagrams.jsx';
 import { UnoWebBonus } from './UnoWebBonus.jsx';
+import { Board3DFigure } from './board3d/SlideBoard3D.jsx';
 import {
   CampRoadmapVisual,
   SmartHomeRoadmapVisual,
@@ -926,7 +927,7 @@ export const roomCourse = {
     ],
     'ถอดสาย USB ทุกครั้งก่อนต่อสาย ให้พี่ TA ตรวจก่อนเสียบไฟ',
     '',
-    { view: <EspSafetyVisual /> },
+    { view: <Board3DFigure id="room-power"><EspSafetyVisual /></Board3DFigure> },
   ),
   'room-wiring': lesson(
     wifiLab,

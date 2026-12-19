@@ -57,4 +57,4 @@
 - [x] Leader: Firebase project `comcamp25-live-4772` + RTDB asia-southeast1 + rules (ทดสอบแล้ว) + presenterKey
 - [x] Join: `npm run build` + ทดสอบ 2 เบราว์เซอร์ (deck + มือถือจำลอง)
 - [ ] ทดสอบมือถือจริง (iOS Safari / Android Chrome) หลัง deploy ขึ้น GitHub Pages
-- [ ] เฟสถัดไป: 3D (model-viewer) สำหรับ Uno / NodeMCU, หน้า concept/code/quiz
+- [x] เฟสถัดไป: 3D (model-viewer) สำหรับ Uno / NodeMCU — สวิตช์ 2D | 3D บน 6 หน้าต่อสาย (เด็ค) และใน WiringPlayer (มือถือ, กล้องบินไปขาของแต่ละขั้น)

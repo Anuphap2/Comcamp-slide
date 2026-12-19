@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 import { boards } from './boards.js';
 import { Icon } from './icons.jsx';
+import { Board3D } from '../board3d/Board3D.jsx';
 import './wiring.css';
 
 const ZOOM = 1.55;
@@ -24,6 +25,22 @@ function readDone(key, count) {
   } catch {
     return empty;
   }
+}
+
+const VIEW_KEY = 'companion.view3d';
+
+function readView3d() {
+  try {
+    return typeof localStorage !== 'undefined' && localStorage.getItem(VIEW_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function writeView3d(on) {
+  try {
+    if (typeof localStorage !== 'undefined') localStorage.setItem(VIEW_KEY, on ? '1' : '0');
+  } catch {}
 }
 
 function writeDone(key, value) {
@@ -58,6 +75,7 @@ export function WiringPlayer({ item }) {
   const storageKey = `companion.wiring.${slideKey}.done`;
   const [stepIndex, setStepIndex] = useState(0);
   const [done, setDone] = useState(() => readDone(storageKey, count));
+  const [view3d, setView3d] = useState(readView3d);
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const maskId = `wp-mask-${uid}`;
 
@@ -99,6 +117,22 @@ export function WiringPlayer({ item }) {
   const ty = Math.max(-maxPan, Math.min(maxPan, ZOOM * (50 - pyPct)));
   const doneCount = steps.reduce((n, _, i) => n + (done[i] ? 1 : 0), 0);
 
+  const chooseView = (on) => {
+    setView3d(on);
+    writeView3d(on);
+  };
+  // One hotspot per pin key (GND repeats); the focused pin takes the current step's colour.
+  const pins3 = [];
+  for (const s of steps) {
+    if (s.pin && !pins3.some((p) => p.key === s.pin)) {
+      pins3.push({ key: s.pin, label: s.pin, color: s.color || FALLBACK_COLOR });
+    }
+  }
+  if (step.pin) {
+    const cur = pins3.find((p) => p.key === step.pin);
+    if (cur) cur.color = color;
+  }
+
   const setDoneAt = (i, value) => {
     setDone((prev) => {
       const next = Array.from({ length: count }, (_, k) => prev[k] === true);
@@ -138,6 +172,49 @@ export function WiringPlayer({ item }) {
       {item.intro ? <p className="wp-intro">{item.intro}</p> : null}
 
       <div className="wp-stage-wrap">
+        <div className="wp-seg" role="radiogroup" aria-label="มุมมองบอร์ด">
+          <button
+            type="button"
+            role="radio"
+            aria-checked={!view3d}
+            className="wp-seg-btn"
+            onClick={() => chooseView(false)}
+          >
+            <Icon name="check" />
+            <span>2D</span>
+          </button>
+          <button
+            type="button"
+            role="radio"
+            aria-checked={view3d}
+            className="wp-seg-btn"
+            onClick={() => chooseView(true)}
+          >
+            <Icon name="check" />
+            <span>3D</span>
+          </button>
+        </div>
+        {view3d ? (
+          <>
+            <div className="wp-stage wp-stage--3d">
+              <Board3D
+                key={item?.board}
+                board={item?.board === 'esp' ? 'esp' : 'uno'}
+                pins={pins3}
+                focus={step.pin || null}
+                label={`${boardName} แบบ 3 มิติ`}
+              />
+            </div>
+            <div
+              className={`wp-chip wp-chip--inline${isSafety ? ' wp-chip--safety' : ''}`}
+              style={{ borderColor: isSafety ? undefined : color }}
+            >
+              {isSafety ? <Icon name="usbOff" className="wp-chip-icon" /> : null}
+              <span className="wp-chip-from">{step.from}</span>
+              <span className="wp-chip-to">{isSafety ? step.to : `→ ${step.to}`}</span>
+            </div>
+          </>
+        ) : (
         <div className="wp-stage" style={{ aspectRatio: `${W} / ${H}` }}>
           <div
             className="wp-board"
@@ -226,6 +303,7 @@ export function WiringPlayer({ item }) {
             </div>
           </div>
         </div>
+        )}
         <div className="wp-legend" aria-hidden="true">
           {LEGEND.map(([label, swatch]) => (
             <span className="wp-legend-item" key={label}>
