@@ -3,6 +3,7 @@ import { databaseURL } from '../live/firebase-config.js';
 import { content } from './content/index.js';
 import { WiringPlayer } from './WiringPlayer.jsx';
 import { Fallback } from './Fallback.jsx';
+import { Icon } from './icons.jsx';
 
 const BASE_BACKOFF = 1000;
 const MAX_BACKOFF = 15000;
@@ -242,36 +243,13 @@ function readSid() {
   return /^[a-z0-9]{1,32}$/i.test(sid) ? sid : '';
 }
 
-function QrIcon() {
-  return (
-    <svg
-      className="cmp-notice-icon"
-      viewBox="0 0 48 48"
-      width="56"
-      height="56"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="6" y="6" width="14" height="14" rx="2" />
-      <rect x="11" y="11" width="4" height="4" rx="0.5" fill="currentColor" stroke="none" />
-      <rect x="28" y="6" width="14" height="14" rx="2" />
-      <rect x="33" y="11" width="4" height="4" rx="0.5" fill="currentColor" stroke="none" />
-      <rect x="6" y="28" width="14" height="14" rx="2" />
-      <rect x="11" y="33" width="4" height="4" rx="0.5" fill="currentColor" stroke="none" />
-      <path d="M28 28h6v6h-6zM38 28v6M28 38h10M38 38v4h-4" />
-    </svg>
-  );
-}
-
-function NoticeScreen({ title, message }) {
+function NoticeScreen({ icon, title, message }) {
   return (
     <div className="cmp-notice">
-      <div className="cmp-notice-card">
-        <QrIcon />
+      <div className="cmp-notice-body">
+        <span className="cmp-notice-icon">
+          <Icon name={icon} />
+        </span>
         <h1>{title}</h1>
         {message ? <p>{message}</p> : null}
       </div>
@@ -279,75 +257,102 @@ function NoticeScreen({ title, message }) {
   );
 }
 
-const CONNECTION_LABELS = {
-  connected: 'เชื่อมต่อแล้ว',
-  reconnecting: 'กำลังเชื่อมต่อใหม่…',
-  connecting: 'กำลังเชื่อมต่อ…',
-};
+// M3 Expressive loading indicator: a shape that morphs through soft polygons.
+function blobPath(lobes, depth, turn) {
+  const points = 72;
+  let d = '';
+  for (let i = 0; i < points; i++) {
+    const a = (i / points) * Math.PI * 2;
+    const r = 18 * (1 + depth * Math.cos(lobes * (a + turn)));
+    d += `${i ? 'L' : 'M'}${(24 + r * Math.cos(a)).toFixed(2)} ${(24 + r * Math.sin(a)).toFixed(2)}`;
+  }
+  return d + 'Z';
+}
+const LOADING_SHAPES = [
+  blobPath(9, 0.08, 0),
+  blobPath(5, 0.14, 0.3),
+  blobPath(4, 0.17, 0),
+  blobPath(8, 0.07, 0.2),
+  blobPath(2, 0.12, 0),
+];
+const LOADING_VALUES = [...LOADING_SHAPES, LOADING_SHAPES[0]].join(';');
 
-function ConnectionPill({ status }) {
-  const state = CONNECTION_LABELS[status] ? status : 'connecting';
+function LoadingIndicator() {
+  const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   return (
-    <span className={`cmp-conn cmp-conn-${state}`} role="status" aria-live="polite">
-      <span className="cmp-conn-dot" aria-hidden="true" />
-      {CONNECTION_LABELS[state]}
+    <span className="cmp-loading" role="progressbar" aria-label="กำลังรอ">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d={LOADING_SHAPES[0]}>
+          {still ? null : (
+          <animate
+            attributeName="d"
+            dur="4.2s"
+            repeatCount="indefinite"
+            values={LOADING_VALUES}
+            calcMode="spline"
+            keyTimes="0;0.2;0.4;0.6;0.8;1"
+            keySplines="0.42 0 0.2 1;0.42 0 0.2 1;0.42 0 0.2 1;0.42 0 0.2 1;0.42 0 0.2 1"
+          />
+          )}
+        </path>
+      </svg>
     </span>
   );
 }
 
-function ChevronLeftIcon() {
+// Lesson progress. Waves while the phone follows the presenter, goes flat when rewound.
+function LessonProgress({ value, presenter, total, live }) {
+  if (!total) return <div className="cmp-progress" aria-hidden="true" />;
+  const pct = ((value + 1) / total) * 100;
+  const presenterPct = ((presenter + 1) / total) * 100;
   return (
-    <svg
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
+    <div
+      className={`cmp-progress${live ? ' is-live' : ''}`}
+      role="progressbar"
+      aria-label="ตำแหน่งในบทเรียน"
+      aria-valuemin={1}
+      aria-valuemax={total}
+      aria-valuenow={value + 1}
     >
-      <path d="M15 5l-7 7 7 7" />
-    </svg>
+      <span className="cmp-progress-active" style={{ width: `${pct}%` }} />
+      <span className="cmp-progress-track" style={{ left: `calc(${pct}% + 6px)` }} />
+      {presenter > value ? (
+        <span className="cmp-progress-presenter" style={{ left: `${presenterPct}%` }} />
+      ) : null}
+    </div>
   );
 }
 
-function ChevronRightIcon() {
+function StatusChip({ connection, following, hasLive }) {
+  let state = connection;
+  let label = connection === 'reconnecting' ? 'กำลังเชื่อมต่อใหม่' : 'กำลังเชื่อมต่อ';
+  let icon = connection === 'reconnecting' ? 'cloudOff' : 'sync';
+  if (connection === 'connected' && !hasLive) {
+    state = 'ready';
+    label = 'เชื่อมต่อแล้ว';
+    icon = 'check';
+  } else if (connection === 'connected') {
+    state = following ? 'live' : 'rewound';
+    label = following ? 'สด' : 'ย้อนดูอยู่';
+    icon = following ? null : 'history';
+  }
   return (
-    <svg
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M9 5l7 7-7 7" />
-    </svg>
+    <span className={`cmp-chip cmp-chip--${state}`} role="status" aria-live="polite">
+      {icon ? <Icon name={icon} className={state === 'connecting' ? 'is-spinning' : ''} /> : <i className="cmp-live-dot" />}
+      {label}
+    </span>
   );
 }
 
-function ReturnIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="18"
-      height="18"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M4 12a8 8 0 1 0 2.4-5.7" />
-      <path d="M4 4v5h5" />
-    </svg>
-  );
+function useScrolled() {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 4);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  return scrolled;
 }
 
 function Companion({ sid }) {
@@ -405,10 +410,6 @@ function Companion({ sid }) {
     (atPresenter && typeof live?.title === 'string' && live.title) ||
     slideId ||
     'ComCamp #25';
-  const kicker =
-    (atPresenter && typeof live?.kicker === 'string' && live.kicker) ||
-    (entry && typeof entry.kicker === 'string' && entry.kicker) ||
-    '';
   const item = slideId ? content[slideId] : null;
 
   const canPrev = hasDeck && effectiveIndex > 0;
@@ -461,26 +462,30 @@ function Companion({ sid }) {
         : 'connecting';
 
   const pageNumber = hasLive && total > 0 ? effectiveIndex + 1 : null;
+  const scrolled = useScrolled();
 
   return (
     <div className={`cmp-app${rewound ? ' cmp-has-rewind' : ''}`}>
-      <header className="cmp-header">
-        <div className="cmp-header-inner">
-          <div className="cmp-header-top">
-            <span className="cmp-count">
-              <strong>{pageNumber ?? '–'}</strong>
-              <span className="cmp-count-sep" aria-hidden="true">
-                /
-              </span>
-              <span>{total || '–'}</span>
-            </span>
-            <span className="cmp-badges">
-              {hasLive && following ? <span className="cmp-live">สด</span> : null}
-              <ConnectionPill status={connection} />
-            </span>
-          </div>
-          <h1 className="cmp-title">{hasLive ? title : 'ComCamp #25'}</h1>
+      <header className={`cmp-appbar${scrolled ? ' is-scrolled' : ''}`}>
+        <div className="cmp-appbar-row">
+          <span className="cmp-position">
+            {pageNumber ? (
+              <>
+                หน้า <strong>{pageNumber}</strong> จาก {total}
+              </>
+            ) : (
+              'Arduino & IoT · CS MJU'
+            )}
+          </span>
+          <StatusChip connection={connection} following={following} hasLive={hasLive} />
         </div>
+        <h1 className="cmp-title">{hasLive ? title : 'ComCamp #25'}</h1>
+        <LessonProgress
+          value={effectiveIndex}
+          presenter={presenterIndex}
+          total={hasLive ? total : 0}
+          live={hasLive && following && connection === 'connected'}
+        />
       </header>
 
       <main
@@ -491,39 +496,40 @@ function Companion({ sid }) {
       >
         {!hasLive ? (
           <section className="cmp-waiting" role="status">
-            <span className="cmp-waiting-dot" aria-hidden="true" />
-            <p>กำลังรอวิทยากรเริ่มสไลด์…</p>
+            <LoadingIndicator />
+            <h2>วิทยากรยังไม่เริ่มสไลด์</h2>
+            <p>เปิดหน้านี้ค้างไว้ได้เลย พอวิทยากรเริ่ม หน้านี้จะเปลี่ยนตามเอง</p>
           </section>
         ) : item && item.type === 'wiring' ? (
           <WiringPlayer key={slideId} item={item} />
         ) : (
-          <Fallback key={slideId} title={title} kicker={kicker} index={effectiveIndex} total={total} />
+          <Fallback key={slideId} />
         )}
       </main>
 
-      {rewound ? (
-        <div className="cmp-rewind-dock">
-          <div className="cmp-rewind-inner">
-            <button type="button" className="cmp-rewind-btn" onClick={() => setManualIndex(null)}>
-              <ReturnIcon />
-              <span>กลับไปหน้าที่วิทยากรอยู่ (หน้า {presenterIndex + 1})</span>
-            </button>
-          </div>
-        </div>
-      ) : null}
-
-      <nav className="cmp-nav" aria-label="เปลี่ยนสไลด์">
-        <div className="cmp-nav-inner">
-          <button type="button" className="cmp-nav-btn" onClick={goPrev} disabled={!canPrev}>
-            <ChevronLeftIcon />
-            <span>ก่อนหน้า</span>
+      <div className="cmp-dock">
+        {rewound ? (
+          <button type="button" className="cmp-fab" onClick={() => setManualIndex(null)}>
+            <Icon name="myLocation" />
+            <span>กลับไปหน้าวิทยากร · {presenterIndex + 1}</span>
           </button>
-          <button type="button" className="cmp-nav-btn cmp-nav-btn-next" onClick={goNext} disabled={!canNext}>
-            <span>ถัดไป</span>
-            <ChevronRightIcon />
+        ) : null}
+        <nav className="cmp-toolbar" aria-label="เปลี่ยนสไลด์">
+          <button type="button" className="cmp-icon-btn" onClick={goPrev} disabled={!canPrev} aria-label="สไลด์ก่อนหน้า">
+            <Icon name="chevronLeft" />
           </button>
-        </div>
-      </nav>
+          <span className="cmp-toolbar-label">สไลด์</span>
+          <button
+            type="button"
+            className="cmp-icon-btn"
+            onClick={goNext}
+            disabled={!canNext}
+            aria-label={canNext ? 'สไลด์ถัดไป' : 'สไลด์ถัดไป (ยังไปเกินหน้าวิทยากรไม่ได้)'}
+          >
+            <Icon name="chevronRight" />
+          </button>
+        </nav>
+      </div>
     </div>
   );
 }
@@ -540,6 +546,7 @@ export function App() {
   if (!sid) {
     return (
       <NoticeScreen
+        icon="qrScanner"
         title="ไม่พบรหัสห้อง"
         message="สแกน QR จากหน้าจอวิทยากรอีกครั้งเพื่อเชื่อมต่อสไลด์"
       />
@@ -547,7 +554,7 @@ export function App() {
   }
 
   if (!databaseURL) {
-    return <NoticeScreen title="ยังไม่ได้ตั้งค่า Firebase" message="โหมดสไลด์สดบนมือถือยังไม่พร้อมใช้งาน" />;
+    return <NoticeScreen icon="cloudOff" title="ยังไม่ได้ตั้งค่า Firebase" message="โหมดสไลด์สดบนมือถือยังไม่พร้อมใช้งาน" />;
   }
 
   return <Companion key={sid} sid={sid} />;

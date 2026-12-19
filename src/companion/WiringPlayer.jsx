@@ -1,5 +1,6 @@
 import { useEffect, useId, useState } from 'react';
 import { boards } from './boards.js';
+import { Icon } from './icons.jsx';
 import './wiring.css';
 
 const ZOOM = 1.55;
@@ -75,10 +76,7 @@ export function WiringPlayer({ item }) {
   if (!step) {
     return (
       <section className="wiring-player">
-        <header className="wp-head">
-          <h1 className="wp-title">{item?.title || 'คู่มือต่อสาย'}</h1>
-          {item?.intro ? <p className="wp-intro">{item.intro}</p> : null}
-        </header>
+        {item?.intro ? <p className="wp-intro">{item.intro}</p> : null}
         {item?.outro ? <footer className="wp-outro">{item.outro}</footer> : null}
       </section>
     );
@@ -95,17 +93,25 @@ export function WiringPlayer({ item }) {
   const currentPath = isSafety ? null : wirePath(chip, pinPoint);
   const pxPct = (pinPoint.x / W) * 100;
   const pyPct = (pinPoint.y / H) * 100;
-  const tx = ZOOM * (50 - pxPct);
-  const ty = ZOOM * (50 - pyPct);
+  // Centre the pin, but never pan past the photo's edge (scaled board must cover the stage).
+  const maxPan = ((ZOOM - 1) / 2) * 100;
+  const tx = Math.max(-maxPan, Math.min(maxPan, ZOOM * (50 - pxPct)));
+  const ty = Math.max(-maxPan, Math.min(maxPan, ZOOM * (50 - pyPct)));
   const doneCount = steps.reduce((n, _, i) => n + (done[i] ? 1 : 0), 0);
 
-  const toggle = (i) => {
+  const setDoneAt = (i, value) => {
     setDone((prev) => {
       const next = Array.from({ length: count }, (_, k) => prev[k] === true);
-      next[i] = !next[i];
+      next[i] = typeof value === 'boolean' ? value : !next[i];
       writeDone(storageKey, next);
       return next;
     });
+  };
+  const toggle = (i) => setDoneAt(i);
+  const isLast = index === count - 1;
+  const completeStep = () => {
+    setDoneAt(index, true);
+    if (!isLast) setStepIndex(index + 1);
   };
 
   const doneWires = steps.map((s, i) => {
@@ -129,10 +135,7 @@ export function WiringPlayer({ item }) {
 
   return (
     <div className="wiring-player">
-      <header className="wp-head">
-        <h1 className="wp-title">{item.title}</h1>
-        {item.intro ? <p className="wp-intro">{item.intro}</p> : null}
-      </header>
+      {item.intro ? <p className="wp-intro">{item.intro}</p> : null}
 
       <div className="wp-stage-wrap">
         <div className="wp-stage" style={{ aspectRatio: `${W} / ${H}` }}>
@@ -217,6 +220,7 @@ export function WiringPlayer({ item }) {
                 borderColor: isSafety ? undefined : color,
               }}
             >
+              {isSafety ? <Icon name="usbOff" className="wp-chip-icon" /> : null}
               <span className="wp-chip-from">{step.from}</span>
               <span className="wp-chip-to">{isSafety ? step.to : `→ ${step.to}`}</span>
             </div>
@@ -232,54 +236,47 @@ export function WiringPlayer({ item }) {
         </div>
       </div>
 
-      <section className="wp-current">
+      <section className="wp-current" aria-label="ขั้นปัจจุบัน">
         <div className="wp-stepbar">
           <span className="wp-counter">
-            ขั้น {index + 1}/{count}
+            ขั้น <strong>{index + 1}</strong> จาก {count}
           </span>
           <span className="wp-board-tag">{boardName}</span>
         </div>
         <div className="wp-progress" aria-hidden="true">
-          <span style={{ transform: `scaleX(${(index + 1) / count})` }} />
+          <span style={{ width: `${((index + 1) / count) * 100}%` }} />
         </div>
-        <p className="wp-step-text" aria-live="polite">
+        <p key={`text-${index}`} className="wp-step-text" aria-live="polite">
           {step.text}
         </p>
         {step.warn ? (
           <div className="wp-warn" role="alert">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 3 2.5 20h19L12 3Z" fill="currentColor" opacity="0.25" />
-              <path d="M12 8v5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-              <circle cx="12" cy="16.5" r="1.3" fill="currentColor" />
-            </svg>
+            <Icon name="warning" />
             <span>{step.warn}</span>
           </div>
         ) : null}
         <div className="wp-nav">
           <button
             type="button"
-            className="wp-btn"
+            className="wp-btn wp-btn--tonal"
             onClick={() => setStepIndex(Math.max(0, index - 1))}
             disabled={index === 0}
+            aria-label="ขั้นก่อนหน้า"
           >
-            ก่อนหน้า
+            <Icon name="chevronLeft" />
           </button>
-          <button
-            type="button"
-            className="wp-btn wp-btn--next"
-            onClick={() => setStepIndex(Math.min(count - 1, index + 1))}
-            disabled={index === count - 1}
-          >
-            ถัดไป
+          <button type="button" className="wp-btn wp-btn--filled" onClick={completeStep}>
+            <Icon name={isLast ? 'doneAll' : 'check'} />
+            <span>{isLast ? 'เสร็จขั้นสุดท้าย' : 'เสร็จแล้ว · ขั้นต่อไป'}</span>
           </button>
         </div>
       </section>
 
       <section className="wp-checklist" aria-label="เช็กลิสต์ทีละขั้น">
         <div className="wp-checklist-head">
-          <h2 className="wp-checklist-title">เช็กลิสต์ทีละขั้น</h2>
+          <h2 className="wp-checklist-title">เช็กลิสต์</h2>
           <span className="wp-check-count">
-            {doneCount}/{count}
+            ต่อแล้ว {doneCount} จาก {count}
           </span>
         </div>
         <ol className="wp-steps">
@@ -298,16 +295,9 @@ export function WiringPlayer({ item }) {
                   aria-label={`ติ๊กว่าขั้นที่ ${i + 1} เสร็จแล้ว`}
                   onClick={() => toggle(i)}
                 >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="m5 12.5 4.2 4.2L19 7"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  <span className="wp-checkbox">
+                    <Icon name="check" />
+                  </span>
                 </button>
                 <button
                   type="button"
@@ -315,8 +305,8 @@ export function WiringPlayer({ item }) {
                   onClick={() => setStepIndex(i)}
                   aria-current={current ? 'step' : undefined}
                 >
-                  <span className="wp-step-num">ขั้น {i + 1}</span>
                   <span className="wp-step-label">{s.text}</span>
+                  <span className="wp-step-num">{i + 1}</span>
                 </button>
               </li>
             );

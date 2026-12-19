@@ -1,0 +1,57 @@
+# DESIGN.md: phone companion (`companion.html`)
+
+Scope: the audience phone view only (`src/companion/`). The projector deck follows `SLIDE_DESIGN_RULES.md`.
+
+Material Design 3 Expressive. The phone explains the slide on the projector (wiring steps, what to look at). It never mirrors the slide.
+
+## Colour
+
+M3 `SchemeFidelity` from ComCamp green `#22d31e` (material-color-utilities). The seed stays as `primary-container` in both schemes. The theme follows `prefers-color-scheme`. Tokens are `--md-sys-color-*` in `src/companion/companion.css`. Use tokens only; no raw hex in components.
+
+| Role | Light | Dark | Used for |
+|---|---|---|---|
+| primary | `#006e02` | `#4bf03e` | filled buttons, FAB, progress, checked boxes |
+| primary-container | `#22d31e` | `#22d31e` | live chip, loading indicator, notice icon |
+| secondary-container | `#9cf587` | `#016302` | tonal buttons, current checklist row, progress track |
+| error-container | `#ffdad6` | `#93000a` | safety warnings (3.3 V, unplug USB) |
+| surface | `#f2fde9` | `#0d160b` | page, `theme-color` |
+| inverse-surface | `#2a3326` | `#dbe6d3` | pin labels on the board photo |
+
+All text/container pairs measure at least 4.5:1.
+
+## Type
+
+Roboto Flex for Latin (pin names, code, numbers) and Noto Sans Thai for Thai, split by `unicode-range`. Both are self-hosted from `@fontsource-variable`. Thai body line-height is 1.6 and headings 1.4–1.45, because tone marks need the room. Numbers use `tabular-nums`. Pin names stay Latin.
+
+| Use | Size / weight |
+|---|---|
+| App bar title, waiting/notice heading | 22–24 / 650 |
+| Current wiring step (the main reading line) | 24 / 650 |
+| Body | 15–16 / 400 |
+| Labels, counters, chips | 13–14 / 500–600 |
+
+No eyebrow or kicker text above headings.
+
+## Shape
+
+Corner scale: 8 (chips), 12, 16 (cards inside cards, warnings, tonal buttons), 20, 28 (stage, step card, checklist), 32, full (toolbar, filled buttons). Pressing a button morphs its shape (round ↔ squircle). That is the only press feedback besides the state layer.
+
+## Motion
+
+Spring curves approximate M3 Expressive: `--md-spring-fast-spatial` (overshoot, for small entrances such as the FAB and step text), `--md-spring-default-spatial` (progress, board zoom), and `--md-spring-fast-effects` (colour and opacity, no overshoot). `prefers-reduced-motion` turns off the wave, the morph, the ping, and the draw-on, and makes transitions instant.
+
+## Components
+
+- **App bar**: "หน้า n จาก N", a status chip (connecting, connected, live, rewinding, reconnecting), and the slide title, clamped to 2 lines. The bar switches to the `surface-container` tone on scroll.
+- **Lesson progress (signature)**: a wavy linear indicator. It waves while the phone follows the presenter and goes flat when rewound. A dot marks where the presenter is.
+- **Loading indicator**: a shape that morphs through 72-point polar blobs (SMIL) on a primary-container circle.
+- **Dock**: a floating toolbar with slide prev/next icon buttons. "Next" is disabled at the presenter's slide. An extended FAB, "กลับไปหน้าวิทยากร · n", appears only when rewound.
+- **Wiring player**:
+  - Stage: the board photo zooms 1.55× toward the pin, with the pan clamped to the photo edges. The wire draws on, and the pin pings.
+  - Step card: "ขั้น n จาก N", a flat progress bar, the step text, an error-container warning, and a button group (tonal back + filled "เสร็จแล้ว · ขั้นต่อไป", which ticks the current step and advances).
+  - Checklist: M3 list rows with checkboxes. The current row uses secondary-container.
+- **Fallback**: a card with a desktop icon ("ดูหน้านี้บนจอใหญ่ได้เลย"). The title is not repeated, since it is already in the app bar.
+
+## Icons
+
+Material Symbols Rounded, weight 500, from `@material-symbols/svg-500`. Icons are imported per file through `src/companion/icons.jsx` and inlined with `fill: currentColor`. No emoji or Unicode glyphs as icons.

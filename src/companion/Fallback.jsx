@@ -1,32 +1,14 @@
-export function Fallback({ title, kicker, index, total }) {
-  const hasPage = typeof index === 'number' && Number.isFinite(index) && typeof total === 'number' && total > 0;
+import { Icon } from './icons.jsx';
 
+// The slide title already sits in the app bar; this card only says where to look.
+export function Fallback() {
   return (
     <article className="cmp-fallback">
-      {kicker ? <p className="cmp-kicker">{kicker}</p> : null}
-      <h2 className="cmp-fallback-title">{title || 'สไลด์นี้'}</h2>
-      {hasPage ? (
-        <p className="cmp-fallback-page">
-          หน้า {index + 1} / {total}
-        </p>
-      ) : null}
-      <div className="cmp-fallback-note">
-        <svg
-          viewBox="0 0 24 24"
-          width="22"
-          height="22"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <rect x="3" y="4" width="18" height="12" rx="2" />
-          <path d="M8 20h8M12 16v4" />
-        </svg>
-        <p>ดูบนจอใหญ่ได้เลย หน้านี้ยังไม่มีคำอธิบายเพิ่มบนมือถือ</p>
-      </div>
+      <span className="cmp-fallback-icon">
+        <Icon name="desktop" />
+      </span>
+      <h2 className="cmp-fallback-title">ดูหน้านี้บนจอใหญ่ได้เลย</h2>
+      <p className="cmp-fallback-note">สไลด์นี้ยังไม่มีคำอธิบายเพิ่มบนมือถือ พอวิทยากรเปลี่ยนหน้า มือถือจะเปลี่ยนตามเอง</p>
     </article>
   );
 }
