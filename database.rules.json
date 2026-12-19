@@ -5,7 +5,19 @@
       "$sid": {
         ".write": "newData.exists() && newData.child('k').isString() && newData.child('k').val().beginsWith(root.child('presenterKey').val() + ':') && newData.child('k').val() !== data.child('k').val()",
         "state": { ".read": true },
-        "deck": { ".read": true }
+        "deck": { ".read": true },
+        "clients": {
+          ".read": true,
+          "$cid": {
+            ".write": "newData.exists() && newData.hasChildren(['index', 'slideId', 'following', 'ts'])",
+            "name": { ".validate": "newData.isString() && newData.val().length <= 30" },
+            "index": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 200" },
+            "slideId": { ".validate": "newData.isString() && newData.val().length <= 60" },
+            "following": { ".validate": "newData.isBoolean()" },
+            "ts": { ".validate": "newData.isNumber()" },
+            "$other": { ".validate": false }
+          }
+        }
       }
     }
   }

@@ -7,6 +7,84 @@ import { Fallback } from './Fallback.jsx';
 const BASE_BACKOFF = 1000;
 const MAX_BACKOFF = 15000;
 const SWIPE_MIN = 48;
+const CID_STORAGE = 'companion.cid';
+const NAME_STORAGE = 'companion.name';
+const CID_CHARS = 'abcdefghijklmnopqrstuvwxyz0123456789';
+const HEARTBEAT_MS = 20000;
+const PRESENCE_DEBOUNCE_MS = 400;
+
+function getClientId() {
+  try {
+    let cid = localStorage.getItem(CID_STORAGE);
+    if (cid && /^[a-z0-9]{4,16}$/i.test(cid)) return cid;
+    cid = '';
+    for (let i = 0; i < 8; i++) cid += CID_CHARS[Math.floor(Math.random() * CID_CHARS.length)];
+    localStorage.setItem(CID_STORAGE, cid);
+    return cid;
+  } catch {
+    return 't' + Math.random().toString(36).slice(2, 9);
+  }
+}
+
+function readStoredName() {
+  try {
+    return (localStorage.getItem(NAME_STORAGE) || '').trim().slice(0, 24);
+  } catch {
+    return '';
+  }
+}
+
+function saveStoredName(value) {
+  const clean = value.trim().slice(0, 24);
+  try {
+    if (clean) localStorage.setItem(NAME_STORAGE, clean);
+    else localStorage.removeItem(NAME_STORAGE);
+  } catch {}
+  return clean;
+}
+
+function usePresenceReporter({ base, sid, cid, name, index, slideId, following, enabled }) {
+  const latestRef = useRef(null);
+  latestRef.current = { base, sid, cid, name, index, slideId, following, enabled };
+
+  const sendNow = () => {
+    const cur = latestRef.current;
+    if (!cur || !cur.enabled || !cur.base || !cur.sid || !cur.cid) return;
+    if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+    const payload = {
+      name: (cur.name || '').trim().slice(0, 24),
+      index: Math.max(0, Math.min(200, Math.trunc(Number(cur.index) || 0))),
+      slideId: String(cur.slideId || '').slice(0, 60),
+      following: Boolean(cur.following),
+      ts: Date.now(),
+    };
+    const url = `${cur.base}/sessions/${encodeURIComponent(cur.sid)}/clients/${encodeURIComponent(cur.cid)}.json`;
+    fetch(url, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }).catch(() => {});
+  };
+
+  useEffect(() => {
+    if (!enabled) return undefined;
+    const timer = setTimeout(sendNow, PRESENCE_DEBOUNCE_MS);
+    return () => clearTimeout(timer);
+  }, [enabled, base, sid, cid, name, index, slideId, following]);
+
+  useEffect(() => {
+    if (!enabled) return undefined;
+    const interval = setInterval(sendNow, HEARTBEAT_MS);
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') sendNow();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, [enabled, base, sid, cid]);
+}
 
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
@@ -293,6 +371,25 @@ function ReturnIcon() {
   );
 }
 
+function UserIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="14"
+      height="14"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.1"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="8" r="4" />
+      <path d="M5 20a7 7 0 0 1 14 0" />
+    </svg>
+  );
+}
+
 function Companion({ sid }) {
   const base = databaseURL.replace(/\/+$/, '');
   const encodedSid = encodeURIComponent(sid);
@@ -308,6 +405,10 @@ function Companion({ sid }) {
   const deck = Array.isArray(deckStream.value) ? deckStream.value : null;
   const hasDeck = Boolean(deck && deck.length);
   const [manualIndex, setManualIndex] = useState(null);
+  const [cid] = useState(getClientId);
+  const [name, setName] = useState(readStoredName);
+  const [editingName, setEditingName] = useState(false);
+  const [draftName, setDraftName] = useState(readStoredName);
 
   const stateSlideId = typeof live?.slideId === 'string' ? live.slideId : '';
   const rawIndex = live && Number.isFinite(Number(live.index)) ? Math.trunc(Number(live.index)) : 0;
@@ -335,6 +436,24 @@ function Companion({ sid }) {
   const atPresenter = effectiveIndex === presenterIndex;
   const slideId =
     (entry && typeof entry.id === 'string' && entry.id) || (atPresenter ? stateSlideId : '') || '';
+  usePresenceReporter({
+    base,
+    sid,
+    cid,
+    name,
+    index: effectiveIndex,
+    slideId,
+    following,
+    enabled: hasLive,
+  });
+
+  const submitName = (event) => {
+    event.preventDefault();
+    const saved = saveStoredName(draftName);
+    setName(saved);
+    setDraftName(saved);
+    setEditingName(false);
+  };
   const title =
     (entry && typeof entry.title === 'string' && entry.title) ||
     (atPresenter && typeof live?.title === 'string' && live.title) ||
@@ -414,7 +533,38 @@ function Companion({ sid }) {
               <ConnectionPill status={connection} />
             </span>
           </div>
-          <h1 className="cmp-title">{hasLive ? title : 'ComCamp #25'}</h1>
+          <div className="cmp-header-title-row">
+            <h1 className="cmp-title">{hasLive ? title : 'ComCamp #25'}</h1>
+            <button
+              type="button"
+              className="cmp-name-btn"
+              onClick={() => {
+                setDraftName(name);
+                setEditingName((prev) => !prev);
+              }}
+              aria-expanded={editingName}
+              aria-label="ตั้งชื่อเล่นหรือทีม"
+            >
+              <UserIcon />
+              <span>{name || 'ตั้งชื่อ'}</span>
+            </button>
+          </div>
+          {editingName ? (
+            <form className="cmp-name-form" onSubmit={submitName}>
+              <input
+                type="text"
+                className="cmp-name-input"
+                maxLength={24}
+                placeholder="ชื่อเล่น หรือ ทีม (เช่น ทีม 3 · มิน)"
+                value={draftName}
+                onChange={(e) => setDraftName(e.target.value)}
+                autoFocus
+              />
+              <button type="submit" className="cmp-name-save">
+                บันทึก
+              </button>
+            </form>
+          ) : null}
         </div>
       </header>
 

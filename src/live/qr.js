@@ -21,7 +21,7 @@ function renderQrSvg(text) {
   return qr.createSvgTag({ cellSize: 8, margin: 2, scalable: true });
 }
 
-export function createQrOverlay() {
+export function createQrOverlay({ onOpenAudience } = {}) {
   let lastUrl = '';
 
   const backdrop = document.createElement('div');
@@ -50,6 +50,7 @@ export function createQrOverlay() {
           </div>
           <div class="qr-note" id="qr-note" hidden></div>
           <button type="button" class="qr-live-btn" id="qr-live-btn"></button>
+          <button type="button" class="qr-aud-btn" id="qr-aud-btn">ดูสถานะน้องแต่ละหน้า (A)</button>
           <p class="qr-hint" id="qr-hint"></p>
         </div>
       </div>
@@ -120,6 +121,13 @@ export function createQrOverlay() {
     setLive(!isLive());
     refresh();
   });
+  const audBtn = backdrop.querySelector('#qr-aud-btn');
+  if (audBtn && onOpenAudience) {
+    audBtn.addEventListener('click', () => {
+      close();
+      onOpenAudience();
+    });
+  }
 
   return { element: backdrop, open, close, toggle, isOpen };
 }

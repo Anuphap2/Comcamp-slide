@@ -2,7 +2,7 @@ import { codeModal, openCodeModal, closeCodeModal, escapeHtml } from './code.js'
 import { slides } from './lessons.js';
 import PRESENTER_CSS from './styles/presenter.css' with { type: 'text' };
 
-export function createPresenter({ state, showSlide, handleKeys, toggleMap }) {
+export function createPresenter({ state, showSlide, handleKeys, toggleMap, audience }) {
   let presenter = null;
   // 6. In-Page Speaker Script Drawer (S / ห) + Interactive 2-Screen Presenter Mode (P / ย)
   const scriptDrawer = document.getElementById('script-drawer');
@@ -126,6 +126,7 @@ export function createPresenter({ state, showSlide, handleKeys, toggleMap }) {
     if (presenter.popup.closed) {
       clearInterval(presenter.timer);
       if (presenter.observer) presenter.observer.disconnect();
+      if (presenter.audUnsub) presenter.audUnsub();
       presenter = null;
       return;
     }
@@ -306,6 +307,7 @@ export function createPresenter({ state, showSlide, handleKeys, toggleMap }) {
         </div>
       </div>
       <div class="p-tools">
+        <button type="button" class="p-ctl" id="p-aud-btn">ผู้ชม (A)</button>
         <button type="button" class="p-ctl" id="p-map-btn">สารบัญ</button>
         <button type="button" class="p-ctl" id="p-code-btn" hidden>โค้ดเต็ม</button>
         <button type="button" class="p-ctl" id="p-theme-btn">โหมดมืด</button>
@@ -330,6 +332,13 @@ export function createPresenter({ state, showSlide, handleKeys, toggleMap }) {
             <small>สไลด์ถัดไป (คลิกเพื่อเลื่อนหน้า)</small>
             <strong id="p-next-title">-</strong>
           </div>
+        </div>
+        <div class="p-aud-card" id="p-aud-card">
+          <div class="p-aud-head">
+            <span>สถานะน้อง ๆ บนมือถือ</span>
+            <button type="button" class="p-ctl" id="p-aud-open">ดูเต็ม</button>
+          </div>
+          <div id="p-aud-body"><p class="p-aud-empty">ยังไม่มีมือถือออนไลน์</p></div>
         </div>
       </div>
       <section class="p-script-col">
@@ -359,7 +368,26 @@ export function createPresenter({ state, showSlide, handleKeys, toggleMap }) {
       observer: null,
       syncTimer: null,
       dragging: false,
+      audUnsub: null,
     };
+
+    if (audience) {
+      const pAudBody = doc.getElementById('p-aud-body');
+      presenter.audUnsub = audience.subscribe((snap) => {
+        if (!presenter || presenter.popup.closed || !pAudBody) return;
+        pAudBody.innerHTML = audience.renderPresenterHtml(snap);
+      });
+      if (pAudBody) {
+        pAudBody.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-aud-jump]');
+          if (btn) showSlide(Number(btn.dataset.audJump));
+        });
+      }
+      const pAudOpen = doc.getElementById('p-aud-open');
+      if (pAudOpen) pAudOpen.addEventListener('click', () => audience.open());
+      const pAudBtn = doc.getElementById('p-aud-btn');
+      if (pAudBtn) pAudBtn.addEventListener('click', () => audience.toggle());
+    }
 
     // Wire presenter navigation & theme buttons
     doc.getElementById('p-prev-btn').addEventListener('click', () => showSlide(state.index - 1));

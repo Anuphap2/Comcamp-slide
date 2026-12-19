@@ -259,6 +259,76 @@ button {
   }
 }
 
+.cmp-header-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cmp-name-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font: 600 12px/1.2 var(--plain);
+  cursor: pointer;
+  max-width: 150px;
+}
+
+.cmp-name-btn span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cmp-name-btn:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.cmp-name-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.cmp-name-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 14px/1.2 var(--plain);
+}
+
+.cmp-name-input:focus {
+  outline: 2px solid var(--teal);
+  border-color: var(--teal);
+}
+
+.cmp-name-save {
+  flex: none;
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 10px;
+  border: none;
+  background: var(--teal-dark);
+  color: #ffffff;
+  font: 700 13px/1 var(--plain);
+  cursor: pointer;
+}
+
 .cmp-title {
   margin: 0;
   font-size: 17px;

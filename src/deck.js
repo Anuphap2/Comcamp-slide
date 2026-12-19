@@ -3,19 +3,22 @@ import { createPresenter } from './presenter.js';
 import { codeModal, openCodeModal, closeCodeModal, escapeHtml } from './code.js';
 import { publishSlide, getSession } from './live/sync.js';
 import { createQrOverlay } from './live/qr.js';
+import { createAudienceTracker } from './live/audience.js';
 
 // 2. Slide engine, HUD, Presenter Mode & Slide Map
 
 const progressBar = document.getElementById('deck-progress-bar');
 const state = { index: 0, lastSlideChange: Date.now() };
 let touchStart = null;
+const audience = createAudienceTracker({ slides, state, showSlide });
 const { scriptDrawer, toggleScriptDrawer, openPresenterPopup, refreshPresenter } = createPresenter({
   state,
   showSlide,
   handleKeys,
   toggleMap: () => (mapModal.hidden ? openMapModal() : closeMapModal()),
+  audience,
 });
-const qrOverlay = createQrOverlay();
+const qrOverlay = createQrOverlay({ onOpenAudience: () => audience.open() });
 
 function showSlide(target, updateAddress = true) {
   const next = Math.min(slides.length - 1, Math.max(0, target));
@@ -44,6 +47,7 @@ function showSlide(target, updateAddress = true) {
   if (updateAddress) history.replaceState(null, '', '#' + slide.id);
   refreshPresenter();
   publishSlide(state);
+  audience.notify();
 }
 
 function fromHash() {
@@ -186,6 +190,10 @@ function handleKeys(event) {
       qrOverlay.close();
       return;
     }
+    if (audience.isOpen()) {
+      audience.close();
+      return;
+    }
     if (!mapModal.hidden) {
       closeMapModal();
       return;
@@ -198,10 +206,16 @@ function handleKeys(event) {
   if (!codeModal.hidden || !mapModal.hidden) return;
   if (event.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName)) return;
   if ((key.toLowerCase() === 'q' || key === 'ๆ' || code === 'KeyQ') && !event.repeat) {
+    audience.close();
     qrOverlay.toggle();
     return;
   }
-  if (qrOverlay.isOpen()) return;
+  if ((key.toLowerCase() === 'a' || key === 'ฟ' || code === 'KeyA') && !event.repeat) {
+    qrOverlay.close();
+    audience.toggle();
+    return;
+  }
+  if (qrOverlay.isOpen() || audience.isOpen()) return;
   if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(key)) {
     if (key === ' ' && event.target && event.target.tagName === 'BUTTON') return;
     event.preventDefault();
