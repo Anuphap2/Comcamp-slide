@@ -9,7 +9,11 @@
         "clients": {
           ".read": true,
           "$cid": {
-            ".write": "newData.exists() && newData.child('i').isNumber() && newData.child('t').isNumber()"
+            ".write": "newData.exists() && $cid.length <= 40",
+            ".validate": "newData.hasChildren(['i', 't'])",
+            "i": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 200" },
+            "t": { ".validate": "newData.isNumber()" },
+            "$other": { ".validate": false }
           }
         }
       }
