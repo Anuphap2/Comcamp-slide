@@ -23,7 +23,6 @@ export function usePhone() {
 }
 
 export function Board3DSheet({ title, onClose, dark = false, className = '', children, footer = null }) {
-  const root = useRef(null);
   const closeBtn = useRef(null);
   const close = useRef(onClose);
   close.current = onClose;
@@ -34,13 +33,8 @@ export function Board3DSheet({ title, onClose, dark = false, className = '', chi
     html.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
     html.style.overscrollBehavior = 'none';
-    // iOS Safari ignores overflow:hidden for touch scrolling; stop drags on the box chrome.
-    // The model itself has touch-action:none and handles its own pointer drags.
-    const el = root.current;
-    const stop = (e) => {
-      if (!e.target.closest('model-viewer')) e.preventDefault();
-    };
-    el.addEventListener('touchmove', stop, { passive: false });
+    // Touch scrolling inside the box is blocked by CSS touch-action (board3d-sheet.css),
+    // not by cancelling touchmove: iOS Safari drops the tap's click when touchmove is cancelled.
     const onKey = (e) => {
       if (e.key === 'Escape') {
         e.stopPropagation();
@@ -51,13 +45,12 @@ export function Board3DSheet({ title, onClose, dark = false, className = '', chi
     closeBtn.current?.focus({ preventScroll: true });
     return () => {
       [html.style.overflow, document.body.style.overflow, html.style.overscrollBehavior] = prev;
-      el.removeEventListener('touchmove', stop);
       window.removeEventListener('keydown', onKey, true);
     };
   }, []);
 
   return createPortal(
-    <div ref={root} className={`b3d-sheet${dark ? ' b3d-dark' : ''} ${className}`}>
+    <div className={`b3d-sheet${dark ? ' b3d-dark' : ''} ${className}`}>
       <div className="b3d-sheet-scrim" onClick={onClose} />
       <div className="b3d-sheet-box" role="dialog" aria-modal="true" aria-label={title}>
         <div className="b3d-sheet-head">

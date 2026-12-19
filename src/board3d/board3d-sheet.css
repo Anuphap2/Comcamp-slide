@@ -8,6 +8,11 @@
     max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
   overscroll-behavior: contain;
   font-family: inherit;
+  /* No panning anywhere in the box (page stays put); taps still click. */
+  touch-action: none;
+}
+.b3d-sheet button {
+  touch-action: manipulation;
 }
 .b3d-sheet-scrim {
   position: absolute;
