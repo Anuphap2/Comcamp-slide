@@ -180,7 +180,6 @@ export function WiringPlayer({ item }) {
             className="wp-seg-btn"
             onClick={() => chooseView(false)}
           >
-            <Icon name="check" />
             <span>2D</span>
           </button>
           <button
@@ -190,7 +189,6 @@ export function WiringPlayer({ item }) {
             className="wp-seg-btn"
             onClick={() => chooseView(true)}
           >
-            <Icon name="check" />
             <span>3D</span>
           </button>
         </div>

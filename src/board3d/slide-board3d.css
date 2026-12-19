@@ -39,10 +39,6 @@
   outline: 2px solid var(--md-primary);
   outline-offset: -3px;
 }
-.b3d-seg svg {
-  flex: none;
-}
-
 /* Same footprint as the 2D svg it replaces (workshop.css: figure.card svg → 28cqw tall). */
 .slide-b3d {
   position: relative;

@@ -56,27 +56,9 @@
   box-shadow: inset 1px 0 0 var(--md-sys-color-outline);
 }
 
-.wp-seg-btn .md-icon {
-  width: 0;
-  height: 18px;
-  margin-right: -8px;
-  opacity: 0;
-  overflow: hidden;
-  transition:
-    width var(--md-dur-effects) var(--md-spring-fast-effects),
-    margin var(--md-dur-effects) var(--md-spring-fast-effects),
-    opacity var(--md-dur-effects) var(--md-spring-fast-effects);
-}
-
 .wp-seg-btn[aria-checked='true'] {
   background: var(--md-sys-color-secondary-container);
   color: var(--md-sys-color-on-secondary-container);
-}
-
-.wp-seg-btn[aria-checked='true'] .md-icon {
-  width: 18px;
-  margin-right: 0;
-  opacity: 1;
 }
 
 /* 3D stage: Board3D fills it (needs a definite height) and reads the deck's --md-* tokens */
@@ -511,7 +493,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .wp-seg-btn,
-  .wp-seg-btn .md-icon,
   .wp-board,
   .wp-progress span,
   .wp-btn,
