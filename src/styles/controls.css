@@ -570,23 +570,6 @@
   background: rgba(34, 211, 30, 0.2);
   color: #86efac;
 }
-.aud-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.aud-pill {
-  font: 600 12px var(--plain);
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: #1e293b;
-  color: #e2e8f0;
-  border: 1px solid #334155;
-}
-.aud-pill.is-behind {
-  border-color: rgba(242, 178, 62, 0.55);
-  color: #fde68a;
-}
 
 @media screen and (max-width: 680px) and (orientation: portrait) {
   main {

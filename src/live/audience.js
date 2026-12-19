@@ -19,47 +19,33 @@ function slideLabel(slides, idx, fallbackId) {
 
 function computeSnapshot(clientsMap, slides, presenterIndex) {
   const now = Date.now();
-  const active = [];
+  const countsByIndex = new Map();
+  let total = 0;
+  let synced = 0;
+  let behind = 0;
   if (clientsMap && typeof clientsMap === 'object') {
-    for (const [cid, entry] of Object.entries(clientsMap)) {
+    for (const entry of Object.values(clientsMap)) {
       if (!entry || typeof entry !== 'object') continue;
-      const ts = Number(entry.ts) || 0;
+      const ts = Number(entry.t ?? entry.ts) || 0;
       if (now - ts > ACTIVE_MS) continue;
-      const idx = Math.max(0, Math.min(Math.max(0, slides.length - 1), Math.trunc(Number(entry.index) || 0)));
-      const label = (typeof entry.name === 'string' && entry.name.trim()) || `น้อง #${cid.slice(-4)}`;
-      active.push({
-        cid,
-        label,
-        index: idx,
-        slideId: typeof entry.slideId === 'string' ? entry.slideId : '',
-        following: Boolean(entry.following),
-        behind: idx < presenterIndex,
-        synced: idx === presenterIndex,
-        ts,
-      });
+      const rawIdx = entry.i ?? entry.index;
+      const idx = Math.max(0, Math.min(Math.max(0, slides.length - 1), Math.trunc(Number(rawIdx) || 0)));
+      total += 1;
+      if (idx === presenterIndex) synced += 1;
+      else if (idx < presenterIndex) behind += 1;
+      countsByIndex.set(idx, (countsByIndex.get(idx) || 0) + 1);
     }
   }
-  active.sort((a, b) => a.index - b.index || a.label.localeCompare(b.label, 'th'));
-  const groupsMap = new Map();
-  for (const c of active) {
-    if (!groupsMap.has(c.index)) {
-      groupsMap.set(c.index, {
-        index: c.index,
-        title: slideLabel(slides, c.index, c.slideId),
-        behind: c.index < presenterIndex,
-        synced: c.index === presenterIndex,
-        items: [],
-      });
-    }
-    groupsMap.get(c.index).items.push(c);
-  }
-  const groups = Array.from(groupsMap.values()).sort((a, b) => a.index - b.index);
-  return {
-    total: active.length,
-    synced: active.filter((c) => c.synced).length,
-    behind: active.filter((c) => c.behind).length,
-    groups,
-  };
+  const groups = Array.from(countsByIndex.entries())
+    .sort((a, b) => a[0] - b[0])
+    .map(([index, count]) => ({
+      index,
+      count,
+      title: slideLabel(slides, index, ''),
+      behind: index < presenterIndex,
+      synced: index === presenterIndex,
+    }));
+  return { total, synced, behind, groups };
 }
 
 function renderStatsBar(snap) {
@@ -78,21 +64,14 @@ function renderGroupsHtml(snap, compact) {
     .map((g) => {
       const cls = g.behind ? 'is-behind' : g.synced ? 'is-synced' : '';
       const badge = g.behind ? 'ตามไม่ทัน' : g.synced ? 'อยู่หน้าปัจจุบัน' : 'หน้าถัดไป';
-      const pills = g.items
-        .map(
-          (c) =>
-            `<span class="aud-pill ${c.behind ? 'is-behind' : ''}">${escapeHtml(c.label)}</span>`,
-        )
-        .join('');
       return `<div class="aud-group ${cls}">
         <div class="aud-group-head">
           <button type="button" class="aud-jump-btn" data-aud-jump="${g.index}" title="กระโดดไปหน้านี้">
             <span class="aud-idx">หน้า ${g.index + 1}</span>
             <span class="aud-title">${escapeHtml(g.title)}</span>
           </button>
-          <span class="aud-group-meta"><span class="aud-badge">${badge}</span> <strong>${g.items.length}</strong> คน</span>
+          <span class="aud-group-meta"><span class="aud-badge">${badge}</span> <strong>${g.count}</strong> คน</span>
         </div>
-        <div class="aud-pills">${pills}</div>
       </div>`;
     })
     .join('')}</div>`;
@@ -308,7 +287,7 @@ export function createAudienceTracker({ slides, state, showSlide }) {
           .map(
             (g) => `<div class="p-aud-row">
               <button type="button" class="p-aud-jump" data-aud-jump="${g.index}">หน้า ${g.index + 1}</button>
-              <span class="p-aud-names">${g.items.map((c) => escapeHtml(c.label)).join(', ')}</span>
+              <span class="p-aud-names">${g.count} คน</span>
             </div>`,
           )
           .join('')

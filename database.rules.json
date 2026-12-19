@@ -9,13 +9,7 @@
         "clients": {
           ".read": true,
           "$cid": {
-            ".write": "newData.exists() && newData.hasChildren(['index', 'slideId', 'following', 'ts'])",
-            "name": { ".validate": "newData.isString() && newData.val().length <= 30" },
-            "index": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 200" },
-            "slideId": { ".validate": "newData.isString() && newData.val().length <= 60" },
-            "following": { ".validate": "newData.isBoolean()" },
-            "ts": { ".validate": "newData.isNumber()" },
-            "$other": { ".validate": false }
+            ".write": "newData.exists() && newData.child('i').isNumber() && newData.child('t').isNumber()"
           }
         }
       }
