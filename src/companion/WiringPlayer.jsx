@@ -2,6 +2,7 @@ import { useEffect, useId, useState } from 'react';
 import { boards } from './boards.js';
 import { Icon } from './icons.jsx';
 import { Board3D } from '../board3d/Board3D.jsx';
+import { Board3DSheet, usePhone } from '../board3d/Board3DSheet.jsx';
 import './wiring.css';
 
 const ZOOM = 1.55;
@@ -75,7 +76,8 @@ export function WiringPlayer({ item }) {
   const storageKey = `companion.wiring.${slideKey}.done`;
   const [stepIndex, setStepIndex] = useState(0);
   const [done, setDone] = useState(() => readDone(storageKey, count));
-  const [view3d, setView3d] = useState(readView3d);
+  const phone = usePhone();
+  const [view3d, setView3d] = useState(() => !phone && readView3d());
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const maskId = `wp-mask-${uid}`;
 
@@ -116,10 +118,10 @@ export function WiringPlayer({ item }) {
   const tx = Math.max(-maxPan, Math.min(maxPan, ZOOM * (50 - pxPct)));
   const ty = Math.max(-maxPan, Math.min(maxPan, ZOOM * (50 - pyPct)));
   const doneCount = steps.reduce((n, _, i) => n + (done[i] ? 1 : 0), 0);
-
   const chooseView = (on) => {
     setView3d(on);
-    writeView3d(on);
+    // Phones open 3D as a full-screen box: never reopen it by itself on the next slide.
+    if (!phone) writeView3d(on);
   };
   // One hotspot per pin key (GND repeats); the focused pin takes the current step's colour.
   const pins3 = [];
@@ -149,6 +151,23 @@ export function WiringPlayer({ item }) {
     setDoneAt(index, true);
     if (!isLast) setStepIndex(index + 1);
   };
+  const navButtons = (
+    <div className="wp-nav">
+      <button
+        type="button"
+        className="wp-btn wp-btn--tonal"
+        onClick={() => setStepIndex(Math.max(0, index - 1))}
+        disabled={index === 0}
+        aria-label="ขั้นก่อนหน้า"
+      >
+        <Icon name="chevronLeft" />
+      </button>
+      <button type="button" className="wp-btn wp-btn--filled" onClick={completeStep}>
+        <Icon name={isLast ? 'doneAll' : 'check'} />
+        <span>{isLast ? 'เสร็จขั้นสุดท้าย' : 'เสร็จแล้ว · ขั้นต่อไป'}</span>
+      </button>
+    </div>
+  );
 
   const doneWires = steps.map((s, i) => {
     if (!done[i] || i === index || s.from === 'USB') return null;
@@ -194,7 +213,7 @@ export function WiringPlayer({ item }) {
             <span>3D</span>
           </button>
         </div>
-        {view3d ? (
+        {view3d && !phone ? (
           <>
             <div className="wp-stage wp-stage--3d">
               <Board3D
@@ -333,22 +352,40 @@ export function WiringPlayer({ item }) {
             <span>{step.warn}</span>
           </div>
         ) : null}
-        <div className="wp-nav">
-          <button
-            type="button"
-            className="wp-btn wp-btn--tonal"
-            onClick={() => setStepIndex(Math.max(0, index - 1))}
-            disabled={index === 0}
-            aria-label="ขั้นก่อนหน้า"
-          >
-            <Icon name="chevronLeft" />
-          </button>
-          <button type="button" className="wp-btn wp-btn--filled" onClick={completeStep}>
-            <Icon name={isLast ? 'doneAll' : 'check'} />
-            <span>{isLast ? 'เสร็จขั้นสุดท้าย' : 'เสร็จแล้ว · ขั้นต่อไป'}</span>
-          </button>
-        </div>
+        {navButtons}
       </section>
+      {view3d && phone ? (
+        <Board3DSheet
+          title={`${boardName} แบบ 3 มิติ`}
+          className="wp-sheet"
+          onClose={() => chooseView(false)}
+          footer={
+            <>
+              <div
+                className={`wp-chip wp-chip--inline${isSafety ? ' wp-chip--safety' : ''}`}
+                style={{ borderColor: isSafety ? undefined : color }}
+              >
+                {isSafety ? <Icon name="usbOff" className="wp-chip-icon" /> : null}
+                <span className="wp-chip-from">{step.from}</span>
+                <span className="wp-chip-to">{isSafety ? step.to : `→ ${step.to}`}</span>
+              </div>
+              <p className="wp-sheet-step">
+                <strong>ขั้น {index + 1}/{count}</strong> {step.text}
+              </p>
+              {navButtons}
+            </>
+          }
+        >
+          <Board3D
+            key={item?.board}
+            board={item?.board === 'esp' ? 'esp' : 'uno'}
+            pins={pins3}
+            focus={focus3}
+            touchAction="none"
+            label={`${boardName} แบบ 3 มิติ`}
+          />
+        </Board3DSheet>
+      ) : null}
 
       <section className="wp-checklist" aria-label="เช็กลิสต์ทีละขั้น">
         <div className="wp-checklist-head">

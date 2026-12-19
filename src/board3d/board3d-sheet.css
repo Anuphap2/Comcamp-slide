@@ -1,0 +1,99 @@
+/* Phone 3D box: fixed over the page, page scroll locked while open. */
+.b3d-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  overscroll-behavior: contain;
+  font-family: inherit;
+}
+.b3d-sheet-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.5);
+  animation: b3d-sheet-fade 250ms ease-out both;
+}
+.b3d-sheet-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  padding: 12px;
+  border-radius: var(--md-shape-xl, 28px);
+  background: var(--md-surface-container-low);
+  color: var(--md-on-surface);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.32);
+  animation: b3d-sheet-in 300ms var(--md-ease-emphasized-decel, cubic-bezier(0.05, 0.7, 0.1, 1)) both;
+}
+.b3d-sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 8px;
+}
+.b3d-sheet-title {
+  flex: 1;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.b3d-sheet-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--md-on-surface);
+  cursor: pointer;
+}
+.b3d-sheet-close svg {
+  display: block;
+  width: 24px;
+  height: 24px !important;
+  fill: currentColor;
+}
+.b3d-sheet-close:active {
+  background: color-mix(in srgb, var(--md-on-surface) 12%, transparent);
+}
+.b3d-sheet-close:focus-visible {
+  outline: 2px solid var(--md-primary);
+  outline-offset: 2px;
+}
+.b3d-sheet-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.b3d-sheet-body > .b3d {
+  flex: 1;
+}
+.b3d-sheet-foot {
+  display: grid;
+  gap: 10px;
+}
+@keyframes b3d-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+@keyframes b3d-sheet-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .b3d-sheet-scrim,
+  .b3d-sheet-box {
+    animation: none;
+  }
+}

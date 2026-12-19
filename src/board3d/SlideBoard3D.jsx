@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Board3D } from './Board3D.jsx';
+import { Board3DSheet, usePhone } from './Board3DSheet.jsx';
 import { wiring } from '../companion/content/wiring.js';
 import './slide-board3d.css';
 
@@ -59,8 +60,27 @@ export function BoardSwitch({ mode, onChange }) {
   );
 }
 
-export function SlideBoard3D({ id, dark, focus = null }) {
+// Phones: the 2D `fallback` stays in the slide and the model opens in a full-screen box.
+export function SlideBoard3D({ id, dark, focus = null, onClose, fallback = null }) {
   const board = wiring[id]?.board ?? 'uno';
+  const phone = usePhone();
+  if (phone) {
+    return (
+      <>
+        {fallback}
+        <Board3DSheet title={`${BOARD_NAMES[board]} แบบ 3 มิติ`} dark={dark} onClose={onClose}>
+          <Board3D
+            board={board}
+            pins={pinsFor(id)}
+            focus={focus}
+            dark={dark}
+            touchAction="none"
+            label={`${BOARD_NAMES[board]} แบบ 3 มิติ`}
+          />
+        </Board3DSheet>
+      </>
+    );
+  }
   return (
     <div className="slide-b3d">
       <Board3D
@@ -81,7 +101,16 @@ export function Board3DFigure({ id, children }) {
   return (
     <div className="b3d-figure" ref={ref}>
       <BoardSwitch mode={mode} onChange={setMode} />
-      {mode === '3d' ? <SlideBoard3D id={id} dark={dark} /> : <div className="b3d-2d">{children}</div>}
+      {mode === '3d' ? (
+        <SlideBoard3D
+          id={id}
+          dark={dark}
+          onClose={() => setMode('2d')}
+          fallback={<div className="b3d-2d">{children}</div>}
+        />
+      ) : (
+        <div className="b3d-2d">{children}</div>
+      )}
     </div>
   );
 }

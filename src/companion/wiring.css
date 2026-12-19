@@ -61,9 +61,14 @@
   color: var(--md-sys-color-on-secondary-container);
 }
 
-/* 3D stage: Board3D fills it (needs a definite height) and reads the deck's --md-* tokens */
+/* 3D stage / phone 3D box: Board3D and the box read the deck's --md-* tokens */
 .wp-stage--3d {
   aspect-ratio: 4 / 3;
+}
+.wp-stage--3d,
+.wp-sheet {
+  --md-shape-xl: 28px;
+  --md-ease-emphasized-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
   --md-primary: var(--md-sys-color-primary);
   --md-on-surface: var(--md-sys-color-on-surface);
   --md-on-surface-variant: var(--md-sys-color-on-surface-variant);
@@ -75,6 +80,20 @@
   --md-dur-short: 200ms;
   --md-dur-medium: 300ms;
   --md-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.wp-sheet-step {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--md-sys-color-on-surface);
+}
+.wp-sheet-step strong {
+  margin-right: 0.35em;
+  color: var(--md-sys-color-primary);
+}
+.wp-sheet .wp-nav {
+  margin: 0;
 }
 
 .wp-board {

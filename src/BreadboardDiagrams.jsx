@@ -21,7 +21,16 @@ function StepLayout({ label, caption, steps, children, wiringId }) {
       <figure className="card" ref={ref}>
         {wiringId && <BoardSwitch mode={mode} onChange={setMode} />}
         {wiringId && mode === '3d' ? (
-          <SlideBoard3D id={wiringId} dark={dark} />
+          <SlideBoard3D
+            id={wiringId}
+            dark={dark}
+            onClose={() => setMode('2d')}
+            fallback={
+              <svg viewBox="0 0 560 362" width="100%" role="img" aria-label={label}>
+                {children}
+              </svg>
+            }
+          />
         ) : (
           <svg viewBox="0 0 560 362" width="100%" role="img" aria-label={label}>
             {children}

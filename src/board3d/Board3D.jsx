@@ -103,7 +103,7 @@ function fitRadius(el, board, keys, theta, phi) {
   return R;
 }
 
-export function Board3D({ board, pins = [], focus = null, dark = false, label }) {
+export function Board3D({ board, pins = [], focus = null, dark = false, label, touchAction = 'pan-y' }) {
   const ref = useRef(null);
   const radius = useRef(null);
   const [state, setState] = useState('loading'); // loading | ready | failed
@@ -204,7 +204,7 @@ export function Board3D({ board, pins = [], focus = null, dark = false, label })
         src={`./images/3d/${board}.glb`}
         alt={label}
         camera-controls=""
-        touch-action="pan-y"
+        touch-action={touchAction}
         interaction-prompt="none"
         shadow-intensity="0.8"
         shadow-softness="1"
