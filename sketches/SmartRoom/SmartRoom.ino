@@ -8,6 +8,9 @@
 // === ส่วนที่ลองแก้ได้ (Safe Edit Zone) ===
 const char* ROOM_NAME = "Room_Name"; // เปลี่ยน Name เป็นชื่อเล่นอังกฤษของตัวเอง (ห้ามเว้นวรรค เช่น Room_Ton)
 const char* FW_VER = "v1";           // ส่วนเสริม OTA: เปลี่ยนเป็น "v2" แล้ว Export Compiled Binary
+#define USE_LAB_WIFI 0               // 0 = AP ห้องตัวเอง · 1 = ลองต่อ Hotspot กลางก่อน (ไม่เจอจะตกเป็น AP เอง!)
+const char* LAB_SSID = "SmartHome_25";
+const char* LAB_PASS = "comcamp25";
 int limit = 400;                     // เกณฑ์ Auto: เปิดเมื่อ < limit-30 · ดับเมื่อ > limit+30
 const int FADE_SECONDS = 10;         // ระยะเวลาหรี่แสงของโหมด Sleep / Morning (วินาที)
 // ==========================================
@@ -23,6 +26,13 @@ int light = 0, red = 0, green = 0, blue = 0;
 long custom = 0x67DBFF;
 float temp = NAN, hum = NAN;
 bool dark = false;
+String wifiMode = "AP";
+// กฎอัตโนมัติ IF-THEN ที่แก้ไขสดจากหน้าเว็บมือถือได้!
+bool ruleEnabled = false, ruleHit = false;
+String ruleMetric = "temp";   // "temp", "hum", "light"
+String ruleOp = ">";          // ">", "<"
+float ruleVal = 30.0;
+int ruleAction = 0;           // 0=Alert Red, 1=Warm On, 2=Focus, 3=Off
 unsigned long since = 0;
 String events[5];
 int cursor = 0;
@@ -41,7 +51,35 @@ void rgb(int r, int g, int b) {
   red=r; green=g; blue=b;
   analogWrite(R,r); analogWrite(G,g); analogWrite(B,b);
 }
+bool evalUserRule() {
+  if (!ruleEnabled) return false;
+  float v = 0;
+  if (ruleMetric == "temp") { if (isnan(temp)) return false; v = temp; }
+  else if (ruleMetric == "hum") { if (isnan(hum)) return false; v = hum; }
+  else v = light;
+  float band = (ruleMetric == "light") ? 25.0 : 0.8;
+  if (ruleOp == ">") {
+    if (v > ruleVal + band) return true;
+    if (v < ruleVal - band) return false;
+  } else {
+    if (v < ruleVal - band) return true;
+    if (v > ruleVal + band) return false;
+  }
+  return ruleHit;
+}
 void updateRoom() {
+  bool prevHit = ruleHit;
+  ruleHit = evalUserRule();
+  if (ruleHit != prevHit) {
+    record(String(ruleHit ? "Rule HIT: " : "Rule CLR: ") + ruleMetric + " " + ruleOp + " " + String(ruleVal, 1));
+  }
+  if (ruleHit) {
+    if (ruleAction == 0) rgb(255, 25, 25);
+    else if (ruleAction == 1) rgb(255, 145, 50);
+    else if (ruleAction == 2) rgb(120, 210, 255);
+    else rgb(0, 0, 0);
+    return;
+  }
   unsigned long age = millis()-since;
   int fade = min(255UL, age*255UL/(FADE_SECONDS*1000UL));
   if (age >= FADE_SECONDS*1000UL) fade=255;
@@ -343,6 +381,19 @@ input[type=color]{background:transparent;width:70px;height:38px;border:0}#log{wh
 <svg viewBox="0 0 300 64" width="100%" aria-label="ค่าแสงสด 30 จุดล่าสุด"><polyline id="graph" stroke="#7cf4d3" stroke-width="2" fill="none"/></svg>
 <small>แสง 30 จุดล่าสุดบนหน้านี้ · ขวาสุดคือปัจจุบัน</small>
 </section>
+<section>
+<div class="row"><strong>กฎอัตโนมัติ IF-THEN</strong><label><input id="rOn" type="checkbox"> เปิดใช้</label></div>
+<div class="grid" style="grid-template-columns:1.1fr .6fr .8fr">
+<select id="rMet"><option value="temp">Temp °C</option><option value="hum">Hum %</option><option value="light">Light A0</option></select>
+<select id="rOp"><option value=">">&gt;</option><option value="<">&lt;</option></select>
+<input id="rVal" type="number" step="0.5" value="30" style="padding:6px;border-radius:8px;border:1px solid #36516f;background:#0f2238;color:#fff">
+</div>
+<div class="row" style="margin-top:6px">
+<select id="rAct" style="flex:1"><option value="0">THEN เตือนสีแดง</option><option value="1">THEN เปิดไฟอุ่น</option><option value="2">THEN โหมด Focus</option><option value="3">THEN ปิดไฟ</option></select>
+<button id="rSave">บันทึกกฎ</button>
+</div>
+<small id="rState">ปิดอยู่</small>
+</section>
 <section>เหตุการณ์ตั้งแต่เปิดบอร์ด<div id="log"></div></section>
 <script>
 const el=id=>document.getElementById(id);
@@ -356,6 +407,7 @@ names.forEach((name,i)=>{
 });
 el('apply').onclick=()=>sync('color='+el('color').value.slice(1));
 el('off').onclick=()=>sync('color=000000');
+el('rSave').onclick=()=>sync('rOn='+(el('rOn').checked?1:0)+'&rMet='+el('rMet').value+'&rOp='+encodeURIComponent(el('rOp').value)+'&rVal='+el('rVal').value+'&rAct='+el('rAct').value);
 el('limit').oninput=()=>{editing=true;el('label').textContent=el('limit').value};
 el('limit').onchange=()=>{editing=false;sync('limit='+el('limit').value)};
 const sync=async(body)=>{
@@ -381,6 +433,10 @@ const sync=async(body)=>{
     el('range').textContent='เปิดต่ำกว่า '+(d.limit-30)+' · ดับสูงกว่า '+(d.limit+30);
     trace.push(d.light);if(trace.length>30)trace.shift();
     el('graph').setAttribute('points',trace.map((n,i)=>((30-trace.length+i)*10+5)+','+(62-n/1023*60)).join(' '));
+    if(d.rule){
+      const actNames=['เตือนสีแดง','เปิดไฟอุ่น','โหมด Focus','ปิดไฟ'];
+      el('rState').textContent=(d.rule.on?(d.rule.hit?'● ทำงานอยู่! ':'รอเงื่อนไข '):'ปิดอยู่ ')+d.rule.metric+' '+d.rule.op+' '+d.rule.val+' → '+actNames[d.rule.action];
+    }
     el('log').textContent=d.log.join('\n');
   } catch {if(seq>=shown)el('live').textContent='ข้อมูลอาจเก่า · ตรวจ Wi-Fi'}
   finally{clearTimeout(timer)}
@@ -399,8 +455,15 @@ void statusPage() {
   unsigned long elapsed = millis()-since;
   out += ",\"left\":"; out += elapsed < focusMs ? (focusMs-elapsed+999)/1000 : 0;
   out += ",\"mode\":"; out += scene;
-  out += ",\"limit\":"; out += limit;
-  out += ",\"rgb\":["; out += red; out += ","; out += green; out += ","; out += blue;
+  out += ",\"wifi\":\""; out += wifiMode;
+  out += "\",\"limit\":"; out += limit;
+  out += ",\"rule\":{\"on\":"; out += ruleEnabled ? "true" : "false";
+  out += ",\"hit\":"; out += ruleHit ? "true" : "false";
+  out += ",\"metric\":\""; out += ruleMetric;
+  out += "\",\"op\":\""; out += ruleOp;
+  out += "\",\"val\":"; out += String(ruleVal,1);
+  out += ",\"action\":"; out += ruleAction;
+  out += "},\"rgb\":["; out += red; out += ","; out += green; out += ","; out += blue;
   out += "],\"log\":[";
   for(int i=1;i<=5;i++){
     if(i>1)out+=",";
@@ -422,6 +485,14 @@ void control() {
     limit=constrain(web.arg("limit").toInt(),31L,992L);
     record(String("Auto limit = ")+limit);
   }
+  if(web.hasArg("rOn") || web.hasArg("rMet") || web.hasArg("rVal")){
+    if(web.hasArg("rOn")) ruleEnabled = (web.arg("rOn")=="1" || web.arg("rOn")=="true");
+    if(web.hasArg("rMet")) ruleMetric = web.arg("rMet");
+    if(web.hasArg("rOp")) ruleOp = web.arg("rOp")=="<" ? "<" : ">";
+    if(web.hasArg("rVal")) ruleVal = web.arg("rVal").toFloat();
+    if(web.hasArg("rAct")) ruleAction = constrain(web.arg("rAct").toInt(),0L,3L);
+    record(String("Rule ")+(ruleEnabled?"ON ":"OFF ")+ruleMetric+" "+ruleOp+" "+String(ruleVal,1));
+  }
   updateRoom();
   statusPage();
 }
@@ -431,17 +502,45 @@ void setup(){
   pinMode(R,OUTPUT);pinMode(G,OUTPUT);pinMode(B,OUTPUT);
   analogWriteRange(255);
   climate.begin();
-  WiFi.mode(WIFI_AP);
   String pass="R"+String(ESP.random()|0x10000000,HEX);
+  String otaPass = pass;
+#if USE_LAB_WIFI
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(LAB_SSID, LAB_PASS);
+  Serial.print("Trying Lab Wi-Fi: " + String(LAB_SSID));
+  unsigned long t0 = millis();
+  while(WiFi.status() != WL_CONNECTED && millis() - t0 < 8000){ delay(400); Serial.print("."); }
+  if(WiFi.status() == WL_CONNECTED){
+    wifiMode = "STA";
+    otaPass = LAB_PASS;
+    Serial.println("\nConnected! Open: http://" + WiFi.localIP().toString());
+  } else {
+    Serial.println("\nLab Wi-Fi unavailable -> Fallback to AP");
+    WiFi.mode(WIFI_AP);
+    if(!WiFi.softAP(ROOM_NAME,pass.c_str())) { Serial.println("Wi-Fi error"); return; }
+  }
+#else
+  WiFi.mode(WIFI_AP);
   if(!WiFi.softAP(ROOM_NAME,pass.c_str())) { Serial.println("Wi-Fi error"); return; }
+#endif
   web.on("/",HTTP_GET,[](){web.send_P(200,"text/html; charset=utf-8",PAGE);});
   web.on("/status",HTTP_GET,statusPage);
+  web.on("/api/status",HTTP_GET,statusPage);
+  web.on("/api/rules",HTTP_GET,[](){
+    String r = String("{\"on\":")+(ruleEnabled?"true":"false")+",\"hit\":"+(ruleHit?"true":"false")+",\"metric\":\""+ruleMetric+"\",\"op\":\""+ruleOp+"\",\"val\":"+String(ruleVal,1)+",\"action\":"+ruleAction+"}";
+    web.send(200,"application/json",r);
+  });
   web.on("/control",HTTP_POST,control);
-  otaUpdater.setup(&web, "/update", "admin", pass.c_str()); // ส่วนเสริม OTA: http://192.168.4.1/update
+  web.on("/api/control",HTTP_POST,control);
+  otaUpdater.setup(&web, "/update", "admin", otaPass.c_str()); // ส่วนเสริม OTA: /update
   web.begin();
-  Serial.println(String(ROOM_NAME) + " (" + FW_VER + ")");
-  Serial.println("Password: " + pass);
-  Serial.println("Web: http://192.168.4.1  |  OTA: http://192.168.4.1/update (user: admin)");
+  Serial.println(String(ROOM_NAME) + " (" + FW_VER + ") [" + wifiMode + "]");
+  if(wifiMode == "AP") {
+    Serial.println("Password: " + pass);
+    Serial.println("Web: http://192.168.4.1  |  OTA: http://192.168.4.1/update (user: admin)");
+  } else {
+    Serial.println("Web: http://" + WiFi.localIP().toString() + "  |  OTA: /update (user: admin)");
+  }
   choose(AUTO_ROOM,"Boot");
 }
 void loop(){

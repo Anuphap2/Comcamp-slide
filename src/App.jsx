@@ -13,7 +13,7 @@ const useFoundation = course === roomCourse && !classic && !full;
 const options = new URLSearchParams(location.search);
 const autoplay = useFoundation && options.get('auto') === '1';
 const extra = new Set(
-  'lab-map bell-test calibrate uno-map desk-input desk-output timer-choice data-channel twin-lesson remote-hook remote-test handover room-api rule-intro rules-design rules-conflict room-fit team-brief plan'.split(
+  'lab-map bell-test controller dial-wiring desk-check light-wire threshold calibrate curtain-test kit-parts desk-air climate timer silent-test ir-wire ir-scan ir-command uno-map desk-input desk-output timer-choice data-channel twin-lesson remote-hook remote-test handover room-api rule-intro rules-design rules-conflict room-fit team-brief plan'.split(
     ' ',
   ),
 );

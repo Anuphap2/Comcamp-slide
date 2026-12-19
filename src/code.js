@@ -28,11 +28,11 @@ function highlightCpp(code) {
       }
       esc = esc.replace(/(".*?")/g, '<span class="str">$1</span>');
       esc = esc.replace(
-        /\b(const|int|float|bool|void|unsigned|long|char|static|if|else|while|return|true|false|#include|PROGMEM)\b/g,
+        /\b(const|int|float|bool|void|unsigned|long|char|byte|uint8_t|static|if|else|while|for|switch|case|break|return|true|false|#include|#define|#if|#elif|#else|#endif|PROGMEM|enum|String|Servo|LiquidCrystal_I2C|MFRC522|Keypad|DHT|ESP8266WebServer|ESP8266HTTPUpdateServer)\b/g,
         '<span class="kw">$1</span>',
       );
       esc = esc.replace(
-        /\b(pinMode|digitalWrite|digitalRead|analogRead|analogWrite|tone|noTone|delay|millis|random|randomSeed|constrain|isnan|Serial|WiFi|ArduinoOTA|server|dht|setColor)\b/g,
+        /\b(pinMode|digitalWrite|digitalRead|analogRead|analogWrite|tone|noTone|delay|delayMicroseconds|millis|map|min|constrain|isnan|Serial|WiFi|SPI|Wire|lcd|rfid|doorServo|curtainServo|keypad|climate|web|otaUpdater|chirp|printLine|moveDoor|setCurtain)\b/g,
         '<span class="fn">$1</span>',
       );
       return (

@@ -574,3 +574,132 @@ export function OtaFlowVisual() {
     </Box>
   );
 }
+
+// 18. Upgraded Smart Home 3-Day Roadmap
+export function SmartHomeRoadmapVisual() {
+  const cols = [
+    ['วันที่ 1 · Uno จริง', 'LCD + RFID + Servo', 'ประตู · ม่าน · กันภัย', TEAL_BG, TEAL],
+    ['วันที่ 2 เช้า · ESP8266', 'API + IF-THEN + OTA', 'เว็บมือถือคุมได้จริง', BLUE_BG, BLUE],
+    ['วันที่ 2 บ่าย–3', 'Smart Home Tour', 'ทีมละ 1 โซนของบ้าน', AMBER_BG, AMBER],
+  ];
+  return (
+    <Box label="แผนการสร้าง Smart Home 3 วัน: วันที่ 1 Uno พร้อม LCD RFID Servo, วันที่ 2 เช้า ESP8266 API IF-THEN OTA, วันที่ 2 บ่ายถึง 3 งานกลุ่มแยกโซน" h={175}>
+      {cols.map(([day, title, sub, bg, fg], i) => {
+        const x = 6 + i * 174;
+        return (
+          <g key={day}>
+            <rect x={x} y={14} width={160} height={146} rx={16} fill={bg} stroke={fg} strokeWidth="2.5" />
+            <rect x={x + 12} y={28} width={136} height={28} rx={14} fill={fg} />
+            <text x={x + 80} y={47} textAnchor="middle" fill="white" fontSize="13.5" fontWeight="700">{day}</text>
+            <text x={x + 80} y={96} textAnchor="middle" fill={NAVY} fontSize="17" fontWeight="700">{title}</text>
+            <text x={x + 80} y={128} textAnchor="middle" fill={SLATE} fontSize="14" fontWeight="600">{sub}</text>
+            {i < 2 && <path d={`M${x + 162} 87 H${x + 172}`} stroke={NAVY} strokeWidth="4" markerEnd="url(#arr-slate)" />}
+          </g>
+        );
+      })}
+    </Box>
+  );
+}
+
+// 19. RFID Smart Door Lock Flow
+export function RfidAuthFlowVisual() {
+  return (
+    <Box label="ขั้นตอน Smart Door Lock: แตะบัตร RFID อ่าน UID ตรวจ ALLOW_LIST ผ่านหมุน Servo 90 องศา ผิด 3 ครั้ง Lockout 10 วินาที" h={180}>
+      {[
+        ['แตะบัตร RC522', 'อ่าน UID', BLUE_BG, BLUE],
+        ['ALLOW_LIST', 'ตรง → ปลดล็อก 90°', GREEN_BG, GREEN],
+        ['ผิดครบ 3 ครั้ง', 'LOCKOUT 10 วิ!', RED_BG, RED],
+      ].map(([t, s, bg, fg], i) => {
+        const x = 6 + i * 174;
+        return (
+          <g key={t}>
+            <rect x={x} y={18} width={158} height={142} rx={16} fill={bg} stroke={fg} strokeWidth="2.5" />
+            <text x={x + 79} y={56} textAnchor="middle" fill={fg} fontSize="15.5" fontWeight="700">{t}</text>
+            <rect x={x + 14} y={76} width={130} height={42} rx={10} fill={NAVY} />
+            <text x={x + 79} y={103} textAnchor="middle" fill="#7ef2d4" fontSize="14" fontWeight="700">{s}</text>
+            <text x={x + 79} y={142} textAnchor="middle" fill={SLATE} fontSize="12.5" fontWeight="600">
+              {i === 0 ? 'ไฟเลี้ยง 3.3V!' : i === 1 ? 'auto-lock 3.5 วิ' : 'กันเดารหัส/สุ่มบัตร'}
+            </text>
+            {i < 2 && <path d={`M${x + 160} 89 H${x + 170}`} stroke={NAVY} strokeWidth="4" />}
+          </g>
+        );
+      })}
+    </Box>
+  );
+}
+
+// 20. IF-THEN Automation Rule Builder Visual
+export function IfThenRuleVisual() {
+  return (
+    <Box label="กฎอัตโนมัติ IF-THEN ที่แก้ไขสดจากมือถือได้ พร้อม Dual-Mode Wi-Fi Fallback" h={180}>
+      <rect x={8} y={14} width={504} height={152} rx={16} fill={NAVY} />
+      <text x={260} y={44} textAnchor="middle" fill="#7ef2d4" fontSize="15.5" fontWeight="700" fontFamily="var(--mono)">
+        IF-THEN RULE ENGINE (ทำงานบน ESP8266!)
+      </text>
+      <rect x={28} y={62} width={128} height={54} rx={10} fill="#1d4ed8" />
+      <text x={92} y={85} textAnchor="middle" fill="#bfdbfe" fontSize="12.5" fontWeight="700">IF (เซนเซอร์)</text>
+      <text x={92} y={106} textAnchor="middle" fill="white" fontSize="15" fontWeight="700" fontFamily="var(--mono)">Temp &gt; 30°C</text>
+
+      <path d="M160 89 H192" stroke="#7ef2d4" strokeWidth="4" markerEnd="url(#arr-teal)" />
+
+      <rect x={196} y={62} width={128} height={54} rx={10} fill="#0f766e" />
+      <text x={260} y={85} textAnchor="middle" fill="#99f6e4" fontSize="12.5" fontWeight="700">Hysteresis</text>
+      <text x={260} y={106} textAnchor="middle" fill="white" fontSize="14.5" fontWeight="700" fontFamily="var(--mono)">±0.8°C / ±25</text>
+
+      <path d="M328 89 H360" stroke="#7ef2d4" strokeWidth="4" markerEnd="url(#arr-teal)" />
+
+      <rect x={364} y={62} width={128} height={54} rx={10} fill="#b91c1c" />
+      <text x={428} y={85} textAnchor="middle" fill="#fecaca" fontSize="12.5" fontWeight="700">THEN (สั่งงาน)</text>
+      <text x={428} y={106} textAnchor="middle" fill="white" fontSize="15" fontWeight="700">เตือนสีแดง!</text>
+
+      <text x={260} y={146} textAnchor="middle" fill="#cbd5e1" fontSize="13.5" fontWeight="600">
+        Dual-Mode Wi-Fi: ลอง Hotspot กลางก่อน → ไม่เจอตกเป็น AP Room_XX อัตโนมัติ!
+      </text>
+    </Box>
+  );
+}
+
+// 21. Multi-Zone Smart Home Group Hackathon Visual
+export function SmartHomeZonesVisual() {
+  const zones = [
+    ['ประตูหน้าบ้าน', 'RFID + Keypad + Servo', 8, 12, BLUE_BG, BLUE],
+    ['ห้องนั่งเล่น', 'ESP8266 + IF-THEN', 266, 12, TEAL_BG, TEAL],
+    ['ห้องครัว / นิรภัย', 'Flame + Water + Alarm', 8, 98, RED_BG, RED],
+    ['ห้องนอน / อ่านหนังสือ', 'Sound + LDR + ม่าน', 266, 98, AMBER_BG, AMBER],
+  ];
+  return (
+    <Box label="4 โซน Smart Home Hackathon: ประตูหน้าบ้าน, ห้องนั่งเล่น, ห้องครัวและนิรภัย, ห้องนอนและอ่านหนังสือ" h={184}>
+      {zones.map(([title, sub, x, y, bg, fg]) => (
+        <g key={title}>
+          <rect x={x} y={y} width={244} height={74} rx={14} fill={bg} stroke={fg} strokeWidth="2.5" />
+          <text x={x + 122} y={y + 32} textAnchor="middle" fill={fg} fontSize="17" fontWeight="700">{title}</text>
+          <text x={x + 122} y={y + 56} textAnchor="middle" fill={NAVY} fontSize="13.5" fontWeight="600" fontFamily="var(--mono)">{sub}</text>
+        </g>
+      ))}
+    </Box>
+  );
+}
+
+// 22. Security Lab compact flow visual (prevents overflow in lesson-split)
+export function SecurityFlowVisual() {
+  return (
+    <Box label="ขั้นตอนตรวจจับภัย Smart Security: วัดค่า Plotter, กรองสัญญาณรบกวน REQUIRED_HITS 3 รอบ, ค้างเตือน Alarm Latch กด D3 รับทราบ" h={176}>
+      {[
+        ['1 · Plotter', 'ตั้ง SENSOR_LIMIT', BLUE_BG, BLUE],
+        ['2 · Noise Filter', 'ติดกัน 3 รอบ', AMBER_BG, AMBER],
+        ['3 · Alarm Latch', 'กด D3 ปิดเสียง', RED_BG, RED],
+      ].map(([t, s, bg, fg], i) => {
+        const x = 6 + i * 174;
+        return (
+          <g key={t}>
+            <rect x={x} y={16} width={158} height={140} rx={16} fill={bg} stroke={fg} strokeWidth="2.5" />
+            <text x={x + 79} y={58} textAnchor="middle" fill={fg} fontSize="15.5" fontWeight="700">{t}</text>
+            <rect x={x + 14} y={78} width={130} height={42} rx={10} fill={NAVY} />
+            <text x={x + 79} y={105} textAnchor="middle" fill="#7ef2d4" fontSize="13.5" fontWeight="700">{s}</text>
+            {i < 2 && <path d={`M${x + 160} 86 H${x + 170}`} stroke={NAVY} strokeWidth="4" />}
+          </g>
+        );
+      })}
+    </Box>
+  );
+}
