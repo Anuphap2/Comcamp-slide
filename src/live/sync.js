@@ -30,7 +30,11 @@ function captureKeyFromUrl() {
   const url = new URL(location.href);
   if (!url.searchParams.has('live')) return;
   const key = (url.searchParams.get('live') || '').trim();
-  if (key) localStorage.setItem(KEY_STORAGE, key);
+  // Opening the deck with ?live=KEY is an explicit intent to broadcast.
+  if (key) {
+    localStorage.setItem(KEY_STORAGE, key);
+    localStorage.setItem(ON_STORAGE, '1');
+  }
   url.searchParams.delete('live');
   history.replaceState(null, '', url.pathname + url.search + url.hash);
 }
