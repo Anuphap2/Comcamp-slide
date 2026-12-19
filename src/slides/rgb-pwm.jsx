@@ -87,7 +87,7 @@ export default function RgbPwm() {
           </div>
           <div className="diagram-box" style={{ display: 'grid', gap: '0.65cqw' }}>
             <strong style={{ fontSize: '0.88em', color: 'var(--teal-dark)' }}>
-              เบื้องหลัง PWM: บอร์ดกระพริบเปิด–ปิดเร็ว 500 ครั้ง/วิ จนตาเห็นเป็นความสว่าง!
+              เบื้องหลัง PWM: บอร์ดกะพริบเปิด–ปิดเร็ว 500 ครั้ง/วิ จนตาเห็นเป็นความสว่าง!
             </strong>
             <svg
               viewBox="0 0 460 220"

@@ -65,6 +65,22 @@
   background: #00686e;
   color: white;
 }
+/* Prerequisite action (connect) reads as primary; send buttons stay muted until usable. */
+.room-demo .btn:not(.btn-ghost):not(.btn-amber):not(:disabled):not([aria-pressed='true']) {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #121316;
+}
+.room-demo .btn.btn-amber:not(:disabled) {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #121316;
+}
+.room-demo .btn:disabled {
+  background: transparent;
+  color: var(--muted);
+  cursor: not-allowed;
+}
 .room-buttons,
 .room-metrics {
   display: grid;

@@ -1,11 +1,11 @@
-export const meta = { act: 'บทที่ 4 · แก้ไฟกระพริบรัว (2 เกณฑ์)' };
+export const meta = { act: 'บทที่ 4 · แก้ไฟกะพริบรัว (2 เกณฑ์)' };
 export default function Hysteresis() {
   return (
     <>
       <div className="slide-head">
         <span className="act-pill">
           <span className="act-dot" />
-          บทที่ 4 · แก้ไฟกระพริบรัว (2 เกณฑ์)
+          บทที่ 4 · แก้ไฟกะพริบรัว (2 เกณฑ์)
         </span>
         <span className="time-tag">5 นาที</span>
       </div>
@@ -25,7 +25,7 @@ export default function Hysteresis() {
             >
               <div className="seg-group">
                 <button type="button" className="seg-btn active" data-hyst-mode="single">
-                  ปัญหา: 1 เกณฑ์ (กระพริบรัว!)
+                  ปัญหา: 1 เกณฑ์ (กะพริบรัว!)
                 </button>
                 <button type="button" className="seg-btn" data-hyst-mode="dual">
                   วิธีแก้: 2 เกณฑ์ (นิ่ง · Hysteresis)
@@ -39,7 +39,7 @@ export default function Hysteresis() {
             <svg
               viewBox="0 0 560 232"
               role="img"
-              aria-label="กราฟเปรียบเทียบเกณฑ์เดียวที่ไฟกระพริบรัวกับสองเกณฑ์ที่นิ่งสนิท"
+              aria-label="กราฟเปรียบเทียบเกณฑ์เดียวที่ไฟกะพริบรัวกับสองเกณฑ์ที่นิ่งสนิท"
             >
               <rect
                 x="4"
@@ -71,7 +71,7 @@ export default function Hysteresis() {
                 textAnchor="start"
                 style={{ display: 'none' }}
               >
-                โซนกันกระพริบ (301–399 = คงเดิม)
+                โซนกันกะพริบ (301–399 = คงเดิม)
               </text>
               <line
                 id="hyst-line-400"
@@ -313,7 +313,7 @@ export default function Hysteresis() {
                 <h2 style={{ color: '#b91c1c' }}>ปัญหาของ "1 เกณฑ์" (เส้นเดียวที่ 300)</h2>
                 <p style={{ fontSize: '0.86em', color: 'var(--ink-soft)' }}>
                   เวลาแสงในห้องอยู่แถวขอบเกณฑ์ ตัวเลขจะแกว่งขึ้นลงนิดเดียว (<code>296 ↔ 305</code>)
-                  ทำให้เงื่อนไขสลับจริง–เท็จตลอดเวลา <strong>ไฟเลยกระพริบรัวไม่หยุด!</strong>
+                  ทำให้เงื่อนไขสลับจริง–เท็จตลอดเวลา <strong>ไฟเลยกะพริบรัวไม่หยุด!</strong>
                 </p>
               </div>
               <div className="callout">
@@ -377,7 +377,7 @@ export default function Hysteresis() {
                   </button>
                 </div>
                 <p id="hyst-step-note" style={{ fontSize: '0.82em', color: 'var(--ink-soft)' }}>
-                  ขยับมา 340 (อยู่ในโซนกันกระพริบ) → จำว่าเปิดอยู่ → ยังติด!
+                  ขยับมา 340 (อยู่ในโซนกันกะพริบ) → จำว่าเปิดอยู่ → ยังติด!
                 </p>
               </div>
             </div>

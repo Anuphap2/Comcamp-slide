@@ -32,6 +32,11 @@ await writeFile(
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>ComCamp #25 · Arduino &amp; IoT · CS MJU</title>
+    <meta name="description" content="สไลด์ค่าย ComCamp #25 สาขาวิทยาการคอมพิวเตอร์ ม.แม่โจ้ · Arduino Uno R3 และ NodeMCU ESP8266 ตั้งแต่ศูนย์">
+    <meta property="og:title" content="ComCamp #25 · Arduino &amp; IoT · CS MJU">
+    <meta property="og:description" content="สไลด์ค่าย ComCamp #25 · Arduino Uno R3 และ NodeMCU ESP8266">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2303b800'/%3E%3Cpath d='M21 11.5a6.5 6.5 0 1 0 0 9' fill='none' stroke='%23121316' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="./deck.css?v=${v}">
     <script defer src="./deck.js?v=${v}"></script>
   </head>

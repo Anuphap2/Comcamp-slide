@@ -57,7 +57,7 @@ export function UnoWebBonus() {
 
   async function connect() {
     if (!supported) {
-      setStatus('เบราว์เซอร์นี้ไม่รองรับ Web Serial · เปิดใน Chrome/Edge (http://localhost) หรือกดโหมดจำลอง');
+      setStatus('เบราว์เซอร์นี้ไม่รองรับ Web Serial · เปิดใน Chrome/Edge (localhost หรือ https) หรือกดโหมดจำลอง');
       return;
     }
     try {

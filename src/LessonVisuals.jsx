@@ -469,8 +469,9 @@ export function SixModesVisual() {
   return (
     <Box label="6 โหมดสีของ Smart Room: Auto, Focus, Gaming, Sleep, Morning, Custom" h={195}>
       {modes.map(([name, desc, color], i) => {
-        const col = i % 3;
-        const row = Math.floor(i / 3);
+        // Columns follow the pairs listed beside it: Auto & Focus · Gaming & Custom · Sleep & Morning.
+        const col = [0, 0, 1, 2, 2, 1][i];
+        const row = [0, 1, 0, 0, 1, 1][i];
         const x = 6 + col * 172;
         const y = 10 + row * 92;
         return (

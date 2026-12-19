@@ -108,7 +108,7 @@ if (hystSim) {
   const dualSteps = [
     { x: 92, y: 34, on: false, txt: '1) เริ่มที่ 470 (≥ 400) → ไฟดับ' },
     { x: 196, y: 176, on: true, txt: '2) มืดลงเหลือ 280 (≤ 300) → เปิดไฟ! (บอร์ดจำว่าเปิดอยู่)' },
-    { x: 300, y: 108, on: true, txt: '3) ขยับมา 340 (อยู่ในโซนกันกระพริบ) → จำว่าเปิดอยู่ → ยังติด!' },
+    { x: 300, y: 108, on: true, txt: '3) ขยับมา 340 (อยู่ในโซนกันกะพริบ) → จำว่าเปิดอยู่ → ยังติด!' },
     { x: 404, y: 54, on: false, txt: '4) สว่างขึ้นเป็น 420 (≥ 400) → ปิดไฟ! (บอร์ดจำว่าปิดอยู่)' },
     { x: 508, y: 108, on: false, txt: '5) กลับมา 340 เท่าเดิม → จำว่าปิดอยู่ → ยังดับสนิท!' },
   ];
@@ -177,8 +177,11 @@ if (hystSim) {
     dot.setAttribute('fill', on ? '#ea580c' : '#64748b');
     setLed(on);
   }
+  // Badge must match the highlighted point from the first frame (296 < 300 = on).
+  if (hystMode === 'single') setLed(jitterPts[jitterIdx].v < 300);
   slide.addEventListener('slideenter', () => {
     clearInterval(timer);
+    if (hystMode === 'single') setLed(jitterPts[jitterIdx].v < 300);
     timer = setInterval(tick, 540);
   });
   slide.addEventListener('slideleave', () => clearInterval(timer));

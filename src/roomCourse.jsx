@@ -1078,7 +1078,7 @@ export const roomCourse = {
       ['2 · ตั้งกฎของห้องเราเอง', 'เช่น IF Temp > 30°C THEN เตือนสีแดง หรือ IF Light < 350 THEN เปิดไฟอุ่น'],
       ['3 · พิสูจน์ Offline + Hysteresis', 'กดบันทึก → ปิด Wi-Fi มือถือ → เอามือบัง LDR กฎยังทำงานบนบอร์ดได้เอง!'],
     ],
-    'สมอง Rule Engine รันบน ESP8266 โดยตรง พร้อมแถบกันกระพริบ ±0.8°C / ±25!',
+    'สมอง Rule Engine รันบน ESP8266 โดยตรง พร้อมแถบกันกะพริบ ±0.8°C / ±25!',
     '',
     { view: <IfThenRuleVisual />, codeFile: wifi },
   ),

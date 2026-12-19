@@ -340,7 +340,7 @@
 .step-pill.active {
   border-color: var(--teal);
   background: var(--teal);
-  color: #fff;
+  color: #121316;
   transform: translateY(-2px);
 }
 .step-pill.dup {

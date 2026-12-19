@@ -535,7 +535,7 @@
   display: grid;
   place-items: center;
   background: var(--teal);
-  color: #fff;
+  color: #121316;
   font: 700 0.8em var(--mono);
 }
 .board-legend li.active .board-digit {
