@@ -1,6 +1,18 @@
 import qrcode from 'qrcode-generator';
 import { databaseURL } from './firebase-config.js';
-import { companionUrl, getSession, isLive, setLive } from './sync.js';
+import { companionUrl, getSession, isLive, lastStatus, setLive } from './sync.js';
+
+const STATUS_ERRORS = {
+  denied: 'ส่งไม่สำเร็จ: รหัสวิทยากรไม่ถูกต้อง เปิดใหม่ด้วย ?live=รหัสที่ถูกต้อง',
+  network: 'ส่งไม่สำเร็จ: เชื่อมต่อ Firebase ไม่ได้ (เช็กเน็ต / ตัวบล็อกโฆษณา / เครือข่ายที่บล็อก firebasedatabase.app)',
+};
+
+function statusText(s) {
+  if (!s) return 'กำลังส่งสไลด์ปัจจุบันไปยังมือถือทุกเครื่อง…';
+  const time = new Date(s.at).toLocaleTimeString('th-TH');
+  if (s.ok) return `✓ ส่งถึง Firebase แล้ว ${time}` + (s.slideId ? ` · หน้า ${s.slideId}` : '');
+  return `✗ ${STATUS_ERRORS[s.error] || 'ส่งไม่สำเร็จ: ' + s.error} (${time})`;
+}
 
 function renderQrSvg(text) {
   const qr = qrcode(0, 'M');
@@ -75,7 +87,7 @@ export function createQrOverlay() {
 
     if (!key && !live) hintEl.textContent = 'เปิดด้วย ?live=รหัสวิทยากร';
     else if (!configured) hintEl.textContent = 'Live ปิดใช้งานชั่วคราวจนกว่าจะตั้งค่า Firebase';
-    else if (live) hintEl.textContent = 'กำลังส่งสไลด์ปัจจุบันไปยังมือถือทุกเครื่อง';
+    else if (live) hintEl.textContent = statusText(lastStatus());
     else hintEl.textContent = 'กดเปิด Live เพื่อให้มือถือซิงก์ตามสไลด์';
   }
 
@@ -97,6 +109,9 @@ export function createQrOverlay() {
     else close();
   }
 
+  window.addEventListener('live-status', () => {
+    if (!backdrop.hidden) refresh();
+  });
   backdrop.querySelector('#qr-close-btn').addEventListener('click', close);
   backdrop.addEventListener('click', (e) => {
     if (e.target === backdrop) close();

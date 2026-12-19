@@ -18,6 +18,10 @@ const options = {
   logLevel: 'info',
 };
 
+// GitHub Pages caches assets for 10 minutes; a per-build query string makes
+// browsers fetch the new bundle right after a deploy.
+const v = Date.now().toString(36);
+
 await mkdir('build', { recursive: true });
 await cp('images', 'build/images', { recursive: true });
 await writeFile(
@@ -28,8 +32,8 @@ await writeFile(
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>ComCamp #25 · Arduino &amp; IoT · CS MJU</title>
-    <link rel="stylesheet" href="./deck.css">
-    <script defer src="./deck.js"></script>
+    <link rel="stylesheet" href="./deck.css?v=${v}">
+    <script defer src="./deck.js?v=${v}"></script>
   </head>
   <body><div id="root"></div></body>
 </html>
@@ -44,8 +48,8 @@ await writeFile(
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <meta name="theme-color" content="#ffffff">
     <title>ComCamp #25 · มือถือ</title>
-    <link rel="stylesheet" href="./companion.css">
-    <script defer src="./companion.js"></script>
+    <link rel="stylesheet" href="./companion.css?v=${v}">
+    <script defer src="./companion.js?v=${v}"></script>
   </head>
   <body><div id="root"></div></body>
 </html>

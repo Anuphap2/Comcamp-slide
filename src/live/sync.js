@@ -11,6 +11,16 @@ let latest = null;
 let warned = false;
 let deckSent = false;
 let seq = 0;
+let status = null; // { ok, at, slideId?, error? } of the last write
+
+export function lastStatus() {
+  return status;
+}
+
+function setStatus(next) {
+  status = { ...next, at: Date.now() };
+  window.dispatchEvent(new Event('live-status'));
+}
 
 function apiBase() {
   return databaseURL.replace(/\/+$/, '');
@@ -104,9 +114,20 @@ function patchSession(body) {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
-  }).then((res) => {
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-  });
+  }).then(
+    (res) => {
+      if (!res.ok) {
+        const err = new Error('HTTP ' + res.status);
+        setStatus({ ok: false, error: res.status === 401 || res.status === 403 ? 'denied' : err.message });
+        throw err;
+      }
+      setStatus({ ok: true, slideId: body.state?.slideId });
+    },
+    (err) => {
+      setStatus({ ok: false, error: 'network' });
+      throw err;
+    },
+  );
 }
 
 function pushSession() {
