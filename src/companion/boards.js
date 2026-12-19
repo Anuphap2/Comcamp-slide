@@ -26,17 +26,18 @@ export const boards = {
     },
   },
   esp: {
-    image: 'images/esp.webp',
-    width: 1100,
-    height: 733,
+    // Overhead render of the LoLin V3 Blender model; pins projected from its silkscreen positions.
+    image: 'images/esp-top.webp',
+    width: 1400,
+    height: 875,
     pins: {
-      '3V3': { x: 576, y: 177, label: '3V3' },
-      GND: { x: 597, y: 196, label: 'GND' },
-      A0: { x: 221, y: 229, label: 'A0' },
-      D1: { x: 488, y: 99, label: 'D1' },
-      D2: { x: 509, y: 118, label: 'D2' },
-      D5: { x: 622, y: 216, label: 'D5' },
-      D6: { x: 646, y: 239, label: 'D6' },
+      '3V3': { x: 591, y: 135, label: '3V3' },
+      GND: { x: 645, y: 135, label: 'GND' },
+      A0: { x: 318, y: 738, label: 'A0' },
+      D1: { x: 373, y: 135, label: 'D1' },
+      D2: { x: 427, y: 135, label: 'D2' },
+      D5: { x: 700, y: 135, label: 'D5' },
+      D6: { x: 755, y: 135, label: 'D6' },
     },
   },
 };
