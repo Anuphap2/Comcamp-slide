@@ -16,11 +16,19 @@ function Snippet({ code, marks = [] }) {
 
 function Tasks({ steps, done = [], setDone }) {
   return <div className="lesson-list">
+    {steps.length > 1 && <div className="lesson-progress">
+      <div role="status">
+        <strong>{done.length === steps.length ? 'เช็กครบแล้ว' : 'เช็กลิสต์'}</strong>
+        <span>{done.length} จาก {steps.length}</span>
+      </div>
+      <div className="lesson-track" aria-hidden="true">
+        <span style={{ transform: `scaleX(${done.length / steps.length})` }} />
+      </div>
+    </div>}
     {steps.map((step, i) => <label key={step}>
       <input type="checkbox" checked={done.includes(i)} onChange={e => setDone(e.target.checked ? [...done, i] : done.filter(n => n !== i))} />
       <span>{thaiKeep(step)}</span>
     </label>)}
-    {steps.length > 1 && <small role="status">{done.length === steps.length ? 'ครบทุกขั้นแล้ว' : `ทำแล้ว ${done.length} จาก ${steps.length} ขั้น`}</small>}
   </div>;
 }
 

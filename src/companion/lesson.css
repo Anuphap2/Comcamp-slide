@@ -26,7 +26,32 @@
 .lesson-data dd { flex: 2 1 10em; margin: 0; white-space: pre-line; }
 .lesson-data > div:first-child, .lesson-choices label:first-of-type { border-start-start-radius: var(--md-shape-xl); border-start-end-radius: var(--md-shape-xl); }
 .lesson-data > div:last-child, .lesson-choices label:last-child { border-end-start-radius: var(--md-shape-xl); border-end-end-radius: var(--md-shape-xl); }
-.lesson-list { display: grid; }
+.lesson-list { display: grid; gap: 3px; }
+.lesson-progress { margin-bottom: 12px; }
+.lesson-progress [role="status"] {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+.lesson-progress span {
+  font-size: .9375rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+.lesson-track {
+  height: 6px;
+  border-radius: var(--md-shape-full);
+  overflow: hidden;
+  background: var(--md-sys-color-surface-container-high);
+}
+.lesson-track span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+}
 .lesson-list label, .lesson-choices label {
   display: flex;
   gap: 14px;
@@ -36,10 +61,62 @@
   padding: 10px 4px;
   touch-action: manipulation;
 }
-.lesson-list label + label { border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
-.lesson-list input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--accent); }
-.lesson-list input:checked + span { color: var(--soft); }
-.lesson-list small { margin-top: 8px; color: var(--accent); font-weight: 600; }
+.lesson-list label {
+  padding: 14px 16px;
+  border-radius: 5px;
+  background: var(--panel);
+  transition: background-color var(--md-dur-effects);
+}
+.lesson-list label:first-of-type { border-start-start-radius: 22px; border-start-end-radius: 22px; }
+.lesson-list label:last-child { border-end-start-radius: 22px; border-end-end-radius: 22px; }
+.lesson-list label:has(:checked) {
+  background: color-mix(in srgb, var(--accent) 10%, var(--panel));
+}
+.lesson-list input {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 2px solid var(--soft);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.lesson-list input:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.lesson-list input:checked::after {
+  content: '';
+  width: 6px;
+  height: 12px;
+  border: solid var(--md-sys-color-on-primary);
+  border-width: 0 3px 3px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+.lesson-list input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .lesson-track span { transition: transform 260ms var(--md-spring-fast-effects); }
+  .lesson-list input {
+    transition: background-color 140ms ease-out, border-color 140ms ease-out;
+  }
+  .lesson-list label:active input { transform: scale(.92); }
+  .lesson-list input:checked::after {
+    animation: lesson-check 200ms var(--md-spring-fast-effects);
+  }
+}
+@keyframes lesson-check {
+  from { clip-path: inset(100% 0 0 100%); }
+  35% { clip-path: inset(75% 0 0 0); }
+  to { clip-path: inset(0); }
+}
+@media (forced-colors: active) {
+  .lesson-list input { appearance: auto; }
+  .lesson-track span { background: Highlight; }
+  .lesson-list input:checked::after { content: none; }
+}
 .lesson-choices { padding: 0; margin: 0; border: none; min-width: 0; }
 .lesson-choices legend { padding: 0 0 10px; font-size: .9375rem; color: var(--soft); }
 .lesson-choices label {
