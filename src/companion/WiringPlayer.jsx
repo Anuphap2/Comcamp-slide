@@ -6,7 +6,7 @@ import { Board3DSheet, usePhone } from '../board3d/Board3DSheet.jsx';
 import './wiring.css';
 
 const ZOOM = 1.55;
-const BOARD_NAMES = { uno: 'Arduino Uno R3', esp: 'NodeMCU ESP8266' };
+const BOARD_NAMES = { uno: 'Arduino Uno R3', esp: 'NodeMCU ESP8266', 'uno-lcd': 'Arduino Uno R3 + LCD 1602 I2C' };
 const FALLBACK_COLOR = '#00878f';
 const LEGEND = [
   ['ไฟเลี้ยง', '#dc2626'],
@@ -120,17 +120,25 @@ export function WiringPlayer({ item }) {
     // Phones open 3D as a full-screen box: never reopen it by itself on the next slide.
     if (!phone) writeView3d(on);
   };
+  // 3D scene: `item.model` adds the modelled part (uno-lcd); steps with an `end` wire to its pins.
+  const model3 = item?.model ?? (item?.board === 'esp' ? 'esp' : 'uno');
+  const name3 = `${BOARD_NAMES[model3]} แบบ 3 มิติ`;
   // One hotspot per pin key (GND repeats); the focused pin takes the current step's colour.
   const pins3 = [];
-  for (const s of steps) {
+  const wires3 = {};
+  steps.forEach((s, i) => {
     if (s.pin && !pins3.some((p) => p.key === s.pin)) {
       pins3.push({ key: s.pin, label: s.pin, color: s.color || FALLBACK_COLOR });
     }
-  }
+    if (s.end) {
+      pins3.push({ key: s.end, label: s.from, color: s.color || FALLBACK_COLOR });
+      wires3[s.end] = i === index || done[i] === true;
+    }
+  });
   if (steps.some((s) => s.from === 'USB')) pins3.push({ key: 'USB', label: 'USB', color: 'red' });
-  const focus3 = step.pin || (isSafety ? 'USB' : null);
-  if (focus3) {
-    const cur = pins3.find((p) => p.key === focus3);
+  const focus3 = step.end ? [step.pin, step.end] : step.pin || (isSafety ? 'USB' : null);
+  for (const key of [focus3 ?? []].flat()) {
+    const cur = pins3.find((p) => p.key === key);
     if (cur) cur.color = color;
   }
 
@@ -206,13 +214,7 @@ export function WiringPlayer({ item }) {
         {view3d && !phone ? (
           <>
             <div className="wp-stage wp-stage--3d">
-              <Board3D
-                key={item?.board}
-                board={item?.board === 'esp' ? 'esp' : 'uno'}
-                pins={pins3}
-                focus={focus3}
-                label={`${boardName} แบบ 3 มิติ`}
-              />
+              <Board3D key={model3} board={model3} pins={pins3} focus={focus3} wires={wires3} label={name3} />
             </div>
             <div
               className={`wp-chip wp-chip--inline${isSafety ? ' wp-chip--safety' : ''}`}
@@ -346,7 +348,7 @@ export function WiringPlayer({ item }) {
       </section>
       {view3d && phone ? (
         <Board3DSheet
-          title={`${boardName} แบบ 3 มิติ`}
+          title={name3}
           className="wp-sheet"
           onClose={() => chooseView(false)}
           footer={
@@ -367,14 +369,7 @@ export function WiringPlayer({ item }) {
             </>
           }
         >
-          <Board3D
-            key={item?.board}
-            board={item?.board === 'esp' ? 'esp' : 'uno'}
-            pins={pins3}
-            focus={focus3}
-            touchAction="none"
-            label={`${boardName} แบบ 3 มิติ`}
-          />
+          <Board3D key={model3} board={model3} pins={pins3} focus={focus3} wires={wires3} touchAction="none" label={name3} />
         </Board3DSheet>
       ) : null}
 

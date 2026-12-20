@@ -49,3 +49,12 @@ export const pins3d = {
     A0: [1.778, 0.2713, -1.397],
   },
 };
+// Uno + LCD 1602 I2C scene (E:/Blender_save/build_uno_lcd.py): the Uno sits exactly where uno.glb
+// has it, plus the backpack's I2C pin tips. LCD_* keys double as the wire names in the GLB.
+pins3d['uno-lcd'] = {
+  ...pins3d.uno,
+  LCD_GND: [-1.968, 0.3556, 4.954],
+  LCD_VCC: [-1.968, 0.3556, 5.208],
+  LCD_SDA: [-1.968, 0.3556, 5.462],
+  LCD_SCL: [-1.968, 0.3556, 5.716],
+};

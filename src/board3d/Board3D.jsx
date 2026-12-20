@@ -103,10 +103,13 @@ function fitRadius(el, board, keys, theta, phi) {
   return R;
 }
 
+// `focus`: one pin key, or [pinA, pinB] to frame both ends of a wire.
+// `wires`: { key: shown } for scenes with "Wire <key>" materials (uno-lcd); omitted = all shown.
 export function Board3D({
   board,
   pins = [],
   focus = null,
+  wires = null,
   markFocus = true, // false: `focus` only aims the camera, every pill keeps the same weight
   dark = false,
   label,
@@ -120,6 +123,9 @@ export function Board3D({
   const [resets, setResets] = useState(0); // bump to re-apply the framed view
   const table = pins3d[board] ?? {};
   const pinKeys = pins.map((q) => q.key).join(',');
+  const focusKeys = [focus ?? []].flat().filter((k) => table[k]);
+  const focusKey = focusKeys.join(',');
+  const wireKey = wires && Object.keys(wires).map((k) => `${k}:${wires[k] ? 1 : 0}`).join(',');
 
   useEffect(() => {
     const el = ref.current;
@@ -163,13 +169,30 @@ export function Board3D({
     };
   });
 
-  // Camera: orbit toward the focused pin, or back to the overview.
+  // Hidden wires: fully transparent (model-viewer exposes no node visibility).
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || state !== 'ready' || !wires) return;
+    for (const m of el.model?.materials ?? []) {
+      const key = /^Wire (\S+)/.exec(m.name)?.[1];
+      if (!key || !(key in wires)) continue;
+      const pbr = m.pbrMetallicRoughness;
+      const [r, g, b] = pbr.baseColorFactor;
+      m.setAlphaMode(wires[key] ? 'OPAQUE' : 'BLEND');
+      pbr.setBaseColorFactor([r, g, b, wires[key] ? 1 : 0]);
+    }
+  }, [state, wireKey]);
+
+  // Camera: orbit toward the focused pin (or the middle of a focused pair), or back to the overview.
   useEffect(() => {
     const el = ref.current;
     if (!el || state !== 'ready') return;
     setMoved(false);
     el.fieldOfView = 'auto'; // undo user zoom
-    const p = focus && table[focus] ? toViewer(board, table[focus]) : null;
+    const ends = focusKeys.map((k) => toViewer(board, table[k]));
+    const p = ends.length ? [0, 1, 2].map((i) => ends.reduce((s, q) => s + q[i], 0) / ends.length) : null;
+    // A pair needs the whole wire in frame: back off with its length.
+    const span = ends.length > 1 ? Math.hypot(...[0, 1, 2].map((i) => ends[0][i] - ends[1][i])) : 0;
     if (p) {
       el.cameraTarget = `${p[0]}m ${p[1]}m ${p[2]}m`;
       // Look from the nearest board edge: header pins from their long side, USB from the end.
@@ -177,8 +200,10 @@ export function Board3D({
       const c = el.getBoundingBoxCenter();
       const ex = (p[0] - c.x) / (d.x / 2);
       const ez = (p[2] - c.z) / (d.z / 2);
-      const side = Math.abs(ex) > Math.abs(ez) ? (ex >= 0 ? 90 : -90) : ez >= 0 ? 0 : 180;
-      el.cameraOrbit = `${side}deg 42deg ${(radius.current ?? 10) * FOCUS_RADIUS}m`;
+      // A wire pair (Uno pin -> part in front of it) reads best from the front.
+      const side =
+        ends.length > 1 ? 0 : Math.abs(ex) > Math.abs(ez) ? (ex >= 0 ? 90 : -90) : ez >= 0 ? 0 : 180;
+      el.cameraOrbit = `${side}deg 42deg ${Math.max((radius.current ?? 10) * FOCUS_RADIUS, span * 1.9)}m`;
     } else {
       const [t, ph] = DEFAULT_ORBIT[board] ?? [28, 52];
       const r = fitRadius(el, board, pinKeys ? pinKeys.split(',') : [], t, ph);
@@ -186,7 +211,7 @@ export function Board3D({
       el.cameraOrbit = `${t}deg ${ph}deg ${r ? `${r}m` : 'auto'}`;
     }
     if (reducedMotion()) el.jumpCameraToGoal();
-  }, [focus, state, board, pinKeys, width, resets]);
+  }, [focusKey, state, board, pinKeys, width, resets]);
 
   if (state === 'failed') {
     return (
@@ -198,18 +223,31 @@ export function Board3D({
 
   const [t0, p0] = DEFAULT_ORBIT[board] ?? [28, 52];
   // Neighbouring pins are 2.54 mm apart: alternate stem length by position along
-  // the header so adjacent labels do not sit on top of each other.
-  const stagger = new Map(
-    pins
-      .filter((q) => table[q.key])
-      .sort((a, b) => table[a.key][0] - table[b.key][0])
-      .map((q, i) => [q.key, i % 2]),
-  );
+  // the header so adjacent labels do not sit on top of each other. Pins sharing a
+  // column (the LCD's I2C header runs across x) stack one pill higher each, nearest the
+  // front camera lowest, so the stack keeps the pins' on-screen order.
+  const stems = new Map();
+  let prev = null;
+  let level = 1;
+  let stack = 0;
+  const byColumn = (a, b) => table[a.key][0] - table[b.key][0] || table[b.key][2] - table[a.key][2];
+  for (const q of pins.filter((q) => table[q.key]).sort(byColumn)) {
+    const p = table[q.key];
+    // Same column and one pitch apart; the Uno's two headers also share x values but sit 4.8 units apart.
+    if (prev && Math.abs(p[0] - prev[0]) < 0.1 && Math.abs(p[2] - prev[2]) < 0.5) {
+      stack += 1;
+    } else {
+      stack = 0;
+      level = level ? 0 : 1;
+    }
+    prev = p;
+    stems.set(q.key, `${0.9 + level * 1.7 + stack * 2.3}em`);
+  }
   return (
     <div
       className={`b3d${dark ? ' b3d-dark' : ''}`}
       data-state={state}
-      data-focus={(markFocus && focus) || undefined}
+      data-focus={(markFocus && focusKey) || undefined}
     >
       <model-viewer
         ref={ref}
@@ -239,8 +277,8 @@ export function Board3D({
               data-position={`${x}m ${y}m ${z}m`}
               data-normal="0 1 0"
               data-visibility-attribute="visible"
-              className={`b3d-pin${markFocus && focus === key ? ' b3d-pin-focus' : ''}`}
-              style={{ '--pin': color, '--stem': stem ?? (stagger.get(key) ? '2.6em' : '0.9em') }}
+              className={`b3d-pin${markFocus && focusKeys.includes(key) ? ' b3d-pin-focus' : ''}`}
+              style={{ '--pin': color, '--stem': stem ?? stems.get(key) }}
               tabIndex={-1}
             >
               <span className="b3d-card">

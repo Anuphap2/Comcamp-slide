@@ -1,6 +1,8 @@
 // Companion wiring content (2D step-by-step).
 // `pin` values are keys in boards.js. `from` is short component + pin for the chip,
 // `to` is the board pin label, `color` is an English CSS color name.
+// Optional 3D: item `model` picks a scene with the part modelled (src/board3d/pins3d.js);
+// step `end` is that part's pin key there, and the name of the wire the 3D view shows for it.
 
 export const wiring = {
   // bell-wires: SmartDisplayBoard, SmartDisplay.ino and the speaker script agree on all pins.
@@ -11,6 +13,7 @@ export const wiring = {
     id: 'bell-wires',
     type: 'wiring',
     board: 'uno',
+    model: 'uno-lcd',
     title: 'ต่อจอ LCD 1602 I2C + ปุ่ม + Buzzer + LED (Tinkercad)',
     intro:
       'วางจอ LCD I2C ใน Tinkercad แล้วต่อปุ่มกริ่ง ปุ่ม DND ตัวส่งเสียง และไฟสถานะทีละเส้น',
@@ -22,11 +25,12 @@ export const wiring = {
         to: '5V',
         color: 'red',
         pin: '5V',
+        end: 'LCD_VCC',
         warn: 'ระวังอย่าให้สาย 5V ชน GND เด็ดขาด (ลัดวงจร)',
       },
-      { text: 'LCD 1602 I2C: GND → GND', from: 'LCD · GND', to: 'GND', color: 'black', pin: 'GND' },
-      { text: 'LCD 1602 I2C: SDA → A4 (I2C)', from: 'LCD · SDA', to: 'A4', color: 'teal', pin: 'A4' },
-      { text: 'LCD 1602 I2C: SCL → A5 (I2C)', from: 'LCD · SCL', to: 'A5', color: 'teal', pin: 'A5' },
+      { text: 'LCD 1602 I2C: GND → GND', from: 'LCD · GND', to: 'GND', color: 'black', pin: 'GND', end: 'LCD_GND' },
+      { text: 'LCD 1602 I2C: SDA → A4 (I2C)', from: 'LCD · SDA', to: 'A4', color: 'teal', pin: 'A4', end: 'LCD_SDA' },
+      { text: 'LCD 1602 I2C: SCL → A5 (I2C)', from: 'LCD · SCL', to: 'A5', color: 'teal', pin: 'A5', end: 'LCD_SCL' },
       {
         text: 'ปุ่มกริ่ง: ขาหนึ่งคร่อมร่องกลาง → D2',
         from: 'ปุ่มกริ่ง · ขา 1',

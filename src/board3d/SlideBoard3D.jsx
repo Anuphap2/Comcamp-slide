@@ -4,15 +4,16 @@ import { Board3DSheet, usePhone } from './Board3DSheet.jsx';
 import { wiring } from '../companion/content/wiring.js';
 import './slide-board3d.css';
 
-const BOARD_NAMES = { uno: 'Arduino Uno R3', esp: 'NodeMCU ESP8266' };
+const BOARD_NAMES = { uno: 'Arduino Uno R3', esp: 'NodeMCU ESP8266', 'uno-lcd': 'Arduino Uno R3 + LCD 1602 I2C' };
 
 // One hotspot per distinct pin, coloured like the first wire that uses it in the 2D player.
+// Steps with an `end` (a part pin modelled in the scene) label that end too.
 function pinsFor(id) {
   const seen = new Map();
   for (const step of wiring[id]?.steps ?? []) {
-    if (step.pin && !seen.has(step.pin)) {
-      seen.set(step.pin, { key: step.pin, label: step.pin, color: step.color || '#00878f' });
-    }
+    const color = step.color || '#00878f';
+    if (step.pin && !seen.has(step.pin)) seen.set(step.pin, { key: step.pin, label: step.pin, color });
+    if (step.end) seen.set(step.end, { key: step.end, label: step.from, color });
   }
   return [...seen.values()];
 }
@@ -72,7 +73,7 @@ export function SlideBoard3D({
   board: boardProp,
   pins: pinsProp,
 }) {
-  const board = boardProp ?? wiring[id]?.board ?? 'uno';
+  const board = boardProp ?? wiring[id]?.model ?? wiring[id]?.board ?? 'uno';
   const pins = pinsProp ?? pinsFor(id);
   const phone = usePhone();
   if (phone) {
