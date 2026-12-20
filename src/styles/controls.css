@@ -65,6 +65,15 @@
 .hud-btn[hidden] {
   display: none !important;
 }
+.hud-arrow svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .hud-btn:hover {
   background: color-mix(in srgb, currentColor 8%, transparent);
 }
@@ -865,21 +874,48 @@
   .welcome-art {
     max-height: none;
   }
-  .hud-controls {
-    display: flex;
-    opacity: 0.96;
-    left: 50%;
-    transform: translateX(-50%);
-    width: max-content;
-    max-width: 98vw;
-  }
-  .hud-btn {
-    font-size: 12px;
+  /* Phone: a glass pill at bottom right holding only previous (top) / next (bottom).
+     Dark-tinted glass so the white arrows read on both light and LAB slides.
+     The second selector outranks foundation.css, which hides the HUD on lesson slides. */
+  .hud-controls,
+  html body:has(:is(.foundation, .teaching).scene-on) .hud-controls {
+    display: flex !important;
+    width: auto;
+    max-width: none;
+    border-radius: var(--md-shape-full);
+    flex-direction: column;
+    gap: 6px;
+    opacity: 1;
+    left: auto;
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
     padding: 6px;
+    color: #fff;
+    background: rgba(18, 19, 22, 0.68);
+    -webkit-backdrop-filter: blur(14px) saturate(1.8);
+    backdrop-filter: blur(14px) saturate(1.8);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+      0 8px 24px rgba(0, 0, 0, 0.22);
   }
-  #hud-fs-btn,
-  #hud-pop-btn {
-    display: none;
+  .hud-controls > :not(.hud-arrow) {
+    display: none !important;
+  }
+  .hud-arrow {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    touch-action: manipulation;
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .hud-arrow:active {
+    background: rgba(255, 255, 255, 0.24);
+  }
+  .hud-arrow svg {
+    width: 22px;
+    height: 22px;
   }
   .code-dialog-head {
     flex-wrap: wrap;

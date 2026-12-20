@@ -102,17 +102,4 @@
   .teaching .board-steps .card p { font-size: 4.15cqw; }
   .teaching .board-steps strong { display: block; text-wrap: balance; }
   .teaching .lesson-stage :is(button, input) { scroll-margin-block: 16px 72px; }
-  body:has(:is(.teaching, .foundation).scene-on) .hud-controls {
-    width: 100%;
-    max-width: none;
-    justify-content: center;
-    bottom: 4px;
-    padding-block: 8px;
-    border: 0;
-    border-radius: 0;
-    background: var(--dark-panel);
-  }
-  body:has(:is(.teaching, .foundation).scene-on) .hud-controls:not(:hover):not(:focus-within) {
-    opacity: 1;
-  }
 }

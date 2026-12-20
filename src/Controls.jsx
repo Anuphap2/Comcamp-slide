@@ -5,11 +5,11 @@ export function Controls({ count, switchDeck }) {
         <div className="deck-progress-bar" id="deck-progress-bar" />
       </div>
       <nav className="hud-controls" aria-label="แถบควบคุมสไลด์">
-        <button type="button" className="hud-btn" id="hud-prev-btn" title="หน้าก่อนหน้า (←)">
-          ←
+        <button type="button" className="hud-btn hud-arrow" id="hud-prev-btn" title="หน้าก่อนหน้า (←)" aria-label="หน้าก่อนหน้า">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
         </button>
-        <button type="button" className="hud-btn" id="hud-next-btn" title="หน้าถัดไป (→)">
-          →
+        <button type="button" className="hud-btn hud-arrow" id="hud-next-btn" title="หน้าถัดไป (→)" aria-label="หน้าถัดไป">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
         </button>
         <span className="hud-sep" />
         <button type="button" className="hud-btn" id="hud-map-btn" title="ดูสารบัญทุกหน้า (G)">
