@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Board3D } from './Board3D.jsx';
+import { BoardStepper } from './BoardStepper.jsx';
 import { Board3DSheet, usePhone } from './Board3DSheet.jsx';
 import { BOARD_NAMES, pinLabel3d } from './pins3d.js';
 import { wiring } from '../companion/content/wiring.js';
@@ -34,13 +35,9 @@ function WiringView({ id, ...viewer }) {
   }
   return (
     <div className="b3d-wiring-view">
-      <div className="b3d-stepper" role="group" aria-label="เลือกจุดต่อสาย">
-        <button type="button" aria-label="ขั้นก่อนหน้า" onClick={move(-1)} />
-        <span role="status" aria-atomic="true">
-          {step ? `${step.from} → ${pinLabel3d(step.pin3 ?? step.pin)}` : 'ภาพรวมวงจร'}
-        </span>
-        <button type="button" aria-label="ขั้นถัดไป" onClick={move(1)} />
-      </div>
+      <BoardStepper onBack={move(-1)} onNext={move(1)}>
+        {step ? `${step.from} → ${pinLabel3d(step.pin3 ?? step.pin)}` : 'ภาพรวมวงจร'}
+      </BoardStepper>
       <Board3D {...viewer} overview={overview} pins={pins} wires={wires} focus={pins.map((p) => p.key)} />
     </div>
   );

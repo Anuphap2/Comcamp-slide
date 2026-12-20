@@ -2,6 +2,7 @@ import { useId, useRef, useState } from 'react';
 import { boards } from './boards.js';
 import { Icon } from './icons.jsx';
 import { Board3D } from '../board3d/Board3D.jsx';
+import { BoardStepper } from '../board3d/BoardStepper.jsx';
 import { Board3DSheet } from '../board3d/Board3DSheet.jsx';
 import { BOARD_NAMES, pinLabel3d } from '../board3d/pins3d.js';
 import './wiring.css';
@@ -100,36 +101,19 @@ export function WiringPlayer({ item }) {
   const doneCount = steps.reduce((n, _, i) => n + (done[i] ? 1 : 0), 0);
   const model3 = item?.model ?? (item?.board === 'esp' ? 'esp' : 'uno');
   const name3 = `${BOARD_NAMES[model3]} แบบ 3 มิติ`;
-  const pins3 = new Map();
-  const wires3 = {};
-  const addPin3 = (key, color, label) => {
-    if (key && !pins3.has(key)) pins3.set(key, { key, label: label ?? pinLabel3d(key), color });
-  };
-  steps.forEach((s, i) => {
-    const color = s.color || FALLBACK_COLOR;
-    const pin3 = s.pin3 ?? s.pin;
-    const shown = i === index || (done[i] && i < index);
-    const rail = pin3?.startsWith('RP_') || pin3?.startsWith('RN_');
-    addPin3(s.pin, color);
-    if (!rail || shown) addPin3(pin3, color);
-    if (!shown) return;
-    if (s.end) {
-      addPin3(s.end, color, s.from);
-      wires3[s.end] = true;
-    }
-    // Only add visible wires: a shared link stays visible while any of its steps is shown.
-    if (s.link) {
-      for (const key of Array.isArray(s.link) ? s.link : [s.link]) wires3[key] = true;
-    }
-  });
-  if (steps.some((s) => s.from === 'USB')) addPin3('USB', 'red');
-  // Overview frames all modelled parts on the safety step instead of focusing on USB.
-  const hasParts = steps.some((s) => s.end);
+  // Keep completed wiring visible, but label only the current connection.
   const pin3 = step.pin3 ?? step.pin;
-  const focus3 = step.end ? [pin3, step.end] : pin3 || (isSafety && !hasParts ? 'USB' : null);
-  for (const key of [focus3 ?? []].flat()) {
-    const cur = pins3.get(key);
-    if (cur) cur.color = color;
+  const pins3 = [];
+  const wires3 = {};
+  if (view3d) {
+    if (pin3) pins3.push({ key: pin3, label: pinLabel3d(pin3), color });
+    if (step.end) pins3.push({ key: step.end, label: step.from, color });
+    for (let i = 0; i <= index; i++) {
+      if (i !== index && !done[i]) continue;
+      const { end, link } = steps[i];
+      if (end) wires3[end] = true;
+      if (link) wires3[link] = true;
+    }
   }
 
   const setDoneAt = (i, value) => {
@@ -148,12 +132,13 @@ export function WiringPlayer({ item }) {
     const next = isLast ? done.findIndex((checked, i) => !checked && i !== index) : index + 1;
     if (next >= 0) setStepIndex(next);
   };
+  const previousStep = () => setStepIndex(index - 1);
   const navButtons = (
     <div className="wp-nav">
       <button
         type="button"
         className="wp-btn wp-btn--tonal"
-        onClick={() => setStepIndex(Math.max(0, index - 1))}
+        onClick={previousStep}
         disabled={index === 0}
         aria-label="ขั้นก่อนหน้า"
       >
@@ -321,24 +306,16 @@ export function WiringPlayer({ item }) {
           className="wp-sheet"
           onClose={() => setView3d(false)}
           footer={
-            <>
-              <div
-                className={`wp-chip wp-chip--inline${isSafety ? ' wp-chip--safety' : ''}`}
-                style={{ borderColor: isSafety ? undefined : color }}
-              >
-                {isSafety ? <Icon name="usbOff" className="wp-chip-icon" /> : null}
-                <span className="wp-chip-from">{step.from}</span>
-                <span className="wp-chip-to">{isSafety ? step.to : `→ ${step.to}`}</span>
-              </div>
-              <p key={index} className="wp-sheet-step">
-                <strong>ขั้น {index + 1}/{count}</strong> {step.text}
-                {step.warn && <span className="wp-warn">{step.warn}</span>}
-              </p>
-              {navButtons}
-            </>
+            <p key={index} className="wp-sheet-step" tabIndex={0}>
+              <strong>{finished ? 'ครบทุกขั้นแล้ว' : `ขั้น ${index + 1}/${count}`}</strong> {step.text}
+              {step.warn && <span className="wp-warn">{step.warn}</span>}
+            </p>
           }
         >
-          <Board3D key={model3} board={model3} pins={[...pins3.values()]} focus={focus3} wires={wires3} touchAction="none" label={name3} />
+          <BoardStepper onBack={index ? previousStep : null} onNext={completeStep} final={isLast} finished={finished}>
+            {isSafety ? `USB · ${step.to}` : `${step.from} → ${pinLabel3d(pin3)}`}
+          </BoardStepper>
+          <Board3D key={model3} board={model3} pins={pins3} focus={pins3.map((p) => p.key)} wires={wires3} touchAction="none" label={name3} />
         </Board3DSheet>
       ) : null}
 

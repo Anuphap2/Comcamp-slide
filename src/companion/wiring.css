@@ -45,48 +45,89 @@
   --md-dur-short: 200ms;
   --md-dur-medium: 300ms;
   --md-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  inset-block-end: auto;
+  block-size: 100dvh;
+  padding: max(8px, env(safe-area-inset-top, 0px)) max(8px, env(safe-area-inset-right, 0px))
+    max(8px, env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
+  touch-action: pan-y pinch-zoom;
 }
 
-/* Fixed footer height: model-viewer snaps its camera (no transition) whenever its box
-   resizes, so step text and chip must not change the model area's height between steps. */
-.wp-sheet .b3d-sheet-close { width: 48px; height: 48px; }
 body:has(.wp-sheet) .cmp-app { visibility: hidden; }
-.wp-sheet { touch-action: pan-y; }
-.wp-sheet .b3d-sheet-body { touch-action: none; }
-.wp-sheet .wp-warn { padding: 6px 10px; margin-top: 4px; }
-@media (max-height: 480px) {
-  .wp-sheet .b3d-sheet-box {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto minmax(0, 1fr);
-  }
-  .wp-sheet .b3d-sheet-head { grid-column: 1/-1; }
-  .wp-sheet .b3d-sheet-foot { overflow-y: auto; align-content: safe center; }
+
+.wp-sheet .b3d-sheet-box {
+  display: grid;
+  /* Leave separate lanes for the stepper and reset, even on short screens. */
+  grid-template-rows: auto minmax(128px, 1fr) auto;
+  gap: 8px;
+  padding: 8px;
+  overflow: auto;
 }
+.wp-sheet .b3d-sheet-title {
+  font-size: 1rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.wp-sheet .b3d-sheet-close { width: 48px; height: 48px; }
+
+.wp-sheet .b3d-sheet-body {
+  position: relative;
+  container-type: inline-size;
+  touch-action: none;
+}
+.wp-sheet .b3d-sheet-body > .b3d { background: var(--md-sys-color-surface-container-lowest); }
+.wp-sheet .b3d-stepper { --ball: 48px; }
+.wp-sheet .b3d-stepper button { font-size: 20px; }
+
 .wp-sheet-step {
-  height: min(24dvh, 9em);
+  /* Keep model-viewer from snapping its camera when the step copy changes length. */
+  block-size: min(8rem, 26dvh);
   margin: 0;
+  padding: 8px 12px;
   overflow-y: auto;
-  touch-action: pan-y;
-  font-size: 15px;
-  line-height: 1.45;
+  overscroll-behavior-y: contain;
+  overflow-wrap: anywhere;
+  border-radius: var(--md-shape-md);
+  background: var(--md-sys-color-surface-container);
   color: var(--md-sys-color-on-surface);
-}
-.wp-sheet .wp-chip--inline {
-  box-sizing: border-box;
-  height: 40px;
-  align-items: center;
-  max-width: 100%;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  font-size: 0.9375rem;
+  line-height: 1.6;
 }
 .wp-sheet-step strong {
-  margin-right: 0.35em;
+  margin-inline-end: 0.35em;
   color: var(--md-sys-color-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
-.wp-sheet .wp-nav {
-  margin: 0;
+.wp-sheet-step .wp-warn {
+  display: block;
+  margin-block-start: 4px;
+  padding: 6px 8px;
+  border-radius: var(--md-shape-md);
+  font-size: inherit;
+  line-height: inherit;
+}
+
+@media (orientation: landscape) and (max-height: 480px) {
+  .wp-sheet .b3d-sheet-box {
+    grid-template-columns: minmax(0, 1fr) clamp(12rem, 34%, 18rem);
+    grid-template-rows: auto minmax(128px, 1fr);
+  }
+  .wp-sheet .b3d-sheet-head { grid-column: 2; }
+  .wp-sheet .b3d-sheet-body {
+    grid-column: 1;
+    grid-row: 1 / -1;
+  }
+  /* Keep the top pin label clear of the floating controls on short screens. */
+  .wp-sheet .b3d-sheet-body > .b3d { padding-top: 58px; }
+  .wp-sheet .b3d-sheet-foot {
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+  }
+  .wp-sheet-step {
+    block-size: auto;
+    max-block-size: 100%;
+  }
 }
 
 .wp-board {
@@ -180,18 +221,6 @@ body:has(.wp-sheet) .cmp-app { visibility: hidden; }
 
 .wp-chip--safety {
   border-color: var(--md-sys-color-error);
-}
-
-/* 3D view: same chip, laid out under the board instead of floating on the photo */
-.wp-chip--inline {
-  position: static;
-  transform: none;
-  flex-direction: row;
-  align-items: baseline;
-  justify-self: start;
-  gap: 8px;
-  max-width: 100%;
-  font-size: 14px;
 }
 
 .wp-chip-icon {
