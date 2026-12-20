@@ -1,10 +1,9 @@
 import { useId, useRef, useState } from 'react';
 import { boards } from './boards.js';
 import { Icon } from './icons.jsx';
-import { Board3D } from '../board3d/Board3D.jsx';
-import { BoardStepper } from '../board3d/BoardStepper.jsx';
+import { WiringPreview } from '../board3d/WiringPreview.jsx';
 import { Board3DSheet } from '../board3d/Board3DSheet.jsx';
-import { BOARD_NAMES, pinLabel3d } from '../board3d/pins3d.js';
+import { BOARD_NAMES } from '../board3d/pins3d.js';
 import './wiring.css';
 
 const ZOOM = 1.55;
@@ -101,20 +100,6 @@ export function WiringPlayer({ item }) {
   const doneCount = steps.reduce((n, _, i) => n + (done[i] ? 1 : 0), 0);
   const model3 = item?.model ?? (item?.board === 'esp' ? 'esp' : 'uno');
   const name3 = `${BOARD_NAMES[model3]} แบบ 3 มิติ`;
-  // Keep completed wiring visible, but label only the current connection.
-  const pin3 = step.pin3 ?? step.pin;
-  const pins3 = [];
-  const wires3 = {};
-  if (view3d) {
-    if (pin3) pins3.push({ key: pin3, label: pinLabel3d(pin3), color });
-    if (step.end) pins3.push({ key: step.end, label: step.from, color });
-    for (let i = 0; i <= index; i++) {
-      if (i !== index && !done[i]) continue;
-      const { end, link } = steps[i];
-      if (end) wires3[end] = true;
-      if (link) wires3[link] = true;
-    }
-  }
 
   const setDoneAt = (i, value) => {
     setDone((prev) => {
@@ -312,10 +297,18 @@ export function WiringPlayer({ item }) {
             </p>
           }
         >
-          <BoardStepper onBack={index ? previousStep : null} onNext={completeStep} final={isLast} finished={finished}>
-            {isSafety ? `USB · ${step.to}` : `${step.from} → ${pinLabel3d(pin3)}`}
-          </BoardStepper>
-          <Board3D key={model3} board={model3} pins={pins3} focus={pins3.map((p) => p.key)} wires={wires3} touchAction="none" label={name3} />
+          <WiringPreview
+            key={model3}
+            board={model3}
+            steps={steps}
+            index={index}
+            done={done}
+            finished={finished}
+            onBack={previousStep}
+            onNext={completeStep}
+            touchAction="none"
+            label={name3}
+          />
         </Board3DSheet>
       ) : null}
 

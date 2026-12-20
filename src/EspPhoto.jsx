@@ -62,15 +62,10 @@ const POWER_CALLS = [
   { text: 'VIN', dot: [486, 488], at: [520, 740], w: 150, tone: 'bad' },
   { text: 'VU', dot: [242, 242], at: [255, 440], w: 130, tone: 'bad' },
 ];
-const POWER_PINS = [
-  { key: '3V3', label: '3V3', color: 'var(--md-primary)' },
-  { key: 'VIN', label: 'VIN', color: 'var(--md-error)' },
-  { key: 'VU', label: 'VU', color: 'var(--md-error)' },
-];
-// Slide 43 (#room-power): 3V3 is the only supply pin; VIN and VU are marked as no-go.
+// The 2D photo marks unsafe pins; 3D follows the Companion power checks.
 export function EspPowerFigure() {
   return (
-    <Board3DFigure id="room-power" board="esp" pins={POWER_PINS} ratio="1320 / 950">
+    <Board3DFigure id="room-power" ratio="1320 / 950">
       <EspPhoto calls={POWER_CALLS} label="NodeMCU ESP8266 แสดงขา 3V3 ที่ใช้ได้ และขา VIN กับ VU ที่ห้ามใช้" />
     </Board3DFigure>
   );

@@ -1,44 +1,31 @@
 import { useEffect, useRef, useState } from 'react';
 import { Board3D } from './Board3D.jsx';
-import { BoardStepper } from './BoardStepper.jsx';
+import { WiringPreview } from './WiringPreview.jsx';
 import { Board3DSheet, usePhone } from './Board3DSheet.jsx';
-import { BOARD_NAMES, pinLabel3d } from './pins3d.js';
+import { BOARD_NAMES } from './pins3d.js';
 import { wiring } from '../companion/content/wiring.js';
 import './slide-board3d.css';
 
-// Place the longer axis of each circuit across the wide slide panel.
-const SIDE_VIEW = [90, 30];
-const FRONT_VIEW = [0, 30];
-
-// Keep the projected circuit clear. Only the connection being discussed needs labels.
 function WiringView({ id, ...viewer }) {
+  const { steps } = wiring[id];
   const [index, setIndex] = useState(0);
-  const steps = wiring[id].steps.filter((s) => s.pin);
-  const overview = id === 'room-wiring' || id === 'curtain-wires' ? FRONT_VIEW : SIDE_VIEW;
-  const step = steps[index - 1]; // Index zero is the complete circuit.
-  const count = steps.length + 1;
+  const [complete, setComplete] = useState(false);
+  const last = index === steps.length - 1;
   const move = (delta) => (event) => {
-    setIndex((current) => (current + delta + count) % count);
+    if (last && delta > 0) setComplete(true);
+    else setIndex(index + delta);
     if (event.detail > 0) event.currentTarget.blur();
   };
-  const pins = [];
-  const wires = {};
-  for (const s of steps) {
-    if (step && s !== step) continue;
-    if (s.end) wires[s.end] = true;
-    if (s.link) wires[s.link] = true;
-  }
-  if (step) {
-    const key = step.pin3 ?? step.pin;
-    pins.push({ key, label: pinLabel3d(key), color: step.color });
-    if (step.end) pins.push({ key: step.end, label: step.from, color: step.color });
-  }
   return (
     <div className="b3d-wiring-view">
-      <BoardStepper onBack={move(-1)} onNext={move(1)}>
-        {step ? `${step.from} → ${pinLabel3d(step.pin3 ?? step.pin)}` : 'ภาพรวมวงจร'}
-      </BoardStepper>
-      <Board3D {...viewer} overview={overview} pins={pins} wires={wires} focus={pins.map((p) => p.key)} />
+      <WiringPreview
+        {...viewer}
+        steps={steps}
+        index={index}
+        finished={last && complete}
+        onBack={move(-1)}
+        onNext={move(1)}
+      />
     </div>
   );
 }
