@@ -53,26 +53,17 @@
 .slide-b3d .b3d-reset {
   right: max(12px, 2cqw);
   bottom: max(12px, 2cqw);
-  background-color: rgb(17 34 53 / 0.34);
   box-shadow:
     inset 0 1px 1px rgb(255 255 255 / 0.85),
     inset 0 -1px 3px rgb(202 233 255 / 0.48),
     0 0 0 1px rgb(12 30 48 / 0.22),
     0 3px 8px rgb(12 30 48 / 0.18);
 }
-@media (hover: hover) {
-  .slide-b3d .b3d-reset:hover { background-color: rgb(17 34 53 / 0.46); }
-}
-.slide-b3d .b3d-reset:active { background-color: rgb(17 34 53 / 0.66); }
-@media (prefers-reduced-transparency: reduce) {
-  .slide-b3d .b3d .b3d-reset { background-color: #263442; }
-}
 
 /* The deck's figure rules size diagrams, not the reset icon. */
 .slide-b3d .b3d-reset svg {
   width: 54% !important;
   margin: 0;
-  filter: drop-shadow(0 1px 1px rgb(0 10 24 / 0.32));
 }
 
 /* Step-layout slides: the switch floats above the figure card so the 2D layout keeps its height. */

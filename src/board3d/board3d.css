@@ -52,11 +52,11 @@
   padding: 0;
   border: 1px solid rgb(255 255 255 / 0.4);
   border-radius: 50%;
-  /* Keep the glyph on smoked glass, leaving the rim clear for refraction. */
+  /* Clear lens with highlights at the rim. */
   background:
     radial-gradient(ellipse 68% 32% at 32% 3%, rgb(255 255 255 / 0.48), transparent),
     radial-gradient(ellipse 58% 20% at 68% 100%, rgb(204 242 255 / 0.38), transparent),
-    radial-gradient(circle, rgb(9 19 32 / 0.64) 20%, rgb(9 19 32 / 0.5) 53%, rgb(9 19 32 / 0.16) 72%);
+    rgb(255 255 255 / 0.08);
   -webkit-backdrop-filter: blur(5px) saturate(1.4);
   backdrop-filter: blur(5px) saturate(1.4);
   backdrop-filter: url(#b3d-lens) blur(3px) saturate(1.4);
@@ -86,7 +86,7 @@
   height: auto !important;
   aspect-ratio: 1;
   fill: currentColor;
-  filter: drop-shadow(0 1px 1px rgb(0 10 24 / 0.55));
+  filter: drop-shadow(0 0 1px rgb(0 10 24 / 0.95)) drop-shadow(0 1px 2px rgb(0 10 24 / 0.6));
 }
 @media (hover: hover) {
   .b3d-reset:hover {
@@ -95,7 +95,7 @@
   }
 }
 .b3d-reset:active {
-  background-color: rgb(0 10 24 / 0.36);
+  background-color: rgb(255 255 255 / 0.28);
 }
 @media (prefers-reduced-motion: reduce) {
   .b3d-reset { transition: none; }
