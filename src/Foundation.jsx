@@ -1,4 +1,5 @@
 import './styles/foundation.css';
+import { useState } from 'react';
 import { Syntax, Visual } from './SlideText.jsx';
 import { thaiKeep, thaiTree } from './thaiWrap.js';
 import { Board3DFigure } from './board3d/SlideBoard3D.jsx';
@@ -78,17 +79,31 @@ function Board() {
   );
 }
 
+// Hover (or tap) a hole: the 5 holes it shares a metal strip with light up, so the class
+// can see that power travels along a row half and stops at the centre gap.
 function Strip() {
+  const [on, setOn] = useState({ row: 2, right: false }); // row 12, a–e
+  const show = (row, right) => () => setOn({ row, right });
   return (
     <svg
       className="bb-art"
       viewBox="0 0 540 322"
       role="img"
       aria-label="แถว 12 รู a ถึง e เชื่อมกัน ร่องกลางแยกจาก f ถึง j และแถว 13 ไม่เชื่อมกับแถว 12"
+      // Touch fires pointerleave right after the tap: keep the tapped strip lit there.
+      onPointerLeave={(e) => e.pointerType !== 'touch' && setOn({ row: 2, right: false })}
     >
       <rect className="bb-body" x="10" y="46" width="520" height="266" rx="28" />
       <rect className="bb-gap" x="258" y="46" width="24" height="266" />
-      <rect className="bb-link" x="51" y="154" width="202" height="46" rx="23" />
+      <rect
+        className="bb-link"
+        x="51"
+        y="154"
+        width="202"
+        height="46"
+        rx="23"
+        style={{ transform: `translate(${on.right ? 236 : 0}px, ${(on.row - 2) * 50}px)` }}
+      />
       {Array.from('abcdefghij', (s, i) => {
         const x = 72 + i * 40 + (i >= 5 ? 36 : 0);
         return (
@@ -97,19 +112,21 @@ function Strip() {
               {s}
             </text>
             {[0, 1, 2, 3, 4].map((j) => (
-              <circle
-                key={j}
-                className={
-                  j === 2 && i < 5
-                    ? 'bb-hole bb-hole-on'
-                    : (j === 2 && i === 5) || (j === 3 && i === 0)
-                      ? 'bb-hole bb-hole-probe'
-                      : 'bb-hole'
-                }
-                cx={x}
-                cy={77 + j * 50}
-                r="10"
-              />
+              <g key={j} className="bb-spot" onPointerEnter={show(j, i >= 5)} onPointerDown={show(j, i >= 5)}>
+                <circle className="bb-hit" cx={x} cy={77 + j * 50} r="20" />
+                <circle
+                  className={
+                    j === on.row && (i >= 5) === on.right
+                      ? 'bb-hole bb-hole-on'
+                      : (j === 2 && i === 5) || (j === 3 && i === 0)
+                        ? 'bb-hole bb-hole-probe'
+                        : 'bb-hole'
+                  }
+                  cx={x}
+                  cy={77 + j * 50}
+                  r="10"
+                />
+              </g>
             ))}
           </g>
         );
