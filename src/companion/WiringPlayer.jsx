@@ -3,10 +3,10 @@ import { boards } from './boards.js';
 import { Icon } from './icons.jsx';
 import { Board3D } from '../board3d/Board3D.jsx';
 import { Board3DSheet } from '../board3d/Board3DSheet.jsx';
+import { BOARD_NAMES, pinLabel3d } from '../board3d/pins3d.js';
 import './wiring.css';
 
 const ZOOM = 1.55;
-const BOARD_NAMES = { uno: 'Arduino Uno R3', esp: 'NodeMCU ESP8266', 'uno-lcd': 'Arduino Uno R3 + LCD 1602 I2C' };
 const FALLBACK_COLOR = '#00878f';
 const LEGEND = [
   ['ไฟเลี้ยง', '#dc2626'],
@@ -98,28 +98,37 @@ export function WiringPlayer({ item }) {
   const tx = Math.max(-maxPan, Math.min(maxPan, ZOOM * (50 - pxPct)));
   const ty = Math.max(-maxPan, Math.min(maxPan, ZOOM * (50 - pyPct)));
   const doneCount = steps.reduce((n, _, i) => n + (done[i] ? 1 : 0), 0);
-  // 3D scene: `item.model` adds the modelled part (uno-lcd); steps with an `end` wire to its pins.
   const model3 = item?.model ?? (item?.board === 'esp' ? 'esp' : 'uno');
   const name3 = `${BOARD_NAMES[model3]} แบบ 3 มิติ`;
-  // One hotspot per pin key (GND repeats); the focused pin takes the current step's colour.
-  const pins3 = [];
+  const pins3 = new Map();
   const wires3 = {};
+  const addPin3 = (key, color, label) => {
+    if (key && !pins3.has(key)) pins3.set(key, { key, label: label ?? pinLabel3d(key), color });
+  };
   steps.forEach((s, i) => {
-    if (s.pin && !pins3.some((p) => p.key === s.pin)) {
-      pins3.push({ key: s.pin, label: s.pin, color: s.color || FALLBACK_COLOR });
-    }
+    const color = s.color || FALLBACK_COLOR;
+    const pin3 = s.pin3 ?? s.pin;
+    const shown = i === index || (done[i] && i < index);
+    const rail = pin3?.startsWith('RP_') || pin3?.startsWith('RN_');
+    addPin3(s.pin, color);
+    if (!rail || shown) addPin3(pin3, color);
+    if (!shown) return;
     if (s.end) {
-      pins3.push({ key: s.end, label: s.from, color: s.color || FALLBACK_COLOR });
-      // Only wires up to the current step: going back hides the later ones again.
-      wires3[s.end] = i === index || (done[i] === true && i < index);
+      addPin3(s.end, color, s.from);
+      wires3[s.end] = true;
+    }
+    // Only add visible wires: a shared link stays visible while any of its steps is shown.
+    if (s.link) {
+      for (const key of Array.isArray(s.link) ? s.link : [s.link]) wires3[key] = true;
     }
   });
-  if (steps.some((s) => s.from === 'USB')) pins3.push({ key: 'USB', label: 'USB', color: 'red' });
-  // A scene with modelled wires shows the whole set-up on the safety step, so the added parts are in view at once.
+  if (steps.some((s) => s.from === 'USB')) addPin3('USB', 'red');
+  // Overview frames all modelled parts on the safety step instead of focusing on USB.
   const hasParts = steps.some((s) => s.end);
-  const focus3 = step.end ? [step.pin, step.end] : step.pin || (isSafety && !hasParts ? 'USB' : null);
+  const pin3 = step.pin3 ?? step.pin;
+  const focus3 = step.end ? [pin3, step.end] : pin3 || (isSafety && !hasParts ? 'USB' : null);
   for (const key of [focus3 ?? []].flat()) {
-    const cur = pins3.find((p) => p.key === key);
+    const cur = pins3.get(key);
     if (cur) cur.color = color;
   }
 
@@ -329,7 +338,7 @@ export function WiringPlayer({ item }) {
             </>
           }
         >
-          <Board3D key={model3} board={model3} pins={pins3} focus={focus3} wires={wires3} touchAction="none" label={name3} />
+          <Board3D key={model3} board={model3} pins={[...pins3.values()]} focus={focus3} wires={wires3} touchAction="none" label={name3} />
         </Board3DSheet>
       ) : null}
 

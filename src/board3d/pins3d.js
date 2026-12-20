@@ -1,3 +1,22 @@
+import { scenePins } from './scenePins.js';
+
+export const BOARD_NAMES = {
+  uno: 'Arduino Uno R3',
+  esp: 'NodeMCU ESP8266',
+  'uno-bell': 'Arduino Uno R3 + LCD, ปุ่ม, Buzzer, LED',
+  'uno-rfid': 'Arduino Uno R3 + RC522, Servo และเบรดบอร์ด',
+  'uno-curtain': 'Arduino Uno R3 + DHT11, LDR, Servo และเบรดบอร์ด',
+  'uno-security': 'Arduino Uno R3 + ปุ่ม, Buzzer, LED บนเบรดบอร์ด',
+  'esp-room': 'NodeMCU ESP8266 + เบรดบอร์ด, LDR, DHT11, RGB',
+};
+
+export function pinLabel3d(key) {
+  if (key === 'GND2' || key === 'GND3') return 'GND';
+  if (key.startsWith('RP_')) return 'ราง +';
+  if (key.startsWith('RN_')) return 'ราง −';
+  return key;
+}
+
 // Pin header positions in each GLB (glTF model space, from E:/Blender_save/board_web_pins.json).
 // Keys match src/companion/boards.js pin keys.
 export const pins3d = {
@@ -49,12 +68,8 @@ export const pins3d = {
     A0: [1.778, 0.2713, -1.397],
   },
 };
-// Uno + LCD 1602 I2C scene (E:/Blender_save/build_uno_lcd.py): the Uno sits exactly where uno.glb
-// has it, plus the backpack's I2C pin tips. LCD_* keys double as the wire names in the GLB.
-pins3d['uno-lcd'] = {
-  ...pins3d.uno,
-  LCD_GND: [-1.968, 0.3556, 4.954],
-  LCD_VCC: [-1.968, 0.3556, 5.208],
-  LCD_SDA: [-1.968, 0.3556, 5.462],
-  LCD_SCL: [-1.968, 0.3556, 5.716],
-};
+
+for (const model of ['uno-bell', 'uno-rfid', 'uno-curtain', 'uno-security', 'esp-room']) {
+  const base = model === 'esp-room' ? 'esp' : 'uno';
+  pins3d[model] = { ...pins3d[base], ...scenePins[model] };
+}

@@ -104,7 +104,7 @@ function fitRadius(el, board, keys, theta, phi) {
 }
 
 // `focus`: one pin key, or [pinA, pinB] to frame both ends of a wire.
-// `wires`: { key: shown } for scenes with "Wire <key>" materials (uno-lcd); omitted = all shown.
+// `wires`: { key: shown } for "Wire <key>" materials; missing keys hide, null leaves all wires as authored.
 export function Board3D({
   board,
   pins = [],
@@ -175,11 +175,12 @@ export function Board3D({
     if (!el || state !== 'ready' || !wires) return;
     for (const m of el.model?.materials ?? []) {
       const key = /^Wire (\S+)/.exec(m.name)?.[1];
-      if (!key || !(key in wires)) continue;
+      if (!key) continue;
+      const shown = Object.prototype.hasOwnProperty.call(wires, key) && wires[key];
       const pbr = m.pbrMetallicRoughness;
       const [r, g, b] = pbr.baseColorFactor;
-      m.setAlphaMode(wires[key] ? 'OPAQUE' : 'BLEND');
-      pbr.setBaseColorFactor([r, g, b, wires[key] ? 1 : 0]);
+      m.setAlphaMode(shown ? 'OPAQUE' : 'BLEND');
+      pbr.setBaseColorFactor([r, g, b, shown ? 1 : 0]);
     }
   }, [state, wireKey]);
 
