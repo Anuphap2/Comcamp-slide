@@ -167,6 +167,51 @@ body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
   white-space: nowrap;
 }
 
+/* Page-enter choreography (pages 2–6). The slide frame and folio cut hard; only the
+   content travels. Next page arrives from the right, previous from the left: one short
+   decelerating move (most travel in the first ~100 ms, long tail, no bounce), then the
+   items of a group follow 60 ms apart in reading order. Reset by .scene-on in deck.js. */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--enter-dx), 0, 0);
+  }
+}
+@keyframes call-land {
+  from {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+.slide {
+  --enter-dx: 2.4cqw;
+}
+.slide[data-enter='back'] {
+  --enter-dx: -2.4cqw;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .scene-on:is(#night-before, #two-builds, #meet-board, #kit-basics, #kit-sensors)
+    :is(h1, .choice-item, .lesson-hint, .roadmap-card, .slide-legend, .intro-cues li, figure) {
+    animation: page-enter 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .scene-on:is(#night-before, #two-builds, #meet-board, #kit-basics, #kit-sensors)
+    :is(.choice-item, .roadmap-card, .intro-cues li):nth-child(1) { animation-delay: 70ms; }
+  .scene-on:is(#night-before, #two-builds, #meet-board, #kit-basics, #kit-sensors)
+    :is(.choice-item, .roadmap-card, .intro-cues li):nth-child(2) { animation-delay: 130ms; }
+  .scene-on:is(#night-before, #two-builds, #meet-board, #kit-basics, #kit-sensors)
+    :is(.choice-item, .roadmap-card, .intro-cues li):nth-child(3) { animation-delay: 190ms; }
+  .scene-on:is(#night-before, #two-builds, #meet-board, #kit-basics, #kit-sensors)
+    :is(figure, .slide-legend, .lesson-hint) { animation-delay: 120ms; }
+  .scene-on#two-builds .slide-legend { animation-delay: 260ms; }
+  /* Page 4: the zone callouts land on the photo after it settles, from oversize. */
+  .scene-on#meet-board .uno-call {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: call-land 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(380ms + var(--i) * 60ms);
+  }
+}
+
 /* Short action cues under a foundation heading; the presenter explains the rest. */
 .intro-cues {
   list-style: none;
@@ -194,6 +239,9 @@ body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
 }
 
 /* Slide 4 (#meet-board): photo on a tonal surface container with margin callouts. */
+.foundation#meet-board figure svg {
+  overflow: visible;
+}
 .uno-photo-frame {
   fill: var(--md-surface-container-lowest);
 }

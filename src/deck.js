@@ -26,14 +26,22 @@ function showSlide(target, updateAddress = true) {
     active.dispatchEvent(new Event('slideleave'));
     state.lastSlideChange = Date.now();
   }
-  active.hidden = true;
-  active.classList.remove('scene-on');
+  // Re-selecting the slide already on screen keeps its scene; replaying entrances there reads as a glitch.
+  const replay = next !== state.index || active.hidden || !active.classList.contains('scene-on');
+  const back = next < state.index;
+  if (replay) {
+    active.hidden = true;
+    active.classList.remove('scene-on');
+  }
   state.index = next;
   const slide = slides[state.index];
-  slide.hidden = false;
-  slide.classList.remove('scene-on');
-  void slide.offsetWidth;
-  slide.classList.add('scene-on');
+  if (replay) {
+    slide.dataset.enter = back ? 'back' : 'forward';
+    slide.hidden = false;
+    slide.classList.remove('scene-on');
+    void slide.offsetWidth;
+    slide.classList.add('scene-on');
+  }
   slide.dispatchEvent(new Event('slideenter'));
   window.scrollTo(0, 0);
   if (progressBar) progressBar.style.width = ((state.index + 1) / slides.length) * 100 + '%';

@@ -46,8 +46,8 @@ function Board() {
         <circle className="uno-call-dot" cx="870" cy="756" r="7" />
         <circle className="uno-call-dot" cx="1024" cy="756" r="7" />
       </g>
-      {labels.map(([x, y, w, label]) => (
-        <g key={label}>
+      {labels.map(([x, y, w, label], i) => (
+        <g key={label} className="uno-call" style={{ '--i': i }}>
           <rect className="uno-call-pill" x={x - w / 2} y={y - 48} width={w} height="96" rx="48" />
           <text className="uno-call-text" x={x} y={y + 20}>
             {label}
