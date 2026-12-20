@@ -233,30 +233,40 @@ function Parts({ electric = false }) {
     </Picture>
   ) : (
     <Picture label="สายจัมเปอร์ ปุ่มกดสี่ขา ตัวส่งเสียง และเบรดบอร์ด">
-      <path d="M39 102Q108 -29 199 93" stroke={green} strokeWidth="12" fill="none" />
       {[
-        [37, 104, 29],
-        [199, 94, -34],
-      ].map(([x, y, a]) => (
-        <g key={x} transform={`translate(${x} ${y}) rotate(${a})`}>
-          <rect x="-11" y="-15" width="22" height="35" fill={navy} />
-          <path d="M0 20V44" stroke="#667788" strokeWidth="6" />
-        </g>
+        [0, 0],
+        [274, 0],
+        [0, 197],
+        [274, 197],
+      ].map(([x, y]) => (
+        <rect key={`${x}-${y}`} className="parts-tile" x={x} y={y} width="266" height="193" rx="22" />
       ))}
-      <text x="115" y="181">
+      <g transform="translate(45 22) scale(0.75)">
+        <path d="M39 102Q108 -29 199 93" stroke={green} strokeWidth="12" fill="none" />
+        {[
+          [37, 104, 29],
+          [199, 94, -34],
+        ].map(([x, y, a]) => (
+          <g key={x} transform={`translate(${x} ${y}) rotate(${a})`}>
+            <rect x="-11" y="-15" width="22" height="35" fill={navy} />
+            <path d="M0 20V44" stroke="#667788" strokeWidth="6" />
+          </g>
+        ))}
+      </g>
+      <text x="133" y="172">
         สายจัมเปอร์
       </text>
-      <g transform="translate(406 80)">
+      <g transform="translate(406 78) scale(0.85)">
         <path d="M-72 -25H72M-72 30H72" stroke="#6b7786" strokeWidth="12" />
         <rect x={-52} y={-48} width="104" height="104" rx="11" fill="#24374b" />
         <rect x={-47} y={-43} width="94" height="94" rx="10" fill="#abb8bf" />
         <circle r="38" cy={5} fill="#af7300" />
         <circle r="38" fill="#ffcb36" />
       </g>
-      <text x="406" y="181">
+      <text x="406" y="172">
         ปุ่มกด
       </text>
-      <g transform="translate(115 268)">
+      <g transform="translate(133 270) scale(0.8)">
         <path d="M-23 0V65 M23 0V65" stroke="#657482" strokeWidth="7" />
         <rect x="-63" y="-17" width="126" height="62" fill="#111a26" rx="16" />
         <ellipse cy="-20" rx="63" ry="34" fill="#33465a" />
@@ -265,11 +275,11 @@ function Parts({ electric = false }) {
           +
         </text>
       </g>
-      <text x="115" y="371">
+      <text x="133" y="368">
         ตัวส่งเสียง
       </text>
-      <image href="./images/breadboard.webp" x="290" y="200" height="140" width="224" />
-      <text x="403" y="371">
+      <image href="./images/breadboard.webp" x="314" y="214" height="118" width="186" />
+      <text x="407" y="368">
         เบรดบอร์ด
       </text>
     </Picture>
@@ -478,7 +488,10 @@ export const foundation = {
   'kit-basics': step(
     'เปิดกล่อง',
     'กดปุ่มแล้วได้ยินเสียง\nต้องใช้อะไรบ้าง?',
-    'ปุ่มส่งสัญญาณให้บอร์ดรับรู้\nบอร์ดสั่งตัวส่งเสียงให้ดัง\n\nใช้สายจัมเปอร์เชื่อมแต่ละจุด\nบนแผงเสียบที่เรียกว่าเบรดบอร์ด',
+    <ul className="intro-cues" role="list">
+      <li>หาให้ครบ 4 ชิ้นในกล่อง</li>
+      <li className="caution">ยังไม่ต้องเสียบไฟ</li>
+    </ul>,
     <Parts />,
     '**09.18–09.21** หยิบปุ่มที่มีสี่ขา สายที่มีหัวเข็ม และแผงสีขาว คนหนึ่งชี้ของจริง อีกคนเล่าว่าชิ้นไหนรับคำสั่ง ชิ้นไหนแสดงผล เสียงใน LAB 1 ใช้ Piezo จำลอง หน้าตาของจริงอาจต่างกัน อย่าเพิ่งต่อไฟ',
   ),

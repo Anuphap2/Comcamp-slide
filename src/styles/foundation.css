@@ -188,6 +188,11 @@ body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
   color: var(--md-on-error-container);
 }
 
+/* Slide 5 (#kit-basics): each part sits on its own M3 surface tile. */
+.parts-tile {
+  fill: var(--md-surface-container);
+}
+
 /* Slide 4 (#meet-board): photo on a tonal surface container with margin callouts. */
 .uno-photo-frame {
   fill: var(--md-surface-container-lowest);
