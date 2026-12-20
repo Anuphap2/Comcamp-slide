@@ -530,7 +530,8 @@ strong {
   display: grid;
   justify-items: end;
   gap: 10px;
-  padding: 0 12px calc(env(safe-area-inset-bottom, 0px) + 14px);
+  /* Right inset puts the pill's centre on the same column as iOS Safari's tab button. */
+  padding: 0 calc(env(safe-area-inset-right, 0px) + 34px) calc(env(safe-area-inset-bottom, 0px) + 14px) 12px;
   pointer-events: none;
 }
 
@@ -538,14 +539,14 @@ strong {
   pointer-events: auto;
 }
 
-/* Icon-only "back to presenter", centred over the previous/next pill (62px wide). */
+/* Icon-only "back to presenter", centred over the previous/next pill (50px wide). */
 .cmp-fab {
   justify-self: end;
   display: grid;
   place-items: center;
   width: 56px;
   height: 56px;
-  margin-right: 3px;
+  margin-right: -3px;
   padding: 0;
   border: 0;
   border-radius: var(--md-shape-full);
@@ -576,7 +577,7 @@ strong {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 4px;
+  padding: 3px;
   border-radius: var(--md-shape-full);
   color: #fff;
   background:
@@ -607,6 +608,8 @@ strong {
 }
 
 .cmp-toolbar .cmp-icon-btn {
+  width: 44px;
+  height: 44px;
   background: transparent;
   color: #fff;
   touch-action: manipulation;
@@ -614,6 +617,12 @@ strong {
 
 .cmp-toolbar .cmp-icon-btn::after {
   display: none;
+}
+
+/* Same visible chevron size as the deck pill (glyph ≈ 15px tall). */
+.cmp-toolbar .md-icon {
+  width: 30px;
+  height: 30px;
 }
 
 .cmp-toolbar .cmp-icon-btn:active:not(:disabled) {
