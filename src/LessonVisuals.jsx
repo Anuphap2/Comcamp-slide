@@ -581,28 +581,48 @@ export function OtaFlowVisual() {
 }
 
 // 18. Upgraded Smart Home 3-Day Roadmap
+const ROADMAP_ICONS = {
+  board: (
+    <>
+      <rect x="4" y="6" width="16" height="12" rx="2" />
+      <path d="M8 6V3.5M12 6V3.5M16 6V3.5M8 20.5V18M12 20.5V18M16 20.5V18" />
+      <rect x="9" y="9.5" width="6" height="5" rx="1" />
+    </>
+  ),
+  wifi: (
+    <>
+      <path d="M3 9.5a13 13 0 0 1 18 0M6.2 13a8.5 8.5 0 0 1 11.6 0M9.4 16.4a4 4 0 0 1 5.2 0" />
+      <circle cx="12" cy="19.2" r="0.9" />
+    </>
+  ),
+  flag: (
+    <>
+      <path d="M5.5 21V4" />
+      <path d="M5.5 4.5h11l-2.2 3.8 2.2 3.8h-11" />
+    </>
+  ),
+};
+
+// Three-phase camp roadmap as M3 filled cards (HTML, so Thai wraps and scales with the slide).
 export function SmartHomeRoadmapVisual() {
   const cols = [
-    ['วันที่ 1 · Uno จริง', 'ต่อจริงทีละชิ้น', 'จอ · มอเตอร์ · เซนเซอร์', 'ok'],
-    ['วันที่ 2 เช้า · Wi-Fi', 'เชื่อมขึ้นมือถือ', 'API · กฎอัตโนมัติ · OTA', 'info'],
-    ['วันที่ 2 บ่าย–3', 'ภารกิจลับ!', 'รวมทีมสร้าง & ขึ้นเวที', 'warn'],
+    ['วันที่ 1 · Uno จริง', 'ต่อจริงทีละชิ้น', 'จอ · มอเตอร์ · เซนเซอร์', 'ok', 'board'],
+    ['วันที่ 2 เช้า · Wi-Fi', 'เชื่อมขึ้นมือถือ', 'API · กฎอัตโนมัติ · OTA', 'info', 'wifi'],
+    ['วันที่ 2 บ่าย–3', 'ภารกิจลับ!', 'รวมทีมสร้าง & ขึ้นเวที', 'warn', 'flag'],
   ];
   return (
-    <Box label="แผนการเดินทาง 3 วัน: วันที่ 1 ต่อจริงทีละชิ้นบน Uno, วันที่ 2 เช้า เชื่อมขึ้นมือถือผ่าน Wi-Fi, วันที่ 2 บ่ายถึง 3 ภารกิจลับรวมทีมขึ้นเวที" h={175}>
-      {cols.map(([day, title, sub, tone], i) => {
-        const x = 6 + i * 174;
-        return (
-          <g key={day}>
-            <rect x={x} y={14} width={160} height={146} rx={16} fill={t(tone, 'container')} stroke={OUTLINE} strokeWidth="1" />
-            <rect x={x + 12} y={28} width={136} height={28} rx={14} fill={t(tone, 'solid')} />
-            <text x={x + 80} y={47} textAnchor="middle" fill={t(tone, 'on-solid')} fontSize="13.5" fontWeight="700">{day}</text>
-            <text x={x + 80} y={96} textAnchor="middle" fill={t(tone, 'on')} fontSize="17" fontWeight="700">{title}</text>
-            <text x={x + 80} y={128} textAnchor="middle" fill={t(tone, 'on')} fontSize="14" fontWeight="600">{sub}</text>
-            {i < 2 && <path d={`M${x + 162} 87 H${x + 172}`} stroke={ON_VARIANT} strokeWidth="4" markerEnd="url(#arr-slate)" />}
-          </g>
-        );
-      })}
-    </Box>
+    <ol className="roadmap" role="list" aria-label="แผนการเดินทาง 3 วัน">
+      {cols.map(([day, title, sub, tone, icon]) => (
+        <li key={day} className={'roadmap-card tone-' + tone}>
+          <svg className="roadmap-icon" viewBox="0 0 24 24" aria-hidden="true">
+            {ROADMAP_ICONS[icon]}
+          </svg>
+          <span className="roadmap-day">{day}</span>
+          <strong className="roadmap-title">{title}</strong>
+          <span className="roadmap-sub">{sub}</span>
+        </li>
+      ))}
+    </ol>
   );
 }
 

@@ -423,6 +423,57 @@
   --teal: var(--md-primary);
   --rule: var(--md-outline-variant);
 }
+/* Page 3 (two-builds): roadmap as M3 filled cards + colour legend. */
+.roadmap-stage {
+  display: grid;
+  gap: 2.4cqw;
+  width: 100%;
+}
+.roadmap {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4cqw;
+}
+.roadmap-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5cqw;
+  padding: 2.2cqw 2.2cqw 2.4cqw;
+  border-radius: 2cqw;
+  background: var(--tone-bg);
+  color: var(--tone-on);
+}
+.roadmap-card.tone-ok { --tone-bg: var(--lv-ok-container); --tone-on: var(--lv-ok-on); --tone-solid: var(--lv-ok-accent); }
+.roadmap-card.tone-info { --tone-bg: var(--lv-info-container); --tone-on: var(--lv-info-on); --tone-solid: var(--lv-info-accent); }
+.roadmap-card.tone-warn { --tone-bg: var(--lv-warn-container); --tone-on: var(--lv-warn-on); --tone-solid: var(--lv-warn-accent); }
+.roadmap-icon {
+  width: 3.4cqw;
+  height: 3.4cqw;
+  margin-bottom: 1cqw;
+  fill: none;
+  stroke: var(--tone-solid);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.roadmap-day {
+  font-size: 1.5cqw;
+  font-weight: 700;
+  color: var(--tone-solid);
+}
+.roadmap-title {
+  font-size: 2.8cqw;
+  line-height: 1.2;
+}
+.roadmap-sub {
+  font-size: 1.6cqw;
+  font-weight: 500;
+  opacity: 0.85;
+}
+.roadmap-stage .slide-legend { justify-content: center; }
 .slide-legend {
   display: flex;
   flex-wrap: wrap;
@@ -628,10 +679,6 @@
   line-height: 1.14;
   margin: 0;
 }
-.teaching#night-before .hub-quiz .card p {
-  font-size: 2.1cqw;
-  text-wrap: pretty;
-}
 .teaching#night-before .hub-quiz > div:last-child {
   gap: 0.3cqw;
 }
@@ -687,9 +734,6 @@
 }
 .teaching#night-before .hub-quiz .choice-item > span {
   text-wrap: pretty;
-}
-.teaching#night-before .hub-quiz .choice-item:hover {
-  background: var(--md-quiz-container-high);
 }
 .teaching .hub-quiz .choice-item:hover,
 .teaching .hub-quiz .room-net:hover {
@@ -939,7 +983,8 @@
 }
 
 /* lesson-visuals M3 */
-.lesson-visual {
+.lesson-visual,
+.roadmap {
   --lv-ok-container: var(--md-secondary-container);
   --lv-ok-on: var(--md-on-secondary-container);
   --lv-ok-accent: var(--md-primary);
