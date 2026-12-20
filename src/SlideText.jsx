@@ -29,8 +29,23 @@ export function AgendaLines({ children }) {
 // Preserve the original code, including whitespace and comments.
 const syntax = /(\/\/[^\n]*|"(?:\\.|[^"\\])*"|\b(?:const|char|void|int|bool|float|if|else|return|case|break|true|false)\b|\b[A-Za-z_]\w*(?=\()|\b(?:\d+(?:\.\d+)?|[A-Z][A-Z_0-9]+)\b)/g;
 
-export function Syntax({ children }) {
+// `marks`: literal snippets (first occurrence each) the slide's cues point at; they get a
+// yellow highlight (.code-mark) and keep their syntax colours.
+export function Syntax({ children, marks }) {
   if (typeof children !== 'string') return children;
+  if (marks?.length) {
+    const out = [];
+    let rest = children;
+    for (const m of marks) {
+      const at = rest.indexOf(m);
+      if (at < 0) continue;
+      out.push(<Syntax key={out.length}>{rest.slice(0, at)}</Syntax>);
+      out.push(<mark key={out.length} className="code-mark"><Syntax>{m}</Syntax></mark>);
+      rest = rest.slice(at + m.length);
+    }
+    out.push(<Syntax key={out.length}>{rest}</Syntax>);
+    return out;
+  }
   return children.split(syntax).map((token, i) => {
     if (i % 2 === 0) return token;
     const type = token.startsWith('//') ? 'comment'
@@ -45,6 +60,6 @@ export function Syntax({ children }) {
 // Some lesson visuals are preformatted examples supplied by the course.
 export function Visual({ element }) {
   if (element?.type !== 'pre') return element;
-  const { children, ...attributes } = element.props;
-  return <pre {...attributes}><Syntax>{children}</Syntax></pre>;
+  const { children, marks, ...attributes } = element.props;
+  return <pre {...attributes}><Syntax marks={marks}>{children}</Syntax></pre>;
 }

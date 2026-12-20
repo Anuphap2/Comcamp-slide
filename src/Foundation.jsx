@@ -673,13 +673,8 @@ export const foundation = {
       <li>ลองเปลี่ยน WAIT_MS เป็น 500</li>
     </ul>,
     <div className="code-stack">
-      {/* The two values the cues ask the class to change are marked. */}
       <pre className="safe-zone">
-        <Syntax>{'const char* MY_NAME = '}</Syntax>
-        <mark className="code-mark"><Syntax>{'"COMCAMP"'}</Syntax></mark>
-        <Syntax>{';\nconst int WAIT_MS = '}</Syntax>
-        <mark className="code-mark"><Syntax>{'1000'}</Syntax></mark>
-        <Syntax>{';'}</Syntax>
+        <Syntax marks={['"COMCAMP"', '1000']}>{'const char* MY_NAME = "COMCAMP";\nconst int WAIT_MS = 1000;'}</Syntax>
       </pre>
       <pre>
         <Syntax>
@@ -696,7 +691,7 @@ export const foundation = {
     <ul className="intro-cues" role="list">
       <li>ดู 3 บล็อกในกล่องโค้ดทีละบรรทัด</li>
     </ul>,
-    <pre>
+    <pre marks={['int', 'bool', 'if']}>
       {'int missed = 0;      // ตัวเลข\nbool quiet = false;  // จริง/เท็จ\n\nif (btn == LOW) {    // เทียบค่า\n  missed = missed + 1;\n} else {\n  Serial.println("OK");\n}'}
     </pre>,
     '**09.40–09.43** ปูพื้นฐานโค้ดสั้น ๆ 3 นาทีสำหรับมือใหม่ที่ไม่เคยเขียน C มาก่อน ย้ำความต่างระหว่าง = (ใส่ค่าลงกล่อง) กับ == (ถามว่าเท่ากันไหม) และชี้ว่าทุกแล็บในค่ายใช้แค่ 3 โครงสร้างนี้ซ้ำกันทั้งหมด',

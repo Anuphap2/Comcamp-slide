@@ -259,7 +259,7 @@ export const roomCourse = {
     'ขั้นกลางที่สำคัญมากก่อนเข้า Doorbell: ให้น้องอัปโหลด ButtonPeek.ino ลง Uno จริง เห็นกับตาว่าปล่อย=1 กดค้าง=0 วิ่งรัว! น้องจะเข้าใจเหตุผลของ INPUT_PULLUP และ edge detection ทันที',
     {
       view: (
-        <pre>
+        <pre marks={['9600', 'digitalRead(2)']}>
           {
             'void setup() {\n  Serial.begin(9600);\n  pinMode(2, INPUT_PULLUP);\n}\nvoid loop() {\n  Serial.println(digitalRead(2));\n  delay(150);\n}'
           }
@@ -431,7 +431,7 @@ export const roomCourse = {
     'ตัวอย่างย่อจาก loop ให้เด็กทำตามลำดับ HIGH LOW LOW HIGH LOW มีการกดใหม่สองครั้ง',
     {
       view: (
-        <pre>
+        <pre marks={['bell == LOW && lastBell == HIGH']}>
           {
             'bool bell = digitalRead(2);\nif (bell == LOW && lastBell == HIGH) {\n  // กดใหม่หนึ่งครั้ง\n}\nlastBell = bell;'
           }
@@ -459,7 +459,7 @@ export const roomCourse = {
     'ชี้ว่าบรรทัดแรกอยู่ในเหตุการณ์กด D3 และ if ถัดมาอยู่ในเหตุการณ์กด D2 อย่าวางทั้งบล็อกแทน loop',
     {
       view: (
-        <pre>
+        <pre marks={['missed++', '880', '180']}>
           {'quiet = !quiet;\n\nif (quiet) {\n  missed++;\n} else {\n  tone(8, 880, 180);\n}'}
         </pre>
       ),
