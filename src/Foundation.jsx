@@ -149,9 +149,10 @@ function Strip() {
 const navy = '#132a43',
   green = '#00685e';
 // `pad` grows the viewBox evenly so a tonal tile can bleed past the drawing.
-function Picture({ label, children, h = 390, pad = 0, className }) {
+function Picture({ label, children, h = 390, pad = 0, className, onPointerLeave }) {
   return (
     <svg
+      onPointerLeave={onPointerLeave}
       viewBox={`${-pad} ${-pad} ${540 + pad * 2} ${h + pad * 2}`}
       role="img"
       aria-label={label}
@@ -380,12 +381,21 @@ function Circuit({ closed }) {
     </Picture>
   );
 }
+// Same hover band as Strip: a rail hole lights its whole rail, a middle hole its 5-hole row half.
+const RAIL_X = [103, 131, 188, 219, 250, 281, 312, 368, 399, 430, 461, 492];
+function railBand(i, j) {
+  if (i < 2) return { x: RAIL_X[i] - 11, y: 38, width: 22, height: 258, rx: 11 };
+  return { x: i < 7 ? 176 : 356, y: 38 + j * 32, width: 148, height: 28, rx: 14 };
+}
 function Rails() {
+  const [band, setBand] = useState(null);
   return (
+    <>
     <Picture
-      className="pic"
+      className="pic bb-art"
       h={392}
       label="รางบวกและลบต่อยาวตามแนวตั้ง แถวกลางเชื่อมแนวนอนด้านละห้ารู ต่อ 5V ของ Uno เข้าราง + และ GND เข้าราง −"
+      onPointerLeave={(e) => e.pointerType !== 'touch' && setBand(null)}
     >
       <rect className="bb-body" x="70" y="20" width="452" height="296" rx="24" />
       <rect className="bb-gap" x="329" y="20" width="22" height="296" />
@@ -410,22 +420,30 @@ function Rails() {
         />
       ))}
       <rect className="bb-link" x="176" y="102" width="148" height="28" rx="14" />
+      {band && <rect key={`${band.x}-${band.y}`} className="bb-hover" {...band} />}
       {Array.from({ length: 8 }, (_, j) => (
         <g key={j}>
-          {[103, 131, 188, 219, 250, 281, 312, 368, 399, 430, 461, 492].map((x, i) => (
-            <circle
-              key={x}
-              className={i < 2 || (j === 2 && i < 7) ? 'bb-hole bb-hole-on' : 'bb-hole'}
-              cx={x}
-              cy={52 + j * 32}
-              r={7}
-            />
-          ))}
+          {RAIL_X.map((x, i) => {
+            const pick = () => setBand(railBand(i, j));
+            return (
+              <g key={x} className="bb-spot" onPointerEnter={pick} onPointerDown={pick}>
+                <circle className="bb-hit" cx={x} cy={52 + j * 32} r={14} />
+                <circle
+                  className={i < 2 || (j === 2 && i < 7) ? 'bb-hole bb-hole-on' : 'bb-hole'}
+                  cx={x}
+                  cy={52 + j * 32}
+                  r={7}
+                />
+              </g>
+            );
+          })}
         </g>
       ))}
       <Tag x={135} y={364} text="Uno 5V → ราง +" tone="hot" w={250} />
       <Tag x={405} y={364} text="GND → ราง −" tone="gnd" w={250} />
     </Picture>
+    <figcaption className="bb-note">ชี้หรือแตะรูไหนก็ได้ แถบเหลืองคือรูที่ไฟเดินถึงกัน</figcaption>
+    </>
   );
 }
 function ReadButton() {
