@@ -64,7 +64,7 @@ export const wiring = {
       { text: 'LED แดง: ขาลบ → GND', from: 'LED แดง · ขาลบ', to: 'GND', color: 'black', pin: 'GND' },
     ],
     outro:
-      'เช็ก Address PCF8574 ใน Tinkercad มักเป็น 0x20 (บอร์ดจริง 0x27 หรือ 0x3F) · ถ้าจอไม่ขึ้นข้อความ ให้ปรับ Pot หลังจอหรือสลับ Address · ถ้าต่อบอร์ดจริงให้ถอด USB ก่อนทุกครั้ง',
+      'ใน Tinkercad คลิกจอแล้วตั้ง Type = PCF8574 และ LCD_ADDR = 0x20 (บอร์ดจริง 0x27 หรือ 0x3F) · ถ้าจอไม่ขึ้นข้อความ ให้ปรับ Pot หลังจอหรือสลับ Address · ถ้าต่อบอร์ดจริงให้ถอด USB ก่อนทุกครั้ง',
   },
 
   // rfid-wires conflict: RfidDoorBoard's aria-label and "5V → Servo & LCD" still mention LCD,

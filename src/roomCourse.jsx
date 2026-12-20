@@ -322,7 +322,7 @@ export const roomCourse = {
     'ต่อจอ LCD 1602 I2C บน Tinkercad (ไม่ต้องบัดกรี!)',
     null,
     'เข้าผ่านลิงก์ Tinkercad Class ที่พี่แปะไว้ · วาง LCD I2C 4 เส้น (5V / GND / A4 / A5) + ปุ่ม D2/D3 + Buzzer D8 + LED',
-    'เนื่องจากจอ I2C ชุดจริงยังไม่บัดกรี จึงทำ LAB 1 บน Tinkercad ก่อน แล้วลงบอร์ดจริงตั้งแต่ LAB 2 (RFID ที่บัดกรีเตรียมไว้แล้ว) · เช็ก Address PCF8574 ใน Tinkercad (มักเป็น 0x20)',
+    'เนื่องจากจอ I2C ชุดจริงยังไม่บัดกรี จึงทำ LAB 1 บน Tinkercad ก่อน แล้วลงบอร์ดจริงตั้งแต่ LAB 2 (RFID ที่บัดกรีเตรียมไว้แล้ว) · ใน Tinkercad ตั้ง Type จอเป็น PCF8574 และ Address 0x20',
     { view: <SmartDisplayBoard /> },
   ),
   lab1: lesson(
@@ -330,7 +330,7 @@ export const roomCourse = {
     '10.30–10.50',
     'จำลองจอ LCD + โหมด DND บน Tinkercad',
     [
-      ['1 · เปิดวงจรใน Tinkercad', 'คัดลอกโค้ด SmartDisplay.ino ไปวาง (เช็ก LCD_ADDR = 0x20 ถ้าเป็น PCF8574) แล้วกด Start Simulation'],
+      ['1 · เปิดวงจรใน Tinkercad', 'คัดลอกโค้ด SmartDisplay.ino ไปวาง (ตั้ง Type จอ = PCF8574 · LCD_ADDR = 0x20) แล้วกด Start Simulation'],
       ['2 · ทดสอบ D2 / D3', 'แก้ ROOM_LABEL เป็นชื่อห้อง → กด D2 ขึ้น DING-DONG! · กด D3 เข้า DND นับ missed'],
       ['3 · Challenge TODO [Lv.1–3]', 'กด D3 ค้าง 2 วิรีเซ็ตตัวนับ · ลองเปลี่ยนเสียงเป็นเมโลดี้ 3 โน้ต · ไฟแดงกะพริบเมื่อ >= 3'],
     ],

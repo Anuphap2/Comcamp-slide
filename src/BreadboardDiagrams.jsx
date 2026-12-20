@@ -568,7 +568,7 @@ export function EspRoomBoard() {
 export function SmartDisplayBoard() {
   const step = 3;
   const steps = [
-    ['จอ LCD 1602 I2C (4 เส้น)', 'VCC → 5V · GND → GND · SDA → A4 · SCL → A5 (ถ้าไม่ขึ้นข้อความปรับไขควงหลังจอหรือเปลี่ยนเป็น 0x3F)'],
+    ['จอ LCD 1602 I2C (4 เส้น)', 'GND → GND · VCC → 5V · SDA → A4 · SCL → A5 (Tinkercad: Type = PCF8574 · LCD_ADDR = 0x20)'],
     ['ปุ่มกด 2 ตัว (D2 / D3)', 'ต่อคร่อมร่องกลางเข้าขา D2 (กริ่ง) และ D3 (DND) อีกขาทแยงลง GND'],
     ['Buzzer D8', 'ขาบวก (+) → D8 · ขาลบ (−) → GND (ในโค้ดสลับ Passive/Active ได้)'],
     ['ไฟสถานะ D5 / A2', 'LED เขียวผ่าน R 220Ω → D5 (พร้อม) · LED แดงผ่าน R 220Ω → A2 (DND/เตือน)'],
@@ -580,72 +580,47 @@ export function SmartDisplayBoard() {
       caption="ถอด USB ก่อนเสียบสายเสมอ · จอ I2C ใช้แค่ 4 เส้น ประหยัดขาไปแล็บถัดไปได้อีกเพียบ!"
       steps={steps}
     >
-      <rect x={14} y={18} width={174} height={324} rx={14} fill="#0b0f19" stroke="#1e293b" strokeWidth="2.5" />
-      <text x={101} y={48} textAnchor="middle" fill="white" fontSize="16" fontWeight="700">
-        Arduino Uno R3
-      </text>
-      <text x={101} y={70} textAnchor="middle" fill="#99f6e4" fontSize="12" fontFamily="var(--mono)">
-        USB 5V เดียว
-      </text>
-      <rect x={30} y={88} width={142} height={28} rx={6} fill="#182542" />
-      <text x={101} y={107} textAnchor="middle" fill="#fde68a" fontSize="12.5" fontWeight="700" fontFamily="var(--mono)">
-        5V · GND
-      </text>
-      {[['A4 SDA', 138, TEAL], ['A5 SCL', 168, TEAL], ['D2 กริ่ง', 198, BLUE], ['D3 DND', 228, BLUE], ['D8 Buzzer', 258, AMBER], ['D5 เขียว', 288, GREEN], ['A2 แดง', 318, RED]].map(([label, y, col]) => (
-        <g key={label}>
-          <circle cx={182} cy={y} r={6} fill={col} stroke="white" strokeWidth="1.8" />
-          <text x={168} y={y + 5} textAnchor="end" fill="#f1f5f9" fontSize="12.5" fontWeight="700" fontFamily="var(--mono)">
-            {label}
-          </text>
-        </g>
+      {/* Tinkercad Circuits capture of the finished LAB 1 circuit (1346×870 → viewBox 560×362). */}
+      <defs>
+        <clipPath id="tc-lab1-clip">
+          <rect x={0} y={0} width={560} height={362} rx={12} />
+        </clipPath>
+      </defs>
+      <rect x={0} y={0} width={560} height={362} rx={12} fill="#fff" />
+      <image href="images/tinkercad-lab1.webp" x={0} y={0} width={560} height={362} clipPath="url(#tc-lab1-clip)" />
+
+      {/* Which button is which (left button → D3, right button → D2) */}
+      {[['D3', 306], ['D2', 339]].map(([pin, x]) => (
+        <text key={pin} x={x} y={27} textAnchor="middle" fill={BLUE} fontSize="11.5" fontWeight="700" fontFamily="var(--mono)" stroke="#fff" strokeWidth="3" paintOrder="stroke">
+          {pin}
+        </text>
       ))}
 
-      {/* Step 1: LCD 1602 I2C */}
-      <g>
-        <rect x={286} y={24} width={256} height={114} rx={12} fill="#1e293b" stroke="#00878f" strokeWidth="3" />
-        <rect x={306} y={40} width={216} height={64} rx={6} fill="#84cc16" stroke="#365314" strokeWidth="2" />
-        <text x={414} y={66} textAnchor="middle" fill="#1a2e05" fontSize="16" fontWeight="700" fontFamily="var(--mono)">
-          SMART HOME #01
-        </text>
-        <text x={414} y={91} textAnchor="middle" fill="#1a2e05" fontSize="14.5" fontWeight="700" fontFamily="var(--mono)">
-          READY   Last:0
-        </text>
-        <text x={414} y={124} textAnchor="middle" fill="#99f6e4" fontSize="12" fontWeight="700" fontFamily="var(--mono)">
-          LCD 1602 I2C (0x27) · VCC=5V
-        </text>
-        <path d="M188 138 H248 V100 H286" fill="none" stroke={TEAL} strokeWidth="4" />
-        <path d="M188 168 H258 V116 H286" fill="none" stroke="#0f766e" strokeWidth="4" strokeDasharray="6 3" />
-      </g>
+      {/* LCD settings, written on the LCD's own screen */}
+      <text x={448} y={305} textAnchor="middle" fill="#d9f99d" fontSize="13" fontWeight="700" fontFamily="var(--mono)">
+        Type: PCF8574
+      </text>
+      <text x={448} y={324} textAnchor="middle" fill="#d9f99d" fontSize="13" fontWeight="700" fontFamily="var(--mono)">
+        LCD_ADDR 0x20
+      </text>
 
-      {/* Step 2: Buttons */}
-      <g>
-        <rect x={294} y={162} width={116} height={58} rx={10} fill="#eff6ff" stroke={BLUE} strokeWidth="2.5" />
-        <text x={352} y={187} textAnchor="middle" fill={BLUE} fontSize="14" fontWeight="700">ปุ่มกริ่ง (D2)</text>
-        <text x={352} y={208} textAnchor="middle" fill={SLATE} fontSize="12.5" fontFamily="var(--mono)">D2 ↔ GND</text>
-        <rect x={422} y={162} width={116} height={58} rx={10} fill="#eff6ff" stroke={BLUE} strokeWidth="2.5" />
-        <text x={480} y={187} textAnchor="middle" fill={BLUE} fontSize="14" fontWeight="700">ปุ่ม DND (D3)</text>
-        <text x={480} y={208} textAnchor="middle" fill={SLATE} fontSize="12.5" fontFamily="var(--mono)">D3 ↔ GND</text>
-        <path d="M188 198 H294" fill="none" stroke={BLUE} strokeWidth="4" />
-        <path d="M188 228 H422" fill="none" stroke="#1d4ed8" strokeWidth="3.5" strokeDasharray="6 3" />
-      </g>
-
-      {/* Step 3: Buzzer */}
-      <g>
-        <circle cx={332} cy={262} r={24} fill="#1e293b" stroke={AMBER} strokeWidth="3" />
-        <circle cx={332} cy={262} r={7} fill="#94a3b8" />
-        <text x={332} y={302} textAnchor="middle" fill={AMBER} fontSize="12.5" fontWeight="700">Buzzer (D8)</text>
-        <path d="M188 258 H308" fill="none" stroke={AMBER} strokeWidth="4" />
-      </g>
-
-      {/* Step 4: Status LEDs */}
-      <g>
-        <rect x={410} y={244} width={132} height={86} rx={10} fill="#f8fafc" stroke="#cbd5e1" strokeWidth="2" />
-        <circle cx={444} cy={274} r={12} fill="#10b981" stroke="#065f46" strokeWidth="2" />
-        <text x={492} y={279} textAnchor="middle" fill={GREEN} fontSize="12.5" fontWeight="700" fontFamily="var(--mono)">D5+220Ω</text>
-        <circle cx={444} cy={308} r={12} fill="#ef4444" stroke="#991b1b" strokeWidth="2" />
-        <text x={492} y={313} textAnchor="middle" fill={RED} fontSize="12.5" fontWeight="700" fontFamily="var(--mono)">A2+220Ω</text>
-        <path d="M188 288 H242 V328 H410" fill="none" stroke={GREEN} strokeWidth="3.2" />
-        <path d="M188 318 H232 V338 H410 V316" fill="none" stroke={RED} strokeWidth="3.2" />
+      {/* Wire colour legend in the empty area right of the Uno */}
+      <g fontSize="12.5" fontWeight="700" fontFamily="var(--mono)">
+        {[
+          ['D2 กริ่ง · D3 DND', BLUE],
+          ['D8 Buzzer (+)', AMBER],
+          ['D5 LED เขียว + 220Ω', GREEN],
+          ['A2 LED แดง + 220Ω', RED],
+          ['A4 SDA · A5 SCL', TEAL],
+          ['5V แดง · GND ดำ', SLATE],
+        ].map(([label, col], i) => (
+          <g key={label} transform={`translate(372 ${96 + i * 24})`}>
+            <rect x={0} y={-5} width={18} height={6} rx={3} fill={col} />
+            <text x={26} y={1} dominantBaseline="middle" fill={col}>
+              {label}
+            </text>
+          </g>
+        ))}
       </g>
     </StepLayout>
   );

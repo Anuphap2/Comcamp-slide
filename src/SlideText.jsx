@@ -1,7 +1,7 @@
 import { thaiKeep } from './thaiWrap.js';
 
 // Keep short measurements, logic levels and device names on one line.
-const terms = /(ButtonPeek → Doorbell|Smart Focus Station|Smart Room Hub|Wi-Fi|LAB \d+(?:\.\d+)?|\d+ (?:เส้น|โหมด|วินาที|นาที|ครั้ง|จุด|สถานะ|kΩ|Ω|หน้า|โอห์ม)|(?:ปล่อยปุ่ม|กดปุ่ม) → อ่าน [01] \((?:HIGH|LOW)\)|[01] \((?:HIGH|LOW)\)|(?:ขา|ปุ่ม|ตัวหมุน|แสง|กด) [AD]\d+|ราง [−+]|[RGB] → D\d+|ห้ามรบกวน|โคมไฟ|โต๊ะนี้|กดเริ่ม ·|กดเริ่ม|อ่านสีไฟ|ปิดหน้าจอคอมแล้ว|จากห้อง|ไปช่วยคนอื่น|ไม่ต้องกด|คนอื่น|ก่อนบอกวิธี|ให้เพื่อน|ของทีม|ให้ Uno|สู่ห้อง|ไฟต้อง|ขาลบร่วม|ต่อเนื่อง|ถึงเวลา)/g;
+const terms = /(LCD_ADDR = 0x[0-9A-F]+|Type(?: จอ)? = PCF8574|ButtonPeek → Doorbell|Smart Focus Station|Smart Room Hub|Wi-Fi|LAB \d+(?:\.\d+)?|\d+ (?:เส้น|โหมด|วินาที|นาที|ครั้ง|จุด|สถานะ|kΩ|Ω|หน้า|โอห์ม)|(?:ปล่อยปุ่ม|กดปุ่ม) → อ่าน [01] \((?:HIGH|LOW)\)|[01] \((?:HIGH|LOW)\)|(?:ขา|ปุ่ม|ตัวหมุน|แสง|กด) [AD]\d+|ราง [−+]|[RGB] → D\d+|ห้ามรบกวน|โคมไฟ|โต๊ะนี้|กดเริ่ม ·|กดเริ่ม|อ่านสีไฟ|ปิดหน้าจอคอมแล้ว|จากห้อง|ไปช่วยคนอื่น|ไม่ต้องกด|คนอื่น|ก่อนบอกวิธี|ให้เพื่อน|ของทีม|ให้ Uno|สู่ห้อง|ไฟต้อง|ขาลบร่วม|ต่อเนื่อง|ถึงเวลา|ไปวาง)/g;
 
 export function KeepTerms({ children }) {
   if (typeof children !== 'string') return children;
