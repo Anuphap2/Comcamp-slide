@@ -5,13 +5,15 @@ import { RoomArt } from './SmartRoom.jsx';
 import { Predict } from './HubSlides.jsx';
 import { AgendaLines, KeepTerms, Visual } from './SlideText.jsx';
 import { thaiKeep, thaiTree } from './thaiWrap.js';
+import { ComcampMark } from './ComcampMark.jsx';
 import './styles/workshop.css';
 
 export function Cover() {
   return (
     <>
-      <div className="intro-label">ComCamp #25　·　CS MJU</div>
+      <div className="intro-label">Arduino & IoT　·　CS MJU</div>
       <div className="intro-stage">
+        <ComcampMark className="cover-mark" />
         <h1 id="heading-welcome">Sense. Decide. <span>Act.</span></h1>
         <div className="intro-explain">
           <p>
@@ -21,7 +23,7 @@ export function Cover() {
             <br />
             {thaiKeep('และตอบสนองเองได้?')}
           </p>
-          <p className="cover-topic">{thaiKeep('Arduino & IoT　·　5–7 ก.พ. 2570 (3 วัน 2 คืน)')}</p>
+          <p className="cover-topic">{thaiKeep('5–7 ก.พ. 2570 · 3 วัน 2 คืน')}</p>
           <nav>
             <button id="welcome-start-btn">{thaiKeep('เริ่มบทเรียน →')}</button>
           </nav>
@@ -30,7 +32,11 @@ export function Cover() {
           <RoomArt />
         </figure>
       </div>
-      <p className="cover-credit">{thaiKeep('ค่ายยุวชนคอมพิวเตอร์ ครั้งที่ 25 · สาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยแม่โจ้')}</p>
+      <p className="cover-credit">
+        <span className="nw">{thaiKeep('ค่ายยุวชนคอมพิวเตอร์ ครั้งที่ 25')}</span> ·{' '}
+        <span className="nw">{thaiKeep('สาขาวิทยาการคอมพิวเตอร์')}</span>{' '}
+        <span className="nw">{thaiKeep('มหาวิทยาลัยแม่โจ้')}</span>
+      </p>
     </>
   );
 }

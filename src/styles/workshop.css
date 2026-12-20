@@ -9,13 +9,28 @@
 }
 #welcome.teaching .intro-stage {
   grid-template-columns: 44% 1fr;
+  grid-template-rows: auto auto auto;
   gap: 1.7cqw 0;
 }
+#welcome.teaching .cover-mark {
+  width: 33cqw;
+  height: auto;
+  align-self: end;
+  margin-bottom: 0.9cqw;
+  overflow: visible;
+}
+.cover-mark .mark-word {
+  fill: var(--md-on-surface);
+}
+.cover-mark .mark-edition {
+  fill: var(--md-primary);
+}
 #welcome.teaching h1 {
-  font-size: 5.5cqw;
+  font-size: 5cqw;
   color: var(--md-on-surface);
   line-height: 1.04;
   letter-spacing: -0.035em;
+  align-self: start;
 }
 #welcome.teaching h1 span {
   display: block;
@@ -27,6 +42,7 @@
   line-height: 1.45;
 }
 #welcome.teaching figure {
+  grid-area: 1 / 2 / 4 / 3;
   margin-right: -1.5cqw;
 }
 #welcome.teaching .room-art {

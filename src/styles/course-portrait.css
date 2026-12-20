@@ -54,12 +54,13 @@
     max-height: 55cqw;
   }
   .teaching#meet-wifi figure svg { height: 52cqw !important; }
-  #welcome.teaching figure { margin: 0; }
+  #welcome.teaching figure { margin: 0; grid-area: auto; }
+  #welcome.teaching .cover-mark { width: 72cqw; margin-bottom: 0; }
   #welcome.teaching h1 { font-size: 12cqw; }
   #welcome.teaching h1 span { display: inline; }
   #welcome.teaching .intro-explain { font-size: 5.4cqw; }
   .cover-topic { font-size: 4.4cqw; margin-block: 4cqw; }
-  #welcome.teaching .cover-credit { font-size: 3.6cqw; text-wrap: balance; }
+  #welcome.teaching .cover-credit { font-size: 3.6cqw; padding-right: 22cqw; }
   .teaching nav { gap: 4cqw; }
   .teaching #welcome-start-btn { padding: 2.3cqw 3cqw; }
   .teaching nav button, .teaching .code-trigger { font-size: 4cqw; }
