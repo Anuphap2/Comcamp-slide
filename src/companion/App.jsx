@@ -481,9 +481,14 @@ function Companion({ sid }) {
 
       <div className="cmp-dock">
         {rewound ? (
-          <button type="button" className="cmp-fab" onClick={() => setManualIndex(null)}>
+          <button
+            type="button"
+            className="cmp-fab"
+            onClick={() => setManualIndex(null)}
+            aria-label={`กลับไปหน้าวิทยากร · หน้า ${presenterIndex + 1}`}
+            title={`กลับไปหน้าวิทยากร · หน้า ${presenterIndex + 1}`}
+          >
             <Icon name="myLocation" />
-            <span>กลับไปหน้าวิทยากร · {presenterIndex + 1}</span>
           </button>
         ) : null}
         <nav className="cmp-toolbar" aria-label="เปลี่ยนสไลด์">

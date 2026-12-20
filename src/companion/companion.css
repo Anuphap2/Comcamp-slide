@@ -529,7 +529,7 @@ strong {
   z-index: 20;
   display: grid;
   justify-items: end;
-  gap: 16px;
+  gap: 10px;
   padding: 0 12px calc(env(safe-area-inset-bottom, 0px) + 14px);
   pointer-events: none;
 }
@@ -538,22 +538,20 @@ strong {
   pointer-events: auto;
 }
 
+/* Icon-only "back to presenter", centred over the previous/next pill (62px wide). */
 .cmp-fab {
-  justify-self: center;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 56px;
   height: 56px;
-  padding: 0 20px 0 16px;
+  margin-right: 3px;
+  padding: 0;
   border: 0;
-  border-radius: var(--md-shape-lg);
+  border-radius: var(--md-shape-full);
   background: var(--md-sys-color-primary);
   color: var(--md-sys-color-on-primary);
   box-shadow: var(--md-elev-3);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 24px;
-  font-variant-numeric: tabular-nums;
   animation: cmp-fab-in var(--md-dur-fast) var(--md-spring-fast-spatial) both;
 }
 
