@@ -384,8 +384,11 @@ function ReadButton() {
 }
 function Signals() {
   return (
-    <Picture label="ตัวรับแสง LDR ตัวหมุนปรับค่า และตัววัดอุณหภูมิความชื้น">
-      <g transform="translate(86 123)">
+    <Picture label="ตัวรับแสง LDR ตัวหมุนปรับค่า 10 กิโลโอห์ม และตัววัดอุณหภูมิความชื้น DHT11">
+      {[0, 184, 368].map((x) => (
+        <rect key={x} className="parts-tile" x={x} y="14" width="172" height="362" rx="22" />
+      ))}
+      <g transform="translate(86 133)">
         <path d="M-24 14V110 M24 14V110" stroke="#748499" strokeWidth="7" />
         <circle r="62" fill="#efe0bf" stroke="#8b5338" strokeWidth="6" />
         <path
@@ -395,13 +398,13 @@ function Signals() {
           strokeWidth="7"
         />
       </g>
-      <g transform="translate(265 136)">
+      <g transform="translate(270 146)">
         <path d="M-32 0V98 M0 0V98 M32 0V98" stroke="#7b8792" strokeWidth="10" />
         <circle r="62" fill="#a8b4bb" stroke="#38444e" strokeWidth="6" />
         <circle r="42" fill={navy} />
         <path d="M0 0L-21 -29" stroke="white" strokeWidth="6" />
       </g>
-      <g transform="translate(389 53)">
+      <g transform="translate(394 63)">
         <path d="M21 100V180 M60 100V180 M99 100V180" stroke="#444f59" strokeWidth="8" />
         <rect width="120" height="153" rx="6" fill="#152a3c" />
         <rect x="7" y="8" width="106" height="123" fill="#379cdc" />
@@ -416,16 +419,14 @@ function Signals() {
           />
         ))}
       </g>
-      {['LDR', '10 kΩ', 'DHT11'].map((t, i) => (
-        <g key={t}>
-          <text x={85 + i * 180} y={290} fontSize="31">
-            {t}
-          </text>
-          <text x={85 + i * 180} y={336} fill={green}>
-            {['วัดแสง', 'หมุนปรับค่า', 'วัดอากาศ'][i]}
-          </text>
-        </g>
+      {['LDR', 'ตัวหมุน', 'DHT11'].map((t, i) => (
+        <text key={t} x={86 + i * 184} y={322} fontSize="31">
+          {t}
+        </text>
       ))}
+      <text x={270} y={356} fontSize="22" fill="#4a5563">
+        10 kΩ
+      </text>
     </Picture>
   );
 }
@@ -498,7 +499,10 @@ export const foundation = {
   'kit-sensors': step(
     'อุปกรณ์รับข้อมูล',
     'บอร์ดรู้ได้อย่างไร\nว่าห้องเริ่มมืด?',
-    'LDR เปลี่ยนความต้านทานตามแสง\nตัวหมุนให้เราเลือกค่าเอง\n\nDHT11 วัดอุณหภูมิและความชื้น\nลองหาทั้งสามชิ้นในกล่อง',
+    <ul className="intro-cues" role="list">
+      <li>หาให้ครบ 3 ชิ้นในกล่อง</li>
+      <li>วางแยกไว้ข้างกล่องก่อน</li>
+    </ul>,
     <Signals />,
     '**09.21–09.23** ชี้ลายคดเคี้ยวของ LDR เทียบกับแกนหมุนและช่องของ DHT11 ให้เด็กเลือกของสำหรับวัดแสงกับปรับเวลา แยกชิ้นส่วนที่ใช้วันนี้ไว้ก่อน ยังไม่ต้องจำขา ภาพใช้ดูรูปร่าง ไม่ใช้เดาลำดับขา',
   ),
