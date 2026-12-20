@@ -1292,7 +1292,9 @@
 #digital .pu-label { fill: var(--md-on-surface-variant); }
 #digital .pu-rail { fill: var(--md-error); }
 #digital .pu-rail-text { fill: var(--md-on-error); }
-#digital .pu-resistor { stroke: var(--md-tertiary); }
+#digital .pu-resistor { stroke: var(--md-on-surface-variant); }
+#digital .pu-pin { fill: var(--md-on-surface); }
+#digital .pu-pin-text { fill: var(--md-on-surface); }
 #digital .pu-wire { stroke: var(--md-outline); }
 #digital .pu-node { fill: var(--md-on-surface); }
 #digital .pu-read { fill: var(--md-inverse-surface); stroke: var(--md-error); stroke-width: 3; }
@@ -1301,13 +1303,16 @@
 #digital .pullup-stage[data-pressed='true'] .pu-read { stroke: var(--md-inverse-primary); }
 #digital .pullup-stage[data-pressed='true'] .pu-read-value { fill: var(--md-inverse-primary); }
 #digital .pu-arm { stroke: var(--md-on-surface); }
-#digital .pu-cap { fill: var(--md-tertiary-container); stroke: var(--md-tertiary); stroke-width: 2; }
-#digital .pu-cap-text { fill: var(--md-on-tertiary-container); }
+#digital .pu-cap { fill: var(--md-surface-container-lowest); }
+#digital .pu-cap-text { fill: var(--md-on-surface); }
+#digital .pullup-stage[data-pressed='true'] .pu-cap { fill: var(--md-primary-container); }
+#digital .pullup-stage[data-pressed='true'] .pu-cap-text { fill: var(--md-on-primary-container); }
 #digital .pu-gnd { fill: var(--md-on-surface-variant); }
 #digital .pu-gnd-text { fill: var(--md-surface); }
 #digital .pu-code { fill: var(--md-surface-container-lowest); }
-#digital .pu-code-label { fill: var(--md-on-surface-variant); }
-#digital .pu-code-text { fill: var(--md-primary); }
+#digital .pu-code-text { fill: var(--md-on-surface); }
+#digital .pu-code-res { fill: var(--md-on-surface-variant); }
+#digital .pullup-stage[data-pressed='true'] .pu-code-res { fill: var(--md-primary); }
 
 /* Slide 20 (#arduino-ide-steps): IDE toolbar mock + three numbered step cards. */
 #arduino-ide-steps .body {

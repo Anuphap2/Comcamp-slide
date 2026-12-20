@@ -49,9 +49,13 @@ export default function Digital() {
               </text>
               {/* Node D2 wire */}
               <line className="pu-wire" x1="150" y1="142" x2="316" y2="142" strokeWidth="5" />
+              <rect className="pu-pin" x="303" y="135" width="14" height="14" rx="3" />
+              <text className="pu-pin-text" x="270" y="132" fontFamily="var(--mono)" fontSize="14" fontWeight="700" textAnchor="middle">
+                D2
+              </text>
               <path
                 id="pu-flow-high"
-                d="M150 84 V142 H308"
+                d="M150 84 V142 H300"
                 className="flow-wire"
                 style={{ stroke: '#dc2626' }}
                 markerEnd="url(#arr-red)"
@@ -124,21 +128,30 @@ export default function Digital() {
               >
                 GND (0V · LOW)
               </text>
-              {/* What the code checks */}
+              {/* What the code checks: live result */}
               <rect className="pu-code" x="316" y="206" width="206" height="62" rx="14" />
-              <text className="pu-code-label" x="419" y="229" fontSize="13.5" fontWeight="600" textAnchor="middle">
-                ในโค้ด
-              </text>
               <text
                 className="pu-code-text"
                 x="419"
-                y="253"
+                y="231"
                 fontFamily="var(--mono)"
                 fontSize="14.5"
                 fontWeight="700"
                 textAnchor="middle"
               >
                 digitalRead(2) == LOW
+              </text>
+              <text
+                id="pu-code-res"
+                className="pu-code-res"
+                x="419"
+                y="256"
+                fontFamily="var(--mono)"
+                fontSize="15"
+                fontWeight="700"
+                textAnchor="middle"
+              >
+                → false
               </text>
             </svg>
           </div>

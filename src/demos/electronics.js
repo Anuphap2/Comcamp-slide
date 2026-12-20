@@ -173,6 +173,7 @@ if (puBtn) {
     document.getElementById('pu-sw-label').textContent = pressed ? 'กดลง!' : 'ปล่อย';
     document.getElementById('pu-d2-text').textContent = pressed ? 'LOW (0V)' : 'HIGH (5V)';
     document.getElementById('pu-d2-sub').textContent = pressed ? '= ปุ่มถูกกดอยู่!' : '= ยังไม่ได้กดปุ่ม';
+    document.getElementById('pu-code-res').textContent = pressed ? '→ true' : '→ false';
     document.getElementById('pu-state-title').textContent = pressed
       ? 'ตอนนี้:\nกดปุ่มลง → อ่านได้ LOW!'
       : 'ตอนนี้:\nปล่อยปุ่ม → อ่านได้ HIGH';
