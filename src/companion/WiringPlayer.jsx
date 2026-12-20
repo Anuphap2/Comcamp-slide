@@ -2,7 +2,7 @@ import { useId, useRef, useState } from 'react';
 import { boards } from './boards.js';
 import { Icon } from './icons.jsx';
 import { Board3D } from '../board3d/Board3D.jsx';
-import { Board3DSheet, usePhone } from '../board3d/Board3DSheet.jsx';
+import { Board3DSheet } from '../board3d/Board3DSheet.jsx';
 import './wiring.css';
 
 const ZOOM = 1.55;
@@ -26,22 +26,6 @@ function readDone(key, count) {
   } catch {
     return empty;
   }
-}
-
-const VIEW_KEY = 'companion.view3d';
-
-function readView3d() {
-  try {
-    return typeof localStorage !== 'undefined' && localStorage.getItem(VIEW_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-
-function writeView3d(on) {
-  try {
-    if (typeof localStorage !== 'undefined') localStorage.setItem(VIEW_KEY, on ? '1' : '0');
-  } catch {}
 }
 
 function writeDone(key, value) {
@@ -76,8 +60,7 @@ export function WiringPlayer({ item }) {
   const storageKey = `companion.wiring.${slideKey}.done`;
   const [stepIndex, setStepIndex] = useState(0);
   const [done, setDone] = useState(() => readDone(storageKey, count));
-  const phone = usePhone();
-  const [view3d, setView3d] = useState(() => !phone && readView3d());
+  const [view3d, setView3d] = useState(false); // the 3D box is open (same dialog as "ดู 3D" on the other boards)
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const maskId = `wp-mask-${uid}`;
 
@@ -115,11 +98,6 @@ export function WiringPlayer({ item }) {
   const tx = Math.max(-maxPan, Math.min(maxPan, ZOOM * (50 - pxPct)));
   const ty = Math.max(-maxPan, Math.min(maxPan, ZOOM * (50 - pyPct)));
   const doneCount = steps.reduce((n, _, i) => n + (done[i] ? 1 : 0), 0);
-  const chooseView = (on) => {
-    setView3d(on);
-    // Phones open 3D as a full-screen box: never reopen it by itself on the next slide.
-    if (!phone) writeView3d(on);
-  };
   // 3D scene: `item.model` adds the modelled part (uno-lcd); steps with an `end` wire to its pins.
   const model3 = item?.model ?? (item?.board === 'esp' ? 'esp' : 'uno');
   const name3 = `${BOARD_NAMES[model3]} แบบ 3 มิติ`;
@@ -203,31 +181,11 @@ export function WiringPlayer({ item }) {
 
       <div className="wp-stage-wrap" ref={stage}>
         <div className="wp-stepbar">
-          <strong>{view3d ? BOARD_NAMES[model3] : boardName}</strong>
-          <div className="wp-seg" role="group" aria-label="มุมมองบอร์ด">
-            <button type="button" aria-pressed={!view3d} className="wp-seg-btn" onClick={() => chooseView(false)}>
-              2D
-            </button>
-            <button type="button" aria-pressed={view3d} className="wp-seg-btn" onClick={() => chooseView(true)}>
-              3D
-            </button>
-          </div>
+          <strong>{boardName}</strong>
+          <button type="button" className="wp-btn wp-btn--tonal" aria-haspopup="dialog" onClick={() => setView3d(true)}>
+            ดู 3D
+          </button>
         </div>
-        {view3d && !phone ? (
-          <>
-            <div className="wp-stage wp-stage--3d">
-              <Board3D key={model3} board={model3} pins={pins3} focus={focus3} wires={wires3} label={name3} />
-            </div>
-            <div
-              className={`wp-chip wp-chip--inline${isSafety ? ' wp-chip--safety' : ''}`}
-              style={{ borderColor: isSafety ? undefined : color }}
-            >
-              {isSafety ? <Icon name="usbOff" className="wp-chip-icon" /> : null}
-              <span className="wp-chip-from">{step.from}</span>
-              <span className="wp-chip-to">{isSafety ? step.to : `→ ${step.to}`}</span>
-            </div>
-          </>
-        ) : (
         <div className="wp-stage" style={{ aspectRatio: `${W} / ${H}` }}>
           <div
             className="wp-board"
@@ -316,7 +274,6 @@ export function WiringPlayer({ item }) {
             </div>
           </div>
         </div>
-        )}
         <div className="wp-legend" aria-hidden="true">
           {LEGEND.map(([label, swatch]) => (
             <span className="wp-legend-item" key={label}>
@@ -348,11 +305,11 @@ export function WiringPlayer({ item }) {
         ) : null}
         {navButtons}
       </section>
-      {view3d && phone ? (
+      {view3d ? (
         <Board3DSheet
           title={name3}
           className="wp-sheet"
-          onClose={() => chooseView(false)}
+          onClose={() => setView3d(false)}
           footer={
             <>
               <div

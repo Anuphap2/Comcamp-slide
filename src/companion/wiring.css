@@ -27,48 +27,10 @@
   background: var(--md-sys-color-surface-container-lowest);
 }
 
-/* M3 segmented button: 2D | 3D */
-.wp-seg {
-  display: inline-flex;
-  justify-self: start;
-  overflow: hidden;
-  border-radius: var(--md-shape-full);
-  box-shadow: inset 0 0 0 1px var(--md-sys-color-outline);
-}
+/* The "ดู 3D" button matches the board picker on the other pages. */
+.wp-stepbar .wp-btn { padding: 0 18px; }
 
-.wp-seg-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-width: 56px;
-  height: 48px;
-  cursor: pointer;
-  padding: 0 16px;
-  border: 0;
-  background: transparent;
-  color: var(--md-sys-color-on-surface);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 20px;
-  transition: background-color var(--md-dur-effects) var(--md-spring-fast-effects);
-}
-
-.wp-seg-btn + .wp-seg-btn {
-  box-shadow: inset 1px 0 0 var(--md-sys-color-outline);
-}
-
-.wp-seg-btn:focus-visible { outline-offset: -4px; }
-.wp-seg-btn[aria-pressed='true'] {
-  background: var(--md-sys-color-secondary-container);
-  color: var(--md-sys-color-on-secondary-container);
-}
-
-/* 3D stage / phone 3D box: Board3D and the box read the deck's --md-* tokens */
-.wp-stage--3d {
-  aspect-ratio: 4 / 3;
-}
-.wp-stage--3d,
+/* 3D box: Board3D and the box read the deck's --md-* tokens */
 .wp-sheet {
   --md-shape-xl: 28px;
   --md-ease-emphasized-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
@@ -522,7 +484,6 @@ body:has(.wp-sheet) .cmp-app { visibility: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wp-seg-btn,
   .wp-board,
   .wp-progress span,
   .wp-btn,

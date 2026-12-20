@@ -190,7 +190,6 @@ strong {
 .cmp-icon-btn,
 .cmp-fab,
 .wp-btn,
-.wp-seg-btn,
 .pin-picker button,
 .wp-check-btn,
 .wp-step-link {
@@ -208,7 +207,6 @@ strong {
 .cmp-icon-btn::after,
 .cmp-fab::after,
 .wp-btn::after,
-.wp-seg-btn::after,
 .pin-picker button::after,
 .wp-check-btn::after,
 .wp-step-link::after {
@@ -225,7 +223,6 @@ strong {
   .cmp-icon-btn:hover:not(:disabled)::after,
   .cmp-fab:hover::after,
   .wp-btn:hover:not(:disabled)::after,
-  .wp-seg-btn:hover::after,
   .pin-picker button:hover::after,
   .wp-check-btn:hover::after,
   .wp-step-link:hover::after {
@@ -236,7 +233,6 @@ strong {
 .cmp-icon-btn:active:not(:disabled)::after,
 .cmp-fab:active::after,
 .wp-btn:active:not(:disabled)::after,
-.wp-seg-btn:active::after,
 .pin-picker button:active::after,
 .wp-check-btn:active::after,
 .wp-step-link:active::after {
@@ -248,14 +244,12 @@ strong {
   .cmp-icon-btn,
   .cmp-fab,
   .wp-btn,
-  .wp-seg-btn,
   .pin-picker button {
     transition: transform 180ms var(--md-spring-fast-effects);
   }
   .cmp-icon-btn:active:not(:disabled),
   .cmp-fab:active,
   .wp-btn:active:not(:disabled),
-  .wp-seg-btn:active,
   .pin-picker button:active {
     transform: scale(0.95);
     transition-duration: 85ms;
@@ -263,7 +257,6 @@ strong {
   .cmp-icon-btn:active:not(:disabled)::before,
   .cmp-fab:active::before,
   .wp-btn:active:not(:disabled)::before,
-  .wp-seg-btn:active::before,
   .pin-picker button:active::before {
     content: '';
     position: absolute;
