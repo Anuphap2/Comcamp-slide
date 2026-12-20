@@ -83,7 +83,7 @@ export default function DhtSignal() {
               <span className="big-mono">29.0 °C</span>
               <span className="big-mono dht-read-2">61 %RH</span>
             </div>
-            <p className="dht-cue">อ่านได้เร็วสุดทุก 2 วินาที</p>
+            <p className="dht-cue">ถี่สุดอ่านได้ทุก 2 วินาที</p>
           </div>
         </div>
       </div>

@@ -9,7 +9,7 @@ export default function RgbPwm() {
         </span>
         <span className="time-tag">4 นาที</span>
       </div>
-      <h1 id="heading-rgb-pwm">หรี่ไฟและผสมสี RGB ด้วยการเปิด–ปิดไวมาก (PWM)</h1>
+      <h1 id="heading-rgb-pwm">หรี่ไฟ ผสมสี RGB ด้วยการเปิด–ปิดไวๆ (PWM)</h1>
       <div className="body">
         <div className="grid-2-left pwm-grid">
           <div className="pwm-controls">

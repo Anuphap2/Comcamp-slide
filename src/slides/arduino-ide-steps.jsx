@@ -58,7 +58,7 @@ export default function ArduinoIdeSteps() {
           </li>
         </ol>
         <p className="ide-note">
-          ที่สไลด์แล็บถัดไป กด <kbd>C</kbd> ดาวน์โหลด <code>.ino</code> เปิดใน Arduino IDE · ถ้ามีคำถามให้สร้างโฟลเดอร์ กดตกลง
+          ที่สไลด์แล็บถัดไป กด <kbd>C</kbd> ดาวน์โหลด <code>.ino</code> เปิดใน Arduino IDE · ถ้า IDE ถามให้สร้างโฟลเดอร์ กดตกลง
         </p>
       </div>
     </>,

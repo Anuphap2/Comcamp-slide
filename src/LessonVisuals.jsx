@@ -960,7 +960,7 @@ export function AiPromptVisual() {
     ['1 · Hardware & Pins', 'ESP8266 · DHT11=D6 · A0=LDR', 'info'],
     ['2 · Voltage Safety', 'USB เดียว · 3.3V / 5V', 'danger'],
     ['3 · Logic Rule', 'ไม่ใช้ delay() · มี Hysteresis', 'ok'],
-    ['4 · Verify 2 Cases', 'เทสปกติ + เคสหลอก/ออฟไลน์', 'warn'],
+    ['4 · Verify 2 Cases', 'เทสปกติ + เคสแกล้ง/ออฟไลน์', 'warn'],
   ];
   return (
     <Box label="สูตร Prompt 4 ส่วนสำหรับงานฮาร์ดแวร์: ระบุบอร์ดและขา, ระบุแรงดันไฟปลอดภัย, ระบุเงื่อนไขไม่ใช้ delay และมี Hysteresis, และตรวจสอบจริง 2 เคส" h={184}>

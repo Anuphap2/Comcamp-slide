@@ -632,7 +632,7 @@ export function RfidDoorBoard() {
   const steps = [
     ['RC522 RFID', 'VCC → 3.3V (ห้าม 5V!) · GND → GND · RST → D9 · SDA → D10 · MOSI → D11 · MISO → D12 · SCK → D13'],
     ['9G Servo', 'สายส้ม → D6 · สายแดง → 5V · สายน้ำตาล → GND · ห้ามบิดแกน'],
-    ['คงปุ่ม D2 ไว้ แล้วต่อเพิ่ม', 'LED เขียว → D5 · LED แดง → A2 · Buzzer → D8 · LED ผ่าน R 220Ω ลง GND'],
+    ['ปุ่ม D2 ใช้ตัวเดิม แล้วต่อเพิ่ม', 'LED เขียว → D5 · LED แดง → A2 · Buzzer → D8 · LED ผ่าน R 220Ω ลง GND'],
   ];
   return (
     <StepLayout
@@ -745,7 +745,7 @@ export function SecuritySensorBoard() {
     >
       {[
         ['1 · Flame Sensor', 'กันไฟไหม้ / ความร้อน', 'ค่าลดลงเมื่อเจอเปลวไฟ', '#fef2f2', RED, 28],
-        ['2 · Sound Sensor', 'ตรวจเสียง / ปรบมือ', 'ปรับหมุน Pot บนบอร์ดได้', '#fff7ed', AMBER, 134],
+        ['2 · Sound Sensor', 'ตรวจเสียง / ปรบมือ', 'หมุน Pot บนบอร์ดปรับความไวได้', '#fff7ed', AMBER, 134],
         ['3 · Water Level', 'เตือนน้ำรั่ว / น้ำล้น', 'หยดน้ำแค่แตะแผ่นโลหะ', '#eff6ff', BLUE, 240],
       ].map(([title, sub, note, bg, fg, y], i) => (
         <g key={title}>

@@ -528,7 +528,7 @@ function Signals() {
 }
 function Toolbar() {
   return (
-    <Picture className="pic" h={268} label="จำลองหน้าจอ Tinkercad Circuits สำหรับออกแบบและทดลองวงจรร่วมกันบนจอใหญ่">
+    <Picture className="pic" h={268} label="หน้าจอ Tinkercad Circuits ที่ใช้ต่อวงจรทดลองร่วมกันบนจอใหญ่">
       <rect className="win" width="540" height="268" rx="22" />
       <path className="win-bar" d="M0 22A22 22 0 0 1 22 0H518A22 22 0 0 1 540 22V56H0Z" />
       <text className="win-title" x="30" y="37" textAnchor="start" fontSize="22" fontWeight="700">
@@ -582,8 +582,8 @@ export const foundation = {
     '**09.18–09.21** หยิบปุ่มที่มีสี่ขา สายที่มีหัวเข็ม และแผงสีขาว คนหนึ่งชี้ของจริง อีกคนเล่าว่าชิ้นไหนรับคำสั่ง ชิ้นไหนแสดงผล เสียงใน LAB 1 ใช้ Piezo จำลอง หน้าตาของจริงอาจต่างกัน อย่าเพิ่งต่อไฟ',
   ),
   'kit-sensors': step(
-    'อุปกรณ์รับข้อมูล',
-    'บอร์ดรู้ได้อย่างไร\nว่าห้องเริ่มมืด?',
+    'เซนเซอร์ในกล่อง',
+    'บอร์ดรู้ได้ยังไง\nว่าห้องเริ่มมืด?',
     <ul className="intro-cues" role="list">
       <li>หาให้ครบ 3 ชิ้นในกล่อง</li>
       <li>วางแยกไว้ข้างกล่องก่อน</li>
@@ -593,7 +593,7 @@ export const foundation = {
   ),
   'uno-power': step(
     'แรงดันไฟฟ้า',
-    '5V กับ GND\nต่างกันอย่างไร?',
+    '5V กับ GND\nต่างกันยังไง?',
     <ul className="intro-cues" role="list">
       <li>หา 5V กับ GND บนบอร์ด</li>
       <li className="caution">ห้ามต่อ 5V ชน GND ตรง ๆ</li>

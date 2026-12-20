@@ -110,6 +110,8 @@ const tokens = [
   'Web Serial API',
   'Web Serial',
   'Idea Wall',
+  '(ปกติ + แกล้ง)',
+  'Uno + ESP8266',
 ];
 
 const units = [

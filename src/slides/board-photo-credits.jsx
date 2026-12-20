@@ -6,7 +6,7 @@ export default function BoardPhotoCredits() {
     <>
       <div className="intro-label">{meta.act}</div>
       <div className="lesson-stage">
-        <h1 id="heading-board-photo-credits">{thaiKeep('ที่มาของภาพอุปกรณ์จริงที่ใช้ในชุดสไลด์')}</h1>
+        <h1 id="heading-board-photo-credits">{thaiKeep('ภาพอุปกรณ์จริงในสไลด์มาจากไหน')}</h1>
         <ul className="credit-list" role="list">
           <li>
             <strong>Arduino Uno Rev 3</strong>
@@ -29,8 +29,7 @@ export default function BoardPhotoCredits() {
           </li>
         </ul>
         <p className="credit-note">
-          {thaiKeep('รายละเอียดสัญญาอนุญาตฉบับเต็มอยู่ในโน้ตวิทยากร')} ({thaiKeep('กดปุ่ม')} <code>S</code>{' '}
-          {thaiKeep('เพื่อเปิดอ่าน')})
+          {thaiKeep('ดูสัญญาอนุญาตฉบับเต็มได้ในโน้ตวิทยากร')} ({thaiKeep('กดปุ่ม')} <code>S</code>)
         </p>
       </div>
     </>
