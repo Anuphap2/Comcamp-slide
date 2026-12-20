@@ -117,13 +117,6 @@ body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
   text-decoration: underline;
   text-underline-offset: 0.16em;
 }
-.intro-explain .paragraph-gap {
-  display: block;
-  white-space: normal;
-  width: 4cqw;
-  border-top: 0.25cqw solid var(--md-outline);
-  margin-block: 1.45cqw;
-}
 .intro-stage figure {
   grid-area: 1 / 2 / 3 / 3;
   align-self: center;
@@ -141,14 +134,6 @@ body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
 }
 .foundation:where(#sense-button, #meet-board, #first-path, #tinkercad-demo) .intro-explain {
   font-size: 2.17cqw;
-}
-.foundation#tinkercad-demo .intro-explain {
-  text-wrap: pretty;
-  font-size: 2.04cqw;
-}
-.foundation#circuit-closed .intro-explain > .caution {
-  color: var(--md-error);
-  font-weight: 600;
 }
 .foundation pre {
   font: 500 2.12cqw/1.54 var(--mono), var(--plain);
@@ -189,19 +174,23 @@ body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
 .slide[data-enter='back'] {
   --enter-dx: -2.4cqw;
 }
+/* Polished slides 2–30 opt in by id. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  .scene-on:is(#night-before, #two-builds, #meet-board, #kit-basics, #kit-sensors)
-    :is(h1, .choice-item, .lesson-hint, .roadmap-card, .slide-legend, .intro-cues li, figure) {
-    animation: page-enter 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  .scene-on:is(#night-before, #two-builds, #meet-board, #kit-basics, #kit-sensors, #uno-power,
+      #led-parts, #circuit-path, #circuit-closed, #breadboard, #power-rails, #sense-button,
+      #first-path, #code-basics, #tinkercad-demo, #bell-hook, #button-map, #digital,
+      #arduino-ide-steps, #first-boot, #button-peek, #i2c-spi, #bell-wires, #lab1, #bell-code,
+      #bell-state, #servo-pwm, #rfid-hook, #rfid-wires) {
+    & :is(h1, .choice-item, .lesson-hint, .roadmap-card, .slide-legend, .intro-cues li, figure,
+        pre, .sequence > li) {
+      animation: page-enter 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    & :is(.choice-item, .roadmap-card, .intro-cues li, .sequence > li):nth-child(1) { animation-delay: 70ms; }
+    & :is(.choice-item, .roadmap-card, .intro-cues li, .sequence > li):nth-child(2) { animation-delay: 130ms; }
+    & :is(.choice-item, .roadmap-card, .intro-cues li, .sequence > li):nth-child(3) { animation-delay: 190ms; }
+    & :is(.choice-item, .roadmap-card, .intro-cues li, .sequence > li):nth-child(n + 4) { animation-delay: 250ms; }
+    & :is(figure, .slide-legend, .lesson-hint, pre) { animation-delay: 120ms; }
   }
-  .scene-on:is(#night-before, #two-builds, #meet-board, #kit-basics, #kit-sensors)
-    :is(.choice-item, .roadmap-card, .intro-cues li):nth-child(1) { animation-delay: 70ms; }
-  .scene-on:is(#night-before, #two-builds, #meet-board, #kit-basics, #kit-sensors)
-    :is(.choice-item, .roadmap-card, .intro-cues li):nth-child(2) { animation-delay: 130ms; }
-  .scene-on:is(#night-before, #two-builds, #meet-board, #kit-basics, #kit-sensors)
-    :is(.choice-item, .roadmap-card, .intro-cues li):nth-child(3) { animation-delay: 190ms; }
-  .scene-on:is(#night-before, #two-builds, #meet-board, #kit-basics, #kit-sensors)
-    :is(figure, .slide-legend, .lesson-hint) { animation-delay: 120ms; }
   .scene-on#two-builds .slide-legend { animation-delay: 260ms; }
   /* Page 4: the zone callouts land on the photo after it settles, from oversize. */
   .scene-on#meet-board .uno-call {
@@ -272,4 +261,173 @@ body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
   fill: var(--md-on-tertiary);
   font: 700 58px var(--plain);
   text-anchor: middle;
+}
+
+/* Slides 7–16: shared SVG parts. Hot = 5V, gnd = GND, sig = signal pin, on = closed/active. */
+.pic {
+  fill: var(--md-on-surface);
+}
+.tag rect {
+  fill: var(--tag-bg);
+}
+.tag text {
+  fill: var(--tag-fg);
+}
+.tag-hot,
+.pin-hot {
+  --tag-bg: var(--md-error);
+  --tag-fg: var(--md-on-error);
+  --pin: var(--md-error);
+}
+.tag-gnd,
+.pin-gnd {
+  --tag-bg: var(--md-inverse-surface);
+  --tag-fg: var(--md-inverse-on-surface);
+  --pin: var(--md-inverse-surface);
+}
+.tag-sig {
+  --tag-bg: var(--md-primary);
+  --tag-fg: var(--md-on-primary);
+}
+.wire {
+  fill: none;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.wire-hot {
+  stroke: var(--md-error);
+}
+.wire-gnd {
+  stroke: var(--md-inverse-surface);
+}
+.wire-on {
+  stroke: var(--md-primary);
+  stroke-width: 8;
+}
+.node {
+  fill: var(--md-inverse-surface);
+}
+.node-hot {
+  fill: var(--md-error);
+}
+.flow {
+  fill: var(--md-error);
+}
+.mark-pos {
+  fill: var(--md-error);
+}
+.state-on {
+  fill: var(--md-primary);
+}
+.state-off {
+  fill: var(--md-error);
+}
+
+/* Slide 7 (#uno-power): pin leaders over the photo. */
+.pin-halo,
+.pin-line {
+  fill: none;
+  stroke-linecap: round;
+}
+.pin-halo {
+  stroke: var(--md-surface-container-lowest);
+  stroke-width: 12;
+}
+.pin-line {
+  stroke: var(--pin);
+  stroke-width: 6;
+}
+.pin-dot {
+  fill: var(--pin);
+  stroke: var(--md-surface-container-lowest);
+  stroke-width: 3;
+}
+
+/* Slides 11–12 (#breadboard, #power-rails): board body, strips and holes. */
+.bb-body {
+  fill: var(--md-surface-container-high);
+}
+.bb-gap {
+  fill: var(--md-outline-variant);
+}
+.bb-link {
+  fill: var(--md-primary);
+}
+.bb-hole {
+  fill: var(--md-on-surface-variant);
+}
+.bb-hole-on {
+  fill: var(--md-on-primary);
+}
+.bb-hole-probe {
+  fill: var(--md-tertiary);
+}
+.bb-label {
+  fill: var(--md-on-surface);
+}
+.rail-pos {
+  fill: var(--md-error);
+}
+.rail-pos-line {
+  stroke: var(--md-error);
+}
+
+/* Slide 16 (#tinkercad-demo): simulator window mock-up. */
+.win {
+  fill: var(--md-surface-container-low);
+}
+.win-bar {
+  fill: var(--md-inverse-surface);
+}
+.win-title {
+  fill: var(--md-inverse-on-surface);
+}
+.win-start {
+  fill: var(--md-primary);
+}
+.win-start-icon,
+.win-start-text {
+  fill: var(--md-on-primary);
+}
+.win-uno {
+  fill: #007d73;
+}
+.win-usb {
+  fill: var(--md-outline-variant);
+}
+.win-uno-text {
+  fill: #fff;
+}
+.win-board {
+  fill: var(--md-surface-container-high);
+}
+
+/* Slide 14 (#first-path): the editable constants sit in their own block above the logic. */
+.code-stack {
+  display: grid;
+  gap: 1cqw;
+}
+.foundation pre.safe-zone {
+  border-inline-start: 0.7cqw solid var(--md-primary-container);
+}
+.foundation pre.safe-zone::before {
+  content: 'Safe Edit Zone';
+  display: block;
+  margin-bottom: 0.5cqw;
+  font: 600 1.4cqw/1.3 var(--plain);
+  color: var(--md-primary-container);
+}
+
+/* Phones: tiles and cues stack; keep the diagrams inside the column. */
+@media screen and (max-width: 680px) and (orientation: portrait) {
+  .code-stack {
+    gap: 3cqw;
+  }
+  .foundation pre.safe-zone {
+    border-inline-start-width: 1.6cqw;
+  }
+  .foundation pre.safe-zone::before {
+    font-size: 3.4cqw;
+    margin-bottom: 1.4cqw;
+  }
 }

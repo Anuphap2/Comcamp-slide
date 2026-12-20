@@ -32,40 +32,34 @@ export default function ArduinoIdeSteps() {
               </div>
             </div>
           </div>
-          <div className="ide-body-preview">
-            <span style={{ color: '#94a3b8' }}>
-              // 1. เปิดไฟล์โค้ดของ LAB → 2. เลือกบอร์ด + พอร์ต COM → 3. กดปุ่มลูกศร Upload (→)
-            </span>
-          </div>
+          <div className="ide-console">Done uploading.</div>
         </div>
-        <div className="grid-3">
-          <div className="card card-accent">
-            <h2>ขั้น 1 · เลือกบอร์ด &#38; พอร์ต</h2>
-            <p style={{ fontSize: '0.84em', color: 'var(--ink-soft)' }}>
-              เสียบสาย USB แล้วกดช่องเลือกด้านบน เลือก <strong>Arduino Uno</strong> และพอร์ต
-              <code>COM...</code> ที่โผล่ขึ้นมา
+        <ol className="ide-steps" role="list">
+          <li>
+            <b>1</b>
+            <h2>เสียบ USB แล้วเลือกบอร์ดและพอร์ต</h2>
+            <p>
+              <code>Arduino Uno</code> · <code>COM...</code>
             </p>
-          </div>
-          <div className="card card-amber">
-            <h2>ขั้น 2 · กดปุ่มลูกศร Upload (→)</h2>
-            <p style={{ fontSize: '0.84em', color: 'var(--ink-soft)' }}>
-              รอแถบด้านล่างขึ้นคำว่า <strong>Done uploading</strong> แปลว่าโค้ดเข้าไปอยู่ในบอร์ดแล้ว!
+          </li>
+          <li>
+            <b>2</b>
+            <h2>กด Upload (→)</h2>
+            <p>
+              รอ <code>Done uploading</code>
             </p>
-          </div>
-          <div className="card card-emerald">
-            <h2>ขั้น 3 · เปิดหน้าต่างดูตัวเลข</h2>
-            <p style={{ fontSize: '0.84em', color: 'var(--ink-soft)' }}>
-              กดไอคอน <strong>แว่นขยายมุมขวาบน</strong> (Serial Monitor) แล้วตั้งความเร็วมุมขวาล่างเป็น{' '}
-              <code>9600</code>
+          </li>
+          <li>
+            <b>3</b>
+            <h2>เปิด Serial Monitor</h2>
+            <p>
+              ตั้งความเร็วเป็น <code>9600</code>
             </p>
-          </div>
-        </div>
-        <div className="callout">
-          <div>
-            <strong>รับโค้ดจากหน้าสไลด์ LAB</strong> กด <code>C</code> → ดาวน์โหลด <code>.ino</code> → เปิดใน
-            Arduino IDE ถ้ามีคำถามให้สร้างโฟลเดอร์ชื่อเดียวกัน กดตกลง
-          </div>
-        </div>
+          </li>
+        </ol>
+        <p className="ide-note">
+          ที่สไลด์แล็บถัดไป กด <kbd>C</kbd> ดาวน์โหลด <code>.ino</code> เปิดใน Arduino IDE · ถ้ามีคำถามให้สร้างโฟลเดอร์ กดตกลง
+        </p>
       </div>
     </>,
   );

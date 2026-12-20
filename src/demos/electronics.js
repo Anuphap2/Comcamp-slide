@@ -171,20 +171,13 @@ if (puBtn) {
     arm.setAttribute('x2', pressed ? '150' : '122');
     arm.setAttribute('y2', pressed ? '216' : '208');
     document.getElementById('pu-sw-label').textContent = pressed ? 'กดลง!' : 'ปล่อย';
-    const box = document.getElementById('pu-d2-box');
-    const txt = document.getElementById('pu-d2-text');
-    const sub = document.getElementById('pu-d2-sub');
-    box.setAttribute('stroke', pressed ? '#10b981' : '#dc2626');
-    txt.textContent = pressed ? 'LOW (0V)' : 'HIGH (5V)';
-    txt.setAttribute('fill', pressed ? '#6ee7b7' : '#fca5a5');
-    sub.textContent = pressed ? '= ปุ่มถูกกดอยู่!' : '= ยังไม่ได้กดปุ่ม';
-    const title = document.getElementById('pu-state-title');
-    title.textContent = pressed ? 'ตอนนี้: กดปุ่มลง → อ่านได้ LOW!' : 'ตอนนี้: ปล่อยปุ่ม → อ่านได้ HIGH';
-    title.style.color = pressed ? 'var(--emerald)' : 'var(--danger)';
-    document.getElementById('pu-state-desc').innerHTML = pressed
-      ? 'นิ้วกดเชื่อมขา <code>D2</code> ลงพื้น <code>GND (0V)</code> ชนะยางยืดข้างบน → บอร์ดอ่านได้ <code>LOW</code> โค้ดจึงรู้ว่า "ปุ่มถูกกดแล้ว!"'
-      : 'ข้างในชิปมีตัวต้านทานเหมือน <strong>ยางยืดคอยดึงขา <code>D2</code> ขึ้นไปแตะ <code>5V</code></strong> ไว้ตลอด ค่าเลยนิ่งที่ <code>HIGH</code> ไม่เด้งมั่ว';
-    puBtn.textContent = pressed ? 'ปล่อยปุ่ม (ยางยืดดึงกลับไป HIGH)' : 'ลองกดปุ่มลง (ดึงขา D2 ลง GND)';
+    document.getElementById('pu-d2-text').textContent = pressed ? 'LOW (0V)' : 'HIGH (5V)';
+    document.getElementById('pu-d2-sub').textContent = pressed ? '= ปุ่มถูกกดอยู่!' : '= ยังไม่ได้กดปุ่ม';
+    document.getElementById('pu-state-title').textContent = pressed
+      ? 'ตอนนี้:\nกดปุ่มลง → อ่านได้ LOW!'
+      : 'ตอนนี้:\nปล่อยปุ่ม → อ่านได้ HIGH';
+    puBtn.closest('.pullup-stage').dataset.pressed = String(pressed);
+    puBtn.textContent = pressed ? 'ปล่อยปุ่ม (ดึงกลับไป HIGH)' : 'ลองกดปุ่มลง (ดึงขา D2 ลง GND)';
   }
   const slide = puBtn.closest('.autoplay');
   if (slide) followSlide(slide, 4500, (i) => drawButton(i % 2 === 1));

@@ -665,24 +665,24 @@
 }
 /* Page 2 (night-before): the question stands on its own; choices are an M3 Expressive
    connected list. Number leads in a filled circle (readable from the back row), icon trails. */
-.teaching#night-before .hub-quiz {
+.teaching:is(#night-before, #bell-hook) .hub-quiz {
   grid-template-columns: minmax(0, 43cqw) minmax(0, 1fr);
   gap: 5cqw;
   align-content: center;
 }
-.teaching#night-before .hub-quiz .card {
+.teaching:is(#night-before, #bell-hook) .hub-quiz .card {
   background: none;
   padding: 0;
 }
-.teaching#night-before .hub-quiz h1 {
+.teaching:is(#night-before, #bell-hook) .hub-quiz h1 {
   font-size: 4.2cqw;
   line-height: 1.14;
   margin: 0;
 }
-.teaching#night-before .hub-quiz > div:last-child {
+.teaching:is(#night-before, #bell-hook) .hub-quiz > div:last-child {
   gap: 0.3cqw;
 }
-.teaching#night-before .hub-quiz .choice-item {
+.teaching:is(#night-before, #bell-hook) .hub-quiz .choice-item {
   align-items: center;
   gap: 1.6cqw;
   width: 100%;
@@ -694,15 +694,15 @@
   font-weight: 600;
   line-height: 1.3;
 }
-.teaching#night-before .hub-quiz .choice-item:first-child {
+.teaching:is(#night-before, #bell-hook) .hub-quiz .choice-item:first-child {
   border-top-left-radius: 2cqw;
   border-top-right-radius: 2cqw;
 }
-.teaching#night-before .hub-quiz .choice-item:last-child {
+.teaching:is(#night-before, #bell-hook) .hub-quiz .choice-item:last-child {
   border-bottom-left-radius: 2cqw;
   border-bottom-right-radius: 2cqw;
 }
-.teaching#night-before .hub-quiz .choice-item b {
+.teaching:is(#night-before, #bell-hook) .hub-quiz .choice-item b {
   display: grid;
   place-items: center;
   flex: none;
@@ -714,10 +714,10 @@
   color: var(--md-quiz-surface);
   font: 700 2.3cqw/1 var(--mono);
 }
-.teaching#night-before .hub-quiz .choice-item > span {
+.teaching:is(#night-before, #bell-hook) .hub-quiz .choice-item > span {
   flex: 1;
 }
-.teaching#night-before .hub-quiz .choice-icon {
+.teaching:is(#night-before, #bell-hook) .hub-quiz .choice-icon {
   order: 1;
   flex: none;
   width: 2.7cqw;
@@ -729,10 +729,10 @@
   stroke-linejoin: round;
   opacity: 0.85;
 }
-.teaching#night-before .hub-quiz .choice-icon :is(path, rect) {
+.teaching:is(#night-before, #bell-hook) .hub-quiz .choice-icon :is(path, rect) {
   stroke: inherit;
 }
-.teaching#night-before .hub-quiz .choice-item > span {
+.teaching:is(#night-before, #bell-hook) .hub-quiz .choice-item > span {
   text-wrap: pretty;
 }
 .teaching .hub-quiz .choice-item:hover,
@@ -1040,4 +1040,392 @@
   --lv-knob: #c4c8d2;
   --lv-knob-rim: var(--md-outline);
   --lv-knob-needle: #121316;
+}
+
+/* Slides 17–30: LAB 1–2 pages. Short cues beside one diagram; no narration on screen. */
+.bell-signal {
+  order: -1;
+  margin-bottom: 1.4cqw;
+  padding: 1.2cqw 2cqw;
+  border-radius: 2cqw;
+  background: var(--md-quiz-container);
+}
+.cue-stage {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 2.1cqw 4.4cqw;
+}
+.cue-stage h1 {
+  font-size: 3.9cqw;
+  margin-bottom: 0.4cqw;
+}
+.cue-stage .intro-explain {
+  font-size: 2.05cqw;
+  line-height: 1.4;
+}
+.cue-stage .intro-cues {
+  gap: 0.9cqw;
+}
+.cue-stage .intro-cues li {
+  padding: 1.15cqw 1.7cqw;
+  border-radius: 1.6cqw;
+}
+.cue-stage .intro-cues li.note {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+.cue-stage .intro-cues li.plain {
+  display: grid;
+  gap: 1cqw;
+}
+.cue-stage .intro-cues.numbered li:not(.caution, .note, .plain) {
+  position: relative;
+  padding-left: 5.6cqw;
+}
+.cue-stage .intro-cues.numbered {
+  counter-reset: cue;
+}
+.cue-stage .intro-cues.numbered li:not(.caution, .note, .plain)::before {
+  counter-increment: cue;
+  content: counter(cue);
+  position: absolute;
+  left: 1.3cqw;
+  top: 1.05cqw;
+  display: grid;
+  place-items: center;
+  width: 2.8cqw;
+  height: 2.8cqw;
+  border-radius: 50%;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  font: 700 1.6cqw/1 var(--mono);
+}
+.cue-stage .code-trigger {
+  margin: 0.8cqw 0 0 -0.75cqw;
+}
+.cue-stage figure {
+  align-self: center;
+}
+.cue-stage figure pre {
+  margin: 0;
+  padding: 2.2cqw 2.4cqw;
+  border-radius: 2cqw;
+  background: var(--md-inverse-surface);
+  color: var(--md-inverse-on-surface);
+  font: 500 1.75cqw/1.6 var(--mono), var(--plain);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media screen and (min-width: 681px), print {
+  #lab1 .cue-stage {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+}
+.teaching.slide-lab .cue-stage figure pre {
+  background: var(--md-surface-container-low);
+  color: var(--md-on-surface);
+}
+.signal-label {
+  font-weight: 600;
+}
+.signal-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7cqw;
+}
+.signal-row .chip {
+  padding: 0.7cqw 1.1cqw;
+  border-radius: 1cqw;
+  font: 700 1.7cqw/1 var(--mono);
+}
+.signal-row .chip.high {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+.signal-row .chip.low {
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+}
+
+/* i2c-spi: two pin lists, one per bus. */
+.pin-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.3cqw;
+  align-items: start;
+}
+.pin-card {
+  --tone-bg: var(--lv-neutral-container);
+  --tone-on: var(--lv-neutral-on);
+  display: grid;
+  gap: 1.3cqw;
+  align-content: start;
+  padding: 1.8cqw;
+  border-radius: 2.2cqw;
+  background: var(--tone-bg);
+  color: var(--tone-on);
+}
+.pin-card.tone-ok {
+  --tone-bg: var(--lv-ok-container);
+  --tone-on: var(--lv-ok-on);
+}
+.pin-card.tone-info {
+  --tone-bg: var(--lv-info-container);
+  --tone-on: var(--lv-info-on);
+}
+.pin-card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1cqw;
+}
+.pin-card h3 {
+  margin: 0;
+  font-size: 2.5cqw;
+  line-height: 1.15;
+}
+.pin-card h3 span {
+  display: block;
+  font-size: 1.55cqw;
+  font-weight: 600;
+  margin-top: 0.3cqw;
+}
+.pin-card header b {
+  flex: none;
+  padding: 0.55cqw 1.3cqw;
+  border-radius: var(--md-shape-full);
+  background: var(--tone-on);
+  color: var(--tone-bg);
+  font-size: 1.8cqw;
+  white-space: nowrap;
+}
+.pin-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6cqw;
+}
+.pin-card li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8cqw;
+  padding: 0.85cqw 1.2cqw;
+  border-radius: 1.2cqw;
+  background: var(--md-surface-container-lowest);
+  color: var(--md-on-surface);
+  font: 700 1.6cqw/1.1 var(--mono);
+}
+.pin-card li span {
+  color: var(--md-on-surface-variant);
+}
+.pin-card li.warn {
+  background: var(--md-error-container);
+  color: var(--md-on-error-container);
+}
+.pin-card p {
+  margin: 0;
+  font: 600 1.45cqw/1.3 var(--mono);
+}
+
+/* Hint line that sits under a diagram as a tonal cue instead of a ruled caption. */
+.teaching .lesson-hint.cue {
+  padding: 1.1cqw 1.8cqw;
+  border-radius: 1.6cqw;
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface);
+  font-weight: 600;
+}
+.teaching .lesson-hint.cue.caution {
+  background: var(--md-error-container);
+  color: var(--md-on-error-container);
+}
+.lesson-end:has(> .lesson-hint.cue) {
+  border-top: 0;
+  padding-top: 0;
+}
+:is(#bell-wires, #rfid-wires) .static-step {
+  background: var(--md-surface-container-high);
+  border-radius: 1.6cqw;
+  padding: 0.7cqw 1.3cqw;
+}
+
+/* Slide 19 (#digital): one diagram, the live reading, one button. */
+#digital .pullup-stage {
+  align-items: center;
+  gap: 4cqw;
+}
+#digital .pullup-side {
+  display: grid;
+  gap: 2.4cqw;
+  align-content: center;
+  justify-items: start;
+}
+#digital #pu-state-title {
+  margin: 0;
+  font-size: 2.9cqw;
+  line-height: 1.25;
+  color: var(--md-error);
+  white-space: pre-line;
+}
+#digital .pullup-stage[data-pressed='true'] #pu-state-title {
+  color: var(--md-primary);
+}
+#digital .pu-button {
+  appearance: none;
+  border: 0;
+  border-radius: var(--md-shape-full);
+  padding: 1.2cqw 2.6cqw;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  font: 600 1.9cqw/1.3 var(--plain);
+  cursor: pointer;
+  transition: background-color var(--md-dur-short) var(--md-ease-standard);
+}
+#digital .pu-button:hover {
+  background: color-mix(in srgb, var(--md-on-primary-container) 8%, var(--md-primary-container));
+}
+#digital .pu-button:active {
+  background: color-mix(in srgb, var(--md-on-primary-container) 12%, var(--md-primary-container));
+}
+#digital .pu-tile { fill: var(--md-surface-container); }
+#digital .pu-chip { fill: var(--md-surface-container-lowest); }
+#digital .pu-label { fill: var(--md-on-surface-variant); }
+#digital .pu-rail { fill: var(--md-error); }
+#digital .pu-rail-text { fill: var(--md-on-error); }
+#digital .pu-resistor { stroke: var(--md-tertiary); }
+#digital .pu-wire { stroke: var(--md-outline); }
+#digital .pu-node { fill: var(--md-on-surface); }
+#digital .pu-read { fill: var(--md-inverse-surface); stroke: var(--md-error); stroke-width: 3; }
+#digital .pu-read-label { fill: var(--md-inverse-on-surface); }
+#digital .pu-read-value { fill: var(--md-error-container); }
+#digital .pullup-stage[data-pressed='true'] .pu-read { stroke: var(--md-inverse-primary); }
+#digital .pullup-stage[data-pressed='true'] .pu-read-value { fill: var(--md-inverse-primary); }
+#digital .pu-arm { stroke: var(--md-on-surface); }
+#digital .pu-cap { fill: var(--md-tertiary-container); stroke: var(--md-tertiary); stroke-width: 2; }
+#digital .pu-cap-text { fill: var(--md-on-tertiary-container); }
+#digital .pu-gnd { fill: var(--md-on-surface-variant); }
+#digital .pu-gnd-text { fill: var(--md-surface); }
+#digital .pu-code { fill: var(--md-surface-container-lowest); }
+#digital .pu-code-label { fill: var(--md-on-surface-variant); }
+#digital .pu-code-text { fill: var(--md-primary); }
+
+/* Slide 20 (#arduino-ide-steps): IDE toolbar mock + three numbered step cards. */
+#arduino-ide-steps .body {
+  gap: 2cqw;
+}
+#arduino-ide-steps .ide-mock {
+  background: var(--md-inverse-surface);
+  border: 0;
+  border-radius: 2cqw;
+  box-shadow: none;
+}
+#arduino-ide-steps .ide-bar {
+  background: color-mix(in srgb, var(--md-inverse-on-surface) 9%, var(--md-inverse-surface));
+  border: 0;
+  padding: 1.3cqw 1.8cqw;
+}
+#arduino-ide-steps .ide-left,
+#arduino-ide-steps .ide-right {
+  gap: 1.3cqw;
+}
+#arduino-ide-steps .ide-circle {
+  width: 3.6cqw;
+  height: 3.6cqw;
+  border: 0;
+  background: color-mix(in srgb, var(--md-inverse-on-surface) 18%, transparent);
+  color: var(--md-inverse-on-surface);
+  font-size: 2.3cqw;
+}
+#arduino-ide-steps .ide-circle.ide-upload {
+  background: var(--md-tertiary);
+  color: var(--md-on-tertiary);
+}
+#arduino-ide-steps .ide-circle.ide-serial {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+#arduino-ide-steps .ide-select {
+  padding: 0.7cqw 1.5cqw;
+  border: 0;
+  border-radius: var(--md-shape-full);
+  background: color-mix(in srgb, var(--md-inverse-on-surface) 14%, transparent);
+  color: var(--md-inverse-on-surface);
+  font-size: 1.9cqw;
+}
+#arduino-ide-steps .ide-badge,
+#arduino-ide-steps .ide-steps b {
+  background: var(--md-inverse-primary);
+  color: #003a01;
+  border-color: var(--md-inverse-surface);
+  box-shadow: none;
+}
+#arduino-ide-steps .ide-badge {
+  width: 2.3cqw;
+  height: 2.3cqw;
+  font-size: 1.4cqw;
+  top: -0.5cqw;
+  right: -0.5cqw;
+}
+#arduino-ide-steps .ide-console {
+  padding: 1.2cqw 1.8cqw;
+  background: color-mix(in srgb, #000 30%, var(--md-inverse-surface));
+  color: var(--md-inverse-primary);
+  font: 600 1.7cqw/1.3 var(--mono);
+}
+#arduino-ide-steps .ide-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.3cqw;
+}
+#arduino-ide-steps .ide-steps li {
+  display: grid;
+  gap: 0.7cqw;
+  align-content: start;
+  padding: 2cqw 2.2cqw 2.3cqw;
+  border-radius: 2.2cqw;
+  background: var(--md-surface-container-high);
+}
+#arduino-ide-steps .ide-steps b {
+  display: grid;
+  place-items: center;
+  width: 3.8cqw;
+  height: 3.8cqw;
+  margin-bottom: 0.6cqw;
+  border-radius: 50%;
+  font: 700 2.1cqw/1 var(--mono);
+}
+#arduino-ide-steps .ide-steps h2 {
+  margin: 0;
+  font-size: 2.6cqw;
+  line-height: 1.25;
+  color: var(--md-on-surface);
+}
+#arduino-ide-steps .ide-steps p {
+  margin: 0;
+  font-size: 2cqw;
+  line-height: 1.4;
+  color: var(--md-on-surface-variant);
+}
+#arduino-ide-steps .ide-note {
+  margin: 0;
+  padding: 1.1cqw 1.8cqw;
+  border-radius: 1.6cqw;
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  font-size: 1.9cqw;
+  font-weight: 600;
+}
+#arduino-ide-steps .ide-note kbd {
+  padding: 0.1em 0.5em;
+  border-radius: var(--md-shape-xs);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  font: 700 0.85em var(--mono);
+}
+#arduino-ide-steps .ide-steps code {
+  padding: 0;
+  background: none;
 }

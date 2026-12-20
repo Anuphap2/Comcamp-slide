@@ -1,5 +1,6 @@
 import { Cue, useSequence } from './Playback.jsx';
 import { thaiTree } from './thaiWrap.js';
+import { Cues } from './Workshop.jsx';
 import { useState } from 'react';
 
 export function TryQueue() {
@@ -178,7 +179,7 @@ export function Wiring({ esp = false, second = false, room = false }) {
 }
 
 export function QueueLesson({ id, lesson }) {
-  const { act, time, title, view, steps, check, codeFile } = lesson;
+  const { act, time, title, view, steps, check, codeFile, cues, numbered, warn } = lesson;
   return thaiTree(
     <>
       <div className="slide-head">
@@ -188,6 +189,7 @@ export function QueueLesson({ id, lesson }) {
       <h1 id={'heading-' + id}>{title}</h1>
       <div className="body">
         {view}
+        {cues && <Cues cues={cues} check={check} warn={warn} numbered={numbered} />}
         {steps && (
           <div className={steps.length === 2 ? 'grid-2' : 'grid-3'}>
             {steps.map(([head, text], i) => (
@@ -198,7 +200,7 @@ export function QueueLesson({ id, lesson }) {
             ))}
           </div>
         )}
-        {check && (
+        {check && !cues && (
           <div className="callout">
             <div>
               <strong>เช็กก่อนผ่าน · </strong>

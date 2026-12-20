@@ -86,15 +86,44 @@ function Sequence({ steps, agenda = false }) {
   );
 }
 
+// Short action cues beside a diagram (same pattern as the foundation pages).
+// A cue is a string, { caution } for a safety cue, or { node } for custom content.
+export function Cues({ cues, check, warn, numbered, source }) {
+  const items = [...cues];
+  if (check) items.push(warn ? { caution: check } : { note: check });
+  return (
+    <div className="intro-explain">
+      <ul className={'intro-cues' + (numbered ? ' numbered' : '')} role="list">
+        {items.map((cue, i) =>
+          cue.node ? (
+            <li className="plain" key={i}>{cue.node}</li>
+          ) : cue.caution ? (
+            <li className="caution" key={i}><KeepTerms>{thaiKeep(cue.caution)}</KeepTerms></li>
+          ) : cue.note ? (
+            <li className="note" key={i}><KeepTerms>{thaiKeep(cue.note)}</KeepTerms></li>
+          ) : (
+            <li key={i}><KeepTerms>{thaiKeep(cue)}</KeepTerms></li>
+          ),
+        )}
+      </ul>
+      {source}
+    </div>
+  );
+}
+
 export function Workshop({ id, lesson }) {
-  const { act, title, view, steps, check, codeFile } = lesson;
+  const { act, title, view, steps, check, codeFile, cues, numbered, warn, tone } = lesson;
   const readyView = thaiTree(view);
   const heading = (
     <h1 id={'heading-' + id}>
       <KeepTerms>{thaiKeep(title)}</KeepTerms>
     </h1>
   );
-  const hint = <p className="lesson-hint"><KeepTerms>{thaiKeep(check)}</KeepTerms></p>;
+  const hint = (
+    <p className={'lesson-hint' + (tone ? ' cue' : '') + (tone === 'caution' ? ' caution' : '')}>
+      <KeepTerms>{thaiKeep(check)}</KeepTerms>
+    </p>
+  );
   const source = codeFile && (
     <button className="code-trigger" data-open-code={codeFile}>
       เปิด {thaiKeep(codeFile)} <kbd>C</kbd>
@@ -103,6 +132,20 @@ export function Workshop({ id, lesson }) {
   const quiz = view?.type === Predict;
   let body;
   const autoplay = useContext(Playback);
+  if (cues) {
+    return (
+      <>
+        <div className="intro-label">{thaiKeep(act)}</div>
+        <div className="intro-stage cue-stage">
+          {heading}
+          <Cues cues={cues} check={check} warn={warn} numbered={numbered} source={source} />
+          <figure>
+            <Visual element={readyView} />
+          </figure>
+        </div>
+      </>
+    );
+  }
   if (autoplay && (id === 'room-demo' || id === 'room-twin')) {
     body = (
       <>
@@ -114,7 +157,7 @@ export function Workshop({ id, lesson }) {
   } else if (quiz) {
     body = (
       <>
-        <Predict {...readyView.props} heading={heading} visual={id === 'bell-hook' && <BellSignal />} />
+        <Predict {...readyView.props} heading={heading} visual={id === 'bell-hook' && <div className="bell-signal"><BellSignal /></div>} />
         {hint}
       </>
     );

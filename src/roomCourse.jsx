@@ -19,6 +19,9 @@ import {
   PortfolioVisual,
   FirstBootVisual,
   DoorbellFlowVisual,
+  ButtonMapVisual,
+  RfidTapVisual,
+  SignalChips,
   DeskLampModesVisual,
   DeskCheckVisual,
   CalibrateLimitVisual,
@@ -196,12 +199,12 @@ export const roomCourse = {
     '10.00–10.04',
     'กดกริ่งค้าง 3 วินาที ควรนับกี่ครั้ง?',
     null,
-    'ลองทายกับเพื่อนข้าง ๆ ก่อนเปิดเฉลยในโค้ดจริง',
+    'ยกมือเลือก 1 หรือ 2',
     'ใช้นิ้วแตะโต๊ะค้างให้เห็นความต่างระหว่างกำลังกดกับเพิ่งกด คำตอบคือข้อ 2 (นับเฉพาะจังหวะเปลี่ยนจากปล่อยเป็นกด = edge detection)',
     {
       view: (
         <Predict
-          situation={'เพื่อนกดปุ่มครั้งเดียว แต่บอร์ดอ่านได้ LOW ซ้ำ ๆ เราจะนับยังไงให้ตรงกับที่เพื่อนกด?'}
+          prompt={null}
           choices={[
             ['นับทุกครั้งที่อ่านได้ LOW', ''],
             ['นับเฉพาะตอนเปลี่ยนจากปล่อยเป็นกด', ''],
@@ -213,11 +216,16 @@ export const roomCourse = {
   'button-map': lesson(
     bell,
     '10.04–10.10',
-    'ปุ่มกริ่งตัวแรกใช้สายแค่สองเส้น ต่อที่ไหนบ้าง?',
+    'ปุ่มกริ่งตัวแรก\nใช้สายแค่สองเส้น\nต่อที่ไหนบ้าง?',
     null,
-    'ยังไม่เสียบสาย USB! วางปุ่มคร่อมร่องกลาง ต่อทแยงมุมระหว่าง Uno ขา 2 (D2) กับ GND',
+    'ยังไม่เสียบสาย USB',
     'คลิกทีละขั้น ให้คนต่อเสียบปุ่มบนแผงจริงและคนตรวจเช็กรู a12 / j14 กับขา 2 และ GND บน Uno ก่อนเสียบ USB หน้าถัดไป',
-    { view: <Wiring /> },
+    {
+      view: <ButtonMapVisual />,
+      cues: ['วางปุ่มคร่อมร่องกลาง', 'สายสัญญาณ: ขา 2 → a12', 'สายกลับ: GND → j14'],
+      numbered: true,
+      warn: true,
+    },
   ),
   digital: { notes: '**10.10–10.13** กดปุ่มบนจอแล้วเทียบสองสถานะ ปล่อยอ่าน HIGH (1) กดอ่าน LOW (0) เพราะใช้ INPUT_PULLUP จากนั้นเตรียมเปิด Arduino IDE ส่งโค้ดจริง' },
   'arduino-ide-steps': {
@@ -227,64 +235,59 @@ export const roomCourse = {
   'first-boot': lesson(
     bell,
     '10.17–10.22',
-    'ส่งโค้ดแรก ให้ Uno ทักทายชื่อเรา',
-    [
-      ['1 · เสียบ USB + เปิดโค้ด', 'คงปุ่ม D2 ไว้ กด C โหลด FirstBoot.ino เปิดใน Arduino IDE'],
-      ['2 · เลือกบอร์ดแล้ว Upload', 'เลือก Arduino Uno + พอร์ต COM ที่เพิ่ม แล้วกด → Upload'],
-      ['3 · แก้เป็นชื่อตัวเอง', 'เปิด Serial 9600 แก้ MY_NAME เป็นชื่อเล่นอังกฤษ แล้วอัปโหลดซ้ำ'],
-    ],
-    'เห็นชื่อตัวเองขึ้น = พอร์ตพร้อม 100% ไปหน้าถัดไปโดยไม่ต้องถอดสาย!',
+    'ส่งโค้ดแรก\nให้ Uno ทักทายชื่อเรา',
+    null,
     '',
-    { view: <FirstBootVisual />, codeFile: 'FirstBoot.ino' },
+    '',
+    {
+      view: <FirstBootVisual />,
+      codeFile: 'FirstBoot.ino',
+      cues: [
+        'กด C โหลด FirstBoot.ino เปิดใน Arduino IDE',
+        'เลือก Arduino Uno + พอร์ต COM แล้วกด Upload',
+        'เปิด Serial 9600 แก้ MY_NAME เป็นชื่อเล่นอังกฤษ แล้วอัปโหลดอีกครั้ง',
+      ],
+      numbered: true,
+    },
   ),
   'button-peek': lesson(
     bell,
     '10.13–10.20',
-    'มินิแล็บ 6 บรรทัด · ดูค่าปุ่มจริงวิ่งบนหน้าจอ',
+    'มินิแล็บ 6 บรรทัด\nดูค่าปุ่มจริงวิ่งบนหน้าจอ',
     null,
-    'กดปุ่ม D2 ค้างไว้ 2 วินาที แล้วดู Serial Monitor 9600 — เห็นเลข 0 วิ่งออกมากี่บรรทัด?',
+    'เลข 0 ค้างทั้งที่ไม่ได้กด? ถอด USB แล้วเช็กแถว a12 กับ j14',
     'ขั้นกลางที่สำคัญมากก่อนเข้า Doorbell: ให้น้องอัปโหลด ButtonPeek.ino ลง Uno จริง เห็นกับตาว่าปล่อย=1 กดค้าง=0 วิ่งรัว! น้องจะเข้าใจเหตุผลของ INPUT_PULLUP และ edge detection ทันที',
     {
       view: (
-        <Walk
-          code={
+        <pre>
+          {
             'void setup() {\n  Serial.begin(9600);\n  pinMode(2, INPUT_PULLUP);\n}\nvoid loop() {\n  Serial.println(digitalRead(2));\n  delay(150);\n}'
           }
-          rows={[
-            ['1 · อัปโหลด ButtonPeek', 'กด C โหลด ButtonPeek.ino อัปโหลดลง Uno แล้วเปิด Serial Monitor 9600'],
-            ['2 · ปล่อย vs กดค้าง', 'ตอนปล่อยเห็น 1 รัว ๆ พอกดค้างเห็น 0 วิ่งรัวทันที — นี่คือเหตุผลที่เราต้องเขียนโค้ดจับ “จังหวะเริ่มกด”'],
-            ['3 · ถ้าเลขค้าง 0 หรือไม่เปลี่ยน', 'ขึ้น 0 ค้างทั้งที่ไม่ได้กด = ปุ่ม 4 ขาเสียบผิดคู่/ไม่คร่อมร่องกลาง · ถอด USB แล้วเช็กแถว a12 กับ j14'],
-          ]}
-        />
+        </pre>
       ),
       codeFile: 'ButtonPeek.ino',
+      cues: ['กด C โหลด ButtonPeek.ino อัปโหลดลง Uno', 'เปิด Serial Monitor 9600 แล้วกดปุ่ม D2 ค้างไว้ 2 วินาที'],
+      numbered: true,
+      warn: true,
     },
   ),
   'i2c-spi': lesson(
     'ปูพื้นฐานโปรโตคอล · ม.ปลาย',
     '10.16–10.20',
-    'ทำไม LCD ใช้แค่ 4 เส้น แต่ RFID ใช้ตั้ง 7 เส้น?',
-    [
-      ['I2C · จอ LCD 1602', 'ใช้สายสัญญาณแค่ 2 เส้น (SDA=A4, SCL=A5) + ไฟ 5V — เรียกอุปกรณ์ด้วยเลข Address (0x27 / 0x3F)'],
-      ['SPI · RC522 RFID', 'ใช้สายแยกส่ง/รับ/นาฬิกา/เลือกชิป (D9–D13) เพื่อความเร็วสูง — ระวัง! ใช้ไฟ 3.3V เท่านั้น'],
-      ['ต่อร่วมกันได้', 'LCD (I2C) กับ RFID (SPI) ไม่ชนขากันเลย เสียบพร้อมกันบน Uno R3 ตัวเดียวได้!'],
-    ],
-    'จำ 2 บรรทัดนี้ได้ = ใช้เซนเซอร์ในโลก Arduino/ESP ได้เกือบทุกรุ่น!',
+    'ทำไม LCD ใช้แค่ 4 เส้น\nแต่ RFID ใช้ตั้ง 7 เส้น?',
+    null,
+    'RC522 ใช้ไฟ 3.3V เท่านั้น',
     'เทียบง่าย ๆ: I2C เหมือนคุยผ่านแชตกลุ่ม (เรียกชื่อ/Address) ส่วน SPI เหมือนต่อสายตรงความเร็วสูง',
-    { view: <I2cSpiVisual /> },
+    { view: <I2cSpiVisual />, cues: [], warn: true },
   ),
   'servo-pwm': lesson(
     'LAB 2 · Smart Door Lock (RFID)',
     '10.55–11.00',
-    'สั่ง 9G Servo หมุนมุมเป๊ะ & ทำไมต้อง detach()?',
-    [
-      ['PWM คุมมุม 0°–180°', 'ต่างจากไฟ LED ที่คุมความสว่าง Servo รับสัญญาณจากขา D6 เพื่อหมุนไปยังองศาที่ต้องการ'],
-      ['ห้ามฝืนแกนมอเตอร์', 'Servo 9G บน USB 5V เหมาะกับกลอนเบา ๆ / กระดาษแข็ง อย่าใช้มือจับค้าง'],
-      ['ทริกมือโปร · detach()', 'ในโค้ด LAB 2–3 เราสั่ง servo.detach() หลังหมุน 0.7 วิ เพื่อตัดไฟกันมอเตอร์สั่นและร้อน!'],
-    ],
-    'นี่คือเหตุผลที่ประตู RFID และม่านของเราใช้สาย USB เส้นเดียวได้แบบนิ่ง ๆ!',
+    'สั่ง 9G Servo หมุนมุมเป๊ะ\n& ทำไมต้อง detach()?',
+    null,
+    'ห้ามใช้มือฝืนหรือจับแกน Servo ค้าง',
     'ชี้ให้เห็นความแตกต่างระหว่าง PWM หรี่ไฟ (RGB) กับ PWM สั่งมุม (Servo)',
-    { view: <ServoDetachVisual />, codeFile: 'SmartDoorRFID.ino' },
+    { view: <ServoDetachVisual />, codeFile: 'SmartDoorRFID.ino', cues: [], warn: true },
   ),
   'ai-prompting': lesson(
     'Smart Home Hackathon · AI Engineering',
@@ -317,44 +320,50 @@ export const roomCourse = {
     '10.20–10.30',
     'ต่อจอ LCD 1602 I2C บน Tinkercad (ไม่ต้องบัดกรี!)',
     null,
-    'เข้าผ่านลิงก์ Tinkercad Class ที่พี่แปะไว้ · วาง LCD I2C 4 เส้น (5V / GND / A4 / A5) + ปุ่ม D2/D3 + Buzzer D8 + LED',
+    'เข้า Tinkercad Class ผ่านลิงก์ที่พี่แปะไว้',
     'เนื่องจากจอ I2C ชุดจริงยังไม่บัดกรี จึงทำ LAB 1 บน Tinkercad ก่อน แล้วลงบอร์ดจริงตั้งแต่ LAB 2 (RFID ที่บัดกรีเตรียมไว้แล้ว) · ใน Tinkercad ตั้ง Type จอเป็น PCF8574 และ Address 0x20',
-    { view: <SmartDisplayBoard /> },
+    { view: <SmartDisplayBoard />, tone: 'cue' },
   ),
   lab1: lesson(
     'LAB 1 · Tinkercad (LCD 1602 I2C)',
     '10.30–10.50',
-    'จำลองจอ LCD + โหมด DND บน Tinkercad',
-    [
-      ['1 · เปิดวงจรใน Tinkercad', 'คัดลอกโค้ด SmartDisplay.ino ไปวาง (ตั้ง Type จอ = PCF8574 · LCD_ADDR = 0x20) แล้วกด Start Simulation'],
-      ['2 · ทดสอบ D2 / D3', 'แก้ ROOM_LABEL เป็นชื่อห้อง → กด D2 ขึ้น DING-DONG! · กด D3 เข้า DND นับ missed'],
-      ['3 · Challenge TODO [Lv.1–3]', 'กด D3 ค้าง 2 วิรีเซ็ตตัวนับ · ลองเปลี่ยนเสียงเป็นเมโลดี้ 3 โน้ต · ไฟแดงกะพริบเมื่อ >= 3'],
-    ],
-    'เข้าใจ I2C & DND แล้ว! เสร็จแล้วสลับมาจับ Uno จริง + RC522 ที่บัดกรีเตรียมไว้ใน LAB 2!',
+    'จำลองจอ LCD + โหมด DND\nบน Tinkercad',
+    null,
+    '',
     'ถ้าเน็ตมอช้า ให้วิทยากรเปิด Tinkercad บนจอใหญ่แล้วชวนทั้งห้องช่วยกันแก้โค้ดสด',
-    { view: <DoorbellFlowVisual />, codeFile: 'SmartDisplay.ino' },
+    {
+      view: <DoorbellFlowVisual />,
+      codeFile: 'SmartDisplay.ino',
+      cues: [
+        'คัดลอก SmartDisplay.ino ลง Tinkercad แล้วกด Start Simulation (Type จอ = PCF8574 · LCD_ADDR = 0x20)',
+        'แก้ ROOM_LABEL เป็นชื่อห้อง แล้วกด D2 / D3',
+        'Challenge Lv.1–3: กด D3 ค้าง 2 วิรีเซ็ตตัวนับ · เสียงเมโลดี้ 3 โน้ต · ไฟแดงกะพริบเมื่อ missed >= 3',
+      ],
+      numbered: true,
+    },
   ),
   'rfid-hook': lesson(
     'LAB 2 · Smart Door Lock (RFID)',
     '11.00–11.08',
-    'แตะบัตรปลดล็อกประตู · ถ้าบัตรมั่วล่ะ?',
-    [
-      ['สแกน UID บัตรจริง', 'แตะการ์ดขาวหรือพวงกุญแจฟ้าที่ RC522 → อ่านรหัสเฉพาะตัว (UID)'],
-      ['ตัดสินใจ & สั่งกลอน', 'ตรวจสิทธิ์เทียบรายชื่อก่อนสั่ง Servo หมุนเปิด–ปิดกลอน'],
-      ['โจทย์คิดต่อ (Security)', 'ถ้ามีคนเอาบัตรแปลกมาสุ่มแตะเรื่อย ๆ ประตูควรป้องกันยังไงดี?'],
-    ],
-    'กฎเหล็กความปลอดภัย: RC522 ใช้ไฟ 3.3V เท่านั้น!',
+    'แตะบัตรปลดล็อกประตู\nถ้าบัตรมั่วล่ะ?',
+    null,
+    'RC522 ใช้ไฟ 3.3V เท่านั้น',
     'ชวนน้องทายก่อนเฉลยเรื่อง Lockout 3 ครั้ง 10 วินาทีตอนลงมือเขียนโค้ดจริง',
-    { view: <ServoDetachVisual />, codeFile: 'SmartDoorRFID.ino' },
+    {
+      view: <RfidTapVisual />,
+      codeFile: 'SmartDoorRFID.ino',
+      cues: ['ถ้ามีคนเอาบัตรแปลกมาสุ่มแตะเรื่อย ๆ ประตูควรป้องกันยังไงดี?'],
+      warn: true,
+    },
   ),
   'rfid-wires': lesson(
     'LAB 2 · Smart Door Lock (RFID)',
     '11.08–11.24',
     'ต่อ RC522 (3.3V!) และ 9G Servo บน Uno จริง',
     null,
-    'ถอด USB ก่อน! VCC ของ RC522 เข้าขา 3.3V เท่านั้น · Servo สายส้มเข้า D6 และ 5V (ไม่ต้องต่อจอ LCD!)',
+    'ถอด USB ก่อน! VCC ของ RC522 เข้าขา 3.3V เท่านั้น',
     'ไลบรารีที่ต้องมี: MFRC522 (by GithubCommunity) + Servo (built-in) · โค้ดตั้ง USE_LCD = 0 ไว้แล้ว ดูสถานะบน Serial + LED D5/A2 + Buzzer D8 ได้ทันที',
-    { view: <RfidDoorBoard /> },
+    { view: <RfidDoorBoard />, tone: 'caution' },
   ),
   'rfid-lab': lesson(
     'LAB 2 · Smart Door Lock (RFID)',
@@ -416,45 +425,49 @@ export const roomCourse = {
   'bell-code': lesson(
     'LAB 1 · Tinkercad (LCD 1602 I2C)',
     '10.42–10.46',
-    'กดค้างแล้วทำไมถึงนับแค่ครั้งเดียว?',
+    'กดค้างแล้วทำไม\nถึงนับแค่ครั้งเดียว?',
     null,
-    'ลองนับดู ถ้าบอร์ดอ่านได้ HIGH → LOW → LOW → HIGH → LOW เรากดกี่ครั้ง?',
+    '',
     'ตัวอย่างย่อจาก loop ให้เด็กทำตามลำดับ HIGH LOW LOW HIGH LOW มีการกดใหม่สองครั้ง',
     {
       view: (
-        <Walk
-          code={
+        <pre>
+          {
             'bool bell = digitalRead(2);\nif (bell == LOW && lastBell == HIGH) {\n  // กดใหม่หนึ่งครั้ง\n}\nlastBell = bell;'
           }
-          rows={[
-            ['อ่าน', 'bell คือค่าปุ่มตอนนี้ ส่วน lastBell คือค่าที่อ่านได้รอบก่อน'],
-            ['เทียบ', 'รอบก่อนปล่อย (HIGH) แล้วรอบนี้กด (LOW) จึงนับเพิ่ม ถ้าทั้งคู่เป็น LOW แปลว่ายังกดค้าง'],
-            ['จำ', 'บรรทัดสุดท้ายเก็บค่า bell ไว้ใน lastBell เพื่อให้รอบถัดไปมีค่าเก่าไว้เทียบ'],
-          ]}
-        />
+        </pre>
       ),
       codeFile: 'SmartDisplay.ino',
+      cues: [
+        {
+          node: (
+            <SignalChips
+              label="ถ้าบอร์ดอ่านได้ลำดับนี้ เรากดกี่ครั้ง?"
+              values={['HIGH', 'LOW', 'LOW', 'HIGH', 'LOW']}
+            />
+          ),
+        },
+      ],
     },
   ),
   'bell-state': lesson(
     'LAB 1 · Tinkercad (LCD 1602 I2C)',
     '10.46–10.50',
-    'จะให้กริ่งเงียบ แต่ยังนับคนกดได้อย่างไร?',
+    'จะให้กริ่งเงียบ\nแต่ยังนับคนกด\nได้อย่างไร?',
     null,
-    'ลองกลับเข้าโหมดเงียบแล้วออกทันที คราวนี้ missed ควรเป็นเท่าไร?',
+    '',
     'ชี้ว่าบรรทัดแรกอยู่ในเหตุการณ์กด D3 และ if ถัดมาอยู่ในเหตุการณ์กด D2 อย่าวางทั้งบล็อกแทน loop',
     {
       view: (
-        <Walk
-          code={'quiet = !quiet;\n\nif (quiet) {\n  missed++;\n} else {\n  tone(8, 880, 180);\n}'}
-          rows={[
-            ['เปลี่ยนโหมด', 'กด D3 หนึ่งครั้ง เครื่องหมาย ! สลับ quiet จากปิดเป็นเปิด กดอีกครั้งก็สลับกลับ'],
-            ['เมื่อกดกริ่ง', 'ถ้า quiet เป็นจริง ให้ missed เพิ่มทีละ 1 ถ้าเป็นเท็จ ให้ส่งเสียงที่ D8'],
-            ['ออกแบบเสียง', '880 คือความถี่เสียง ส่วน 180 คือระยะเวลาเป็นมิลลิวินาที อยากให้เสียงยาวขึ้นต้องแก้เลขไหน?'],
-          ]}
-        />
+        <pre>
+          {'quiet = !quiet;\n\nif (quiet) {\n  missed++;\n} else {\n  tone(8, 880, 180);\n}'}
+        </pre>
       ),
       codeFile: 'SmartDisplay.ino',
+      cues: [
+        'ลองกลับเข้าโหมดเงียบแล้วออกทันที คราวนี้ missed ควรเป็นเท่าไร?',
+        'อยากให้เสียงยาวขึ้น ต้องแก้เลขไหน? (880 = ความถี่ · 180 = มิลลิวินาที)',
+      ],
     },
   ),
   'bell-test': lesson(

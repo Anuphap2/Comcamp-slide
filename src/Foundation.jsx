@@ -1,5 +1,5 @@
 import './styles/foundation.css';
-import { KeepTerms, Visual } from './SlideText.jsx';
+import { Syntax, Visual } from './SlideText.jsx';
 import { thaiKeep, thaiTree } from './thaiWrap.js';
 function Board() {
   const labels = [
@@ -60,66 +60,59 @@ function Board() {
 
 function Strip() {
   return (
-    <svg viewBox="0 0 540 385" role="img" aria-label="แถว 12 รู a ถึง e เชื่อมกัน ร่องกลางแยกจาก f ถึง j และแถว 13 ไม่เชื่อมกับแถว 12">
-      <rect x="10" y="46" width="520" height="266" rx="20" fill="#e1e8eb" />
-      <rect x="258" y="46" width="24" height="266" fill="#a8b7c4" />
-      <rect x="51" y="154" width="202" height="46" rx="23" fill="#007166" />
+    <svg
+      className="bb-art"
+      viewBox="0 0 540 322"
+      role="img"
+      aria-label="แถว 12 รู a ถึง e เชื่อมกัน ร่องกลางแยกจาก f ถึง j และแถว 13 ไม่เชื่อมกับแถว 12"
+    >
+      <rect className="bb-body" x="10" y="46" width="520" height="266" rx="28" />
+      <rect className="bb-gap" x="258" y="46" width="24" height="266" />
+      <rect className="bb-link" x="51" y="154" width="202" height="46" rx="23" />
       {Array.from('abcdefghij', (s, i) => {
         const x = 72 + i * 40 + (i >= 5 ? 36 : 0);
         return (
           <g key={i}>
-            <text x={x} y="31" textAnchor="middle" fontSize="25" fontWeight="700" fill="#132a43">
+            <text className="bb-label" x={x} y="31" textAnchor="middle" fontSize="25" fontWeight="700">
               {s}
             </text>
             {[0, 1, 2, 3, 4].map((j) => (
               <circle
                 key={j}
+                className={
+                  j === 2 && i < 5
+                    ? 'bb-hole bb-hole-on'
+                    : (j === 2 && i === 5) || (j === 3 && i === 0)
+                      ? 'bb-hole bb-hole-probe'
+                      : 'bb-hole'
+                }
                 cx={x}
                 cy={77 + j * 50}
                 r="10"
-                fill={
-                  j === 2 && i < 5
-                    ? 'white'
-                    : (j === 2 && i === 5) || (j === 3 && i === 0)
-                      ? '#c83900'
-                      : '#44566b'
-                }
               />
             ))}
           </g>
         );
       })}
       {[10, 11, 12, 13, 14].map((n, i) => (
-        <text key={n} y={86 + i * 50} x="16" fontSize="22" fontWeight="700" fill="#132a43">
+        <text className="bb-label" key={n} y={86 + i * 50} x="22" fontSize="22" fontWeight="700">
           {n}
         </text>
       ))}
-      {/* Clear direct visual callouts */}
-      <rect x="34" y="330" width="174" height="42" rx="10" fill="#007166" />
-      <text x="121" y="357" textAnchor="middle" fill="white" fontSize="21" fontWeight="700">
-        a12–e12 ต่อถึง ✓
-      </text>
-      <rect x="224" y="330" width="144" height="42" rx="10" fill="#b91c1c" />
-      <text x="296" y="357" textAnchor="middle" fill="white" fontSize="20" fontWeight="700">
-        ข้ามร่อง ✕
-      </text>
-      <rect x="382" y="330" width="144" height="42" rx="10" fill="#475569" />
-      <text x="454" y="357" textAnchor="middle" fill="white" fontSize="20" fontWeight="700">
-        คนละแถว ✕
-      </text>
     </svg>
   );
 }
 
 const navy = '#132a43',
-  red = '#af350c',
   green = '#00685e';
-function Picture({ label, children }) {
+// `pad` grows the viewBox evenly so a tonal tile can bleed past the drawing.
+function Picture({ label, children, h = 390, pad = 0, className }) {
   return (
     <svg
-      viewBox="0 0 540 390"
+      viewBox={`${-pad} ${-pad} ${540 + pad * 2} ${h + pad * 2}`}
       role="img"
       aria-label={label}
+      className={className}
       fill={navy}
       fontSize="26"
       fontWeight="600"
@@ -129,34 +122,41 @@ function Picture({ label, children }) {
     </svg>
   );
 }
-function Tag({ x, y, text, color = red }) {
+// tone: hot = 5V, gnd = GND, sig = signal pin. Colours live in foundation.css.
+function Tag({ x, y, text, tone = 'hot', w = 136 }) {
   return (
-    <g transform={`translate(${x} ${y})`}>
-      <rect x={-68} y={-24} rx={9} width={136} height={48} fill={color} />
-      <text y={10} fill="white">
-        {text}
-      </text>
+    <g className={`tag tag-${tone}`} transform={`translate(${x} ${y})`}>
+      <rect x={-w / 2} y={-24} rx={24} width={w} height={48} />
+      <text y={10}>{text}</text>
     </g>
   );
 }
 function Power() {
   return (
-    <Picture label="ขยายกลุ่ม POWER บนบอร์ด Uno ขา 5V อยู่ถัดจาก 3.3V และมี GND สองรูติดกัน">
-      <svg y="22" width="540" height="265" viewBox="412 454 264 136">
-        <image href="./images/uno.webp" width="980" height="645" />
-      </svg>
+    <Picture
+      className="pic"
+      h={345}
+      label="ขยายกลุ่ม POWER บนบอร์ด Uno ขา 5V อยู่ถัดจาก 3.3V และมี GND สองรูติดกัน"
+    >
+      <defs>
+        <pattern id="power-photo" patternUnits="userSpaceOnUse" x="13" y="0" width="514" height="265" viewBox="412 454 264 136">
+          <image href="./images/uno.webp" width="980" height="645" />
+        </pattern>
+      </defs>
+      <rect x="13" y="0" width="514" height="265" rx="22" fill="url(#power-photo)" />
       {[
-        [559, 142, '5V', red],
-        [585, 325, 'GND', navy],
-        [611, 465, 'GND', navy],
-      ].map(([pin, x, name, c]) => {
-        const cx = ((pin - 412) * 265) / 136 + 13.5;
+        [559, 150, '5V', 'hot'],
+        [585, 320, 'GND', 'gnd'],
+        [611, 460, 'GND', 'gnd'],
+      ].map(([pin, x, name, tone]) => {
+        const cx = 13 + ((pin - 412) * 514) / 264;
+        const d = `M${cx} 212L${x} 297`;
         return (
-          <g key={pin}>
-            <path d={`M${cx} 234L${x} 329`} stroke="white" strokeWidth={12} />
-            <path d={`M${cx} 234L${x} 329`} stroke={c} strokeWidth={6} />
-            <circle cx={cx} cy={234} r={10} fill={c} stroke="white" strokeWidth={3} />
-            <Tag x={x} y={343} text={name} color={c} />
+          <g key={pin} className={`pin pin-${tone}`}>
+            <path className="pin-halo" d={d} />
+            <path className="pin-line" d={d} />
+            <circle className="pin-dot" cx={cx} cy={212} r={10} />
+            <Tag x={x} y={321} text={name} tone={tone} w={130} />
           </g>
         );
       })}
@@ -205,11 +205,14 @@ function Lamp({ lit = false }) {
 }
 function Parts({ electric = false }) {
   return electric ? (
-    <Picture label="หลอด LED ขายาวเป็นขาบวก ขาสั้นเป็นขาลบ และตัวต้านทาน 330 โอห์ม">
+    <Picture className="pic" label="หลอด LED ขายาวเป็นขาบวก ขาสั้นเป็นขาลบ และตัวต้านทาน 330 โอห์ม">
+      {[0, 274].map((x) => (
+        <rect key={x} className="parts-tile" x={x} y="0" width="266" height="390" rx="22" />
+      ))}
       <g transform="translate(137 89) scale(1.65)">
         <Lamp />
       </g>
-      <text x="80" y="232" fill={red} fontSize="39">
+      <text className="mark-pos" x="94" y="232" fontSize="39">
         +
       </text>
       <text x="194" y="196" fontSize="40">
@@ -285,12 +288,25 @@ function Parts({ electric = false }) {
     </Picture>
   );
 }
+// Current arrows, 5V → resistor → LED → GND, drawn only when the switch is closed.
+const flow = [
+  'M164 91l19 13-19 13Z',
+  'M375 91l19 13-19 13Z',
+  'M404 236h26l-13 19Z',
+  'M397 285v24l-20-12Z',
+  'M192 285v24l-20-12Z',
+];
 function Circuit({ closed }) {
   return (
-    <Picture label={closed ? 'วงจรปิด มีกระแสผ่านตัวต้านทานและ LED กลับถึง GND' : 'วงจรเปิด ขาดทางกลับไป GND'}>
-      <Tag x={75} y={104} text="5V" />
-      <Tag x={75} y={297} text="GND" color={navy} />
-      <path d="M143 104H417V175" stroke={red} strokeWidth="7" fill="none" />
+    <Picture
+      className="pic"
+      pad={18}
+      label={closed ? 'วงจรปิด มีกระแสผ่านตัวต้านทานและ LED กลับถึง GND' : 'วงจรเปิด ขาดทางกลับไป GND'}
+    >
+      <rect className="parts-tile" x={-18} y={-18} width={576} height={426} rx={28} />
+      <Tag x={75} y={104} text="5V" tone="hot" />
+      <Tag x={75} y={297} text="GND" tone="gnd" />
+      <path className="wire wire-hot" d="M143 104H417V175" />
       <g transform="translate(263 104)">
         <Resistor />
       </g>
@@ -300,24 +316,22 @@ function Circuit({ closed }) {
       <g transform="translate(477 188) rotate(90)">
         <Lamp lit={closed} />
       </g>
-      <path d="M417 201V297H336 M208 297H143" stroke={navy} strokeWidth="7" fill="none" />
+      <path className="wire wire-gnd" d="M417 201V297H336 M208 297H143" />
       <path
+        className={closed ? 'wire wire-on' : 'wire wire-gnd'}
         d={closed ? 'M336 297H208' : 'M336 297L224 242'}
-        stroke={closed ? green : navy}
-        strokeWidth="8"
-        strokeLinecap="round"
       />
       {[208, 336].map((x) => (
-        <circle key={x} cx={x} cy="297" r="10" />
+        <circle key={x} className="node" cx={x} cy="297" r="10" />
       ))}
-      {closed && <path d="M164 91l19 13-19 13Z" fill={red} />}
-      <text x="370" y="172" fontSize="32" fill={red}>
+      {closed && flow.map((d) => <path key={d} className="flow" d={d} />)}
+      <text className="mark-pos" x="370" y="172" fontSize="32">
         +
       </text>
       <text x="370" y="226" fontSize="32">
         −
       </text>
-      <text x="270" y="360" fill={closed ? green : red} fontSize="30">
+      <text className={closed ? 'state state-on' : 'state state-off'} x="270" y="360" fontSize="30">
         {closed ? 'กดสวิตช์ · ไฟติด' : 'ปล่อยสวิตช์ · ไฟดับ'}
       </text>
     </Picture>
@@ -325,56 +339,74 @@ function Circuit({ closed }) {
 }
 function Rails() {
   return (
-    <Picture label="รางบวกและลบต่อยาวตามแนวตั้ง แถวกลางเชื่อมแนวนอนด้านละห้ารู">
-      <rect x="70" y="20" width="452" height="296" rx="14" fill="#e1e8eb" />
-      <rect x="329" y="20" width="22" height="296" fill="#9eaab7" />
-      <path stroke={red} strokeWidth={6} d="M82 40V296" />
+    <Picture
+      className="pic"
+      h={392}
+      label="รางบวกและลบต่อยาวตามแนวตั้ง แถวกลางเชื่อมแนวนอนด้านละห้ารู ต่อ 5V ของ Uno เข้าราง + และ GND เข้าราง −"
+    >
+      <rect className="bb-body" x="70" y="20" width="452" height="296" rx="24" />
+      <rect className="bb-gap" x="329" y="20" width="22" height="296" />
+      <path className="rail-pos-line" strokeWidth={6} d="M82 40V296" />
       <path stroke="#174878" strokeWidth={6} d="M152 40V296" />
-      <text x="37" y="76" fill={red} fontSize="40">
+      <text className="mark-pos" x="37" y="76" fontSize="40">
         +
       </text>
-      <text x="37" y="145" fill="#174878" fontSize="40">
+      <text fill="#174878" x="37" y="145" fontSize="40">
         −
       </text>
       {[103, 131].map((x, i) => (
-        <rect key={x} x={x - 11} y={38} width={22} height={258} rx={11} fill={i ? '#174878' : red} />
+        <rect
+          key={x}
+          className={i ? undefined : 'rail-pos'}
+          x={x - 11}
+          y={38}
+          width={22}
+          height={258}
+          rx={11}
+          fill={i ? '#174878' : undefined}
+        />
       ))}
+      <rect className="bb-link" x="176" y="102" width="148" height="28" rx="14" />
       {Array.from({ length: 8 }, (_, j) => (
         <g key={j}>
           {[103, 131, 188, 219, 250, 281, 312, 368, 399, 430, 461, 492].map((x, i) => (
-            <circle key={x} cx={x} cy={52 + j * 32} r={7} fill={i < 2 ? 'white' : navy} />
+            <circle
+              key={x}
+              className={i < 2 || (j === 2 && i < 7) ? 'bb-hole bb-hole-on' : 'bb-hole'}
+              cx={x}
+              cy={52 + j * 32}
+              r={7}
+            />
           ))}
         </g>
       ))}
-      <rect x="70" y="330" width="212" height="44" rx="10" fill={red} />
-      <text x="176" y="360" fill="white" fontSize="21">
-        ราง + / − ต่อแนวตั้ง
-      </text>
-      <rect x="296" y="330" width="226" height="44" rx="10" fill={green} />
-      <text x="409" y="360" fill="white" fontSize="21">
-        รูกลางต่อแนวนอน
-      </text>
+      <Tag x={135} y={364} text="Uno 5V → ราง +" tone="hot" w={250} />
+      <Tag x={405} y={364} text="GND → ราง −" tone="gnd" w={250} />
     </Picture>
   );
 }
 function ReadButton() {
   return (
-    <Picture label="สายจากขา D2 ผ่านปุ่มลงกราวด์ ปล่อยอ่าน HIGH กดอ่าน LOW">
+    <Picture
+      className="pic"
+      h={376}
+      pad={6}
+      label="สายจากขา D2 ผ่านปุ่มลงกราวด์ ปล่อยอ่าน HIGH กดอ่าน LOW"
+    >
       {[0, 1].map((down, i) => (
         <g key={i} transform={`translate(0 ${i * 195})`}>
-          <Tag x={71} y={71} text="D2" color={green} />
-          <Tag x={469} y={71} text="GND" color={navy} />
-          <path d="M139 71H208 M332 71H401" stroke={navy} strokeWidth="7" />
+          <rect className="parts-tile" x={-6} y={-6} width={552} height={187} rx={28} />
+          <Tag x={78} y={71} text="D2" tone="sig" w={112} />
+          <Tag x={462} y={71} text="GND" tone="gnd" w={112} />
+          <path className="wire wire-gnd" d="M134 71H208 M332 71H406" />
           <path
+            className={down ? 'wire wire-on' : 'wire wire-gnd'}
             d={down ? 'M208 71H332' : 'M208 71L317 19'}
-            stroke={down ? green : navy}
-            strokeWidth="8"
-            strokeLinecap="round"
           />
           {[208, 332].map((x) => (
-            <circle key={x} cx={x} cy={71} r={10} />
+            <circle key={x} className="node" cx={x} cy={71} r={10} />
           ))}
-          <text x="270" y={152} fontSize="31" fill={down ? green : navy}>
+          <text className={down ? 'state state-on' : undefined} x="270" y={152} fontSize="31">
             {down ? 'กดปุ่ม  →  LOW (0)' : 'ปล่อยปุ่ม  →  HIGH (1)'}
           </text>
         </g>
@@ -432,43 +464,30 @@ function Signals() {
 }
 function Toolbar() {
   return (
-    <Picture label="จำลองหน้าจอ Tinkercad Circuits สำหรับออกแบบและทดลองวงจรร่วมกันบนจอใหญ่">
-      {/* Window frame */}
-      <rect x="14" y="14" width="512" height="362" rx="18" fill="#f8fafc" stroke="#94a3b8" strokeWidth="3" />
-      <rect x="14" y="14" width="512" height="54" rx="18" fill="#10263e" />
-      <rect x="14" y="50" width="512" height="18" fill="#10263e" />
-      <text x="128" y="49" fill="white" fontSize="22" fontWeight="700">
+    <Picture className="pic" h={268} label="จำลองหน้าจอ Tinkercad Circuits สำหรับออกแบบและทดลองวงจรร่วมกันบนจอใหญ่">
+      <rect className="win" width="540" height="268" rx="22" />
+      <path className="win-bar" d="M0 22A22 22 0 0 1 22 0H518A22 22 0 0 1 540 22V56H0Z" />
+      <text className="win-title" x="30" y="37" textAnchor="start" fontSize="22" fontWeight="700">
         Tinkercad Circuits
       </text>
-      <rect x="330" y="25" width="178" height="32" rx="16" fill="#059669" />
-      <text x="419" y="47" fill="white" fontSize="18" fontWeight="700">
-        ▶ Start Simulation
+      <rect className="win-start" x="330" y="12" width="186" height="32" rx="16" />
+      <path className="win-start-icon" d="M349 21v14l12-7Z" />
+      <text className="win-start-text" x="370" y="34" textAnchor="start" fontSize="17" fontWeight="700">
+        Start Simulation
       </text>
-      {/* Mini Uno + Breadboard demo area */}
-      <rect x="44" y="96" width="184" height="130" rx="12" fill="#007d73" />
-      <rect x="30" y="128" width="28" height="44" rx="4" fill="#cbd5e1" />
-      <text x="138" y="168" fill="white" fontSize="24" fontWeight="700">
+      <rect className="win-uno" x="30" y="96" width="184" height="128" rx="14" />
+      <rect className="win-usb" x="16" y="138" width="28" height="44" rx="4" />
+      <text className="win-uno-text" x="122" y="168" fontSize="24" fontWeight="700">
         UNO R3
       </text>
-      {/* Wire from Uno to LED */}
-      <path d="M228 134 H316 V154" fill="none" stroke={red} strokeWidth="7" strokeLinecap="round" />
-      <path d="M228 192 H374 V180" fill="none" stroke={navy} strokeWidth="7" strokeLinecap="round" />
-      {/* Mini Breadboard + LED */}
-      <rect x="282" y="96" width="212" height="130" rx="12" fill="#e2e8f0" stroke="#94a3b8" strokeWidth="2" />
-      <g transform="translate(345 150) scale(0.75)">
+      <rect className="win-board" x="276" y="84" width="234" height="152" rx="14" />
+      <path className="wire wire-hot" d="M214 132H300" />
+      <path className="wire wire-gnd" d="M214 190H300" />
+      <circle className="node node-hot" cx="300" cy="132" r="7" />
+      <circle className="node" cx="300" cy="190" r="7" />
+      <g transform="translate(393 152) scale(0.85)">
         <Lamp lit />
       </g>
-      <text x="435" y="162" fill={navy} fontSize="21" fontWeight="700">
-        ทดลองสด
-      </text>
-      {/* Question bar */}
-      <rect x="44" y="256" width="450" height="94" rx="14" fill="#e3f6f4" stroke={green} strokeWidth="2.5" />
-      <text x="269" y="294" fill={green} fontSize="22" fontWeight="700">
-        ชวนทายผลร่วมกันทั้งห้องก่อนจับของจริง
-      </text>
-      <text x="269" y="330" fill={navy} fontSize="20" fontWeight="600">
-        ถอด GND · กลับขา LED · ดูไฟติด–ดับ
-      </text>
     </Picture>
   );
 }
@@ -509,66 +528,101 @@ export const foundation = {
   'uno-power': step(
     'แรงดันไฟฟ้า',
     '5V กับ GND\nต่างกันอย่างไร?',
-    'ขา 5V จ่ายไฟให้อุปกรณ์ที่รับ 5V ได้\nขา GND เป็นทางให้กระแสไหลกลับ\n\nถ้านับ GND เป็น 0 โวลต์\nขา 5V จะสูงกว่าอยู่ 5 โวลต์',
+    <ul className="intro-cues" role="list">
+      <li>หา 5V กับ GND บนบอร์ด</li>
+      <li className="caution">ห้ามต่อ 5V ชน GND ตรง ๆ</li>
+      <li className="caution">ถอด USB ก่อนย้ายสายทุกครั้ง</li>
+    </ul>,
     <Power />,
     '**09.23–09.26** ชี้กลุ่ม POWER ด้านล่างของ Uno ให้เด็กหาขา 5V ถัดจาก 3.3V และสองรู GND ซึ่งต่อถึงกัน รวมถึง GND แถวบน USB นำไฟจากคอมมาที่บอร์ดและส่งโปรแกรม ขา 5V ใช้จ่ายให้วงจรที่รองรับ 5V เท่านั้น ห้ามต่อ 5V เข้ากับ GND ตรง ๆ และถอด USB ก่อนเปลี่ยนสาย',
   ),
   'led-parts': step(
     'หลอดไฟและตัวต้านทาน',
     'ทำไมหลอดไฟเล็ก ๆ\nต้องมีตัวต้านทาน?',
-    'LED สว่างเมื่อกระแสไหลถูกทิศ\nหลอดใหม่ขายาวคือขาบวก\n\nตัวต้านทานช่วยจำกัดกระแส\nตัวอย่างนี้ใช้ 330 โอห์ม',
+    <ul className="intro-cues" role="list">
+      <li>เทียบขา LED: ขายาวคือขาบวก (+)</li>
+    </ul>,
     <Parts electric />,
     '**09.26–09.28** ให้เทียบขา LED ใหม่ที่ยังไม่ถูกตัด ขาสั้นเป็นขาลบ ตัวต้านทานไม่มีขั้ว อธิบายกระแสว่าเป็นการไหลของประจุไฟฟ้า แรงดันเป็นความต่างระหว่างสองจุด ชี้สัญลักษณ์ Ω คือโอห์ม ทดลองด้วยภาพเท่านั้น',
   ),
   'circuit-path': step(
     'วงจรเปิด',
     'ต่อสายเกือบครบ\nทำไมไฟยังดับ?',
-    'ลองใช้นิ้วไล่จาก 5V\nผ่านตัวต้านทานและ LED\n\nตรงสวิตช์ยังมีช่องว่าง\nกระแสจึงไหลกลับไป GND ไม่ได้',
+    <ul className="intro-cues" role="list">
+      <li>ใช้นิ้วไล่ทางไฟจาก 5V ตามเส้นสีแดง</li>
+    </ul>,
     <Circuit closed={false} />,
     '**09.28–09.30** ให้เพื่อนชี้ช่องว่างที่สวิตช์ก่อนเฉลย ถามว่าต้องทำอย่างไรให้มีทางกลับถึง GND ภาพนี้เป็นวงจรตัวอย่างสำหรับอธิบายเท่านั้น ยังไม่ต้องต่อบนโต๊ะ',
   ),
   'circuit-closed': step(
     'วงจรปิด',
     'กดสวิตช์แล้ว\nอะไรเปลี่ยนไป?',
-    'หน้าสัมผัสแตะกัน กระแสไหล\nผ่านตัวต้านทานและ LED\nกลับถึง GND หลอดจึงสว่าง\n\nห้ามต่อสายจาก 5V ตรงไป GND',
+    <ul className="intro-cues" role="list">
+      <li>ไล่ลูกศรให้ครบทั้งวง</li>
+      <li className="caution">ห้ามต่อสายจาก 5V ตรงไป GND</li>
+    </ul>,
     <Circuit closed />,
     '**09.30–09.32** สลับย้อนหน้าหนึ่งครั้งให้เห็นว่ามีแค่สวิตช์กับหลอดที่เปลี่ยน ย้ำว่าต้องผ่านอุปกรณ์และตัวต้านทาน การลัดวงจรด้วยสายเปล่าทำให้กระแสสูงจนเสียหาย ถอด USB ก่อนแก้สาย ให้พี่ตรวจก่อนเสียบ',
   ),
   breadboard: step(
     'เบรดบอร์ด',
     'จาก a12 ไป e12\nต้องใช้สายไหม?',
-    'ใต้แผงมีแถบโลหะเชื่อมรูไว้\nแถวเดียวกัน a ถึง e ต่อถึงกัน\n\nร่องกลางแยก e ออกจาก f\nแล้ว a12 ถึง a13 ไหม?',
+    <ul className="intro-cues" role="list">
+      <li>ชี้ a12, e12, f12 และ a13 บนแผงจริง</li>
+    </ul>,
     <Strip />,
     '**09.32–09.35** ดูตัวอักษรแล้วค่อยหาเลขแถว ให้ทุกคู่ชี้ a12 และ e12 บนแผงจริง ชี้ f12 และ a13 สองรูนี้ไม่ถึง a12 แถวเดียวกันต้องอยู่ด้านเดียวกันด้วย',
   ),
   'power-rails': step(
     'รางไฟบนแผง',
     'รางยาวข้างแผง\nมีไฟเองไหม?',
-    'รางเปล่ายังไม่มีไฟ\nรูในรางเดียวกันต่อถึงกันตามยาว\n\nต่อขา 5V ของ Uno เข้าราง +\nต่อ GND เข้าราง − แยกกัน',
+    <ul className="intro-cues" role="list">
+      <li>
+        ชี้ <span className="nw">ราง +</span> กับ <span className="nw">ราง −</span> บนแผงจริง
+      </li>
+      <li className="caution">
+        ห้ามต่อ <span className="nw">ราง +</span> เข้ากับ <span className="nw">ราง −</span>
+      </li>
+    </ul>,
     <Rails />,
     '**09.35–09.37** แผงเปล่าไม่มีไฟ ชี้รางทั้งสองโดยยังไม่เสียบ USB บางรุ่นรางขาดช่วงกลาง ใช้ช่วงเดียวกันที่พี่ตรวจแล้ว อย่าต่อรางสองสีเข้าหากัน สีเป็นเพียงเครื่องหมายกำกับ ตำแหน่งจริงให้ดูบนแผง',
   ),
   'sense-button': step(
     'ขาสัญญาณ D2 · รับค่า (Input)',
     'ทำไมปุ่มกดไม่ต้องต่อ 5V\nเหมือนหลอด LED?',
-    'วงจร LED ก่อนหน้าคือจ่ายไฟออก (Output)\nแต่ปุ่มกดคือรับสัญญาณเข้า (Input)\n\nตั้ง D2 เป็น INPUT_PULLUP บอร์ดดึงไฟขึ้นไว้ข้างใน\nปล่อยปุ่ม → อ่าน 1 (HIGH) · กดปุ่ม → อ่าน 0 (LOW)',
+    <ul className="intro-cues" role="list">
+      <li>ปล่อยปุ่ม → ชูนิ้ว 1</li>
+      <li>กดปุ่ม → กำมือ 0</li>
+    </ul>,
     <ReadButton />,
     '**09.32–09.36** เคลียร์จุดที่มือใหม่สับสนบ่อยที่สุด: วงจร LED คือ Output ที่ต้องมี 5V + ตัวต้านทาน ส่วนปุ่มกดคือ Input ที่ต่อแค่ D2 → ปุ่ม → GND ไม่ต้องต่อ 5V เพราะข้างใน Uno มีตัวต้านทานดึงขึ้น (INPUT_PULLUP) ให้อยู่แล้ว ปล่อยได้ 1 กดได้ 0 ให้คู่หนึ่งชูนิ้ว 1 และกำมือเป็น 0 ตามจังหวะกด',
   ),
   'first-path': step(
     'อ่านโปรแกรมแรก · Input → Rule → Output',
     'ชื่อเราขึ้นครั้งเดียว\nทำไม READY ขึ้นซ้ำ?',
-    'setup ทำงานครั้งเดียวตอนเปิดบอร์ด\nloop วนซ้ำ: รับค่า → ตัดสินใจ → สั่งงาน\n\nลองดูกรอบ Safe Edit Zone ด้านบน\nเปลี่ยนเป็นชื่อเล่นตัวเองหรือ 500 ได้ทันที',
-    <pre>
-      {'const char* MY_NAME = "COMCAMP";\nconst int WAIT_MS = 1000;\n\nvoid setup() {\n  Serial.begin(9600);\n  Serial.println(MY_NAME);\n}\nvoid loop() {\n  Serial.println("READY");\n  delay(WAIT_MS);\n}'}
-    </pre>,
+    <ul className="intro-cues" role="list">
+      <li>แก้ MY_NAME เป็นชื่อเล่นตัวเอง</li>
+      <li>ลองเปลี่ยน WAIT_MS เป็น 500</li>
+    </ul>,
+    <div className="code-stack">
+      <pre className="safe-zone">
+        <Syntax>{'const char* MY_NAME = "COMCAMP";\nconst int WAIT_MS = 1000;'}</Syntax>
+      </pre>
+      <pre>
+        <Syntax>
+          {'void setup() {\n  Serial.begin(9600);\n  Serial.println(MY_NAME);\n}\nvoid loop() {\n  Serial.println("READY");\n  delay(WAIT_MS);\n}'}
+        </Syntax>
+      </pre>
+    </div>,
     '**09.36–09.40** ปูโครงหลักของทุกแล็บในค่าย: setup ทำงานครั้งเดียว และ loop วนรับค่า → ตัดสินใจ → สั่งงาน ชี้กรอบด้านบนที่น้องแก้เป็นชื่อเล่นตัวเองได้โดยไม่ทำให้โค้ดพัง ให้คนหนึ่งเป็น setup พูดชื่อตัวเอง อีกคนเป็น loop พูด READY ทุกวินาที',
     'FirstBoot.ino',
   ),
   'code-basics': step(
     '3 คำในโค้ดที่เจอทุกแล็บ',
     'ไม่เคยเขียนโค้ดมาก่อน\nอ่านแค่ 3 บล็อกนี้ก็พอ',
-    'int = กล่องเก็บเลข · bool = จริง/เท็จ\nif / else = ถ้าเงื่อนไขจริงทำด้านบน\n\nระวัง 2 เครื่องหมายนี้:\n= คือใส่ค่าลงกล่อง · == คือเทียบเท่ากัน',
+    <ul className="intro-cues" role="list">
+      <li>ดู 3 บล็อกในกล่องโค้ดทีละบรรทัด</li>
+    </ul>,
     <pre>
       {'int missed = 0;      // ตัวเลข\nbool quiet = false;  // จริง/เท็จ\n\nif (btn == LOW) {    // เทียบค่า\n  missed = missed + 1;\n} else {\n  Serial.println("OK");\n}'}
     </pre>,
@@ -577,20 +631,16 @@ export const foundation = {
   'tinkercad-demo': step(
     'ออกแบบร่วมกันบน Tinkercad',
     'ลองต่อบนจอใหญ่ด้วยกัน\nก่อนจับ Uno จริง',
-    <>
-      วิทยากรเปิด{' '}
-      <a href="https://www.tinkercad.com/" target="_blank" rel="noopener">
-        Tinkercad
-      </a>{' '}
-      ต่อให้ดูบนจอ
-      <br />
-      ช่วยกันทาย: สลับขา LED / ถอด GND เกิดอะไรขึ้น?
-      <br />
-      <br />
-      เข้าใจเส้นทางไฟแล้ว → หน้าถัดไป
-      <br />
-      ลงมือทำ LAB 1 บน Uno จริงพร้อมกัน!
-    </>,
+    <ul className="intro-cues" role="list">
+      <li>ช่วยกันทาย: ถอด GND หรือกลับขา LED แล้วเกิดอะไรขึ้น?</li>
+      <li>
+        ดูบน{' '}
+        <a href="https://www.tinkercad.com/" target="_blank" rel="noopener">
+          Tinkercad
+        </a>{' '}
+        จอใหญ่ · ไม่ต้องล็อกอินเอง
+      </li>
+    </ul>,
     <Toolbar />,
     '**09.43–09.55** วิทยากรต่อวงจรจำลองบน Tinkercad ฉายจอใหญ่และถามให้น้องช่วยทายทีละขั้น (ไม่ต้องเสียเวลาให้น้อง 20–30 คนล็อกอินเอง) ทดลองตัด GND และกลับขา LED ให้เห็นผลจริงบนจอ แล้วเข้าสู่ LAB 1 ต่อปุ่มบน Uno จริง',
     'FirstBoot.ino',
@@ -604,17 +654,7 @@ export function Foundation({ id, lesson }) {
       </div>
       <div className="intro-stage">
         <h1 id={'heading-' + id}>{thaiKeep(lesson.title)}</h1>
-        <div className="intro-explain">
-          {typeof lesson.body === 'string'
-            ? thaiKeep(lesson.body).split(/(\n\n)/).map((part, i) =>
-                i % 2 ? <span key={i} className="paragraph-gap">{part}</span> : (
-                  <span key={i} className={id === 'circuit-closed' && i === 2 ? 'caution' : undefined}>
-                    <KeepTerms>{part}</KeepTerms>
-                  </span>
-                ),
-              )
-            : thaiTree(lesson.body)}
-        </div>
+        <div className="intro-explain">{thaiTree(lesson.body)}</div>
         <figure><Visual element={lesson.visual} /></figure>
       </div>
     </>

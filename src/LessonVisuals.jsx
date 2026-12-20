@@ -1,5 +1,6 @@
 // Crisp, projector-readable visual diagrams for every hands-on teaching slide.
 // Designed for 16:9 left-column slots in Workshop.jsx (zero text overflow, zero emoji).
+import { thaiKeep } from './thaiWrap.js';
 
 const t = (tone, role) => `var(--lv-${tone}-${role})`;
 const ON = 'var(--lv-neutral-on)';
@@ -125,7 +126,7 @@ export function DoorbellFlowVisual() {
             <text x={x + 79} y={132} textAnchor="middle" fill={t(tone, 'on')} fontSize="15" fontWeight="600">
               {desc}
             </text>
-            {i < 2 && <path d={`M${x + 160} 84 H${x + 170}`} stroke={ON_VARIANT} strokeWidth="4" />}
+            {i < 2 && <path d={`M${x + 162} 78 l6 6 l-6 6`} fill="none" stroke={ON_VARIANT} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />}
           </g>
         );
       })}
@@ -786,23 +787,140 @@ export function SharkTankVisual() {
 
 // 25. I2C vs SPI quick visual for high schoolers
 export function I2cSpiVisual() {
+  const cards = [
+    ['I2C', 'จอ LCD 1602', 'ok', [['5V'], ['GND'], ['SDA', 'A4'], ['SCL', 'A5']], 'Address 0x27 / 0x3F'],
+    ['SPI', 'RC522 RFID', 'info', [['3.3V', '', true], ['GND'], ['RST', 'D9'], ['SDA', 'D10'], ['MOSI', 'D11'], ['MISO', 'D12'], ['SCK', 'D13']], ''],
+  ];
   return (
-    <Box label="เปรียบเทียบการคุยกันของอุปกรณ์: I2C ใช้ 2 เส้นสัญญาณ A4/A5 ไฟ 5V กับ SPI ใช้ 4-5 เส้น D9 ถึง D13 และ RC522 ใช้ไฟ 3.3V" h={192}>
-      <rect x={8} y={12} width={246} height={168} rx={16} fill={t('info', 'container')} stroke={OUTLINE} strokeWidth="1" />
-      <text x={131} y={42} textAnchor="middle" fill={t('info', 'on')} fontSize="18" fontWeight="700">I2C · จอ LCD 1602</text>
-      <rect x={26} y={56} width={210} height={36} rx={12} fill={CODE_BG} />
-      <text x={131} y={79} textAnchor="middle" fill={CODE_BLUE} fontSize="14.5" fontWeight="700" fontFamily="var(--mono)">SDA=A4 · SCL=A5</text>
-      <text x={131} y={118} textAnchor="middle" fill={t('info', 'on')} fontSize="13.5" fontWeight="600">• แค่ 2 เส้นสัญญาณ (รวมไฟ = 4)</text>
-      <text x={131} y={142} textAnchor="middle" fill={t('info', 'on')} fontSize="13.5" fontWeight="600">• ต่อพ่วงหลายตัวด้วย Address</text>
-      <text x={131} y={165} textAnchor="middle" fill={t('ok', 'accent')} fontSize="13.5" fontWeight="700">เช่น 0x27 หรือ 0x3F · ไฟ 5V</text>
+    <div className="pin-compare lesson-visual">
+      {cards.map(([bus, part, tone, pins, note]) => (
+        <section key={bus} className={'pin-card tone-' + tone} aria-label={`${bus} ${part} ใช้ ${pins.length} เส้น`}>
+          <header>
+            <h3>
+              {bus} <span>{part}</span>
+            </h3>
+            <b>{pins.length} เส้น</b>
+          </header>
+          <ul role="list">
+            {pins.map(([name, pin, warn]) => (
+              <li key={name} className={warn ? 'warn' : ''}>
+                {name}
+                {pin && <span>{pin}</span>}
+              </li>
+            ))}
+          </ul>
+          {note && <p>{note}</p>}
+        </section>
+      ))}
+    </div>
+  );
+}
 
-      <rect x={266} y={12} width={246} height={168} rx={16} fill={t('ok', 'container')} stroke={OUTLINE} strokeWidth="1" />
-      <text x={389} y={42} textAnchor="middle" fill={t('ok', 'on')} fontSize="18" fontWeight="700">SPI · RC522 RFID</text>
-      <rect x={284} y={56} width={210} height={36} rx={12} fill={CODE_BG} />
-      <text x={389} y={79} textAnchor="middle" fill={CODE_GREEN} fontSize="14" fontWeight="700" fontFamily="var(--mono)">D9–D13 (เร็วสูง!)</text>
-      <text x={389} y={118} textAnchor="middle" fill={t('ok', 'on')} fontSize="13.5" fontWeight="600">• แยกสายรับ/ส่ง/นาฬิกา/เลือกชิป</text>
-      <text x={389} y={142} textAnchor="middle" fill={t('ok', 'on')} fontSize="13.5" fontWeight="600">• ส่งข้อมูลไว เหมาะกับบัตร RFID</text>
-      <text x={389} y={165} textAnchor="middle" fill={t('danger', 'on')} fontSize="13.5" fontWeight="700">ระวัง! VCC = 3.3V เท่านั้น!</text>
+// button-map: the first button on the breadboard, two wires only.
+export function ButtonMapVisual() {
+  const cols = Array.from('abcdefghij');
+  const rows = [11, 12, 13, 14, 15];
+  const pill = (x, y, w, text, fill, on) => (
+    <g>
+      <rect x={x - w / 2} y={y - 18} width={w} height={34} rx={17} fill={fill} />
+      <text x={x} y={y + 6} textAnchor="middle" fill={on} fontSize="21" fontWeight="700" fontFamily="var(--mono)">
+        {text}
+      </text>
+    </g>
+  );
+  return (
+    <svg
+      className="lesson-visual"
+      viewBox="0 0 540 330"
+      width="100%"
+      role="img"
+      aria-label="ปุ่มคร่อมร่องกลางแถว 12 และ 14 สายขา 2 เข้ารู a12 สาย GND เข้ารู j14"
+      style={{ display: 'block' }}
+    >
+      <rect width={540} height={330} rx={22} fill="var(--md-surface-container)" />
+      <rect x={81} y={12} width={378} height={298} rx={18} fill="var(--md-surface-container-lowest)" />
+      <rect x={258} y={12} width={24} height={298} fill="var(--md-surface-container-high)" />
+      {cols.map((col, i) => {
+        const x = 111 + i * 32 + (i >= 5 ? 30 : 0);
+        return (
+          <g key={col}>
+            <text x={x} y={40} textAnchor="middle" fontSize="20" fill={ON_VARIANT}>
+              {col}
+            </text>
+            {rows.map((n) => (
+              <circle key={n} cx={x} cy={73 + (n - 11) * 49} r={7} fill="var(--md-outline)" />
+            ))}
+          </g>
+        );
+      })}
+      {rows.map((n) => (
+        <text key={n} x={54} y={(n === 12 ? 63 : 80) + (n - 11) * 49} textAnchor="middle" fontSize="18" fill={ON_VARIANT}>
+          {n}
+        </text>
+      ))}
+      <path d="M111 122H239" stroke={t('ok', 'accent')} strokeOpacity=".28" strokeWidth="21" />
+      <path d="M111 122H29V68" fill="none" stroke={t('ok', 'accent')} strokeWidth="8" strokeLinecap="round" />
+      {pill(29, 48, 44, '2', t('ok', 'solid'), t('ok', 'on-solid'))}
+      <path d="M301 220H429" stroke={t('warn', 'accent')} strokeOpacity=".3" strokeWidth="21" />
+      <path d="M429 220H496V262" fill="none" stroke={t('warn', 'accent')} strokeWidth="8" strokeLinecap="round" />
+      {pill(496, 290, 72, 'GND', t('warn', 'solid'), t('warn', 'on-solid'))}
+      <rect x={218} y={123} width={104} height={96} rx={14} fill={CODE_BG} />
+      {[239, 301].map((x) =>
+        [122, 220].map((y) => (
+          <circle key={x + '-' + y} cx={x} cy={y} r={9} fill="#ffca61" stroke={CODE_BG} strokeWidth="3" />
+        )),
+      )}
+      <circle cx={270} cy={171} r={33} fill="#fbbf24" stroke="#e49709" strokeWidth="5" />
+    </svg>
+  );
+}
+
+// bell-code: a row of readings the learner counts presses from.
+export function SignalChips({ label, values }) {
+  return (
+    <>
+      <span className="signal-label">{thaiKeep(label)}</span>
+      <span className="signal-row" role="list">
+        {values.map((v, i) => (
+          <span role="listitem" key={i} className={'chip ' + v.toLowerCase()}>
+            {v}
+          </span>
+        ))}
+      </span>
+    </>
+  );
+}
+
+// rfid-hook: tap -> check the list -> open the latch.
+export function RfidTapVisual() {
+  const nodes = [
+    ['แตะบัตร', 'RC522', 'info'],
+    ['ตรวจรายชื่อ', 'UID', 'neutral'],
+    ['หมุนกลอน', 'Servo D6', 'ok', 'เมื่อ UID ตรงในรายการ'],
+  ];
+  return (
+    <Box label="ลำดับของประตูคีย์การ์ด: แตะบัตรที่ RC522 อ่าน UID ตรวจรายชื่อ แล้วสั่ง Servo ที่ D6 หมุนกลอนเฉพาะเมื่อ UID ตรงในรายการ" h={150}>
+      {nodes.map(([head, chip, tone, sub], i) => {
+        const x = 6 + i * 174;
+        return (
+          <g key={head}>
+            <rect x={x} y={10} width={158} height={130} rx={20} fill={t(tone, 'container')} />
+            <text x={x + 79} y={42} textAnchor="middle" fill={t(tone, 'on')} fontSize="19" fontWeight="700">
+              {head}
+            </text>
+            <rect x={x + 16} y={56} width={126} height={44} rx={14} fill={CODE_BG} />
+            <text x={x + 79} y={85} textAnchor="middle" fill={CODE_MINT} fontSize="17" fontWeight="700" fontFamily="var(--mono)">
+              {chip}
+            </text>
+            {sub && (
+              <text x={x + 79} y={124} textAnchor="middle" fill={t(tone, 'on')} fontSize="13.5" fontWeight="600">
+                {sub}
+              </text>
+            )}
+            {i < 2 && <path d={`M${x + 162} 75 h8 m-4 -6 l5 6 l-5 6`} fill="none" stroke={ON_VARIANT} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />}
+          </g>
+        );
+      })}
     </Box>
   );
 }
@@ -823,11 +941,9 @@ export function ServoDetachVisual() {
       <text x={214} y={156} textAnchor="middle" fill={CODE_AMBER} fontSize="13" fontWeight="700" fontFamily="var(--mono)">90° เปิด</text>
       <text x={306} y={148} textAnchor="middle" fill={CODE_DIM} fontSize="13" fontWeight="700" fontFamily="var(--mono)">180°</text>
 
-      <rect x={324} y={56} width={172} height={96} rx={12} fill={CODE_HEADER} stroke={OUTLINE} strokeWidth="1" />
-      <text x={410} y={82} textAnchor="middle" fill={CODE_BLUE} fontSize="13.5" fontWeight="700">ทริกมือโปร</text>
-      <text x={410} y={108} textAnchor="middle" fill={CODE_TEXT} fontSize="13.5" fontWeight="700" fontFamily="var(--mono)">servo.detach();</text>
-      <text x={410} y={131} textAnchor="middle" fill={CODE_DIM} fontSize="12">ตัดสัญญาณหลัง 0.7 วิ</text>
-      <text x={410} y={146} textAnchor="middle" fill={CODE_GREEN} fontSize="12">ไม่สั่น · ไม่ร้อน · ประหยัด USB</text>
+      <rect x={324} y={64} width={172} height={80} rx={12} fill={CODE_HEADER} />
+      <text x={410} y={97} textAnchor="middle" fill={CODE_TEXT} fontSize="15" fontWeight="700" fontFamily="var(--mono)">servo.detach();</text>
+      <text x={410} y={126} textAnchor="middle" fill={CODE_DIM} fontSize="13">หลังหมุน 0.7 วิ</text>
     </Box>
   );
 }

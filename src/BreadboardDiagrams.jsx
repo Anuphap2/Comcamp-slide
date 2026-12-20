@@ -36,7 +36,7 @@ function StepLayout({ label, caption, steps, children, wiringId }) {
             {children}
           </svg>
         )}
-        <figcaption>{thaiKeep(caption)}</figcaption>
+        {caption && <figcaption>{thaiKeep(caption)}</figcaption>}
       </figure>
       <div style={{ display: 'grid', gap: '.32em', alignContent: 'center' }}>
         {steps.map(([title, text], i) => (
@@ -568,16 +568,16 @@ export function EspRoomBoard() {
 export function SmartDisplayBoard() {
   const step = 3;
   const steps = [
-    ['จอ LCD 1602 I2C (4 เส้น)', 'GND → GND · VCC → 5V · SDA → A4 · SCL → A5 (Tinkercad: Type = PCF8574 · LCD_ADDR = 0x20)'],
-    ['ปุ่มกด 2 ตัว (D2 / D3)', 'ต่อคร่อมร่องกลางเข้าขา D2 (กริ่ง) และ D3 (DND) อีกขาทแยงลง GND'],
-    ['Buzzer D8', 'ขาบวก (+) → D8 · ขาลบ (−) → GND (ในโค้ดสลับ Passive/Active ได้)'],
-    ['ไฟสถานะ D5 / A2', 'LED เขียวผ่าน R 220Ω → D5 (พร้อม) · LED แดงผ่าน R 220Ω → A2 (DND/เตือน)'],
+    ['จอ LCD 1602 I2C', 'GND → GND · VCC → 5V · SDA → A4 · SCL → A5 (Tinkercad: Type = PCF8574 · LCD_ADDR = 0x20)'],
+    ['ปุ่มกด 2 ตัว', 'วางปุ่มคร่อมร่องกลาง · D2 (กริ่ง) · D3 (DND) · ขาแนวทแยงต่อสายลง GND'],
+    ['Buzzer', 'ขาบวก (+) → D8 · ขาลบ (−) → GND'],
+    ['ไฟสถานะ', 'LED เขียว → R 220Ω → D5 · LED แดง → R 220Ω → A2'],
   ];
   return (
     <StepLayout
       wiringId="bell-wires"
       label="ผังต่อสาย LAB 1 Smart Doorbell Display: LCD 1602 I2C A4/A5, ปุ่ม D2/D3, Buzzer D8 และ LED D5/A2"
-      caption="ถอด USB ก่อนเสียบสายเสมอ · จอ I2C ใช้แค่ 4 เส้น ประหยัดขาไปแล็บถัดไปได้อีกเพียบ!"
+      caption="ถอด USB ก่อนต่อสาย"
       steps={steps}
     >
       {/* Tinkercad Circuits capture of the finished LAB 1 circuit (1346×870 → viewBox 560×362). */}
@@ -630,15 +630,15 @@ export function SmartDisplayBoard() {
 export function RfidDoorBoard() {
   const step = 2;
   const steps = [
-    ['RC522 RFID (ไฟ 3.3V เท่านั้น!)', 'VCC → 3.3V (ห้าม 5V!) · GND → GND · RST → D9 · SDA/SS → D10 · MOSI → D11 · MISO → D12 · SCK → D13'],
-    ['9G Servo ประตูบ้าน (D6)', 'สายส้ม/เหลือง (Signal) → D6 · สายแดง → 5V · สายน้ำตาล/ดำ → GND (ห้ามบิดแกนขณะทำงาน!)'],
-    ['คงปุ่ม/LED/Buzzer เดิม', 'ไม่ต้องต่อจอ LCD จริง (โค้ดตั้ง USE_LCD = 0 ให้แล้ว) ใช้ Serial Monitor + LED เขียว D5 / แดง A2 + Buzzer D8 แทนได้เลย!'],
+    ['RC522 RFID', 'VCC → 3.3V (ห้าม 5V!) · GND → GND · RST → D9 · SDA → D10 · MOSI → D11 · MISO → D12 · SCK → D13'],
+    ['9G Servo', 'สายส้ม → D6 · สายแดง → 5V · สายน้ำตาล → GND · ห้ามบิดแกน'],
+    ['คงปุ่ม D2 ไว้ แล้วต่อเพิ่ม', 'LED เขียว → D5 · LED แดง → A2 · Buzzer → D8 · LED ผ่าน R 220Ω ลง GND'],
   ];
   return (
     <StepLayout
       wiringId="rfid-wires"
-      label="ผังต่อสาย LAB 2 Smart Door Lock: RC522 RFID ที่ไฟ 3.3V และขา D9–D13, Servo 9G ที่ขา D6 และ LCD I2C"
-      caption="กฎเหล็ก: ช่อง VCC ของ RC522 ต้องเสียบขา 3.3V ของ Uno เท่านั้น! (ให้พี่ TA เช็กก่อนเสียบ USB)"
+      label="ผังต่อสาย LAB 2 Smart Door Lock: RC522 RFID ที่ไฟ 3.3V และขา D9–D13, Servo 9G ที่ขา D6"
+      caption="ให้พี่ TA ตรวจก่อนเสียบ USB"
       steps={steps}
     >
       <rect x={14} y={18} width={174} height={324} rx={14} fill="#0b0f19" stroke="#1e293b" strokeWidth="2.5" />
@@ -653,7 +653,7 @@ export function RfidDoorBoard() {
       ))}
       <circle cx={182} cy={274} r={6} fill={AMBER} stroke="white" strokeWidth="1.8" />
       <text x={168} y={279} textAnchor="end" fill="#fde68a" fontSize="12.5" fontWeight="700" fontFamily="var(--mono)">D6 Servo</text>
-      <text x={101} y={322} textAnchor="middle" fill="#99f6e4" fontSize="12.5" fontFamily="var(--mono)">5V → Servo &amp; LCD</text>
+      <text x={101} y={322} textAnchor="middle" fill="#99f6e4" fontSize="12.5" fontFamily="var(--mono)">5V → Servo</text>
 
       {/* Step 1: RC522 */}
       <g>
@@ -664,7 +664,6 @@ export function RfidDoorBoard() {
         <text x={413} y={132} textAnchor="middle" fill="#dbeafe" fontSize="13" fontWeight="700" fontFamily="var(--mono)">RST→D9 · SDA→D10</text>
         <text x={413} y={156} textAnchor="middle" fill="#dbeafe" fontSize="13" fontWeight="700" fontFamily="var(--mono)">MOSI→D11 · MISO→D12</text>
         <text x={413} y={180} textAnchor="middle" fill="#dbeafe" fontSize="13" fontWeight="700" fontFamily="var(--mono)">SCK→D13 · GND→GND</text>
-        <text x={413} y={210} textAnchor="middle" fill="#93c5fd" fontSize="12">รองรับบัตรขาว + พวงกุญแจฟ้า</text>
         {[120, 148, 176, 204, 232].map((y, i) => (
           <path key={y} d={`M188 ${y} H248 V${112 + i * 18} H284`} fill="none" stroke={PURPLE} strokeWidth="3" />
         ))}
@@ -675,7 +674,6 @@ export function RfidDoorBoard() {
         <rect x={284} y={248} width={258} height={82} rx={12} fill="#fff7ed" stroke={AMBER} strokeWidth="2.8" />
         <text x={413} y={276} textAnchor="middle" fill={AMBER} fontSize="16" fontWeight="700">9G Servo (กลอนประตู)</text>
         <text x={413} y={300} textAnchor="middle" fill={INK} fontSize="12.5" fontWeight="700" fontFamily="var(--mono)">ส้ม→D6 · แดง→5V · น้ำตาล→GND</text>
-        <text x={413} y={320} textAnchor="middle" fill={SLATE} fontSize="12.5">โค้ดใช้ detach() หลังหมุนเพื่อกันร้อน/สั่น</text>
         <path d="M188 274 H284" fill="none" stroke={AMBER} strokeWidth="4.5" />
       </g>
     </StepLayout>
