@@ -11,10 +11,15 @@ const FRONT_VIEW = [0, 30];
 
 // Keep the projected circuit clear. Only the connection being discussed needs labels.
 function WiringView({ id, ...viewer }) {
-  const [selection, setSelection] = useState('');
+  const [index, setIndex] = useState(0);
   const steps = wiring[id].steps.filter((s) => s.pin);
   const overview = id === 'room-wiring' || id === 'curtain-wires' ? FRONT_VIEW : SIDE_VIEW;
-  const step = steps.find((s) => (s.end ?? s.pin) === selection);
+  const step = steps[index - 1]; // Index zero is the complete circuit.
+  const count = steps.length + 1;
+  const move = (delta) => (event) => {
+    setIndex((current) => (current + delta + count) % count);
+    if (event.detail > 0) event.currentTarget.blur();
+  };
   const pins = [];
   const wires = {};
   for (const s of steps) {
@@ -29,18 +34,13 @@ function WiringView({ id, ...viewer }) {
   }
   return (
     <div className="b3d-wiring-view">
-      <select
-        aria-label="เลือกจุดต่อสาย"
-        value={selection}
-        onChange={(event) => setSelection(event.target.value)}
-      >
-        <option value="">ภาพรวมวงจร</option>
-        {steps.map((s) => (
-          <option key={s.end ?? s.pin} value={s.end ?? s.pin}>
-            {s.from} → {pinLabel3d(s.pin3 ?? s.pin)}
-          </option>
-        ))}
-      </select>
+      <div className="b3d-stepper" role="group" aria-label="เลือกจุดต่อสาย">
+        <button type="button" aria-label="ขั้นก่อนหน้า" onClick={move(-1)} />
+        <span role="status" aria-atomic="true">
+          {step ? `${step.from} → ${pinLabel3d(step.pin3 ?? step.pin)}` : 'ภาพรวมวงจร'}
+        </span>
+        <button type="button" aria-label="ขั้นถัดไป" onClick={move(1)} />
+      </div>
       <Board3D {...viewer} overview={overview} pins={pins} wires={wires} focus={pins.map((p) => p.key)} />
     </div>
   );
