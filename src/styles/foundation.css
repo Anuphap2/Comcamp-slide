@@ -371,14 +371,20 @@ body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
 }
 .bb-art .bb-hole {
   transform: none; /* demos.css .bb-hole:hover scales the HTML demo holes */
-  transition: fill 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-.bb-art .bb-link {
-  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+.bb-hover {
+  fill: #fbc02d;
+  opacity: 0.5;
+  pointer-events: none;
+  animation: bb-pulse 1.6s ease-in-out infinite;
+}
+@keyframes bb-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.2; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bb-art :is(.bb-hole, .bb-link) {
-    transition: none;
+  .bb-hover {
+    animation: none;
   }
 }
 .bb-label {

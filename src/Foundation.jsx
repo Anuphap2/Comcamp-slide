@@ -79,10 +79,10 @@ function Board() {
   );
 }
 
-// Hover (or tap) a hole: the 5 holes it shares a metal strip with light up, so the class
-// can see that power travels along a row half and stops at the centre gap.
+// Hover (or tap) a hole: a soft yellow band pulses over the 5 holes it shares a metal strip
+// with, so the class sees power travel along a row half and stop at the centre gap.
 function Strip() {
-  const [on, setOn] = useState({ row: 2, right: false }); // row 12, a–e
+  const [on, setOn] = useState(null); // { row, right } of the hovered strip
   const show = (row, right) => () => setOn({ row, right });
   return (
     <svg
@@ -91,19 +91,22 @@ function Strip() {
       role="img"
       aria-label="แถว 12 รู a ถึง e เชื่อมกัน ร่องกลางแยกจาก f ถึง j และแถว 13 ไม่เชื่อมกับแถว 12"
       // Touch fires pointerleave right after the tap: keep the tapped strip lit there.
-      onPointerLeave={(e) => e.pointerType !== 'touch' && setOn({ row: 2, right: false })}
+      onPointerLeave={(e) => e.pointerType !== 'touch' && setOn(null)}
     >
       <rect className="bb-body" x="10" y="46" width="520" height="266" rx="28" />
       <rect className="bb-gap" x="258" y="46" width="24" height="266" />
-      <rect
-        className="bb-link"
-        x="51"
-        y="154"
-        width="202"
-        height="46"
-        rx="23"
-        style={{ transform: `translate(${on.right ? 236 : 0}px, ${(on.row - 2) * 50}px)` }}
-      />
+      <rect className="bb-link" x="51" y="154" width="202" height="46" rx="23" />
+      {on && (
+        <rect
+          key={`${on.row}-${on.right}`}
+          className="bb-hover"
+          x={on.right ? 287 : 51}
+          y={54 + on.row * 50}
+          width="202"
+          height="46"
+          rx="23"
+        />
+      )}
       {Array.from('abcdefghij', (s, i) => {
         const x = 72 + i * 40 + (i >= 5 ? 36 : 0);
         return (
@@ -116,7 +119,7 @@ function Strip() {
                 <circle className="bb-hit" cx={x} cy={77 + j * 50} r="20" />
                 <circle
                   className={
-                    j === on.row && (i >= 5) === on.right
+                    j === 2 && i < 5
                       ? 'bb-hole bb-hole-on'
                       : (j === 2 && i === 5) || (j === 3 && i === 0)
                         ? 'bb-hole bb-hole-probe'
