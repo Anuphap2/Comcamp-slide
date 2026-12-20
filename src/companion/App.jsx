@@ -524,13 +524,13 @@ export function App() {
       <NoticeScreen
         icon="qrScanner"
         title="ไม่พบรหัสห้อง"
-        message="สแกน QR จากหน้าจอวิทยากรอีกครั้งเพื่อเชื่อมต่อสไลด์"
+        message="สแกน QR บนจอวิทยากรอีกครั้ง"
       />
     );
   }
 
   if (!databaseURL) {
-    return <NoticeScreen icon="cloudOff" title="ยังไม่ได้ตั้งค่า Firebase" message="โหมดสไลด์สดบนมือถือยังไม่พร้อมใช้งาน" />;
+    return <NoticeScreen icon="cloudOff" title="ยังไม่ได้ตั้งค่า Firebase" message="ตอนนี้ยังดูสไลด์บนมือถือไม่ได้" />;
   }
 
   return <Companion key={sid} sid={sid} />;

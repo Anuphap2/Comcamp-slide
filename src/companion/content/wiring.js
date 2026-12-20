@@ -78,7 +78,7 @@ export const wiring = {
     board: 'uno',
     title: 'ต่อ RC522 (3.3V!) และ Servo 9G บน Uno จริง',
     intro:
-      'ลงบอร์ด Uno จริงแล้ว! ต่อ RC522 (ใช้ไฟ 3.3V เท่านั้น) และ Servo 9G · ไม่ต้องต่อจอ LCD เพราะโค้ดตั้ง USE_LCD = 0 ไว้แล้ว — ดูสถานะที่ Serial + LED D5/A2 + Buzzer D8',
+      'ลงบอร์ด Uno จริงแล้ว! ต่อ RC522 (ใช้ไฟ 3.3V เท่านั้น) และ Servo 9G · ไม่ต้องต่อจอ LCD เพราะโค้ดตั้ง USE_LCD = 0 ไว้แล้ว ดูสถานะผ่าน Serial, LED D5/A2 กับ Buzzer D8 แทน',
     steps: [
       { text: 'ถอดสาย USB ก่อนต่อสาย', from: 'USB', to: 'ถอดออก', color: 'red' },
       {
@@ -149,7 +149,7 @@ export const wiring = {
     board: 'uno',
     title: 'เพิ่ม DHT11 (D4) และ LDR + 10 kΩ (A0)',
     intro:
-      'เติม 2 เซนเซอร์บนแผงเดิมจาก LAB 2: DHT11 ที่ขา D4 และ LDR + R 10 kΩ ที่ขา A0 · Servo D6 ใช้สายเดิมต่อได้เลย',
+      'เพิ่มเซนเซอร์ 2 ตัวบนแผงเดิมจาก LAB 2: DHT11 ที่ขา D4 และ LDR + R 10 kΩ ที่ขา A0 · Servo D6 ไม่ต้องถอด ใช้สายเดิมได้เลย',
     steps: [
       { text: 'ถอดสาย USB ก่อนต่อสาย', from: 'USB', to: 'ถอดออก', color: 'red' },
       { text: 'DHT11: ขา + (VCC) → 5V', from: 'DHT11 · +', to: '5V', color: 'red', pin: '5V' },
@@ -179,7 +179,7 @@ export const wiring = {
       { text: 'ปุ่ม D3: อีกขาหนึ่ง → GND', from: 'ปุ่ม D3 · ขา 2', to: 'GND', color: 'black', pin: 'GND' },
     ],
     outro:
-      'โค้ดตั้ง USE_LCD = 0 ไว้แล้ว ดูค่า L / T / H / CURTAIN สด ๆ ใน Serial Monitor/Plotter · ดึงปลั๊กเฉพาะโมดูล RC522 ออกได้ถ้าสายรก · LED D5/A2 + Buzzer D8 ใช้ของเดิมจาก LAB 2',
+      'โค้ดตั้ง USE_LCD = 0 ไว้แล้ว ดูค่า L / T / H / CURTAIN สด ๆ ใน Serial Monitor/Plotter · ถ้าสายรก ถอดเฉพาะโมดูล RC522 ออกได้ · LED D5/A2 กับ Buzzer D8 ใช้ของเดิมจาก LAB 2',
   },
 
   'security-wires': {
@@ -234,11 +234,11 @@ export const wiring = {
     board: 'esp',
     title: 'กฎเหล็ก 3 ข้อ ก่อนเสียบสาย NodeMCU',
     intro:
-      'ก่อนเสียบสายแรกบน NodeMCU (ESP8266) จำ 3 ข้อนี้ให้ขึ้นใจ — วันนี้ใช้ไฟ 3.3V เท่านั้น และไม่มี Uno อยู่ในวงจร',
+      'ก่อนเสียบสายแรกบน NodeMCU (ESP8266) จำ 3 ข้อนี้ไว้ วันนี้ใช้ไฟ 3.3V อย่างเดียว และไม่มี Uno อยู่ในวงจรแล้ว',
     steps: [
       { text: 'ถอดสาย USB ก่อนต่อสาย', from: 'USB', to: 'ถอดออก', color: 'red' },
       {
-        text: 'ใช้ไฟ 3V3 จาก NodeMCU เข้าราง + เท่านั้น — ห้ามใช้ VIN, VU หรือ 5V',
+        text: 'ใช้ไฟ 3V3 จาก NodeMCU เข้าราง + เท่านั้น ห้ามใช้ VIN, VU หรือ 5V',
         from: 'ราง + · ไฟเลี้ยง',
         to: '3V3',
         color: 'red',
@@ -251,15 +251,15 @@ export const wiring = {
         to: '3V3',
         color: 'red',
         pin: '3V3',
-        warn: 'ห้ามเดาขา DHT11 จากสีสาย — อ่านป้าย + / DATA / − บนโมดูล',
+        warn: 'ห้ามเดาขา DHT11 จากสีสาย ให้อ่านป้าย + / DATA / − บนโมดูล',
       },
       {
-        text: 'เก็บ Uno และสายเดิมออกให้หมด — ใช้สาย USB ของ NodeMCU เส้นเดียว ห้ามต่อสายข้ามบอร์ด',
+        text: 'เก็บ Uno และสายเดิมออกให้หมด ใช้สาย USB ของ NodeMCU เส้นเดียว ห้ามต่อสายข้ามบอร์ด',
         from: 'USB',
         to: 'NodeMCU เส้นเดียว',
         color: 'red',
         pin: '3V3',
-        warn: 'ห้ามนำแผงที่ยังต่อกับ Uno มาใช้ และให้พี่ TA ตรวจสายก่อนเสียบไฟ',
+        warn: 'อย่าเอาแผงที่ยังต่อกับ Uno อยู่มาใช้ ต่อเสร็จให้พี่ TA ตรวจก่อนเสียบไฟ',
       },
     ],
     outro: 'ถอดสาย USB ทุกครั้งก่อนต่อสาย · ต่อเสร็จยกมือให้พี่ TA ตรวจก่อนเสียบไฟ',
@@ -290,14 +290,14 @@ export const wiring = {
         pin: 'GND',
       },
       {
-        text: 'LDR (a12–a16): ต่อขา c12 เข้าราง + (ผ่านราง + จาก 3V3)',
+        text: 'LDR (a12–a16): ต่อขา c12 เข้าราง + (ราง + คือไฟ 3V3)',
         from: 'LDR · ขา c12',
         to: '3V3',
         color: 'red',
         pin: '3V3',
       },
       {
-        text: 'R 10 kΩ (b16–b20): ต่อขา c20 เข้าราง − (ผ่านราง − ไป GND)',
+        text: 'R 10 kΩ (b16–b20): ต่อขา c20 เข้าราง − (ราง − คือ GND)',
         from: 'R 10 kΩ · ขา c20',
         to: 'GND',
         color: 'black',
@@ -313,7 +313,7 @@ export const wiring = {
         warn: 'จุดร่วมต้องอยู่แถว 16 (a16 · b16 · c16) เท่านั้น',
       },
       {
-        text: 'DHT11: VCC เข้าราง + (ผ่านราง + จาก 3V3)',
+        text: 'DHT11: VCC เข้าราง + (ราง + คือไฟ 3V3)',
         from: 'DHT11 · VCC',
         to: '3V3',
         color: 'red',
@@ -321,7 +321,7 @@ export const wiring = {
         warn: 'ใช้ DHT11 ชุด 3.3V ที่พี่ตรวจแล้ว ห้ามเดาขา DHT11 จากสีสาย',
       },
       {
-        text: 'DHT11: GND เข้าราง − (ผ่านราง − ไป GND)',
+        text: 'DHT11: GND เข้าราง − (ราง − คือ GND)',
         from: 'DHT11 · GND',
         to: 'GND',
         color: 'black',
@@ -332,7 +332,7 @@ export const wiring = {
       { text: 'โมดูล RGB: ขา G → D2', from: 'RGB · G', to: 'D2', color: 'green', pin: 'D2' },
       { text: 'โมดูล RGB: ขา B → D5', from: 'RGB · B', to: 'D5', color: 'blue', pin: 'D5' },
       {
-        text: 'โมดูล RGB: ขาลบ (−) เข้าราง − (ผ่านราง − ไป GND)',
+        text: 'โมดูล RGB: ขาลบ (−) เข้าราง − (ราง − คือ GND)',
         from: 'RGB · −',
         to: 'GND',
         color: 'black',

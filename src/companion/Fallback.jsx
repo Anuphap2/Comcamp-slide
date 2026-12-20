@@ -8,7 +8,7 @@ export function Fallback() {
         <Icon name="desktop" />
       </span>
       <h2 className="cmp-fallback-title">ดูหน้านี้บนจอใหญ่ได้เลย</h2>
-      <p className="cmp-fallback-note">สไลด์นี้ยังไม่มีคำอธิบายเพิ่มบนมือถือ พอวิทยากรเปลี่ยนหน้า มือถือจะเปลี่ยนตามเอง</p>
+      <p className="cmp-fallback-note">หน้านี้ไม่มีคำอธิบายเพิ่มบนมือถือ พอวิทยากรเปลี่ยนหน้า มือถือจะเปลี่ยนตามเอง</p>
     </article>
   );
 }
