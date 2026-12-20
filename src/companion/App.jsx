@@ -488,7 +488,6 @@ function Companion({ sid }) {
           <button type="button" className="cmp-icon-btn" onClick={goPrev} disabled={!canPrev} aria-label="สไลด์ก่อนหน้า">
             <Icon name="chevronLeft" />
           </button>
-          <span className="cmp-toolbar-label">สไลด์</span>
           <button
             type="button"
             className="cmp-icon-btn"
