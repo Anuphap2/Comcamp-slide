@@ -71,7 +71,7 @@
   font-weight: 600;
   line-height: 1.25;
 }
-.b3d-stepper > * {
+.b3d-stepper > span {
   box-sizing: border-box;
   display: grid;
   place-items: center;
@@ -92,10 +92,9 @@
 }
 .b3d-stepper button {
   pointer-events: auto;
-  height: var(--ball);
+  box-sizing: border-box;
+  width: var(--ball);
   align-self: center;
-  padding: 0;
-  cursor: pointer;
   font: inherit;
 }
 .b3d-stepper button::before {
@@ -109,14 +108,6 @@
 .b3d-stepper button:last-child::before {
   transform: translateX(-12%) rotate(45deg);
 }
-@media (hover: hover) {
-  .b3d-stepper button:hover {
-    background-color: var(--md-secondary-container);
-  }
-}
-.b3d-stepper button:active {
-  box-shadow: inset 0 2px 5px rgb(12 30 48 / 0.22);
-}
 .b3d-stepper button:focus-visible {
   outline: 2px solid var(--md-primary);
   outline-offset: 2px;
@@ -125,7 +116,7 @@
   .b3d-stepper { --ball: 48px; }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .b3d-stepper > * {
+  .b3d-stepper > span {
     background: var(--md-surface-container-low);
     backdrop-filter: none;
   }
@@ -135,6 +126,9 @@
 .slide-b3d .b3d-reset {
   right: max(12px, 2cqw);
   bottom: max(12px, 2cqw);
+}
+.slide-b3d .b3d-reset,
+.slide-b3d .b3d-stepper button {
   box-shadow:
     inset 0 1px 1px rgb(255 255 255 / 0.85),
     inset 0 -1px 3px rgb(202 233 255 / 0.48),
