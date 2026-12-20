@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Board3D } from '../board3d/Board3D.jsx';
 import { Board3DSheet } from '../board3d/Board3DSheet.jsx';
 import { boards } from './boards.js';
+import { Strip, Rails } from '../Foundation.jsx';
 
 const pinGroups = {
   'meet-board': ['USB', 'D2', 'GND', 'A0'],
@@ -33,23 +34,6 @@ function PinFinder({ id }) {
         pins={[{ key: selected, label: label(selected), color: 'var(--md-sys-color-primary)' }]} />
     </Board3DSheet>}
   </section>;
-}
-
-function Breadboard({ rails }) {
-  const [active, setActive] = useState('');
-  const strip = (key, name) => <button key={key} aria-label={name} aria-pressed={key === active}
-    onClick={() => setActive(key)} onPointerEnter={e => { if (e.pointerType === 'mouse') setActive(key); }} />;
-  return <div className={`strip-board${rails ? ' has-rails' : ''}`}>
-    {rails && <><b>+</b><b>−</b></>}
-    <span />
-    {['abcde', 'fghij'].map(group => <span className="letters" key={group}>
-      {[...group].map(letter => <span key={letter}>{letter}</span>)}
-    </span>)}
-    {rails && <>{strip('+', 'รางบวก')}{strip('-', 'รางลบ')}</>}
-    {[10,11,12,13,14].map(n => <div key={n} className="hole-row">
-      <strong>{n}</strong>{strip(`a${n}`, `a${n} ถึง e${n}`)}{strip(`f${n}`, `f${n} ถึง j${n}`)}
-    </div>)}
-  </div>;
 }
 
 function Switch({ digital, initial }) {
@@ -101,7 +85,8 @@ export function Activity({ id }) {
   if (pinGroups[id]) return <PinFinder id={id} />;
   switch (id) {
     case 'welcome': return <img className="camp-uno" src={boards.uno.image} alt="Arduino Uno R3" />;
-    case 'breadboard': case 'power-rails': return <Breadboard rails={id === 'power-rails'} />;
+    case 'breadboard': return <figure className="cmp-bb"><Strip /></figure>;
+    case 'power-rails': return <figure className="cmp-bb"><Rails /></figure>;
     case 'circuit-path': case 'circuit-closed': case 'digital': case 'sense-button':
       return <Switch digital={id === 'digital' || id === 'sense-button'} initial={id === 'circuit-closed'} />;
     case 'analog-light': return <Light />;

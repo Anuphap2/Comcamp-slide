@@ -80,7 +80,6 @@ export default {
     type: 'concept',
     prompt: 'แตะ a12 แล้วดูว่าแถบเหลืองคลุมถึงรูไหน',
     steps: ['ลองเทียบกับ e12, f12 และ a13'],
-    tip: 'แถบเหลืองคือกลุ่มรูที่เชื่อมถึงกัน',
   },
   'power-rails': {
     type: 'concept',

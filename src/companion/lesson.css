@@ -206,40 +206,33 @@
 }
 .pin-picker button[aria-pressed=true] { color: var(--md-sys-color-on-primary); background: var(--md-sys-color-primary); }
 .pin-picker button:active, .lesson-list label:active { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
-.strip-board {
-  display: grid; grid-template-columns: 2em 1fr 1fr;
-  gap: 2px 6px;
-  align-items: center;
-  padding: 12px 8px;
-  border-radius: var(--md-shape-xl);
-  background: var(--panel);
-  text-align: center;
+/* Same breadboard drawings as the deck (Strip / Rails in Foundation.jsx), on companion tokens. */
+.cmp-bb {
+  margin: 0;
+  --md-surface-container-high: var(--md-sys-color-surface-container-high);
+  --md-outline-variant: var(--md-sys-color-outline-variant);
+  --md-primary: var(--md-sys-color-primary);
+  --md-on-primary: var(--md-sys-color-on-primary);
+  --md-on-surface: var(--md-sys-color-on-surface);
+  --md-on-surface-variant: var(--md-sys-color-on-surface-variant);
+  --md-error: var(--md-sys-color-error);
+  --md-on-error: var(--md-sys-color-on-error);
+  --md-inverse-surface: var(--md-sys-color-inverse-surface);
+  --md-inverse-on-surface: var(--md-sys-color-inverse-on-surface);
+  --md-tertiary: #ea580c;
+}
+.cmp-bb svg { display: block; width: 100%; height: auto; }
+.cmp-bb .bb-note {
+  margin-top: 10px;
   font-size: .9375rem;
+  color: var(--md-sys-color-on-surface-variant);
 }
-.strip-board.has-rails { grid-template-columns: 48px 48px 1.6em 1fr 1fr; gap: 2px; }
-.hole-row { display: contents; }
-.letters { display: grid; grid-template-columns: repeat(5, 1fr); font: 650 .9rem monospace; }
-.strip-board button {
-  position: relative; cursor: pointer;
-  height: 48px; border: 0; border-radius: 24px;
-  color: var(--ink);
-  background: radial-gradient(circle, currentColor 22%, transparent 24%) 0 50% / 20% 100% repeat-x;
+@media (prefers-color-scheme: dark) {
+  .cmp-bb { --md-tertiary: #ffb68e; }
+  /* Rails draws the − rail in fixed navy, too dark on a dark surface. */
+  .cmp-bb [fill="#174878"] { fill: #9eccff; }
+  .cmp-bb [stroke="#174878"] { stroke: #9eccff; }
 }
-.strip-board > button {
-  grid-row: 2 / span 5; height: 100%;
-  background: radial-gradient(circle, currentColor 20%, transparent 22%) 50% 0 / 100% 20% repeat-y;
-}
-.strip-board > button:first-of-type, .strip-board b:first-child { color: var(--md-sys-color-error); }
-.strip-board > button:nth-of-type(2), .strip-board b:nth-child(2) { color: light-dark(#174b82, #9eccff); }
-.strip-board b { font-size: 1.5rem; }
-.strip-board button[aria-pressed=true]::before {
-  content: ''; position: absolute; inset: 0; border-radius: inherit;
-  background: var(--highlight);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .strip-board button[aria-pressed=true]::before { animation: connected 1.6s ease-in-out infinite; }
-}
-@keyframes connected { 50% { opacity: .4; } }
 .switch-demo, .light-demo, .mixer { padding: 16px; border-radius: var(--md-shape-xl); background: var(--panel); }
 .switch-demo svg { display: block; width: 100%; margin-bottom: 14px; }
 .switch-arm { transform-origin: 151px 110px; transform: rotate(-32deg); transition: transform 140ms var(--md-spring-fast-effects); }

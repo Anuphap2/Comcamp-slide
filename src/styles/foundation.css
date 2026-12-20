@@ -363,11 +363,14 @@ body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
   fill: var(--md-tertiary);
 }
 /* Slide 11: hover/tap a hole and the strip it belongs to lights up (Strip in Foundation.jsx). */
-.bb-art .bb-spot {
-  cursor: pointer;
-}
 .bb-art .bb-hit {
   fill: transparent;
+  cursor: pointer;
+}
+.bb-art .bb-hit:focus-visible {
+  outline: none;
+  stroke: var(--md-primary);
+  stroke-width: 3;
 }
 .bb-art .bb-hole {
   transform: none; /* demos.css .bb-hole:hover scales the HTML demo holes */

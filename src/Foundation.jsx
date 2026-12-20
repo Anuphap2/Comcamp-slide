@@ -81,7 +81,7 @@ function Board() {
 
 // Hover (or tap) a hole: a soft yellow band pulses over the 5 holes it shares a metal strip
 // with, so the class sees power travel along a row half and stop at the centre gap.
-function Strip() {
+export function Strip() {
   const [on, setOn] = useState(null); // { row, right } of the hovered strip
   const show = (row, right) => () => setOn({ row, right });
   return (
@@ -116,9 +116,8 @@ function Strip() {
               {s}
             </text>
             {[0, 1, 2, 3, 4].map((j) => (
-              <g key={j} className="bb-spot" onPointerEnter={show(j, i >= 5)} onPointerDown={show(j, i >= 5)}>
-                <circle className="bb-hit" cx={x} cy={77 + j * 50} r="20" />
                 <circle
+                  key={j}
                   className={
                     j === 2 && i < 5
                       ? 'bb-hole bb-hole-on'
@@ -130,11 +129,29 @@ function Strip() {
                   cy={77 + j * 50}
                   r="10"
                 />
-              </g>
             ))}
           </g>
         );
       })}
+      {/* One target per 5-hole strip: a whole strip is easier to hit than a single hole. */}
+      {[0, 1, 2, 3, 4].flatMap((j) =>
+        [false, true].map((right) => (
+          <rect
+            key={`${j}${right}`}
+            className="bb-hit"
+            x={right ? 284 : 46}
+            y={52 + j * 50}
+            width="210"
+            height="50"
+            tabIndex={0}
+            role="button"
+            aria-label={`แถว ${10 + j} รู ${right ? 'f ถึง j' : 'a ถึง e'}`}
+            onPointerEnter={show(j, right)}
+            onPointerDown={show(j, right)}
+            onFocus={show(j, right)}
+          />
+        )),
+      )}
       {[10, 11, 12, 13, 14].map((n, i) => (
         <text className="bb-label" key={n} y={86 + i * 50} x="22" fontSize="22" fontWeight="700">
           {n}
@@ -387,7 +404,7 @@ function railBand(i, j) {
   if (i < 2) return { x: RAIL_X[i] - 11, y: 38, width: 22, height: 258, rx: 11 };
   return { x: i < 7 ? 176 : 356, y: 38 + j * 32, width: 148, height: 28, rx: 14 };
 }
-function Rails() {
+export function Rails() {
   const [band, setBand] = useState(null);
   return (
     <>
@@ -425,22 +442,44 @@ function Rails() {
       {band && <rect key={`${band.x}-${band.y}`} className="bb-hover" {...band} />}
       {Array.from({ length: 8 }, (_, j) => (
         <g key={j}>
-          {RAIL_X.map((x, i) => {
-            const pick = () => setBand(railBand(i, j));
-            return (
-              <g key={x} className="bb-spot" onPointerEnter={pick} onPointerDown={pick}>
-                <circle className="bb-hit" cx={x} cy={52 + j * 32} r={14} />
-                <circle
-                  className={i < 2 || (j === 2 && i < 7) ? 'bb-hole bb-hole-on' : 'bb-hole'}
-                  cx={x}
-                  cy={52 + j * 32}
-                  r={7}
-                />
-              </g>
-            );
-          })}
+          {RAIL_X.map((x, i) => (
+            <circle
+              key={x}
+              className={i < 2 || (j === 2 && i < 7) ? 'bb-hole bb-hole-on' : 'bb-hole'}
+              cx={x}
+              cy={52 + j * 32}
+              r={7}
+            />
+          ))}
         </g>
       ))}
+      {/* Targets cover a whole rail or a whole 5-hole row half. */}
+      {[
+        [0, 0, 89, 36, 28, 264, 'รางบวก'],
+        [1, 0, 117, 36, 28, 264, 'รางลบ'],
+        ...Array.from({ length: 8 }, (_, j) => [
+          [2, j, 172, 36 + j * 32, 156, 32, `แถว ${j + 1} ซ้าย`],
+          [7, j, 351, 36 + j * 32, 157, 32, `แถว ${j + 1} ขวา`],
+        ]).flat(),
+      ].map(([i, j, x, y, width, height, label]) => {
+        const pick = () => setBand(railBand(i, j));
+        return (
+          <rect
+            key={label}
+            className="bb-hit"
+            x={x}
+            y={y}
+            width={width}
+            height={height}
+            tabIndex={0}
+            role="button"
+            aria-label={label}
+            onPointerEnter={pick}
+            onPointerDown={pick}
+            onFocus={pick}
+          />
+        );
+      })}
       <Tag x={135} y={364} text="Uno 5V → ราง +" tone="hot" w={250} />
       <Tag x={405} y={364} text="GND → ราง −" tone="gnd" w={250} />
       </g>
