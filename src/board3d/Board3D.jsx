@@ -4,7 +4,7 @@ import { loadModelViewer } from './loadModelViewer.js';
 import { pins3d } from './pins3d.js';
 import resetSvg from '@material-symbols/svg-500/rounded/restart_alt.svg';
 
-const DEFAULT_ORBIT = { uno: [28, 52], esp: [28, 52] }; // theta°, phi° (radius auto)
+const DEFAULT_ORBIT = [28, 52]; // theta°, phi° (radius auto)
 // Focus camera distance as a fraction of model-viewer's own auto radius (not the fitted
 // overview): close enough that the pin reads, far enough that its header and
 // neighbouring labels stay in frame.
@@ -107,6 +107,7 @@ function fitRadius(el, board, keys, theta, phi) {
 // `wires`: { key: shown } for "Wire <key>" materials; missing keys hide, null leaves all wires as authored.
 export function Board3D({
   board,
+  overview = DEFAULT_ORBIT,
   pins = [],
   focus = null,
   wires = null,
@@ -206,13 +207,13 @@ export function Board3D({
         ends.length > 1 ? 0 : Math.abs(ex) > Math.abs(ez) ? (ex >= 0 ? 90 : -90) : ez >= 0 ? 0 : 180;
       el.cameraOrbit = `${side}deg 42deg ${Math.max((radius.current ?? 10) * FOCUS_RADIUS, span * 1.9)}m`;
     } else {
-      const [t, ph] = DEFAULT_ORBIT[board] ?? [28, 52];
+      const [t, ph] = overview;
       const r = fitRadius(el, board, pinKeys ? pinKeys.split(',') : [], t, ph);
       el.cameraTarget = 'auto auto auto';
       el.cameraOrbit = `${t}deg ${ph}deg ${r ? `${r}m` : 'auto'}`;
     }
     if (reducedMotion()) el.jumpCameraToGoal();
-  }, [focusKey, state, board, pinKeys, width, resets]);
+  }, [focusKey, state, board, pinKeys, width, resets, overview]);
 
   if (state === 'failed') {
     return (
@@ -222,7 +223,7 @@ export function Board3D({
     );
   }
 
-  const [t0, p0] = DEFAULT_ORBIT[board] ?? [28, 52];
+  const [t0, p0] = overview;
   // Neighbouring pins are 2.54 mm apart: alternate stem length by position along
   // the header so adjacent labels do not sit on top of each other. Pins sharing a
   // column (the LCD's I2C header runs across x) stack one pill higher each, nearest the

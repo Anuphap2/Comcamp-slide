@@ -5,17 +5,45 @@ import { BOARD_NAMES, pinLabel3d } from './pins3d.js';
 import { wiring } from '../companion/content/wiring.js';
 import './slide-board3d.css';
 
-// One hotspot per distinct pin, coloured like the first wire that uses it in the 2D player.
-// Steps with an `end` (a part pin modelled in the scene) label that end too.
-function pinsFor(id) {
-  const seen = new Map();
-  for (const step of wiring[id]?.steps ?? []) {
-    const color = step.color || '#00878f';
-    const key = step.pin3 ?? step.pin;
-    if (key && !seen.has(key)) seen.set(key, { key, label: pinLabel3d(key), color });
-    if (step.end) seen.set(step.end, { key: step.end, label: step.from, color });
+// Place the longer axis of each circuit across the wide slide panel.
+const SIDE_VIEW = [90, 30];
+const FRONT_VIEW = [0, 30];
+
+// Keep the projected circuit clear. Only the connection being discussed needs labels.
+function WiringView({ id, ...viewer }) {
+  const [selection, setSelection] = useState('');
+  const steps = wiring[id].steps.filter((s) => s.pin);
+  const overview = id === 'room-wiring' || id === 'curtain-wires' ? FRONT_VIEW : SIDE_VIEW;
+  const step = steps.find((s) => (s.end ?? s.pin) === selection);
+  const pins = [];
+  const wires = {};
+  for (const s of steps) {
+    if (step && s !== step) continue;
+    if (s.end) wires[s.end] = true;
+    if (s.link) wires[s.link] = true;
   }
-  return [...seen.values()];
+  if (step) {
+    const key = step.pin3 ?? step.pin;
+    pins.push({ key, label: pinLabel3d(key), color: step.color });
+    if (step.end) pins.push({ key: step.end, label: step.from, color: step.color });
+  }
+  return (
+    <div className="b3d-wiring-view">
+      <select
+        aria-label="เลือกจุดต่อสาย"
+        value={selection}
+        onChange={(event) => setSelection(event.target.value)}
+      >
+        <option value="">ภาพรวมวงจร</option>
+        {steps.map((s) => (
+          <option key={s.end ?? s.pin} value={s.end ?? s.pin}>
+            {s.from} → {pinLabel3d(s.pin3 ?? s.pin)}
+          </option>
+        ))}
+      </select>
+      <Board3D {...viewer} overview={overview} pins={pins} wires={wires} focus={pins.map((p) => p.key)} />
+    </div>
+  );
 }
 
 // 2D is the default on every slide entry; 3D is dropped (WebGL freed) when the slide is left.
@@ -74,38 +102,25 @@ export function SlideBoard3D({
   pins: pinsProp,
 }) {
   const board = boardProp ?? wiring[id]?.model ?? wiring[id]?.board ?? 'uno';
-  const pins = pinsProp ?? pinsFor(id);
   const phone = usePhone();
+  const title = `${BOARD_NAMES[board]} แบบ 3 มิติ`;
+  const viewer = { board, dark, label: title, touchAction: phone ? 'none' : undefined };
+  const model = pinsProp ? (
+    <Board3D {...viewer} pins={pinsProp} focus={focus} markFocus={markFocus} />
+  ) : (
+    <WiringView {...viewer} id={id} />
+  );
   if (phone) {
     return (
       <>
         {fallback}
-        <Board3DSheet title={`${BOARD_NAMES[board]} แบบ 3 มิติ`} dark={dark} onClose={onClose}>
-          <Board3D
-            board={board}
-            pins={pins}
-            focus={focus}
-            markFocus={markFocus}
-            dark={dark}
-            touchAction="none"
-            label={`${BOARD_NAMES[board]} แบบ 3 มิติ`}
-          />
+        <Board3DSheet title={title} dark={dark} onClose={onClose}>
+          {model}
         </Board3DSheet>
       </>
     );
   }
-  return (
-    <div className="slide-b3d">
-      <Board3D
-        board={board}
-        pins={pins}
-        focus={focus}
-        markFocus={markFocus}
-        dark={dark}
-        label={`${BOARD_NAMES[board]} แบบ 3 มิติ`}
-      />
-    </div>
-  );
+  return <div className="slide-b3d">{model}</div>;
 }
 
 // Standalone figure: 2D content is `children`; 3D takes the same cell.
