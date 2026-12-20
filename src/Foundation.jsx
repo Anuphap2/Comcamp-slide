@@ -1,6 +1,26 @@
 import './styles/foundation.css';
 import { Syntax, Visual } from './SlideText.jsx';
 import { thaiKeep, thaiTree } from './thaiWrap.js';
+import { Board3DFigure } from './board3d/SlideBoard3D.jsx';
+
+// 3D hotspots for the photo slides; colours follow the 2D callouts (foundation.css tokens).
+const ZONE = 'var(--md-tertiary)';
+const HOT = 'var(--md-error)';
+const GND = 'var(--md-inverse-surface)';
+const BOARD_PINS = [
+  { key: 'USB', label: 'USB', color: ZONE },
+  { key: 'GND2', label: 'GND', color: ZONE },
+  { key: 'D2', label: 'D2', color: ZONE },
+  { key: 'D13', label: 'D13', color: ZONE },
+  { key: 'A0', label: 'A0', color: ZONE },
+  { key: 'A5', label: 'A5', color: ZONE },
+];
+// Three neighbouring holes: three stem heights so the pills do not stack.
+const POWER_PINS = [
+  { key: '5V', label: '5V', color: HOT, stem: '0.9em' },
+  { key: 'GND', label: 'GND', color: GND, stem: '2.6em' },
+  { key: 'GND3', label: 'GND', color: GND, stem: '4.3em' },
+];
 function Board() {
   const labels = [
     [84, 354, 160, 'USB'],
@@ -502,7 +522,9 @@ export const foundation = {
       <li>จับขอบบอร์ด หันช่อง USB ไปซ้าย</li>
       <li className="caution">ห้ามเสียบสายที่ขา 0 กับ 1</li>
     </ul>,
-    <Board />,
+    <Board3DFigure board="uno" pins={BOARD_PINS} ratio="1320 / 950">
+      <Board />
+    </Board3DFigure>,
     '**09.15–09.18** ให้หยิบ Uno R3 วางบนโต๊ะแห้ง ชี้ครบ 3 โซน: แถวบน DIGITAL 2–13 (ย้ำห้ามใช้ขา 0 กับ 1 เพราะชนสาย USB), แถวล่างซ้าย POWER (5V/GND), แถวล่างขวา ANALOG IN (A0–A5) ชวนเด็กชี้ขา 2, GND และ A0 ให้เพื่อนดู',
   ),
   'kit-basics': step(
@@ -533,7 +555,9 @@ export const foundation = {
       <li className="caution">ห้ามต่อ 5V ชน GND ตรง ๆ</li>
       <li className="caution">ถอด USB ก่อนย้ายสายทุกครั้ง</li>
     </ul>,
-    <Power />,
+    <Board3DFigure board="uno" pins={POWER_PINS} aim="GND" ratio="540 / 345">
+      <Power />
+    </Board3DFigure>,
     '**09.23–09.26** ชี้กลุ่ม POWER ด้านล่างของ Uno ให้เด็กหาขา 5V ถัดจาก 3.3V และสองรู GND ซึ่งต่อถึงกัน รวมถึง GND แถวบน USB นำไฟจากคอมมาที่บอร์ดและส่งโปรแกรม ขา 5V ใช้จ่ายให้วงจรที่รองรับ 5V เท่านั้น ห้ามต่อ 5V เข้ากับ GND ตรง ๆ และถอด USB ก่อนเปลี่ยนสาย',
   ),
   'led-parts': step(

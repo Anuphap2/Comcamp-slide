@@ -80,6 +80,15 @@
   align-content: center;
   min-height: 0;
 }
+/* Photo slides (meet-board, uno-power): the cell takes the 2D drawing's aspect ratio. */
+.b3d-figure-ratio {
+  height: auto;
+}
+.b3d-figure-ratio > :is(.b3d-2d, .slide-b3d) {
+  flex: none;
+  height: auto;
+  aspect-ratio: var(--b3d-ratio);
+}
 
 @media screen and (max-width: 680px) and (orientation: portrait) {
   .b3d-switch {
@@ -98,5 +107,8 @@
   }
   .b3d-figure > .slide-b3d {
     flex: none;
+  }
+  .b3d-figure-ratio > .slide-b3d {
+    aspect-ratio: var(--b3d-ratio);
   }
 }

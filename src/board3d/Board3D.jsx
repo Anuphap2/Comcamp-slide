@@ -103,7 +103,15 @@ function fitRadius(el, board, keys, theta, phi) {
   return R;
 }
 
-export function Board3D({ board, pins = [], focus = null, dark = false, label, touchAction = 'pan-y' }) {
+export function Board3D({
+  board,
+  pins = [],
+  focus = null,
+  markFocus = true, // false: `focus` only aims the camera, every pill keeps the same weight
+  dark = false,
+  label,
+  touchAction = 'pan-y',
+}) {
   const ref = useRef(null);
   const radius = useRef(null);
   const [state, setState] = useState('loading'); // loading | ready | failed
@@ -198,7 +206,11 @@ export function Board3D({ board, pins = [], focus = null, dark = false, label, t
       .map((q, i) => [q.key, i % 2]),
   );
   return (
-    <div className={`b3d${dark ? ' b3d-dark' : ''}`} data-state={state} data-focus={focus ?? undefined}>
+    <div
+      className={`b3d${dark ? ' b3d-dark' : ''}`}
+      data-state={state}
+      data-focus={(markFocus && focus) || undefined}
+    >
       <model-viewer
         ref={ref}
         src={`./images/3d/${board}.glb`}
@@ -215,7 +227,7 @@ export function Board3D({ board, pins = [], focus = null, dark = false, label, t
         loading="eager"
         reveal="auto"
       >
-        {pins.map(({ key, label: text, color }) => {
+        {pins.map(({ key, label: text, color, stem }) => {
           const p = table[key];
           if (!p) return null;
           const [x, y, z] = toViewer(board, p);
@@ -227,8 +239,8 @@ export function Board3D({ board, pins = [], focus = null, dark = false, label, t
               data-position={`${x}m ${y}m ${z}m`}
               data-normal="0 1 0"
               data-visibility-attribute="visible"
-              className={`b3d-pin${focus === key ? ' b3d-pin-focus' : ''}`}
-              style={{ '--pin': color, '--stem': stagger.get(key) ? '2.6em' : '0.9em' }}
+              className={`b3d-pin${markFocus && focus === key ? ' b3d-pin-focus' : ''}`}
+              style={{ '--pin': color, '--stem': stem ?? (stagger.get(key) ? '2.6em' : '0.9em') }}
               tabIndex={-1}
             >
               <span className="b3d-card">
