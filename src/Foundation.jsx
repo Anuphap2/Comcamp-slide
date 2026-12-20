@@ -468,15 +468,10 @@ export const foundation = {
   'meet-board': step(
     'Arduino Uno R3',
     'เจอชิ้นนี้ในกล่องไหม?',
-    <>
-      <span>
-        {'แถวบน DIGITAL (2–13) · '}
-        <span className="nw">{'แถวล่างขวา'}</span>
-        {' ANALOG (A0–A5)\nแถวล่างซ้าย POWER (5V / GND)'}
-      </span>
-      <span className="paragraph-gap">{'\n\n'}</span>
-      <span>{'จับขอบบอร์ด หันช่อง USB ไปซ้าย\nห้ามเสียบสายที่ขา 0 กับ 1 (ใช้คุยกับ USB)'}</span>
-    </>,
+    <ul className="intro-cues" role="list">
+      <li>จับขอบบอร์ด หันช่อง USB ไปซ้าย</li>
+      <li className="caution">ห้ามเสียบสายที่ขา 0 กับ 1</li>
+    </ul>,
     <Board />,
     '**09.15–09.18** ให้หยิบ Uno R3 วางบนโต๊ะแห้ง ชี้ครบ 3 โซน: แถวบน DIGITAL 2–13 (ย้ำห้ามใช้ขา 0 กับ 1 เพราะชนสาย USB), แถวล่างซ้าย POWER (5V/GND), แถวล่างขวา ANALOG IN (A0–A5) ชวนเด็กชี้ขา 2, GND และ A0 ให้เพื่อนดู',
   ),

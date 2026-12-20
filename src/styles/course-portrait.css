@@ -81,6 +81,8 @@
     overflow-wrap: anywhere;
   }
   .foundation pre { font-size: 4cqw; }
+  .intro-cues { gap: 2cqw; }
+  .intro-cues li { padding: 3cqw 4cqw; border-radius: 4cqw; }
   .sequence h2, .teaching .hub-quiz h2, .teaching .hub-walk strong,
   .film-text h2, .film-light b { font-size: 5.3cqw; }
   .sequence p, .teaching#plan .sequence p, .lesson-hint, .teaching .hub-quiz .quiz-result,
