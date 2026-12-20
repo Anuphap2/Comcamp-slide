@@ -86,7 +86,7 @@ export function Activity({ id }) {
   switch (id) {
     case 'welcome': return <img className="camp-uno" src={boards.uno.image} alt="Arduino Uno R3" />;
     case 'breadboard': return <figure className="cmp-bb"><Strip /></figure>;
-    case 'power-rails': return <figure className="cmp-bb"><Rails /></figure>;
+    case 'power-rails': return <figure className="cmp-bb"><Rails compact /></figure>;
     case 'circuit-path': case 'circuit-closed': case 'digital': case 'sense-button':
       return <Switch digital={id === 'digital' || id === 'sense-button'} initial={id === 'circuit-closed'} />;
     case 'analog-light': return <Light />;

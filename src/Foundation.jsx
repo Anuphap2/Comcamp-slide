@@ -166,11 +166,11 @@ export function Strip() {
 const navy = '#132a43',
   green = '#00685e';
 // `pad` grows the viewBox evenly so a tonal tile can bleed past the drawing.
-function Picture({ label, children, h = 390, pad = 0, className, onPointerLeave }) {
+function Picture({ label, children, h = 390, pad = 0, box, className, onPointerLeave }) {
   return (
     <svg
       onPointerLeave={onPointerLeave}
-      viewBox={`${-pad} ${-pad} ${540 + pad * 2} ${h + pad * 2}`}
+      viewBox={box ?? `${-pad} ${-pad} ${540 + pad * 2} ${h + pad * 2}`}
       role="img"
       aria-label={label}
       className={className}
@@ -404,12 +404,14 @@ function railBand(i, j) {
   if (i < 2) return { x: RAIL_X[i] - 11, y: 38, width: 22, height: 258, rx: 11 };
   return { x: i < 7 ? 176 : 356, y: 38 + j * 32, width: 148, height: 28, rx: 14 };
 }
-export function Rails() {
+// `compact` (companion phone): crop to the board and drop the two tags, which the phone lists below.
+export function Rails({ compact = false }) {
   const [band, setBand] = useState(null);
   return (
     <>
     <Picture
       className="pic bb-art"
+      box={compact ? '64 8 464 340' : undefined}
       h={418}
       label="รางบวกและลบต่อยาวตามแนวตั้ง แถวกลางเชื่อมแนวนอนด้านละห้ารู ต่อ 5V ของ Uno เข้าราง + และ GND เข้าราง −"
       onPointerLeave={(e) => e.pointerType !== 'touch' && setBand(null)}
@@ -480,8 +482,12 @@ export function Rails() {
           />
         );
       })}
-      <Tag x={135} y={364} text="Uno 5V → ราง +" tone="hot" w={250} />
-      <Tag x={405} y={364} text="GND → ราง −" tone="gnd" w={250} />
+      {!compact && (
+        <>
+          <Tag x={135} y={364} text="Uno 5V → ราง +" tone="hot" w={250} />
+          <Tag x={405} y={364} text="GND → ราง −" tone="gnd" w={250} />
+        </>
+      )}
       </g>
     </Picture>
     <figcaption className="bb-note">ชี้หรือแตะรูไหนก็ได้ แถบเหลืองคือรูที่ไฟเดินถึงกัน</figcaption>
