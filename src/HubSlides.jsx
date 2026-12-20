@@ -19,6 +19,39 @@ export function Walk({ code, rows }) {
     </div>
   );
 }
+const CHOICE_ICONS = {
+  lamp: (
+    <>
+      <path d="M9 18h6M10 21h4" />
+      <path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z" />
+    </>
+  ),
+  lock: (
+    <>
+      <rect x="5" y="10.5" width="14" height="10" rx="2.5" />
+      <path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3M12 14.5v2.5" />
+    </>
+  ),
+  bell: (
+    <>
+      <path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15Z" />
+      <path d="M10 20.5a2.2 2.2 0 0 0 4 0" />
+    </>
+  ),
+};
+
+/* A trailing "(…)" aside wraps as one unit instead of splitting the words before it. */
+function keepAside(text) {
+  const m = /^(.*\S)\s+(\([^()]+\))$/.exec(text);
+  return m ? (
+    <>
+      {m[1]} <span className="nw">{m[2]}</span>
+    </>
+  ) : (
+    text
+  );
+}
+
 export function Predict({ situation, choices, heading, visual }) {
   return (
     <div className="grid-2 hub-quiz">
@@ -29,10 +62,15 @@ export function Predict({ situation, choices, heading, visual }) {
       <div>
         <h2>ยกมือเลือกคำตอบ</h2>
         {visual}
-        {choices.map(([choice], i) => (
+        {choices.map(([choice, , icon], i) => (
           <div className="room-net choice-item" key={choice}>
             <b>{i + 1}</b>
-            <span>{choice}</span>
+            {icon && (
+              <svg className="choice-icon" viewBox="0 0 24 24" aria-hidden="true">
+                {CHOICE_ICONS[icon]}
+              </svg>
+            )}
+            <span>{keepAside(choice)}</span>
           </div>
         ))}
       </div>

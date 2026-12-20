@@ -96,6 +96,13 @@
   .lesson-end, .lesson-stage > .lesson-hint { padding-top: 3cqw; }
   .teaching .lesson-stage .card:is(button, [data-current]),
   .teaching .hub-quiz .room-net { padding: 2.5cqw; }
+  .teaching .hub-quiz { align-content: center; }
+  .teaching#night-before .hub-quiz { grid-template-columns: minmax(0, 1fr); gap: 7cqw; }
+  .teaching#night-before .hub-quiz h1 { font-size: 8.4cqw; }
+  .teaching#night-before .hub-quiz .card p { font-size: 4.6cqw; }
+  .teaching#night-before .hub-quiz .choice-item { padding: 3cqw 3.4cqw; gap: 3cqw; font-size: 4.6cqw; }
+  .teaching#night-before .hub-quiz .choice-item b { font-size: 5cqw; }
+  .teaching#night-before .hub-quiz .choice-icon { width: 11cqw; height: 11cqw; padding: 2.4cqw; }
   .teaching .room-tuning input[type='color'] { width: 12cqw; height: 9cqw; }
   .teaching .room-stage { padding: 3cqw; }
   .teaching#room-check h2 { font-size: 6cqw; }
