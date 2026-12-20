@@ -13,7 +13,7 @@ export const wiring = {
     board: 'uno',
     title: 'ต่อจอ LCD 1602 I2C + ปุ่ม + Buzzer + LED (Tinkercad)',
     intro:
-      'LAB 1 ทำบน Tinkercad Circuits ไม่ต้องบัดกรี: วางจอ LCD I2C 4 เส้น แล้วต่อปุ่มกริ่ง D2, ปุ่ม DND D3, Buzzer D8 และ LED สถานะ D5 / A2',
+      'วางจอ LCD I2C ใน Tinkercad แล้วต่อปุ่มกริ่ง ปุ่ม DND ตัวส่งเสียง และไฟสถานะทีละเส้น',
     steps: [
       { text: 'ถอดสาย USB ก่อนต่อสาย', from: 'USB', to: 'ถอดออก', color: 'red' },
       {
@@ -78,7 +78,7 @@ export const wiring = {
     board: 'uno',
     title: 'ต่อ RC522 (3.3V!) และ Servo 9G บน Uno จริง',
     intro:
-      'ลงบอร์ด Uno จริงแล้ว! ต่อ RC522 (ใช้ไฟ 3.3V เท่านั้น) และ Servo 9G · ไม่ต้องต่อจอ LCD เพราะโค้ดตั้ง USE_LCD = 0 ไว้แล้ว ดูสถานะผ่าน Serial, LED D5/A2 กับ Buzzer D8 แทน',
+      'ใช้ Uno จริง ต่อ RC522 กับไฟ 3.3V เท่านั้น ไม่ต้องต่อจอ LCD (USE_LCD = 0) ดูสถานะผ่าน Serial ไฟ LED และเสียงกริ่ง',
     steps: [
       { text: 'ถอดสาย USB ก่อนต่อสาย', from: 'USB', to: 'ถอดออก', color: 'red' },
       {
@@ -234,7 +234,7 @@ export const wiring = {
     board: 'esp',
     title: 'กฎเหล็ก 3 ข้อ ก่อนเสียบสาย NodeMCU',
     intro:
-      'ก่อนเสียบสายแรกบน NodeMCU (ESP8266) จำ 3 ข้อนี้ไว้ วันนี้ใช้ไฟ 3.3V อย่างเดียว และไม่มี Uno อยู่ในวงจรแล้ว',
+      'เก็บ Uno ก่อน ใช้ไฟ 3.3V จาก NodeMCU เท่านั้น',
     steps: [
       { text: 'ถอดสาย USB ก่อนต่อสาย', from: 'USB', to: 'ถอดออก', color: 'red' },
       {
@@ -258,7 +258,6 @@ export const wiring = {
         from: 'USB',
         to: 'NodeMCU เส้นเดียว',
         color: 'red',
-        pin: '3V3',
         warn: 'อย่าเอาแผงที่ยังต่อกับ Uno อยู่มาใช้ ต่อเสร็จให้พี่ TA ตรวจก่อนเสียบไฟ',
       },
     ],

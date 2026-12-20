@@ -1,0 +1,112 @@
+export default {
+  'button-map': {
+    type: 'concept',
+    prompt: 'ต่อปุ่มกริ่งตัวแรกบน breadboard ด้วยสายสองเส้น',
+    steps: ['วางปุ่มคร่อมร่องกลางให้ขาอยู่แถว 12 กับ 14', 'เช็กรูทั้งสองฝั่งก่อนเสียบ USB'],
+    pairs: [['D2', 'รู a12'], ['GND', 'รู j14']],
+    warning: 'ยังไม่เสียบสาย USB ระหว่างต่อปุ่ม',
+  },
+  digital: {
+    type: 'concept',
+    prompt: 'แตะสวิตช์จำลองแล้วเทียบค่าที่ D2 อ่านได้ตอนกดกับตอนปล่อย',
+    tip: 'ดูด้วยว่า D2 ต่อถึง GND ตอนไหน',
+  },
+  'arduino-ide-steps': {
+    type: 'concept',
+    prompt: 'ลองเลือกพอร์ตให้ตรงกับ Uno ที่เพิ่งเสียบ',
+    steps: [
+      'เสียบ USB แล้วเลือก Arduino Uno กับพอร์ต COM ที่เพิ่มมา',
+      'กด Upload แล้วรอให้ขึ้น Done uploading',
+      'เปิด Serial Monitor แล้วตั้งเป็น 9600 baud',
+    ],
+    tip: 'ถ้า IDE ถามว่าจะสร้างโฟลเดอร์ให้ไฟล์ .ino ไหม ให้กดตกลง',
+  },
+  'first-boot': {
+    type: 'lab',
+    prompt: 'ให้ Serial Monitor ขึ้นชื่อเล่นของเรา',
+    steps: [
+      'เปิด FirstBoot.ino แล้วอัปโหลดลง Arduino Uno ผ่านพอร์ต COM',
+      'เปิด Serial Monitor ที่ 9600 baud แล้วดูว่าขึ้น READY หรือยัง',
+      'แก้ MY_NAME เป็นชื่อเล่นภาษาอังกฤษ อัปโหลดใหม่แล้วเช็กชื่อ',
+    ],
+  },
+  'button-peek': {
+    type: 'lab',
+    prompt: 'เทียบเลขบน Serial Monitor ตอนปล่อยปุ่มกับตอนกดค้าง',
+    steps: [
+      'เปิด ButtonPeek.ino แล้วอัปโหลดลง Uno',
+      'เปิด Serial Monitor ที่ 9600 baud แล้วจดเลขตอนปล่อยปุ่ม',
+      'กดปุ่ม D2 ค้าง 2 วิ แล้วเทียบกับเลขที่จดไว้',
+    ],
+    code: 'void loop() {\n  Serial.println(digitalRead(2));\n  delay(150);\n}',
+    warning: 'ถ้าเลข 0 ค้างทั้งที่ไม่ได้กด ให้ถอด USB แล้วเช็กรู a12 กับ j14',
+  },
+  'i2c-spi': {
+    type: 'concept',
+    prompt: 'เทียบผังสองแบบแล้วชี้ว่าขา SDA ของแต่ละอุปกรณ์เข้า Uno ที่ขาไหน',
+    pairs: [
+      ['LCD 1602 · I2C (4 เส้น)', '5V, GND, SDA → A4, SCL → A5'],
+      ['Address ของจอ', '0x27 / 0x3F'],
+      ['RC522 · SPI (7 เส้น)', '3.3V, GND, RST → D9, SDA → D10'],
+      ['สาย SPI ที่เหลือ', 'MOSI → D11, MISO → D12, SCK → D13'],
+    ],
+    warning: 'RC522 ใช้ไฟ 3.3V เท่านั้น ห้ามต่อ 5V',
+  },
+  lab1: {
+    type: 'lab',
+    prompt: 'ลองกดกริ่งใน Tinkercad ทั้งตอนเปิดเสียงและตอนปิดเสียง',
+    steps: [
+      'ตั้ง Type ของจอเป็น PCF8574 และ LCD_ADDR เป็น 0x20',
+      'วางโค้ด SmartDisplay.ino แก้ ROOM_LABEL เป็นชื่อห้อง แล้วกด Start Simulation',
+      'กด D2 ดู RING จากนั้นกด D3 เข้า QUIET แล้วลองกด D2 อีกครั้ง',
+      'กด D3 อีกทีแล้วเช็กยอด missed บนจอ',
+    ],
+    tip: 'ลองเพิ่มทีละข้อ: กด D3 ค้าง 2 วิให้รีเซ็ตยอด, เล่นเสียง 3 โน้ต, ให้ไฟแดงกะพริบเมื่อ missed >= 3',
+  },
+  'bell-code': {
+    type: 'concept',
+    prompt: 'ไล่ค่าทีละตัวแล้วนับว่าบอร์ดเจอการกดใหม่กี่ครั้ง',
+    pairs: [['ค่าที่อ่านได้', 'HIGH → LOW → LOW → HIGH → LOW']],
+    code: 'bool bell = digitalRead(2);\nif (bell == LOW && lastBell == HIGH) {\n  // กดใหม่หนึ่งครั้ง\n}\nlastBell = bell;',
+  },
+  'bell-state': {
+    type: 'concept',
+    prompt: 'ถ้าอยากให้กริ่งดังนานขึ้น จะลองแก้เลขไหน?',
+    steps: ['ลองแก้ทีละค่า แล้วกด D2 เทียบเสียงก่อนกับหลัง', 'กด D3 เข้า QUIET แล้วออกทันที ดูว่า missed เปลี่ยนไหม'],
+    code: 'quiet = !quiet;\n\nif (quiet) {\n  missed++;\n} else {\n  tone(8, 880, 180);\n}',
+  },
+  'servo-pwm': {
+    type: 'concept',
+    prompt: 'ชี้มุมล็อกกับมุมเปิด แล้วดูว่าโค้ดตัดสัญญาณ Servo ตอนไหน',
+    pairs: [['9G Servo · PWM', 'D6'], ['0° / 90°', 'ล็อก / เปิด'], ['detach()', 'หลังหมุน 0.7 วิ']],
+    code: 'servo.detach();',
+    warning: 'อย่าจับแกน Servo ค้างหรือฝืนให้หมุน',
+  },
+  'rfid-hook': {
+    type: 'concept',
+    prompt: 'ถ้ามีคนเอาบัตรที่ไม่อยู่ในรายการมาแตะซ้ำ ๆ ประตูควรรับมือยังไง?',
+    pairs: [['RC522', 'อ่าน UID จากบัตร'], ['UID ตรงในรายการ', 'สั่ง Servo ที่ D6 หมุนกลอน']],
+    warning: 'RC522 ใช้ไฟ 3.3V เท่านั้น',
+  },
+  'rfid-lab': {
+    type: 'lab',
+    prompt: 'ลองให้บัตรขาวกับพวงกุญแจของเราปลดล็อกได้ทั้งคู่',
+    steps: [
+      'เปิด Serial Monitor ที่ 9600 baud แล้วแตะบัตรขาวกับพวงกุญแจเพื่อจด UID',
+      'แทน UID ตัวอย่างใน ALLOW_UIDS[] ของ SmartDoorRFID.ino แล้วอัปโหลดใหม่',
+      'แตะทีละใบแล้วดูว่า Servo หมุนเปิดที่ 90° ไหม',
+      'ลองแตะบัตรที่ไม่อยู่ในรายการ 3 ครั้ง แล้วจับเวลา LOCKOUT 10 วิ',
+    ],
+    code: 'const char* ALLOW_UIDS[] = {\n  "AA:BB:CC:DD", // บัตรขาว\n  "11:22:33:44"  // พวงกุญแจ\n};',
+    marks: ['"AA:BB:CC:DD"', '"11:22:33:44"'],
+    warning: 'พักเที่ยงถอดแค่ USB ไม่ต้องรื้อวงจร',
+    tip: 'ถ้าเทสผ่านแล้ว ลองเพิ่ม Master Card สำหรับ Party Mode',
+  },
+  'timer-code': {
+    type: 'concept',
+    prompt: 'ถ้าเริ่มจับเวลาที่ 2000 ms ตอนนี้ 9000 ms ครบเวลาหรือยัง?',
+    pairs: [['units', '10'], ['UNIT_MS', '1000 ms']],
+    steps: ['คำนวณ duration แล้วเทียบกับเวลาที่ผ่านไป', 'ลองคิดว่าระหว่าง delay(10000) บอร์ดจะพลาดอะไร'],
+    code: 'started = millis();\nduration = units * UNIT_MS;\n\n// ระหว่างจับเวลาใน loop\nif (millis() - started >= duration) {\n  finishSession();\n}',
+  },
+};

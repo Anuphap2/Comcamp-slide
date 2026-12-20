@@ -27,7 +27,7 @@
   --md-sys-color-secondary: #146e0f;
   --md-sys-color-on-secondary: #ffffff;
   --md-sys-color-secondary-container: #9cf587;
-  --md-sys-color-on-secondary-container: #1a7214;
+  --md-sys-color-on-secondary-container: #10460d;
   --md-sys-color-tertiary: #96435a;
   --md-sys-color-on-tertiary: #ffffff;
   --md-sys-color-tertiary-container: #ff98b1;
@@ -234,25 +234,49 @@ strong {
 /* ---------- App shell ---------- */
 
 .cmp-app {
-  --cmp-dock-space: 112px;
-  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100vh;
+  height: 100dvh;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  overflow-wrap: anywhere;
 }
 
-.cmp-app.cmp-has-rewind {
-  --cmp-dock-space: 184px;
+.cmp-app[data-mode='quiz'] {
+  --md-sys-color-surface: #07368a;
+  --md-sys-color-on-surface: #fff;
+  --md-sys-color-on-surface-variant: #dae6ff;
+  --md-sys-color-surface-container: #05286a;
+  --md-sys-color-surface-container-high: #134da5;
+  --md-sys-color-primary: #ffce62;
+  --md-sys-color-on-primary: #152951;
+  --md-sys-color-secondary-container: #234fa6;
+  --md-sys-color-on-secondary-container: #fff;
+}
+
+.cmp-app[data-mode='lab'] {
+  --md-sys-color-surface: #121513;
+  --md-sys-color-on-surface: #f4f8f1;
+  --md-sys-color-on-surface-variant: #c3cec0;
+  --md-sys-color-surface-container: #232924;
+  --md-sys-color-surface-container-high: #303831;
+  --md-sys-color-primary: #80ed70;
+  --md-sys-color-on-primary: #092e09;
+  --md-sys-color-secondary-container: #234b24;
+  --md-sys-color-on-secondary-container: #d4ffcb;
+}
+
+.cmp-chip--live {
+  color: var(--md-sys-color-primary);
+}
+.cmp-app :focus-visible {
+  outline-color: var(--md-sys-color-primary);
 }
 
 .cmp-appbar {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px 0;
-  background: var(--md-sys-color-surface);
-  transition: background-color var(--md-dur-effects) linear;
-}
-
-.cmp-appbar.is-scrolled {
-  background: var(--md-sys-color-surface-container);
+  padding: calc(env(safe-area-inset-top, 0px) + 6px) 16px 0;
 }
 
 .cmp-appbar-row,
@@ -283,12 +307,8 @@ strong {
 }
 
 .cmp-title {
-  margin-top: 4px;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-  font-size: 22px;
+  margin: 0 auto 16px;
+  font-size: clamp(1.5rem, 7cqw, 2rem);
   font-weight: 650;
   line-height: 1.4;
   letter-spacing: -0.01em;
@@ -403,9 +423,16 @@ strong {
 /* ---------- Content area ---------- */
 
 .cmp-main {
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scroll-padding-block: 14px;
+}
+.cmp-page {
+  container-type: inline-size;
   max-width: 592px;
-  margin: 0 auto;
-  padding: 12px 16px calc(var(--cmp-dock-space) + env(safe-area-inset-bottom, 0px));
+  margin-inline: auto;
+  padding: 12px 16px 24px;
 }
 
 /* Waiting state with the M3 Expressive loading indicator */
@@ -522,67 +549,47 @@ strong {
 /* ---------- Dock: extended FAB + floating toolbar ---------- */
 
 .cmp-dock {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 20;
-  display: grid;
-  justify-items: end;
-  gap: 10px;
-  /* Right inset puts the pill's centre on the same column as iOS Safari's tab button. */
-  padding: 0 calc(env(safe-area-inset-right, 0px) + 34px) calc(env(safe-area-inset-bottom, 0px) + 14px) 12px;
-  pointer-events: none;
+  width: min(100%, 592px);
+  margin-inline: auto;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px calc(10px + env(safe-area-inset-bottom, 0px));
 }
 
-.cmp-dock > * {
-  pointer-events: auto;
-}
-
-/* Icon-only "back to presenter", centred over the previous/next pill (50px wide). */
 .cmp-fab {
-  justify-self: end;
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  margin-right: -3px;
-  padding: 0;
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 8px 16px;
   border: 0;
   border-radius: var(--md-shape-full);
   background: var(--md-sys-color-primary);
   color: var(--md-sys-color-on-primary);
-  box-shadow: var(--md-elev-3);
-  transform-origin: center;
-  /* Scale from its own centre on a stiff damped spring (ζ≈0.6, ~9% overshoot, settles in 340ms). */
-  animation: cmp-fab-in 340ms
-    linear(0, 0.063, 0.212, 0.399, 0.586, 0.753, 0.887, 0.985, 1.048, 1.082, 1.094, 1.091, 1.078, 1.061, 1.043, 1.027, 1.013, 1.003, 0.996, 0.993, 1)
-    both;
+  font-weight: 650;
+  animation: cmp-fab-in var(--md-dur-effects) var(--md-spring-fast-effects);
 }
 
 @keyframes cmp-fab-in {
-  from {
-    transform: scale(0);
-  }
-  to {
-    transform: scale(1);
-  }
+  from { transform: translateX(-12px); }
 }
 
-/* Previous (top) / next (bottom) in an iOS-style Liquid Glass capsule at the bottom right,
-   matching the deck on phones: dark translucent fill, top sheen, gradient hairline rim,
-   bare icons with a highlight only while pressed. */
+/* Separate thumb rail: the glass controls never cover a wire or a line of code. */
 .cmp-toolbar {
   position: relative;
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  flex: none;
+  gap: 6px;
   padding: 3px;
   border-radius: var(--md-shape-full);
   color: #fff;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02) 55%),
-    rgba(28, 30, 29, 0.55);
+    rgba(28, 30, 29, 0.8);
   -webkit-backdrop-filter: blur(20px) saturate(1.7);
   backdrop-filter: blur(20px) saturate(1.7);
   box-shadow: 0 6px 22px rgba(0, 0, 0, 0.32), 0 1px 3px rgba(0, 0, 0, 0.2);
@@ -608,8 +615,8 @@ strong {
 }
 
 .cmp-toolbar .cmp-icon-btn {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   background: transparent;
   color: #fff;
   touch-action: manipulation;
@@ -665,9 +672,15 @@ strong {
   .cmp-fab {
     animation: none;
   }
-  .cmp-progress-active,
-  .cmp-progress-track,
-  .cmp-icon-btn {
-    transition: none;
+  .cmp-app *,
+  .cmp-app *::after {
+    animation: none !important;
+    transition: none !important;
   }
+}
+
+@media (max-height: 480px) and (min-width: 680px) {
+  .cmp-app { grid-template-columns: minmax(0, 1fr) 116px; grid-template-rows: auto 1fr; }
+  .cmp-dock { grid-area: 1 / 2 / 3; flex-direction: column; padding-inline: 4px; }
+  .cmp-fab { flex-direction: column; padding: 12px; border-radius: var(--md-shape-lg-up); }
 }

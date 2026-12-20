@@ -8,6 +8,7 @@ export const boards = {
       '3V3': { x: 763, y: 804, label: '3.3V' },
       '5V': { x: 800, y: 804, label: '5V' },
       GND: { x: 836, y: 803, label: 'GND' },
+      GND3: { x: 874, y: 803, label: 'GND' },
       D2: { x: 1096, y: 107, label: 'D2' },
       D3: { x: 1058, y: 108, label: 'D3' },
       D4: { x: 1023, y: 108, label: 'D4' },
@@ -40,6 +41,7 @@ export const boards = {
       D2: { x: 427, y: 135, label: 'D2' },
       D5: { x: 700, y: 135, label: 'D5' },
       D6: { x: 755, y: 135, label: 'D6' },
+      D7: { x: 809, y: 135, label: 'D7' },
     },
   },
 };

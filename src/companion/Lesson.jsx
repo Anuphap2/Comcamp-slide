@@ -1,0 +1,51 @@
+import { thaiKeep } from '../thaiWrap.js';
+import { Icon } from './icons.jsx';
+import { Activity } from './Activity.jsx';
+import './lesson.css';
+
+// Keep source text intact, including whitespace, when students copy a snippet.
+const tokens = /(\/\/[^\n]*|"[^"\n]*"|\b(?:const|char|int|bool|void|if|else|true|false|HIGH|LOW)\b|\b\d+\b|\b\w+(?=\())/g;
+function Snippet({ code, marks = [] }) {
+  return <pre className="lesson-code"><code>{code.split(tokens).map((part, i) => {
+    if (i % 2 === 0) return part;
+    if (marks.includes(part)) return <mark key={i}>{part}</mark>;
+    const tone = part.startsWith('//') ? 'comment' : /^["0-9]/.test(part) ? 'value' : 'keyword';
+    return <span key={i} className={tone}>{part}</span>;
+  })}</code></pre>;
+}
+
+function Tasks({ steps, done = [], setDone }) {
+  return <div className="lesson-list">
+    {steps.map((step, i) => <label key={step}>
+      <input type="checkbox" checked={done.includes(i)} onChange={e => setDone(e.target.checked ? [...done, i] : done.filter(n => n !== i))} />
+      <span>{thaiKeep(step)}</span>
+    </label>)}
+    {steps.length > 1 && <small role="status">{done.length === steps.length ? 'ครบทุกขั้นแล้ว' : `ทำแล้ว ${done.length} จาก ${steps.length} ขั้น`}</small>}
+  </div>;
+}
+
+function Choices({ choices, answer, onAnswer }) {
+  return <fieldset className="lesson-choices">
+    <legend>ลองเลือกคำตอบบนเครื่องนี้</legend>
+    {choices.map((choice, i) => <label key={choice}>
+      <input type="radio" name="guess" checked={i === answer} onChange={() => onAnswer(i)} />
+      <b>{i + 1}</b><span>{thaiKeep(choice)}</span><Icon name="check" />
+    </label>)}
+  </fieldset>;
+}
+
+export function Lesson({ id, item, answer, onAnswer }) {
+  const { prompt, warning, pairs, choices, steps, code, marks, tip } = item;
+  return <article className="lesson">
+    <p className="lesson-prompt">{thaiKeep(prompt)}</p>
+    {warning && <p className="wp-warn"><Icon name="warning" /><span>{thaiKeep(warning)}</span></p>}
+    <Activity id={id} />
+    {pairs && <dl className="lesson-data">{pairs.map(([name, text]) =>
+      <div key={name}><dt>{thaiKeep(name)}</dt><dd>{thaiKeep(text)}</dd></div>
+    )}</dl>}
+    {code && <Snippet code={code} marks={marks} />}
+    {choices && <Choices choices={choices} answer={answer} onAnswer={onAnswer} />}
+    {steps && <Tasks steps={steps} done={answer} setDone={onAnswer} />}
+    {tip && <p className="lesson-tip">{thaiKeep(tip)}</p>}
+  </article>;
+}

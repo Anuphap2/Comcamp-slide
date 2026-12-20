@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Lesson } from './Lesson.jsx';
+import { thaiKeep } from '../thaiWrap.js';
 import { databaseURL } from '../live/firebase-config.js';
 import { content } from './content/index.js';
 import { WiringPlayer } from './WiringPlayer.jsx';
@@ -331,11 +333,9 @@ function StatusChip({ connection, following, hasLive }) {
     label = 'เชื่อมต่อแล้ว';
     icon = 'check';
   } else if (connection === 'connected') {
-    // Following the presenter is the normal state: no chip.
-    if (following) return null;
-    state = 'rewound';
-    label = 'ย้อนดูอยู่';
-    icon = 'history';
+    state = following ? 'live' : 'rewound';
+    label = following ? 'ตามวิทยากรอยู่' : 'ย้อนดูอยู่';
+    icon = following ? 'check' : 'history';
   }
   return (
     <span className={`cmp-chip cmp-chip--${state}`} role="status" aria-live="polite">
@@ -343,17 +343,6 @@ function StatusChip({ connection, following, hasLive }) {
       {label}
     </span>
   );
-}
-
-function useScrolled() {
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 4);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-  return scrolled;
 }
 
 function Companion({ sid }) {
@@ -439,11 +428,26 @@ function Companion({ sid }) {
         : 'connecting';
 
   const pageNumber = hasLive && total > 0 ? effectiveIndex + 1 : null;
-  const scrolled = useScrolled();
+  const reader = useRef(null);
+  const [answers, setAnswers] = useState({});
+  const lastPage = useRef(effectiveIndex);
+  useLayoutEffect(() => {
+    const distance = effectiveIndex - lastPage.current;
+    lastPage.current = effectiveIndex;
+    const el = reader.current;
+    el.scrollTop = 0;
+    if (!distance || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Move only the new lesson. The live position and thumb controls stay put.
+    const motion = el.firstElementChild.animate(
+      [{ transform: `translateX(${Math.sign(distance) * 24}px)` }, { transform: 'none' }],
+      { duration: 300, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+    );
+    return () => motion.cancel();
+  }, [effectiveIndex, slideId]);
 
   return (
-    <div className={`cmp-app${rewound ? ' cmp-has-rewind' : ''}`}>
-      <header className={`cmp-appbar${scrolled ? ' is-scrolled' : ''}`}>
+    <div className="cmp-app" data-mode={item?.type}>
+      <header className="cmp-appbar">
         <div className="cmp-appbar-row">
           <span className="cmp-position">
             {pageNumber ? (
@@ -456,7 +460,6 @@ function Companion({ sid }) {
           </span>
           <StatusChip connection={connection} following={following} hasLive={hasLive} />
         </div>
-        <h1 className="cmp-title">{hasLive ? title : 'ComCamp #25'}</h1>
         <LessonProgress
           value={effectiveIndex}
           presenter={presenterIndex}
@@ -465,18 +468,28 @@ function Companion({ sid }) {
         />
       </header>
 
-      <main className="cmp-main">
-        {!hasLive ? (
-          <section className="cmp-waiting" role="status">
-            <LoadingIndicator />
-            <h2>วิทยากรยังไม่เริ่มสไลด์</h2>
-            <p>เปิดหน้านี้ค้างไว้ได้เลย พอวิทยากรเริ่ม หน้านี้จะเปลี่ยนตามเอง</p>
-          </section>
-        ) : item && item.type === 'wiring' ? (
-          <WiringPlayer key={slideId} item={item} />
-        ) : (
-          <Fallback key={slideId} />
-        )}
+      <main className="cmp-main" ref={reader}>
+        <div className="cmp-page" key={slideId}>
+          <h1 className="cmp-title" aria-live="polite">{hasLive ? thaiKeep(title) : 'ComCamp #25'}</h1>
+          {!hasLive ? (
+            <section className="cmp-waiting" role="status">
+              <LoadingIndicator />
+              <h2>{connection === 'connected' ? 'รอวิทยากรเริ่มสไลด์' : 'กำลังเข้าห้อง'}</h2>
+              <p>เปิดหน้านี้ไว้ได้เลย สไลด์จะเปลี่ยนตามวิทยากร</p>
+            </section>
+          ) : item?.type === 'wiring' ? (
+            <WiringPlayer item={item} />
+          ) : item ? (
+            <Lesson
+              id={slideId}
+              item={item}
+              answer={answers[slideId]}
+              onAnswer={value => setAnswers(previous => ({ ...previous, [slideId]: value }))}
+            />
+          ) : (
+            <Fallback />
+          )}
+        </div>
       </main>
 
       <div className="cmp-dock">
@@ -489,6 +502,7 @@ function Companion({ sid }) {
             title={`กลับไปหน้าวิทยากร · หน้า ${presenterIndex + 1}`}
           >
             <Icon name="myLocation" />
+            กลับไปหน้า {presenterIndex + 1}
           </button>
         ) : null}
         <nav className="cmp-toolbar" aria-label="เปลี่ยนสไลด์">

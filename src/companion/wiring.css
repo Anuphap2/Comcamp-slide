@@ -2,7 +2,8 @@
 
 .wiring-player {
   display: grid;
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
 }
 
 .wp-intro {
@@ -40,8 +41,9 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-width: 72px;
-  height: 40px;
+  min-width: 56px;
+  height: 48px;
+  cursor: pointer;
   padding: 0 16px;
   border: 0;
   background: transparent;
@@ -56,7 +58,9 @@
   box-shadow: inset 1px 0 0 var(--md-sys-color-outline);
 }
 
-.wp-seg-btn[aria-checked='true'] {
+.wp-seg-btn:focus-visible { outline-offset: -4px; }
+.wp-seg-btn:active { background: var(--md-sys-color-surface-container-high); }
+.wp-seg-btn[aria-pressed='true'] {
   background: var(--md-sys-color-secondary-container);
   color: var(--md-sys-color-on-secondary-container);
 }
@@ -84,13 +88,25 @@
 
 /* Fixed footer height: model-viewer snaps its camera (no transition) whenever its box
    resizes, so step text and chip must not change the model area's height between steps. */
+.wp-sheet .b3d-sheet-close { width: 48px; height: 48px; }
+body:has(.wp-sheet) .cmp-app { visibility: hidden; }
+.wp-sheet { touch-action: pan-y; }
+.wp-sheet .b3d-sheet-body { touch-action: none; }
+.wp-sheet .wp-warn { padding: 6px 10px; margin-top: 4px; }
+@media (max-height: 480px) {
+  .wp-sheet .b3d-sheet-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .wp-sheet .b3d-sheet-head { grid-column: 1/-1; }
+  .wp-sheet .b3d-sheet-foot { overflow-y: auto; align-content: safe center; }
+}
 .wp-sheet-step {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  height: calc(3 * 1.45em);
+  height: min(24dvh, 9em);
   margin: 0;
-  overflow: hidden;
+  overflow-y: auto;
+  touch-action: pan-y;
   font-size: 15px;
   line-height: 1.45;
   color: var(--md-sys-color-on-surface);
@@ -116,8 +132,7 @@
   position: absolute;
   inset: 0;
   transform-origin: 50% 50%;
-  transition: transform var(--md-dur-default) var(--md-spring-default-spatial);
-  will-change: transform;
+  transition: transform var(--md-dur-fast) var(--md-spring-fast-effects);
 }
 
 .wp-board-img {
@@ -147,7 +162,7 @@
 
 .wp-mask-draw {
   stroke-dashoffset: 1;
-  animation: wp-draw 0.6s cubic-bezier(0.2, 0, 0, 1) forwards;
+  animation: wp-draw 300ms 140ms var(--md-spring-fast-effects) forwards;
 }
 
 @keyframes wp-draw {
@@ -160,7 +175,7 @@
   transform-box: fill-box;
   transform-origin: center;
   opacity: 0;
-  animation: wp-ping 1.5s cubic-bezier(0.2, 0, 0, 1) infinite;
+  animation: wp-ping 680ms 380ms var(--md-spring-fast-effects);
 }
 
 @keyframes wp-ping {
@@ -186,8 +201,9 @@
   flex-direction: column;
   align-items: center;
   gap: 1px;
-  max-width: 44%;
-  padding: 5px 10px;
+  /* The board zooms 1.55× and the label is 16% of its width from the pin. */
+  max-width: 25%;
+  padding: 5px 6px;
   border: 2px solid var(--md-sys-color-primary);
   border-radius: var(--md-shape-md);
   background: var(--md-sys-color-inverse-surface);
@@ -197,7 +213,8 @@
   font-weight: 650;
   line-height: 1.25;
   text-align: center;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .wp-chip--safety {
@@ -263,6 +280,7 @@
 
 .wp-stepbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -281,18 +299,6 @@
   font-size: 16px;
 }
 
-.wp-board-tag {
-  display: inline-flex;
-  align-items: center;
-  height: 32px;
-  padding: 0 12px;
-  border-radius: var(--md-shape-sm);
-  box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant);
-  color: var(--md-sys-color-on-surface-variant);
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-}
 
 /* M3 linear progress, flat (the wave is reserved for live lesson state) */
 .wp-progress {
@@ -316,12 +322,11 @@
   line-height: 1.45;
   letter-spacing: -0.01em;
   text-wrap: pretty;
-  animation: wp-text-in var(--md-dur-fast) var(--md-spring-fast-spatial) both;
+  animation: wp-text-in var(--md-dur-effects) var(--md-spring-fast-effects) both;
 }
 
 @keyframes wp-text-in {
   from {
-    opacity: 0;
     transform: translateY(8px);
   }
 }
@@ -357,8 +362,8 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 56px;
-  padding: 0 20px;
+  min-height: 56px;
+  padding: 8px 14px;
   border: 0;
   font-size: 16px;
   font-weight: 600;

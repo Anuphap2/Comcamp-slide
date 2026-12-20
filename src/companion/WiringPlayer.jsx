@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { boards } from './boards.js';
 import { Icon } from './icons.jsx';
 import { Board3D } from '../board3d/Board3D.jsx';
@@ -81,10 +81,7 @@ export function WiringPlayer({ item }) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const maskId = `wp-mask-${uid}`;
 
-  useEffect(() => {
-    setStepIndex(0);
-    setDone(readDone(storageKey, count));
-  }, [storageKey, count]);
+  const stage = useRef(null);
 
   const board = boards[item?.board] || boards.uno;
   const W = board.width;
@@ -147,9 +144,11 @@ export function WiringPlayer({ item }) {
   };
   const toggle = (i) => setDoneAt(i);
   const isLast = index === count - 1;
+  const finished = isLast && doneCount === count;
   const completeStep = () => {
     setDoneAt(index, true);
-    if (!isLast) setStepIndex(index + 1);
+    const next = isLast ? done.findIndex((checked, i) => !checked && i !== index) : index + 1;
+    if (next >= 0) setStepIndex(next);
   };
   const navButtons = (
     <div className="wp-nav">
@@ -162,9 +161,9 @@ export function WiringPlayer({ item }) {
       >
         <Icon name="chevronLeft" />
       </button>
-      <button type="button" className="wp-btn wp-btn--filled" onClick={completeStep}>
-        <Icon name={isLast ? 'doneAll' : 'check'} />
-        <span>{isLast ? 'เสร็จขั้นสุดท้าย' : 'เสร็จแล้ว · ขั้นต่อไป'}</span>
+      <button type="button" className="wp-btn wp-btn--filled" onClick={completeStep} disabled={finished}>
+        <Icon name={finished ? 'doneAll' : 'check'} />
+        <span>{finished ? 'ครบทุกขั้นแล้ว' : isLast ? 'เช็กขั้นสุดท้าย' : 'เสร็จแล้ว · ขั้นต่อไป'}</span>
       </button>
     </div>
   );
@@ -192,26 +191,17 @@ export function WiringPlayer({ item }) {
     <div className="wiring-player">
       {item.intro ? <p className="wp-intro">{item.intro}</p> : null}
 
-      <div className="wp-stage-wrap">
-        <div className="wp-seg" role="radiogroup" aria-label="มุมมองบอร์ด">
-          <button
-            type="button"
-            role="radio"
-            aria-checked={!view3d}
-            className="wp-seg-btn"
-            onClick={() => chooseView(false)}
-          >
-            <span>2D</span>
-          </button>
-          <button
-            type="button"
-            role="radio"
-            aria-checked={view3d}
-            className="wp-seg-btn"
-            onClick={() => chooseView(true)}
-          >
-            <span>3D</span>
-          </button>
+      <div className="wp-stage-wrap" ref={stage}>
+        <div className="wp-stepbar">
+          <strong>{boardName}</strong>
+          <div className="wp-seg" role="group" aria-label="มุมมองบอร์ด">
+            <button type="button" aria-pressed={!view3d} className="wp-seg-btn" onClick={() => chooseView(false)}>
+              2D
+            </button>
+            <button type="button" aria-pressed={view3d} className="wp-seg-btn" onClick={() => chooseView(true)}>
+              3D
+            </button>
+          </div>
         </div>
         {view3d && !phone ? (
           <>
@@ -338,7 +328,7 @@ export function WiringPlayer({ item }) {
           <span className="wp-counter">
             ขั้น <strong>{index + 1}</strong> จาก {count}
           </span>
-          <span className="wp-board-tag">{boardName}</span>
+          <strong>{isSafety ? 'USB' : step.pin}</strong>
         </div>
         <div className="wp-progress" aria-hidden="true">
           <span style={{ width: `${((index + 1) / count) * 100}%` }} />
@@ -369,8 +359,9 @@ export function WiringPlayer({ item }) {
                 <span className="wp-chip-from">{step.from}</span>
                 <span className="wp-chip-to">{isSafety ? step.to : `→ ${step.to}`}</span>
               </div>
-              <p className="wp-sheet-step">
+              <p key={index} className="wp-sheet-step">
                 <strong>ขั้น {index + 1}/{count}</strong> {step.text}
+                {step.warn && <span className="wp-warn">{step.warn}</span>}
               </p>
               {navButtons}
             </>
@@ -417,7 +408,11 @@ export function WiringPlayer({ item }) {
                 <button
                   type="button"
                   className="wp-step-link"
-                  onClick={() => setStepIndex(i)}
+                  onClick={() => {
+                    setStepIndex(i);
+                    stage.current.scrollIntoView({ block: 'start' });
+                    stage.current.querySelector('[aria-pressed=true]').focus({ preventScroll: true });
+                  }}
                   aria-current={current ? 'step' : undefined}
                 >
                   <span className="wp-step-label">{s.text}</span>
