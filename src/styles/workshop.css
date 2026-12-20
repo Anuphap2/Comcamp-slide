@@ -612,7 +612,8 @@
   font-family: var(--mono);
   min-width: 1.1em;
 }
-/* Page 2 (night-before): the question stands on its own, choices are icon rows. */
+/* Page 2 (night-before): the question stands on its own; choices are an M3 Expressive
+   connected list. Number leads in a filled circle (readable from the back row), icon trails. */
 .teaching#night-before .hub-quiz {
   grid-template-columns: minmax(0, 43cqw) minmax(0, 1fr);
   gap: 5cqw;
@@ -623,54 +624,72 @@
   padding: 0;
 }
 .teaching#night-before .hub-quiz h1 {
-  font-size: 3.9cqw;
-  line-height: 1.16;
-  margin-bottom: 1.8cqw;
+  font-size: 4.2cqw;
+  line-height: 1.14;
+  margin: 0;
 }
 .teaching#night-before .hub-quiz .card p {
   font-size: 2.1cqw;
   text-wrap: pretty;
 }
 .teaching#night-before .hub-quiz > div:last-child {
-  gap: 1cqw;
-}
-.teaching#night-before .hub-quiz h2 {
-  margin-bottom: 0.4cqw;
+  gap: 0.3cqw;
 }
 .teaching#night-before .hub-quiz .choice-item {
   align-items: center;
-  gap: 1.3cqw;
+  gap: 1.6cqw;
   width: 100%;
-  padding: 1.1cqw 1.6cqw 1.1cqw 1.4cqw;
-  border-color: transparent;
-  border-radius: var(--md-shape-lg);
+  min-height: 7.2cqw;
+  padding: 1.1cqw 1.9cqw 1.1cqw 1.25cqw;
+  border: 0;
+  border-radius: 0.5cqw;
   font-size: 2.15cqw;
+  font-weight: 600;
   line-height: 1.3;
 }
-.teaching#night-before .hub-quiz .choice-item b {
-  font-size: 2.4cqw;
-  min-width: 1.2em;
-  text-align: center;
+.teaching#night-before .hub-quiz .choice-item:first-child {
+  border-top-left-radius: 2cqw;
+  border-top-right-radius: 2cqw;
 }
-.teaching#night-before .hub-quiz .choice-icon {
-  order: 0;
+.teaching#night-before .hub-quiz .choice-item:last-child {
+  border-bottom-left-radius: 2cqw;
+  border-bottom-right-radius: 2cqw;
+}
+.teaching#night-before .hub-quiz .choice-item b {
+  display: grid;
+  place-items: center;
   flex: none;
   width: 4.4cqw;
   height: 4.4cqw;
-  padding: 0.9cqw;
-  border-radius: var(--md-shape-md);
-  background: var(--md-quiz-container-high);
+  min-width: 0;
+  border-radius: 50%;
+  background: var(--md-quiz-accent);
+  color: var(--md-quiz-surface);
+  font: 700 2.3cqw/1 var(--mono);
+}
+.teaching#night-before .hub-quiz .choice-item > span {
+  flex: 1;
+}
+.teaching#night-before .hub-quiz .choice-icon {
+  order: 1;
+  flex: none;
+  width: 2.7cqw;
+  height: 2.7cqw;
   fill: none;
-  stroke: var(--md-quiz-accent);
-  stroke-width: 1.8;
+  stroke: var(--md-quiz-on-variant);
+  stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
+  opacity: 0.85;
 }
 .teaching#night-before .hub-quiz .choice-icon :is(path, rect) {
   stroke: inherit;
 }
 .teaching#night-before .hub-quiz .choice-item > span {
   text-wrap: pretty;
+}
+.teaching#night-before .hub-quiz .choice-item:hover {
+  background: var(--md-quiz-container-high);
 }
 .teaching .hub-quiz .choice-item:hover,
 .teaching .hub-quiz .room-net:hover {

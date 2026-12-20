@@ -52,15 +52,15 @@ function keepAside(text) {
   );
 }
 
-export function Predict({ situation, choices, heading, visual }) {
+export function Predict({ situation, choices, heading, visual, prompt = 'ยกมือเลือกคำตอบ' }) {
   return (
     <div className="grid-2 hub-quiz">
       <div className="card card-accent">
         {heading || <h2>ชวนคิดก่อนลงมือ</h2>}
-        <p><KeepTerms>{situation}</KeepTerms></p>
+        {situation && <p><KeepTerms>{situation}</KeepTerms></p>}
       </div>
       <div>
-        <h2>ยกมือเลือกคำตอบ</h2>
+        {prompt && <h2>{prompt}</h2>}
         {visual}
         {choices.map(([choice, , icon], i) => (
           <div className="room-net choice-item" key={choice}>
