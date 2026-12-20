@@ -673,8 +673,13 @@ export const foundation = {
       <li>ลองเปลี่ยน WAIT_MS เป็น 500</li>
     </ul>,
     <div className="code-stack">
+      {/* The two values the cues ask the class to change are marked. */}
       <pre className="safe-zone">
-        <Syntax>{'const char* MY_NAME = "COMCAMP";\nconst int WAIT_MS = 1000;'}</Syntax>
+        <Syntax>{'const char* MY_NAME = '}</Syntax>
+        <mark className="code-mark"><Syntax>{'"COMCAMP"'}</Syntax></mark>
+        <Syntax>{';\nconst int WAIT_MS = '}</Syntax>
+        <mark className="code-mark"><Syntax>{'1000'}</Syntax></mark>
+        <Syntax>{';'}</Syntax>
       </pre>
       <pre>
         <Syntax>

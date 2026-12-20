@@ -372,6 +372,13 @@ body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
 .bb-art .bb-hole {
   transform: none; /* demos.css .bb-hole:hover scales the HTML demo holes */
 }
+/* Slide 14 (#first-path): the values the cues ask the class to edit. */
+.code-mark {
+  background: rgb(251 192 45 / 0.5);
+  color: inherit;
+  border-radius: 0.25em;
+  padding: 0 0.12em;
+}
 .bb-note {
   margin-top: 1cqw;
   text-align: center;
