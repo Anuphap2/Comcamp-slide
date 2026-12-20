@@ -368,7 +368,6 @@ body:has(.wp-sheet) .cmp-app { visibility: hidden; }
   font-size: 16px;
   font-weight: 600;
   line-height: 24px;
-  transition: border-radius var(--md-dur-fast) var(--md-spring-fast-spatial);
 }
 
 .wp-btn--tonal {
@@ -382,14 +381,6 @@ body:has(.wp-sheet) .cmp-app { visibility: hidden; }
   border-radius: var(--md-shape-full);
   background: var(--md-sys-color-primary);
   color: var(--md-sys-color-on-primary);
-}
-
-.wp-btn--filled:active {
-  border-radius: var(--md-shape-lg);
-}
-
-.wp-btn--tonal:active:not(:disabled) {
-  border-radius: var(--md-shape-full);
 }
 
 .wp-btn:disabled {

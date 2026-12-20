@@ -36,8 +36,18 @@ function PinFinder({ id }) {
   </section>;
 }
 
+// Digital pages: a momentary push button (held = LOW), like the real one. Circuit pages: a toggle switch.
 function Switch({ digital, initial }) {
   const [down, toggle] = useState(initial);
+  const key = e => e.key === ' ' || e.key === 'Enter';
+  const press = digital ? {
+    onPointerDown: e => { e.currentTarget.setPointerCapture(e.pointerId); toggle(true); },
+    onPointerUp: () => toggle(false),
+    onPointerCancel: () => toggle(false),
+    onKeyDown: e => { if (key(e)) { e.preventDefault(); toggle(true); } },
+    onKeyUp: e => { if (key(e)) toggle(false); },
+    onContextMenu: e => e.preventDefault(),
+  } : { onClick: () => toggle(!down) };
   return <div className="switch-demo" data-closed={down}>
     <svg viewBox="0 0 320 140" role="img" aria-label={down ? 'สวิตช์ปิดวงจร' : 'สวิตช์เปิดวงจร'}>
       <g fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
@@ -52,7 +62,7 @@ function Switch({ digital, initial }) {
         {digital ? <><circle cx="204" cy="38" r="6"/><text x="204" y="23">D2</text></> : <><circle className="led" cx="204" cy="38" r="14"/><text x="204" y="72">LED</text></>}
       </g>
     </svg>
-    <div className="switch-control"><button className="wp-btn wp-btn--filled" aria-pressed={down} onClick={() => toggle(!down)}>{down ? 'ปล่อยปุ่ม' : 'กดปุ่ม'}</button>
+    <div className="switch-control"><button className="wp-btn wp-btn--filled" aria-pressed={down} {...press}>{digital ? (down ? 'กำลังกด' : 'กดค้างไว้') : down ? 'ปล่อยปุ่ม' : 'กดปุ่ม'}</button>
       <output>{digital ? (down ? 'D2 · LOW (0 V)' : 'D2 · HIGH (5 V)') : (down ? 'LED ติด' : 'LED ดับ')}</output>
       {digital && <code>digitalRead(2) == LOW → {String(down)}</code>}
     </div>

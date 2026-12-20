@@ -197,6 +197,10 @@ strong {
   isolation: isolate;
   cursor: pointer;
   touch-action: manipulation;
+  /* A long press must not select the label or open the callout: either cancels the tap on Android. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .cmp-icon-btn::after,
@@ -229,6 +233,36 @@ strong {
 .wp-check-btn:active::after,
 .wp-step-link:active::after {
   opacity: 0.12;
+}
+
+/* Press: compact buttons keep their shape, dip a little and get a ripple from the centre. */
+@media (prefers-reduced-motion: no-preference) {
+  .cmp-icon-btn,
+  .cmp-fab,
+  .wp-btn {
+    transition: transform 180ms var(--md-spring-fast-effects);
+  }
+  .cmp-icon-btn:active:not(:disabled),
+  .cmp-fab:active,
+  .wp-btn:active:not(:disabled) {
+    transform: scale(0.95);
+    transition-duration: 85ms;
+  }
+  .cmp-icon-btn:active:not(:disabled)::before,
+  .cmp-fab:active::before,
+  .wp-btn:active:not(:disabled)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 50%;
+    background: currentColor;
+    animation: press-ripple 200ms var(--md-spring-fast-effects) forwards;
+  }
+}
+@keyframes press-ripple {
+  from { transform: scale(0.3); opacity: 0.16; }
+  to { transform: scale(1.5); opacity: 0; }
 }
 
 /* ---------- App shell ---------- */
@@ -633,7 +667,6 @@ strong {
 }
 
 .cmp-toolbar .cmp-icon-btn:active:not(:disabled) {
-  border-radius: var(--md-shape-full);
   background: rgba(255, 255, 255, 0.16);
 }
 
@@ -651,12 +684,6 @@ strong {
   border-radius: var(--md-shape-full);
   background: var(--md-sys-color-secondary-container);
   color: var(--md-sys-color-on-secondary-container);
-  transition: border-radius var(--md-dur-fast) var(--md-spring-fast-spatial);
-}
-
-/* M3 Expressive shape morph on press: round to squircle */
-.cmp-icon-btn:active:not(:disabled) {
-  border-radius: var(--md-shape-md);
 }
 
 .cmp-icon-btn:disabled {
