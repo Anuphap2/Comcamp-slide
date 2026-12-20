@@ -156,7 +156,32 @@
 .camp-uno { display: block; width: 100%; border-radius: var(--md-shape-xl); background: white; }
 .finder { display: grid; gap: 10px; }
 .finder-head, .switch-control { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-.finder-head .wp-btn { height: 48px; padding: 0 18px; }
+.finder-head .wp-btn {
+  padding: 0 18px;
+  transition: transform 180ms var(--md-spring-fast-effects);
+}
+.finder-head .wp-btn:active:not(:disabled) {
+  border-radius: var(--md-shape-lg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .finder-head .wp-btn:active {
+    transform: scale(.95);
+    transition-duration: 85ms;
+  }
+  .finder-head .wp-btn:active::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 50%;
+    background: currentColor;
+    animation: finder-ripple 200ms var(--md-spring-fast-effects) forwards;
+  }
+}
+@keyframes finder-ripple {
+  from { transform: scale(.3); opacity: .16; }
+  to { transform: scale(1.5); opacity: 0; }
+}
 .finder-photo { position: relative; background: white; border-radius: var(--md-shape-xl); overflow: hidden; }
 .finder-photo img { display: block; width: 100%; height: auto; }
 .finder-target {
