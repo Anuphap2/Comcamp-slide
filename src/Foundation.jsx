@@ -85,6 +85,7 @@ function Strip() {
   const [on, setOn] = useState(null); // { row, right } of the hovered strip
   const show = (row, right) => () => setOn({ row, right });
   return (
+    <>
     <svg
       className="bb-art"
       viewBox="0 0 540 322"
@@ -140,6 +141,8 @@ function Strip() {
         </text>
       ))}
     </svg>
+    <figcaption className="bb-note">ชี้หรือแตะรูไหนก็ได้ แถบเหลืองคือรูที่ไฟเดินถึงกัน</figcaption>
+    </>
   );
 }
 

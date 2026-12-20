@@ -372,6 +372,19 @@ body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
 .bb-art .bb-hole {
   transform: none; /* demos.css .bb-hole:hover scales the HTML demo holes */
 }
+.bb-note {
+  margin-top: 1cqw;
+  text-align: center;
+  font-size: 1.5cqw;
+  font-weight: 500;
+  color: var(--md-on-surface-variant);
+}
+@media screen and (max-width: 680px) and (orientation: portrait) {
+  .bb-note {
+    margin-top: 2.5cqw;
+    font-size: 3.6cqw;
+  }
+}
 .bb-hover {
   fill: #fbc02d;
   opacity: 0.5;
