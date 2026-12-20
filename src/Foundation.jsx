@@ -393,18 +393,20 @@ function Rails() {
     <>
     <Picture
       className="pic bb-art"
-      h={392}
+      h={418}
       label="รางบวกและลบต่อยาวตามแนวตั้ง แถวกลางเชื่อมแนวนอนด้านละห้ารู ต่อ 5V ของ Uno เข้าราง + และ GND เข้าราง −"
       onPointerLeave={(e) => e.pointerType !== 'touch' && setBand(null)}
     >
+      {/* Shifted down 26 so the + / − signs sit above their rails. */}
+      <g transform="translate(0 26)">
       <rect className="bb-body" x="70" y="20" width="452" height="296" rx="24" />
       <rect className="bb-gap" x="329" y="20" width="22" height="296" />
       <path className="rail-pos-line" strokeWidth={6} d="M82 40V296" />
       <path stroke="#174878" strokeWidth={6} d="M152 40V296" />
-      <text className="mark-pos" x="37" y="76" fontSize="40">
+      <text className="mark-pos" x="103" y="10" fontSize="34">
         +
       </text>
-      <text fill="#174878" x="37" y="145" fontSize="40">
+      <text fill="#174878" x="131" y="10" fontSize="34">
         −
       </text>
       {[103, 131].map((x, i) => (
@@ -441,6 +443,7 @@ function Rails() {
       ))}
       <Tag x={135} y={364} text="Uno 5V → ราง +" tone="hot" w={250} />
       <Tag x={405} y={364} text="GND → ราง −" tone="gnd" w={250} />
+      </g>
     </Picture>
     <figcaption className="bb-note">ชี้หรือแตะรูไหนก็ได้ แถบเหลืองคือรูที่ไฟเดินถึงกัน</figcaption>
     </>
