@@ -315,12 +315,6 @@ strong {
   height: 18px;
 }
 
-.cmp-chip--live {
-  padding-left: 12px;
-  background: var(--md-sys-color-primary-container);
-  color: var(--md-sys-color-on-primary-container);
-}
-
 .cmp-chip--rewound {
   background: var(--md-sys-color-secondary-container);
   color: var(--md-sys-color-on-secondary-container);
@@ -335,21 +329,6 @@ strong {
 .cmp-chip--reconnecting {
   background: var(--md-sys-color-error-container);
   color: var(--md-sys-color-on-error-container);
-}
-
-.cmp-live-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: currentColor;
-  animation: cmp-live 1.6s var(--md-spring-fast-effects) infinite;
-}
-
-@keyframes cmp-live {
-  50% {
-    transform: scale(0.55);
-    opacity: 0.45;
-  }
 }
 
 /* Lesson progress: M3 Expressive wavy linear indicator.
@@ -642,7 +621,6 @@ strong {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cmp-live-dot,
   .cmp-progress.is-live .cmp-progress-active,
   .cmp-loading svg,
   .md-icon.is-spinning,

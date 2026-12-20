@@ -331,13 +331,15 @@ function StatusChip({ connection, following, hasLive }) {
     label = 'เชื่อมต่อแล้ว';
     icon = 'check';
   } else if (connection === 'connected') {
-    state = following ? 'live' : 'rewound';
-    label = following ? 'สด' : 'ย้อนดูอยู่';
-    icon = following ? null : 'history';
+    // Following the presenter is the normal state: no chip.
+    if (following) return null;
+    state = 'rewound';
+    label = 'ย้อนดูอยู่';
+    icon = 'history';
   }
   return (
     <span className={`cmp-chip cmp-chip--${state}`} role="status" aria-live="polite">
-      {icon ? <Icon name={icon} className={state === 'connecting' ? 'is-spinning' : ''} /> : <i className="cmp-live-dot" />}
+      <Icon name={icon} className={state === 'connecting' ? 'is-spinning' : ''} />
       {label}
     </span>
   );
