@@ -11,31 +11,21 @@ export default function RgbPwm() {
       </div>
       <h1 id="heading-rgb-pwm">หรี่ไฟและผสมสี RGB ด้วยการเปิด–ปิดไวมาก (PWM)</h1>
       <div className="body">
-        <div className="grid-2-left">
-          <div style={{ display: 'grid', gap: '0.75cqw' }}>
-            <div className="card card-amber" style={{ display: 'grid', gap: '0.65cqw' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1.1cqw' }}>
+        <div className="grid-2-left pwm-grid">
+          <div className="pwm-controls">
+            <ul className="intro-cues" role="list">
+              <li>กดเลือกสีทีละแบบ ดูเลขที่ไฮไลต์ในโค้ด</li>
+            </ul>
+            <div className="pwm-mood">
+              <div className="pwm-mood-head">
                 <div
                   className="rgb-orb"
                   id="rgb-mood-orb"
                   style={{ background: 'rgb(0, 140, 220)', boxShadow: '0 0 28px rgba(0, 140, 220, 0.6)' }}
                 />
-                <div style={{ minWidth: '0' }}>
-                  <strong
-                    id="rgb-mood-title"
-                    style={{ display: 'block', color: 'var(--teal-dark)', fontSize: '1.02em' }}
-                  >
-                    แสงสลัว: เปิดแสงฟ้าอ่อนสบายตา
-                  </strong>
-                  <code id="rgb-mood-code" style={{ fontSize: '0.82em' }}>
-                    R = 0 · G = 140 · B = 220
-                  </code>
-                  <p style={{ fontSize: '0.78em', color: 'var(--muted)', marginTop: '0.22em' }}>
-                    แต่ละสีปรับความสว่างได้ <code>0</code> (ดับ) ถึง <code>255</code> (สว่างสุด)
-                  </p>
-                </div>
+                <code id="rgb-mood-code">R = 0 · G = 140 · B = 220</code>
               </div>
-              <div style={{ display: 'flex', gap: '0.45em', flexWrap: 'wrap' }}>
+              <div className="pwm-presets">
                 <button type="button" className="seg-btn" data-pwm-preset="dark">
                   มืด → ส้มอุ่น
                 </button>
@@ -47,18 +37,17 @@ export default function RgbPwm() {
                 </button>
               </div>
             </div>
-            <div className="card">
-              <h2>
-                คำสั่งผสมสีบนขาที่มีเครื่องหมาย <code>~</code>
-              </h2>
-              <pre className="snippet" style={{ marginTop: '0.38em', fontSize: '0.75em' }}>
+            <div className="pwm-code">
+              <pre className="snippet">
                 <span className="fn">{'analogWrite'}</span>
                 {'('}
                 <span className="num">{'9'}</span>
                 {',  '}
-                <span id="pwm-code-r" className="num">
-                  {'0'}
-                </span>
+                <mark className="code-mark">
+                  <span id="pwm-code-r" className="num">
+                    {'0'}
+                  </span>
+                </mark>
                 {');   '}
                 <span className="cm">{'// ขา ~9  คุมสีแดง (R)'}</span>
                 {'\n'}
@@ -66,9 +55,11 @@ export default function RgbPwm() {
                 {'('}
                 <span className="num">{'10'}</span>
                 {', '}
-                <span id="pwm-code-g" className="num">
-                  {'140'}
-                </span>
+                <mark className="code-mark">
+                  <span id="pwm-code-g" className="num">
+                    {'140'}
+                  </span>
+                </mark>
                 {'); '}
                 <span className="cm">{'// ขา ~10 คุมสีเขียว (G)'}</span>
                 {'\n'}
@@ -76,19 +67,18 @@ export default function RgbPwm() {
                 {'('}
                 <span className="num">{'11'}</span>
                 {', '}
-                <span id="pwm-code-b" className="num">
-                  {'220'}
-                </span>
+                <mark className="code-mark">
+                  <span id="pwm-code-b" className="num">
+                    {'220'}
+                  </span>
+                </mark>
                 {'); '}
                 <span className="cm">{'// ขา ~11 คุมสีน้ำเงิน (B)'}</span>
                 {'\n'}
               </pre>
             </div>
           </div>
-          <div className="diagram-box" style={{ display: 'grid', gap: '0.65cqw' }}>
-            <strong style={{ fontSize: '0.88em', color: 'var(--teal-dark)' }}>
-              เบื้องหลัง PWM: บอร์ดกะพริบเปิด–ปิดเร็ว 500 ครั้ง/วิ จนตาเห็นเป็นความสว่าง!
-            </strong>
+          <div className="pwm-wave">
             <svg
               viewBox="0 0 460 220"
               role="img"
@@ -168,10 +158,6 @@ export default function RgbPwm() {
                 strokeLinejoin="round"
               />
             </svg>
-            <p style={{ fontSize: '0.78em', color: 'var(--muted)', margin: '0 4px' }}>
-              แท่งคลื่น <strong>กว้าง = เปิดนาน (สว่างมาก)</strong> · แท่งคลื่น <strong>แคบ = เปิดสั้น (ไฟหรี่)</strong> ·
-              เรียบแบน = ปิดสนิท
-            </p>
           </div>
         </div>
       </div>

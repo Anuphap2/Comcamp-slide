@@ -64,7 +64,7 @@
   .teaching nav { gap: 4cqw; }
   .teaching #welcome-start-btn { padding: 2.3cqw 3cqw; }
   .teaching nav button, .teaching .code-trigger { font-size: 4cqw; }
-  .teaching .canvas h1, .teaching#kit-parts h1, .teaching:is(#timer, #day-one) .lesson-split h1,
+  .teaching .canvas h1, .teaching#kit-parts h1, .teaching#timer .lesson-split h1,
   .slide.foundation .intro-stage h1 { font-size: 7.2cqw; }
   .teaching .body, .lesson-stage, .slide.foundation .intro-explain,
   .slide.foundation#tinkercad-demo .intro-explain,
@@ -99,8 +99,8 @@
   .teaching .lesson-stage .card:is(button, [data-current]),
   .teaching .hub-quiz .room-net { padding: 2.5cqw; }
   .teaching .hub-quiz { align-content: center; }
-  .teaching:is(#night-before, #bell-hook) .hub-quiz { grid-template-columns: minmax(0, 1fr); gap: 7cqw; }
-  .teaching:is(#night-before, #bell-hook) .hub-quiz h1 { font-size: 8.4cqw; }
+  .teaching:is(#night-before, #bell-hook, #rule-predict) .hub-quiz { grid-template-columns: minmax(0, 1fr); gap: 7cqw; }
+  .teaching:is(#night-before, #bell-hook, #rule-predict) .hub-quiz h1 { font-size: 8.4cqw; }
   .roadmap { grid-template-columns: 1fr; gap: 2cqw; }
   .roadmap-card { display: grid; grid-template-columns: auto 1fr; column-gap: 4cqw; row-gap: 0.6cqw; padding: 4.5cqw; border-radius: 5cqw; }
   .roadmap-icon { grid-row: span 3; width: 9cqw; height: 9cqw; margin: 0; align-self: center; }
@@ -108,14 +108,14 @@
   .roadmap-title { font-size: 6cqw; }
   .roadmap-sub { font-size: 4cqw; }
   .slide-legend span { font-size: 3.2cqw; padding: 0.8cqw 2cqw; }
-  .teaching:is(#night-before, #bell-hook) .hub-quiz > div:last-child { gap: 1cqw; }
-  .teaching:is(#night-before, #bell-hook) .hub-quiz .choice-item {
+  .teaching:is(#night-before, #bell-hook, #rule-predict) .hub-quiz > div:last-child { gap: 1cqw; }
+  .teaching:is(#night-before, #bell-hook, #rule-predict) .hub-quiz .choice-item {
     min-height: 18cqw; padding: 3cqw 4.5cqw 3cqw 3cqw; gap: 3.6cqw; font-size: 4.6cqw; border-radius: 1.5cqw;
   }
-  .teaching:is(#night-before, #bell-hook) .hub-quiz .choice-item:first-child { border-top-left-radius: 6cqw; border-top-right-radius: 6cqw; }
-  .teaching:is(#night-before, #bell-hook) .hub-quiz .choice-item:last-child { border-bottom-left-radius: 6cqw; border-bottom-right-radius: 6cqw; }
-  .teaching:is(#night-before, #bell-hook) .hub-quiz .choice-item b { width: 10.5cqw; height: 10.5cqw; font-size: 5.2cqw; }
-  .teaching:is(#night-before, #bell-hook) .hub-quiz .choice-icon { width: 6.4cqw; height: 6.4cqw; }
+  .teaching:is(#night-before, #bell-hook, #rule-predict) .hub-quiz .choice-item:first-child { border-top-left-radius: 6cqw; border-top-right-radius: 6cqw; }
+  .teaching:is(#night-before, #bell-hook, #rule-predict) .hub-quiz .choice-item:last-child { border-bottom-left-radius: 6cqw; border-bottom-right-radius: 6cqw; }
+  .teaching:is(#night-before, #bell-hook, #rule-predict) .hub-quiz .choice-item b { width: 10.5cqw; height: 10.5cqw; font-size: 5.2cqw; }
+  .teaching:is(#night-before, #bell-hook, #rule-predict) .hub-quiz .choice-icon { width: 6.4cqw; height: 6.4cqw; }
   .teaching .room-tuning input[type='color'] { width: 12cqw; height: 9cqw; }
   .teaching .room-stage { padding: 3cqw; }
   .teaching#room-check h2 { font-size: 6cqw; }
@@ -143,7 +143,7 @@
   .pin-card li { padding: 1.7cqw 2.2cqw; border-radius: 2.4cqw; font-size: 3.5cqw; }
   .pin-card p { font-size: 3.1cqw; }
   .teaching .lesson-hint.cue { padding: 3cqw 4cqw; border-radius: 4cqw; }
-  :is(#bell-wires, #rfid-wires) .static-step { border-radius: 4cqw; padding: 2.6cqw 3.4cqw; }
+  :is(#bell-wires, #rfid-wires, #curtain-wires, #security-wires) .static-step { border-radius: 4cqw; padding: 2.6cqw 3.4cqw; }
   #digital .pullup-stage { gap: 5cqw; }
   #digital #pu-state-title { font-size: 6cqw; }
   #digital .pu-button { font-size: 4.2cqw; padding: 3cqw 6cqw; }
@@ -161,4 +161,97 @@
   #arduino-ide-steps .ide-steps p { font-size: 4.4cqw; }
   #arduino-ide-steps .ide-note { font-size: 4cqw; padding: 3cqw 4cqw; border-radius: 4cqw; }
   .bell-signal { padding: 3cqw 4cqw; border-radius: 5cqw; margin-bottom: 3cqw; }
+  .wu-stages { gap: 4cqw; }
+  .wu-bars { flex-direction: column; gap: 2.4cqw; }
+  .wu-bar { flex: none; min-width: 0; grid-template-columns: 26cqw minmax(0, 1fr); align-items: center; gap: 3cqw; padding: 4cqw 5cqw; border-radius: 5cqw; }
+  .wu-bar b { font-size: 7.4cqw; gap: 1.6cqw; }
+  .wu-bar b small { font-size: 4.2cqw; }
+  .wu-bar span { font-size: 4.6cqw; }
+  .wu-chips { gap: 2cqw; }
+  .wu-chips li { padding: 2cqw 4cqw; font-size: 4.2cqw; }
+  .wu-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4cqw; }
+  .wu-skills > li { padding: 4cqw; border-radius: 5cqw; gap: 2.4cqw; }
+  .wu-skills h2 { font-size: 4.6cqw; }
+  .wu-skills ul { gap: 1.4cqw; }
+  .wu-skills ul li { padding: 1.2cqw 2.4cqw; font-size: 3.2cqw; }
+  .wu-help { grid-template-columns: minmax(0, 1fr); gap: 2.4cqw; }
+  .wu-help > li { padding: 4.4cqw 5cqw; border-radius: 5cqw; gap: 2.6cqw; }
+  .wu-help h2 { font-size: 5.4cqw; }
+  .wu-help ul { gap: 2cqw; }
+  .wu-help ul li { padding-left: 4.6cqw; font-size: 4.2cqw; }
+  .wu-help ul li::before { width: 1.8cqw; height: 1.8cqw; }
+  .credit-list { gap: 2.4cqw; }
+  .credit-list li { grid-template-columns: minmax(0, 1fr); padding: 3.4cqw 4.4cqw; border-radius: 4.6cqw; gap: 1cqw; }
+  .credit-list strong { font-size: 4.6cqw; }
+  .credit-list span { font-size: 3.8cqw; }
+  .credit-list code { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 1.4cqw; padding: 1.2cqw 3cqw; font-size: 3.8cqw; }
+  .credit-note { font-size: 3.6cqw; }
+}
+
+@media screen and (max-width: 680px) and (orientation: portrait) {
+  #rule-predict .predict-data { font-size: 4.6cqw; gap: 3cqw; padding: 3.4cqw 4cqw; margin-bottom: 3cqw; }
+  #rule-predict .predict-data dl { gap: 2.2cqw; }
+  #rule-predict .predict-data dl > div { grid-template-columns: 17cqw minmax(0, 1fr) minmax(0, 1fr); gap: 2.4cqw; }
+  #rule-predict .predict-data dt { padding: 0.6cqw 3cqw; }
+  #team-test .qc-list { gap: 2.4cqw; }
+  #team-test .qc-badge { gap: 3.6cqw; padding: 3.6cqw 4.4cqw; border-radius: 4.6cqw; }
+  #team-test .qc-badge b { width: 9.6cqw; height: 9.6cqw; font-size: 5cqw; }
+  #team-test .qc-badge strong { font-size: 5cqw; }
+  #team-test .qc-badge span { font-size: 4cqw; margin-top: 0.8cqw; }
+  #ota-bonus .ota-stack { gap: 3cqw; }
+}
+
+@media screen and (max-width: 680px) and (orientation: portrait) {
+  :is(#room-wiring, #room-button) .static-step { border-radius: 4cqw; padding: 2.6cqw 3.4cqw; }
+  #rgb-pwm .pwm-grid { grid-template-columns: minmax(0, 1fr); gap: 4cqw; }
+  #rgb-pwm .pwm-controls { gap: 3cqw; }
+  #rgb-pwm .intro-cues { font-size: 4.6cqw; }
+  #rgb-pwm .intro-cues li { padding: 3cqw 4cqw; border-radius: 4cqw; }
+  #rgb-pwm .pwm-mood { gap: 3cqw; padding: 4cqw; border-radius: 5cqw; }
+  #rgb-pwm .pwm-mood-head { gap: 4cqw; }
+  #rgb-pwm .rgb-orb { width: 11cqw; height: 11cqw; }
+  #rgb-pwm #rgb-mood-code { font-size: 4.2cqw; }
+  #rgb-pwm .pwm-presets { gap: 2cqw; }
+  #rgb-pwm .seg-btn { padding: 2cqw 3.6cqw; font-size: 4cqw; }
+  #rgb-pwm .snippet { padding: 4cqw; border-radius: 4.5cqw; font-size: 3.7cqw; white-space: pre-wrap; }
+}
+
+/* Slides 31–40 on phones */
+@media screen and (max-width: 680px) and (orientation: portrait) {
+  :is(#rfid-lab, #security-lab) .cue-stage figure { gap: 5cqw; }
+  .cue-stage figure pre.lab-code { font-size: 3.4cqw; }
+  :is(#analog-light, #dht-signal) :is(.al-cue, .dht-cue) { padding: 2cqw 4.4cqw; font-size: 4cqw; }
+  #analog-light .al-stage { grid-template-columns: minmax(0, 1fr); gap: 5cqw; }
+  #analog-light .al-side { gap: 3.4cqw; }
+  #analog-light .al-panel { gap: 3.4cqw; padding: 5cqw; border-radius: 5.5cqw; }
+  #analog-light .al-head { font-size: 4.4cqw; }
+  #analog-light .al-tag { padding: 0.8cqw 3cqw; font-size: 3.6cqw; }
+  #analog-light .al-presets { gap: 1.6cqw; }
+  #analog-light .seg-btn { padding: 1.6cqw 3cqw; font-size: 3.7cqw; min-height: 0; }
+  #analog-light .al-unit { font-size: 3.6cqw; }
+  #analog-light .big-mono { font-size: 11cqw; }
+  #analog-light .al-volt div { font-size: 6cqw; }
+  #analog-light .analog-bar-wrap { height: 2.6cqw; }
+  #dht-signal .dht-stage { gap: 4cqw; }
+  #dht-signal .dht-tile { gap: 3.4cqw; padding: 5cqw; border-radius: 5.5cqw; }
+  #dht-signal .dht-head h2 { font-size: 5.4cqw; }
+  #dht-signal .dht-pin { padding: 1cqw 3.2cqw; font-size: 3.6cqw; }
+  #dht-signal .dht-read .big-mono { font-size: 9.6cqw; }
+  #dht-signal .dht-unit { padding: 0.8cqw 2.6cqw; font-size: 3.6cqw; }
+  #hysteresis .hy-stage { gap: 5cqw; }
+  #hysteresis .hy-plot { gap: 3cqw; padding: 4cqw; border-radius: 5.5cqw; }
+  #hysteresis .hy-top .seg-group { width: 100%; grid-auto-flow: column; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0.8cqw; gap: 0.8cqw; }
+  #hysteresis .hy-top .seg-group > .seg-btn { min-height: 0; padding: 2.2cqw 1cqw; font-size: 3.6cqw; }
+  #hysteresis .hy-panel { gap: 4cqw; }
+  #hysteresis .hy-panel .btn { padding: 3cqw 6cqw; font-size: 4.2cqw; }
+  #hysteresis .hy-rules { gap: 2cqw; }
+  #hysteresis .hy-rules li { padding: 3cqw 4.4cqw; border-radius: 4.4cqw; font-size: 4.4cqw; }
+  #hysteresis .hy-rules code { font-size: 4.4cqw; }
+  #hysteresis .hy-ask { gap: 2.6cqw; padding: 4.4cqw; border-radius: 5cqw; }
+  #hysteresis .hy-ask strong { font-size: 4.4cqw; }
+  #hysteresis .step-pills { gap: 1.4cqw; }
+  #hysteresis .step-pill { min-height: 0; padding: 2cqw 0; font-size: 3.4cqw; }
+}
+@media screen and (max-width: 680px) and (orientation: portrait) {
+  #hysteresis .hy-pt { font-size: 17px; }
 }

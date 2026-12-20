@@ -479,16 +479,16 @@ export function IrBoard() {
 export function EspRoomBoard() {
   const [step, setStep] = useSequence(4);
   const steps = [
-    ['จ่ายไฟ 3V3 เข้าราง + และ GND เข้าราง −', 'เก็บ Uno ออกทั้งหมด! ใช้สายจากขา 3V3 ของ NodeMCU เท่านั้น ห้ามใช้ VIN หรือ 5V'],
+    ['จ่ายไฟ 3V3 เข้าราง + และ GND เข้าราง −', 'ใช้สายจากขา 3V3 ของ NodeMCU เท่านั้น ห้ามใช้ VIN หรือ 5V'],
     ['ต่อแสง LDR + R 10 kΩ → A0', 'LDR ที่ a12–a16 · R 10 kΩ ที่ b16–b20 · c12 ไปราง + · c20 ไปราง − · จุดร่วม c16 ไป A0'],
     ['ต่อโมดูล DHT11 → D6', 'ใช้ DHT11 รุ่น 3.3V ต่อ VCC เข้าราง +, GND เข้าราง − และขา DATA ไป D6'],
-    ['ต่อโมดูล RGB → D1, D2, D5', 'ต่อ R → D1, G → D2, B → D5 และขาลบร่วม (−) ลงราง − (ปุ่ม D7 จะเติมหน้าถัดไป)'],
+    ['ต่อโมดูล RGB → D1, D2, D5', 'ต่อ R → D1, G → D2, B → D5 และขาลบร่วม (−) ลงราง −'],
   ];
   return (
     <StepLayout
       wiringId="room-wiring"
       label="ผังเบรดบอร์ด LAB 5 ต่อ NodeMCU 3.3V กับ LDR A0, DHT11 D6 และ RGB D1 D2 D5"
-      caption="กฎเหล็กวันที่ 2: ใช้ไฟ 3V3 จาก NodeMCU เท่านั้น · ห้ามต่อสายข้ามบอร์ดกับ Uno · ให้พี่ตรวจก่อนเสียบ USB"
+      caption="ให้พี่ TA ตรวจก่อนเสียบ USB"
       steps={steps}
       onSelect={setStep}
     >
@@ -686,13 +686,13 @@ export function SmartCurtainBoard() {
   const steps = [
     ['เพิ่ม DHT11 (DATA → D4)', 'อ่านป้าย + / DATA / − บนโมดูลให้ชัวร์: + → 5V · − → GND · DATA → D4 (ห้ามเสียบ A4!)'],
     ['เพิ่ม LDR + R 10 kΩ (→ A0)', '5V → LDR → แถวร่วม → A0 และต่อ R 10 kΩ (น้ำตาล-ดำ-ส้ม) ลง GND'],
-    ['ใช้ Servo D6 เดิม', 'ดึงปลั๊กเฉพาะโมดูล RC522 ออกได้ถ้าไม่ใช้ โค้ดตั้ง USE_LCD = 0 ไว้แล้ว ดูค่าสดใน Serial Monitor/Plotter ได้เลย!'],
+    ['ใช้ Servo D6 เดิม', 'ใช้ต่อจาก LAB 2 · ดึงโมดูล RC522 ออกได้ถ้าไม่ใช้'],
   ];
   return (
     <StepLayout
       wiringId="curtain-wires"
       label="ผังเพิ่มเซนเซอร์ LAB 3 Smart Climate & Auto-Curtain: DHT11 ที่ D4 และ LDR+10kΩ ที่ A0"
-      caption="ต่อเพิ่มแค่ 2 ตัวบนแผงเดิม: ใช้ R 10 kΩ คู่ LDR เท่านั้น (อย่าสลับกับ R 220 Ω)"
+      caption="ให้พี่ TA ตรวจก่อนเสียบ USB"
       steps={steps}
     >
       <rect x={14} y={24} width={166} height={310} rx={14} fill="#0b0f19" stroke="#1e293b" strokeWidth="2.5" />
@@ -734,13 +734,13 @@ export function SecuritySensorBoard() {
   const steps = [
     ['เลือก 1 จาก 3 โมดูลในกล่อง', 'Flame (ไฟไหม้) · Sound (เสียง/ปรบมือ) · Water Level (น้ำรั่ว/ล้น)'],
     ['ต่อขา Analog (AO / S) → A1', 'VCC → 5V · GND → GND · ขาสัญญาณ AO (หรือ S) → Uno ขา A1'],
-    ['เลือก SENSOR_MODE ให้ตรง', 'ในโค้ด SmartSecurity.ino ตั้ง 1=Flame, 2=Sound, 3=Water แล้ววัดค่าเกณฑ์จริง!'],
+    ['เลือก SENSOR_MODE ให้ตรง', 'ในโค้ด SmartSecurity.ino ตั้ง 1 = Flame · 2 = Sound · 3 = Water'],
   ];
   return (
     <StepLayout
       wiringId="security-wires"
       label="ผัง LAB 4 Smart Security Sensor: เลือก Flame, Sound หรือ Water Level ต่อเข้า A1 บน Uno"
-      caption="เปลี่ยนเซนเซอร์เข้าขา A1 เพียงเส้นเดียว · กดปุ่ม D3 เพื่อปิด/รับทราบสัญญาณเตือน"
+      caption="สลับเซนเซอร์ได้ที่ขา A1 เส้นเดียว"
       steps={steps}
     >
       {[

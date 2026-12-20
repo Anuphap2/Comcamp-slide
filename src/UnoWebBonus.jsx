@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { RoomArt } from './SmartRoom.jsx';
 
 export function UnoWebBonus() {
-  const [status, setStatus] = useState('ยังไม่เชื่อมต่อ · ปิด Serial Monitor ใน Arduino IDE ก่อนกด');
+  const [status, setStatus] = useState('ยังไม่เชื่อมต่อ');
   const [connected, setConnected] = useState(false);
   const [sim, setSim] = useState(false);
   const [data, setData] = useState({

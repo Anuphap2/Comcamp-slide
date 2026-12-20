@@ -112,7 +112,7 @@ export function Cues({ cues, check, warn, numbered, source }) {
 }
 
 export function Workshop({ id, lesson }) {
-  const { act, title, view, steps, check, codeFile, cues, numbered, warn, tone } = lesson;
+  const { act, title, view, steps, check, codeFile, cues, numbered, warn, tone, quizVisual } = lesson;
   const readyView = thaiTree(view);
   const heading = (
     <h1 id={'heading-' + id}>
@@ -157,7 +157,7 @@ export function Workshop({ id, lesson }) {
   } else if (quiz) {
     body = (
       <>
-        <Predict {...readyView.props} heading={heading} visual={id === 'bell-hook' && <div className="bell-signal"><BellSignal /></div>} />
+        <Predict {...readyView.props} heading={heading} visual={id === 'bell-hook' ? <div className="bell-signal"><BellSignal /></div> : quizVisual} />
         {hint}
       </>
     );

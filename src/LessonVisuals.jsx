@@ -1,6 +1,7 @@
 // Crisp, projector-readable visual diagrams for every hands-on teaching slide.
 // Designed for 16:9 left-column slots in Workshop.jsx (zero text overflow, zero emoji).
 import { thaiKeep } from './thaiWrap.js';
+import { Syntax } from './SlideText.jsx';
 
 const t = (tone, role) => `var(--lv-${tone}-${role})`;
 const ON = 'var(--lv-neutral-on)';
@@ -345,51 +346,25 @@ export function SilentTestVisual() {
 // 10. day-one: Standalone desk check without Serial screen
 export function DayOneWrapVisual() {
   return (
-    <Box label="ปิดจอคอมแล้ว บอร์ด Uno ยังทำงานเองได้จากไฟ USB" h={160}>
-      <rect x={16} y={20} width={210} height={120} rx={16} fill={PANEL} stroke={OUTLINE} strokeWidth="1" strokeDasharray="6 4" />
-      <text x={121} y={72} textAnchor="middle" fill={ON_VARIANT} fontSize="18" fontWeight="700">
-        ปิดหน้าจอ Serial
+    <Box label="ปิด Serial Monitor เหลือแค่ไฟ USB แล้วโต๊ะ Smart Home ยังทำงานเองได้" h={150}>
+      <rect x={6} y={10} width={226} height={130} rx={20} fill={t('neutral', 'container-high')} />
+      <text x={119} y={58} textAnchor="middle" fill={ON} fontSize="19" fontWeight="700">
+        ปิด Serial Monitor
       </text>
-      <text x={121} y={102} textAnchor="middle" fill={ON_VARIANT} fontSize="15">
-        เสียบ USB จ่ายไฟไว้
+      <text x={119} y={92} textAnchor="middle" fill={ON_VARIANT} fontSize="16" fontWeight="600">
+        เหลือแค่ไฟ USB
       </text>
 
-      <path d="M234 80 H282" stroke={t('ok', 'accent')} strokeWidth="5" markerEnd="url(#arr-teal)" />
+      <path d="M244 75 h18 m-6 -7 l7 7 l-7 7" fill="none" stroke={ON_VARIANT} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
 
-      <rect x={294} y={20} width={210} height={120} rx={16} fill={t('ok', 'container')} stroke={OUTLINE} strokeWidth="1" />
-      <text x={399} y={66} textAnchor="middle" fill={t('ok', 'on')} fontSize="18" fontWeight="700">
-        โต๊ะยังทำงานครบ!
+      <rect x={274} y={10} width={240} height={130} rx={20} fill={t('ok', 'container')} />
+      <text x={394} y={58} textAnchor="middle" fill={t('ok', 'on')} fontSize="19" fontWeight="700">
+        โต๊ะยังทำงานเอง
       </text>
-      <text x={399} y={98} textAnchor="middle" fill={t('ok', 'on')} fontSize="15" fontWeight="600">
-        ปุ่ม · รีโมต · ไฟ 3 สี · เสียง
+      <rect x={294} y={74} width={200} height={42} rx={14} fill={CODE_BG} />
+      <text x={394} y={101} textAnchor="middle" fill={CODE_MINT} fontSize="15" fontWeight="700">
+        จอ · ประตู · ม่าน · กันภัย
       </text>
-    </Box>
-  );
-}
-
-// 11. room-power: 3 safety checks before wiring NodeMCU 3.3V
-export function EspSafetyVisual() {
-  const checks = [
-    ['ใช้ 3V3 เท่านั้น', 'ห้าม VIN / 5V', 'danger'],
-    ['ตรวจ DHT + RGB', 'รองรับ 3.3V', 'ok'],
-    ['เก็บ Uno ออก', 'ห้ามสายข้ามบอร์ด', 'warn'],
-  ];
-  return (
-    <Box label="กฎเหล็ก 3 ข้อก่อนต่อสาย NodeMCU: ใช้ 3V3 เท่านั้น ตรวจเซนเซอร์ 3.3V และเก็บ Uno ออก" h={155}>
-      {checks.map(([a, b, tone], i) => {
-        const x = 6 + i * 174;
-        return (
-          <g key={a}>
-            <rect x={x} y={14} width={160} height={126} rx={16} fill={t(tone, 'container')} stroke={OUTLINE} strokeWidth="1" />
-            <text x={x + 80} y={66} textAnchor="middle" fill={t(tone, 'on')} fontSize="17" fontWeight="700">
-              {a}
-            </text>
-            <text x={x + 80} y={102} textAnchor="middle" fill={t(tone, 'on')} fontSize="15" fontWeight="600">
-              {b}
-            </text>
-          </g>
-        );
-      })}
     </Box>
   );
 }
@@ -425,27 +400,27 @@ export function EspConnectVisual() {
 // 13. network: Phone <-> Board Local Wi-Fi (no internet needed!)
 export function LocalWifiVisual() {
   return (
-    <Box label="มือถือเชื่อมต่อ Wi-Fi ของบอร์ดโดยตรงที่ 192.168.4.1 โดยไม่ต้องออกอินเทอร์เน็ต" h={180}>
+    <Box label="มือถือคุยกับ NodeMCU ที่ 192.168.4.1 ส่วนอินเทอร์เน็ตด้านนอกไม่มี" h={180}>
       <rect x={12} y={32} width={136} height={116} rx={18} fill={CODE_BG} />
       <text x={80} y={82} textAnchor="middle" fill={CODE_TEXT} fontSize="18" fontWeight="700">
         มือถือเรา
       </text>
       <text x={80} y={110} textAnchor="middle" fill={CODE_MINT} fontSize="13.5" fontFamily="var(--mono)">
-        192.168.4.1
+        Room_Ton
       </text>
 
       <path d="M156 76 H244" stroke={t('ok', 'accent')} strokeWidth="5" markerEnd="url(#arr-teal)" />
       <path d="M244 106 H156" stroke={t('warn', 'accent')} strokeWidth="5" markerEnd="url(#arr-amber)" />
-      <text x={200} y={62} textAnchor="middle" fill={t('ok', 'accent')} fontSize="14" fontWeight="700">
-        Wi-Fi บอร์ด
+      <text x={200} y={62} textAnchor="middle" fill={ON} fontSize="20" fontWeight="700">
+        ?
       </text>
 
       <rect x={254} y={32} width={144} height={116} rx={16} fill={t('ok', 'container')} stroke={OUTLINE} strokeWidth="1" />
       <text x={326} y={78} textAnchor="middle" fill={t('ok', 'on')} fontSize="18" fontWeight="700">
         NodeMCU
       </text>
-      <text x={326} y={108} textAnchor="middle" fill={t('ok', 'on')} fontSize="14.5" fontWeight="600">
-        เป็นเว็บเซิร์ฟเวอร์
+      <text x={326} y={108} textAnchor="middle" fill={t('ok', 'on')} fontSize="13.5" fontFamily="var(--mono)">
+        192.168.4.1
       </text>
 
       {/* Crossed internet cloud */}
@@ -455,7 +430,7 @@ export function LocalWifiVisual() {
         เน็ตนอก
       </text>
       <text x={472} y={110} textAnchor="middle" fill={t('danger', 'accent')} fontSize="15" fontWeight="700">
-        ไม่ต้องใช้
+        ไม่มี
       </text>
     </Box>
   );
@@ -474,9 +449,9 @@ export function SixModesVisual() {
   return (
     <Box label="6 โหมดสีของ Smart Room: Auto, Focus, Gaming, Sleep, Morning, Custom" h={195}>
       {modes.map(([name, desc, color], i) => {
-        // Columns follow the pairs listed beside it: Auto & Focus · Gaming & Custom · Sleep & Morning.
-        const col = [0, 0, 1, 2, 2, 1][i];
-        const row = [0, 1, 0, 0, 1, 1][i];
+        // D7 cycles the modes in this order, left to right, top to bottom.
+        const col = i % 3;
+        const row = Math.floor(i / 3);
         const x = 6 + col * 172;
         const y = 10 + row * 92;
         return (
@@ -496,30 +471,63 @@ export function SixModesVisual() {
   );
 }
 
-// 15. timer-offline: Phone drops Wi-Fi, board still counts down!
+// 15. timer-offline: the phone's Wi-Fi drops mid-round; what the board does is the open question.
 export function OfflineTimerVisual() {
   return (
-    <Box label="มือถือปิด Wi-Fi ระหว่างจับเวลา บอร์ดยังนับต่อเองจนครบ 20 วินาทีและบันทึก Time up" h={175}>
+    <Box label="ไทม์ไลน์ 20 วินาที: มือถือต่อ Wi-Fi แล้วปิด Wi-Fi แล้วเชื่อมกลับ ส่วนบอร์ดระหว่างนั้นทำอะไรอยู่" h={170}>
+      <text x={6} y={52} fill={ON} fontSize="18" fontWeight="700">
+        มือถือ
+      </text>
       {[
-        ['1 · กดเริ่ม 20s', 'มือถือส่งคำสั่ง', 'info'],
-        ['2 · ปิด Wi-Fi', 'บอร์ดนับต่อเอง!', 'warn'],
-        ['3 · เชื่อมกลับ', 'เห็น Time up ✓', 'ok'],
-      ].map(([t0, s, tone], i) => {
-        const x = 6 + i * 174;
-        return (
-          <g key={t0}>
-            <rect x={x} y={18} width={158} height={136} rx={16} fill={t(tone, 'container')} stroke={OUTLINE} strokeWidth="1" />
-            <text x={x + 79} y={72} textAnchor="middle" fill={t(tone, 'on')} fontSize="17" fontWeight="700">
-              {t0}
-            </text>
-            <text x={x + 79} y={108} textAnchor="middle" fill={t(tone, 'on')} fontSize="15.5" fontWeight="600">
-              {s}
-            </text>
-            {i < 2 && <path d={`M${x + 160} 86 H${x + 170}`} stroke={ON_VARIANT} strokeWidth="4" />}
-          </g>
-        );
-      })}
+        ['Wi-Fi ต่ออยู่', 80, 120, 'ok'],
+        ['ปิด Wi-Fi มือถือ', 204, 190, 'warn'],
+        ['เชื่อมกลับ', 398, 114, 'ok'],
+      ].map(([label, x, w, tone]) => (
+        <g key={label}>
+          <rect x={x} y={18} width={w} height={48} rx={14} fill={t(tone, 'container')} />
+          <text x={x + w / 2} y={49} textAnchor="middle" fill={t(tone, 'on')} fontSize="16" fontWeight="700">
+            {label}
+          </text>
+        </g>
+      ))}
+      <text x={6} y={129} fill={ON} fontSize="18" fontWeight="700">
+        บอร์ด
+      </text>
+      <rect x={80} y={96} width={432} height={58} rx={16} fill={t('neutral', 'container-high')} />
+      <text x={296} y={133} textAnchor="middle" fill={ON} fontSize="20" fontWeight="700">
+        บอร์ดทำอะไรอยู่?
+      </text>
     </Box>
+  );
+}
+
+// 15b. rule-predict: the thresholds and each room's history, with no hint of the answer.
+export function RulePredictData() {
+  return (
+    <div className="bell-signal predict-data">
+      <dl className="pd-rule">
+        <div>
+          <dt>ไฟติด</dt>
+          <dd>แสงต่ำกว่า <b>370</b></dd>
+        </div>
+        <div>
+          <dt>ไฟดับ</dt>
+          <dd>แสงเกิน <b>430</b></dd>
+        </div>
+      </dl>
+      <dl className="pd-rooms">
+        {[
+          ['ห้อง A', 'เคยมืด', 200],
+          ['ห้อง B', 'เคยสว่าง', 600],
+        ].map(([room, was, v]) => (
+          <div key={room}>
+            <dt>{room}</dt>
+            <dd>{was} <b>{v}</b></dd>
+            <dd>ตอนนี้ <b>400</b></dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }
 
@@ -581,6 +589,40 @@ export function OtaFlowVisual() {
   );
 }
 
+// 17b. ota-bonus: the one constant to edit, above the three-step flow.
+export function OtaEditVisual() {
+  return (
+    <div className="ota-stack">
+      <pre>
+        <Syntax marks={['"v1"']}>{'const char* FW_VER = "v1";'}</Syntax>
+      </pre>
+      <OtaFlowVisual />
+    </div>
+  );
+}
+
+// 17c. team-test: the three QC stamps as tonal checklist rows.
+export function QcBadgesVisual() {
+  const badges = [
+    ['1', 'ตรา 1 · ปลอดภัย', 'สายไฟเรียบร้อย ไม่มีลัดวงจร (RC522=3.3V · ESP8266=3V3)', 'warn'],
+    ['2', 'ตรา 2 · ใช้งานจริง', 'สมอง Uno (กลไก) + สมอง ESP8266 (เว็บมือถือ/กฎ) ทำงานครบ', 'info'],
+    ['3', 'ตรา 3 · ทนมือลูกค้า', 'ทดสอบ 2 เคสผ่านสด (ปกติ + แกล้ง/ปิด Wi-Fi) + ถ่ายคลิปสำรอง 30 วิ', 'ok'],
+  ];
+  return (
+    <ol className="qc-list lesson-visual" role="list" aria-label="ตรวจ QC 3 ตรา">
+      {badges.map(([n, title, text, tone]) => (
+        <li key={n} className={'qc-badge tone-' + tone}>
+          <b>{n}</b>
+          <div>
+            <strong>{thaiKeep(title)}</strong>
+            <span>{thaiKeep(text)}</span>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 // 18. Upgraded Smart Home 3-Day Roadmap
 const ROADMAP_ICONS = {
   board: (
@@ -630,23 +672,20 @@ export function SmartHomeRoadmapVisual() {
 // 19. RFID Smart Door Lock Flow
 export function RfidAuthFlowVisual() {
   return (
-    <Box label="ขั้นตอน Smart Door Lock: แตะบัตร RFID อ่าน UID ตรวจ ALLOW_LIST ผ่านหมุน Servo 90 องศา ผิด 3 ครั้ง Lockout 10 วินาที" h={180}>
+    <Box label="ขั้นตอน Smart Door Lock: แตะบัตร RFID อ่าน UID ตรวจ ALLOW_LIST ผ่านหมุน Servo 90 องศา ผิด 3 ครั้ง Lockout 10 วินาที" h={120}>
       {[
         ['แตะบัตร RC522', 'อ่าน UID', 'info'],
         ['ALLOW_LIST', 'ตรง → ปลดล็อก 90°', 'ok'],
-        ['ผิดครบ 3 ครั้ง', 'LOCKOUT 10 วิ!', 'danger'],
+        ['ผิดครบ 3 ครั้ง', 'LOCKOUT 10 วิ', 'danger'],
       ].map(([t0, s, tone], i) => {
         const x = 6 + i * 174;
         return (
           <g key={t0}>
-            <rect x={x} y={18} width={158} height={142} rx={16} fill={t(tone, 'container')} stroke={OUTLINE} strokeWidth="1" />
-            <text x={x + 79} y={56} textAnchor="middle" fill={t(tone, 'on')} fontSize="15.5" fontWeight="700">{t0}</text>
-            <rect x={x + 14} y={76} width={130} height={42} rx={12} fill={CODE_BG} />
-            <text x={x + 79} y={103} textAnchor="middle" fill={CODE_MINT} fontSize="14" fontWeight="700">{s}</text>
-            <text x={x + 79} y={142} textAnchor="middle" fill={t(tone, 'on')} fontSize="13.5" fontWeight="600">
-              {i === 0 ? 'ไฟเลี้ยง 3.3V!' : i === 1 ? 'auto-lock 3.5 วิ' : 'กันเดารหัส/สุ่มบัตร'}
-            </text>
-            {i < 2 && <path d={`M${x + 160} 89 H${x + 170}`} stroke={ON_VARIANT} strokeWidth="4" />}
+            <rect x={x} y={8} width={158} height={104} rx={20} fill={t(tone, 'container')} />
+            <text x={x + 79} y={40} textAnchor="middle" fill={t(tone, 'on')} fontSize="16.5" fontWeight="700">{t0}</text>
+            <rect x={x + 12} y={54} width={134} height={42} rx={14} fill={CODE_BG} />
+            <text x={x + 79} y={81} textAnchor="middle" fill={CODE_MINT} fontSize="14" fontWeight="700">{s}</text>
+            {i < 2 && <path d={`M${x + 162} 60 h8 m-4 -6 l5 6 l-5 6`} fill="none" stroke={ON_VARIANT} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />}
           </g>
         );
       })}
@@ -657,10 +696,10 @@ export function RfidAuthFlowVisual() {
 // 20. IF-THEN Automation Rule Builder Visual
 export function IfThenRuleVisual() {
   return (
-    <Box label="กฎอัตโนมัติ IF-THEN ที่แก้ไขสดจากมือถือได้ พร้อม Dual-Mode Wi-Fi Fallback" h={180}>
-      <rect x={8} y={14} width={504} height={152} rx={16} fill={CODE_BG} />
+    <Box label="กฎอัตโนมัติ IF-THEN ที่แก้ไขสดจากมือถือได้ ผ่านช่วงกันกะพริบก่อนสั่งงาน" h={150}>
+      <rect x={8} y={14} width={504} height={124} rx={16} fill={CODE_BG} />
       <text x={260} y={44} textAnchor="middle" fill={CODE_MINT} fontSize="15.5" fontWeight="700" fontFamily="var(--mono)">
-        IF-THEN RULE ENGINE (ทำงานบน ESP8266!)
+        IF-THEN RULE ENGINE
       </text>
       <rect x={28} y={62} width={128} height={54} rx={12} fill={t('info', 'container')} />
       <text x={92} y={85} textAnchor="middle" fill={t('info', 'on')} fontSize="13.5" fontWeight="700">IF (เซนเซอร์)</text>
@@ -678,9 +717,6 @@ export function IfThenRuleVisual() {
       <text x={428} y={85} textAnchor="middle" fill={t('danger', 'on')} fontSize="13.5" fontWeight="700">THEN (สั่งงาน)</text>
       <text x={428} y={106} textAnchor="middle" fill={t('danger', 'on')} fontSize="15" fontWeight="700">เตือนสีแดง!</text>
 
-      <text x={260} y={146} textAnchor="middle" fill={CODE_DIM} fontSize="13.5" fontWeight="600">
-        Dual-Mode Wi-Fi: ลอง Hotspot กลางก่อน → ไม่เจอตกเป็น AP Room_XX อัตโนมัติ!
-      </text>
     </Box>
   );
 }
@@ -709,7 +745,7 @@ export function SmartHomeZonesVisual() {
 // 22. Security Lab compact flow visual (prevents overflow in lesson-split)
 export function SecurityFlowVisual() {
   return (
-    <Box label="ขั้นตอนตรวจจับภัย Smart Security: วัดค่า Plotter, กรองสัญญาณรบกวน REQUIRED_HITS 3 รอบ, ค้างเตือน Alarm Latch กด D3 รับทราบ" h={176}>
+    <Box label="ขั้นตอนตรวจจับภัย Smart Security: วัดค่า Plotter, กรองสัญญาณรบกวน REQUIRED_HITS 3 รอบ, ค้างเตือน Alarm Latch กด D3 รับทราบ" h={120}>
       {[
         ['1 · Plotter', 'ตั้ง SENSOR_LIMIT', 'info'],
         ['2 · Noise Filter', 'ติดกัน 3 รอบ', 'warn'],
@@ -718,11 +754,11 @@ export function SecurityFlowVisual() {
         const x = 6 + i * 174;
         return (
           <g key={t0}>
-            <rect x={x} y={16} width={158} height={140} rx={16} fill={t(tone, 'container')} stroke={OUTLINE} strokeWidth="1" />
-            <text x={x + 79} y={58} textAnchor="middle" fill={t(tone, 'on')} fontSize="15.5" fontWeight="700">{t0}</text>
-            <rect x={x + 14} y={78} width={130} height={42} rx={12} fill={CODE_BG} />
-            <text x={x + 79} y={105} textAnchor="middle" fill={CODE_MINT} fontSize="13.5" fontWeight="700">{s}</text>
-            {i < 2 && <path d={`M${x + 160} 86 H${x + 170}`} stroke={ON_VARIANT} strokeWidth="4" />}
+            <rect x={x} y={8} width={158} height={104} rx={20} fill={t(tone, 'container')} />
+            <text x={x + 79} y={40} textAnchor="middle" fill={t(tone, 'on')} fontSize="16.5" fontWeight="700">{t0}</text>
+            <rect x={x + 12} y={54} width={134} height={42} rx={14} fill={CODE_BG} />
+            <text x={x + 79} y={81} textAnchor="middle" fill={CODE_MINT} fontSize="13.5" fontWeight="700">{s}</text>
+            {i < 2 && <path d={`M${x + 162} 60 h8 m-4 -6 l5 6 l-5 6`} fill="none" stroke={ON_VARIANT} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />}
           </g>
         );
       })}
@@ -751,36 +787,6 @@ export function IdeaWallVisual() {
           </g>
         );
       })}
-    </Box>
-  );
-}
-
-// 24. ComCamp Shark Tank / Sales Pitch Visual (Judges-Only Buyers)
-export function SharkTankVisual() {
-  return (
-    <Box label="กติกา ComCamp Shark Tank: ผ่าน QC 3 ตรา, ขึ้นเสนอขาย 2 นาทีและซักถาม 1.5 นาที, กรรมการถือเงินจำลองคนละ 10,000 บาทปิดดีลสด" h={184}>
-      <rect x={8} y={12} width={504} height={160} rx={16} fill={CODE_BG} />
-      <text x={260} y={40} textAnchor="middle" fill={CODE_AMBER} fontSize="15.5" fontWeight="700">
-        COMCAMP SHARK TANK · กรรมการ = ผู้ซื้อตัวจริง!
-      </text>
-      {[
-        ['QC 3 ตรา', 'ก่อนขึ้นเวที', 'ok'],
-        ['Pitch 2 + 1.5', 'โชว์จริง + ตอบคำถาม', 'info'],
-        ['งบ 10,000฿', '≤4,000/ทีม · ≥3 ทีม', 'warn'],
-      ].map(([t0, s, tone], i) => {
-        const x = 24 + i * 164;
-        return (
-          <g key={t0}>
-            <rect x={x} y={58} width={144} height={70} rx={12} fill={t(tone, 'container')} />
-            <text x={x + 72} y={88} textAnchor="middle" fill={t(tone, 'on')} fontSize="15" fontWeight="700">{t0}</text>
-            <text x={x + 72} y={113} textAnchor="middle" fill={t(tone, 'on')} fontSize="13" fontWeight="600">{s}</text>
-            {i < 2 && <path d={`M${x + 146} 93 H${x + 162}`} stroke={CODE_MINT} strokeWidth="3.5" />}
-          </g>
-        );
-      })}
-      <text x={260} y={154} textAnchor="middle" fill={CODE_DIM} fontSize="13.5" fontWeight="600">
-        ของพังหน้าเวที = ลูกค้าขอชะลอ/คืนเงิน! (เตรียมคลิปสำรอง 30 วิกันพลาด)
-      </text>
     </Box>
   );
 }
@@ -973,27 +979,3 @@ export function AiPromptVisual() {
   );
 }
 
-// 28. Portfolio & TCAS Takeaways Visual
-export function PortfolioVisual() {
-  const items = [
-    ['Embedded C++', 'millis() · State · Debounce', 'info'],
-    ['Hardware Bus', 'I2C · SPI · PWM · 3.3V/5V', 'ok'],
-    ['IoT & Cloud', 'JSON API · IF-THEN · OTA', 'warn'],
-    ['Product Pitch', 'QC Test · Demo · Shark Tank', 'neutral'],
-  ];
-  return (
-    <Box label="4 ทักษะจริงที่ใส่พอร์ต TCAS ได้หลังจบ ComCamp #25: Embedded C++, Hardware Bus, IoT และ OTA, และ Product Pitch" h={184}>
-      {items.map(([t0, s, tone], i) => {
-        const x = i % 2 === 0 ? 8 : 266;
-        const y = i < 2 ? 12 : 98;
-        return (
-          <g key={t0}>
-            <rect x={x} y={y} width={246} height={74} rx={12} fill={t(tone, 'container')} stroke={OUTLINE} strokeWidth="1" />
-            <text x={x + 123} y={y + 31} textAnchor="middle" fill={t(tone, 'on')} fontSize="17" fontWeight="700">{t0}</text>
-            <text x={x + 123} y={y + 56} textAnchor="middle" fill={t(tone, 'on')} fontSize="13.5" fontWeight="600" fontFamily="var(--mono)">{s}</text>
-          </g>
-        );
-      })}
-    </Box>
-  );
-}

@@ -11,12 +11,13 @@ export default function AnalogLight() {
       </div>
       <h1 id="heading-analog-light">ถ้าให้แสงกดสวิตช์แทนเรา บอร์ดจะอ่านได้เท่าไร?</h1>
       <div className="body">
-        <div className="grid-2-left">
-          <div style={{ display: 'grid', gap: '0.75cqw' }}>
-            <div className="card card-accent" style={{ display: 'grid', gap: '0.58cqw' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                <span style={{ fontWeight: '700', fontSize: '0.9em' }}>แสงที่ส่องลงบน LDR</span>
-                <span id="ldr-env-tag" style={{ font: '700 0.8em var(--mono)', color: 'var(--amber)' }}>
+        <div className="grid-2-left al-stage">
+          <div className="al-side">
+            <p className="al-cue">ลากแถบแสง แล้วดูเลขที่ขา A0</p>
+            <div className="al-panel">
+              <div className="al-head">
+                <span>แสงที่ส่องลงบน LDR</span>
+                <span id="ldr-env-tag" className="al-tag">
                   สลัว / แสงบนโต๊ะ
                 </span>
               </div>
@@ -29,68 +30,43 @@ export default function AnalogLight() {
                 id="ldr-slider"
                 aria-label="ปรับระดับแสงที่ LDR"
               />
-              <div style={{ display: 'flex', gap: '0.4em', flexWrap: 'wrap' }}>
+              <div className="al-presets">
                 <button type="button" className="seg-btn" data-ldr-preset="240">
-                  มือบัง (มืด · 240)
+                  มือบัง 240
                 </button>
                 <button type="button" className="seg-btn active" data-ldr-preset="500">
-                  แสงบนโต๊ะ (500)
+                  บนโต๊ะ 500
                 </button>
                 <button type="button" className="seg-btn" data-ldr-preset="810">
-                  ใต้โคมไฟ (810)
+                  ใต้โคมไฟ 810
                 </button>
               </div>
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'baseline',
-                  justifyContent: 'space-between',
-                  marginTop: '0.15cqw',
-                }}
-              >
+              <div className="al-read">
                 <div>
-                  <span style={{ fontSize: '0.76em', color: 'var(--muted)' }}>
-                    คำสั่ง <code>analogRead(A0)</code> ได้เลข
+                  <span className="al-unit">
+                    <code>analogRead(A0)</code>
                   </span>
                   <div className="big-mono" id="ldr-adc-val">
                     500
                   </div>
                 </div>
-                <div style={{ textAlign: 'right' }}>
-                  <span style={{ fontSize: '0.76em', color: 'var(--muted)' }}>แรงดันที่วัดได้</span>
-                  <div style={{ font: '700 1.25em var(--mono)' }} id="ldr-volt-val">
-                    2.44 V
-                  </div>
+                <div className="al-volt">
+                  <span className="al-unit">แรงดัน</span>
+                  <div id="ldr-volt-val">2.44 V</div>
                 </div>
               </div>
               <div className="analog-bar-wrap">
                 <div className="analog-bar-fill" id="ldr-bar" style={{ width: '49%' }} />
               </div>
             </div>
-            <div className="callout">
-              <div>
-                <strong>จำแค่ประโยคเดียว:</strong> ยิ่ง <strong>สว่าง</strong> → ตัวเลข <code>A0</code> ยิ่ง
-                <strong>สูง</strong> · ยิ่ง <strong>มือบัง/มืด</strong> → ตัวเลข <code>A0</code> ยิ่ง{' '}
-                <strong>ต่ำ</strong>
-              </div>
-            </div>
           </div>
-          <div className="diagram-box">
+          <div className="diagram-box al-diagram">
             <svg
               viewBox="0 0 470 290"
               role="img"
               aria-label="วงจรแบ่งแรงดันของตัวรับแสง LDR คู่กับตัวต้านทาน 10 กิโลโอห์ม"
             >
-              <rect
-                x="6"
-                y="6"
-                width="458"
-                height="278"
-                rx="14"
-                fill="#f8fafc"
-                stroke="#e2e8f0"
-                strokeWidth="1.5"
-              />
+              <rect className="al-tile" x="0" y="0" width="470" height="290" rx="26" />
               {/*  Sun + rays whose opacity responds to slider  */}
               <g id="ldr-rays" opacity=".6">
                 <circle cx="54" cy="64" r="18" fill="#fbbf24" stroke="#f59e0b" strokeWidth="2" />
@@ -101,12 +77,12 @@ export default function AnalogLight() {
                   strokeLinecap="round"
                   markerEnd="url(#arr-amber)"
                 />
-                <text x="54" y="34" fill="#b45309" fontSize="12.5" fontWeight="700" textAnchor="middle">
-                  แสงตกกระทบ
+                <text className="al-note" x="54" y="34" fontSize="14" fontWeight="700" textAnchor="middle">
+                  แสง
                 </text>
               </g>
               {/*  5V Top  */}
-              <rect x="148" y="18" width="84" height="32" rx="8" fill="#dc2626" />
+              <rect x="148" y="18" width="84" height="32" rx="16" fill="#dc2626" />
               <text
                 x="190"
                 y="39"
@@ -128,31 +104,25 @@ export default function AnalogLight() {
                 strokeWidth="2.5"
                 strokeLinecap="round"
               />
-              <text x="230" y="98" fill="#92400e" fontSize="15" fontWeight="700">
+              <text className="al-name" x="230" y="104" fontSize="17" fontWeight="700">
                 LDR
               </text>
-              <text x="230" y="120" fill="#425a72" fontSize="12">
-                ตัวรับแสง
-              </text>
               {/*  Junction to A0  */}
-              <line x1="190" y1="134" x2="190" y2="178" stroke="#00878f" strokeWidth="4.5" />
+              <line x1="190" y1="134" x2="190" y2="178" className="al-wire" strokeWidth="4.5" />
               <path d="M190 156 H308" className="flow-wire" markerEnd="url(#arr-teal)" />
-              <circle cx="190" cy="156" r="7" fill="#0f172a" />
-              <text x="250" y="146" fill="#005f66" fontSize="11.5" fontWeight="700" textAnchor="middle">
-                วัดแรงดันจุดกลาง
-              </text>
+              <circle className="al-node" cx="190" cy="156" r="7" />
               {/*  A0 Pin Box  */}
-              <rect x="316" y="125" width="132" height="62" rx="10" fill="#0f172a" />
-              <text x="382" y="147" fill="#c5dce9" fontSize="12" textAnchor="middle">
-                ขา Analog บอร์ด
+              <rect className="al-pin" x="316" y="125" width="132" height="62" rx="14" />
+              <text className="al-pin-label" x="382" y="147" fontSize="14" textAnchor="middle">
+                ขา A0
               </text>
               <text
                 id="ldr-svg-a0"
+                className="al-pin-value"
                 x="382"
                 y="174"
-                fill="#7dd3fc"
                 fontFamily="var(--mono)"
-                fontSize="17"
+                fontSize="18"
                 fontWeight="700"
                 textAnchor="middle"
               >
@@ -173,19 +143,16 @@ export default function AnalogLight() {
               <rect x="173" y="196" width="34" height="5" fill="#111827" />
               <rect x="173" y="206" width="34" height="5" fill="#ea580c" />
               <rect x="173" y="218" width="34" height="4" fill="#ca8a04" />
-              <text x="220" y="200" fill="#334155" fontFamily="var(--mono)" fontSize="14" fontWeight="700">
+              <text className="al-name" x="220" y="209" fontFamily="var(--mono)" fontSize="17" fontWeight="700">
                 10 kΩ
               </text>
-              <text x="220" y="217" fill="#64748b" fontSize="11.5">
-                ตัวแบ่งแรงดัน
-              </text>
               {/*  GND Bottom  */}
-              <line x1="190" y1="228" x2="190" y2="244" stroke="#334155" strokeWidth="4.5" />
-              <rect x="148" y="244" width="84" height="30" rx="8" fill="#334155" />
+              <line x1="190" y1="228" x2="190" y2="244" className="al-wire-gnd" strokeWidth="4.5" />
+              <rect className="al-gnd" x="148" y="244" width="84" height="30" rx="15" />
               <text
+                className="al-gnd-text"
                 x="190"
                 y="264"
-                fill="#fff"
                 fontFamily="var(--mono)"
                 fontSize="15"
                 fontWeight="700"
@@ -194,10 +161,6 @@ export default function AnalogLight() {
                 GND
               </text>
             </svg>
-            <p style={{ fontSize: '0.78em', color: 'var(--muted)', margin: '0.4em 4px 0' }}>
-              ต่อ <strong>LDR</strong> คู่กับ <strong>10 kΩ</strong> แล้วดึงจุดตรงกลางเข้าขา
-              <code>A0</code> (เรียกว่าวงจรแบ่งแรงดัน)
-            </p>
           </div>
         </div>
       </div>

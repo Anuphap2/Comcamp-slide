@@ -1,4 +1,5 @@
 export const meta = { act: 'บทที่ 4 · แก้ไฟกะพริบรัว (2 เกณฑ์)' };
+const plotLabel = { className: 'hy-pt', fontFamily: 'var(--mono)', fontSize: 13, fontWeight: 700, textAnchor: 'middle' };
 export default function Hysteresis() {
   return (
     <>
@@ -11,24 +12,15 @@ export default function Hysteresis() {
       </div>
       <h1 id="heading-hysteresis">เงากระดาษขยับนิดเดียว ทำไมไฟกะพริบทั้งโต๊ะ?</h1>
       <div className="body">
-        <div className="grid-2-wide">
-          <div className="diagram-box" id="hyst-sim">
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '0.6em',
-                marginBottom: '0.5cqw',
-                flexWrap: 'wrap',
-              }}
-            >
+        <div className="grid-2-wide hy-stage">
+          <div className="diagram-box hy-plot" id="hyst-sim">
+            <div className="hy-top">
               <div className="seg-group">
                 <button type="button" className="seg-btn active" data-hyst-mode="single">
-                  ปัญหา: 1 เกณฑ์ (กะพริบรัว!)
+                  1 เกณฑ์
                 </button>
                 <button type="button" className="seg-btn" data-hyst-mode="dual">
-                  วิธีแก้: 2 เกณฑ์ (นิ่ง · Hysteresis)
+                  2 เกณฑ์ (Hysteresis)
                 </button>
               </div>
               <div className="hyst-led hyst-led-lg" id="hyst-led">
@@ -41,16 +33,7 @@ export default function Hysteresis() {
               role="img"
               aria-label="กราฟเปรียบเทียบเกณฑ์เดียวที่ไฟกะพริบรัวกับสองเกณฑ์ที่นิ่งสนิท"
             >
-              <rect
-                x="4"
-                y="4"
-                width="552"
-                height="224"
-                rx="12"
-                fill="#f8fafc"
-                stroke="#e2e8f0"
-                strokeWidth="1.5"
-              />
+              <rect className="hy-tile" x="0" y="0" width="560" height="232" rx="22" />
               {/*  Dual-mode neutral zone band (hidden in single mode)  */}
               <rect
                 id="hyst-band"
@@ -58,20 +41,22 @@ export default function Hysteresis() {
                 y="70"
                 width="484"
                 height="72"
-                fill="rgba(0,135,143,.14)"
+                fill="var(--md-secondary-container)"
+                opacity=".75"
                 style={{ display: 'none' }}
               />
               <text
                 id="hyst-band-lbl"
                 x="66"
                 y="132"
-                fill="#005f66"
-                fontSize="12.5"
+                fill="var(--md-on-secondary-container)"
+                fontFamily="var(--mono)"
+                fontSize="13"
                 fontWeight="700"
                 textAnchor="start"
                 style={{ display: 'none' }}
               >
-                โซนกันกะพริบ (301–399 = คงเดิม)
+                301–399
               </text>
               <line
                 id="hyst-line-400"
@@ -79,7 +64,7 @@ export default function Hysteresis() {
                 y1="70"
                 x2="540"
                 y2="70"
-                stroke="#00878f"
+                stroke="var(--md-primary)"
                 strokeWidth="2.4"
                 strokeDasharray="6 4"
                 style={{ display: 'none' }}
@@ -88,9 +73,9 @@ export default function Hysteresis() {
                 id="hyst-lbl-400"
                 x="48"
                 y="75"
-                fill="#00878f"
+                fill="var(--md-primary)"
                 fontFamily="var(--mono)"
-                fontSize="13.5"
+                fontSize="14"
                 fontWeight="700"
                 textAnchor="end"
                 style={{ display: 'none' }}
@@ -103,262 +88,154 @@ export default function Hysteresis() {
                 y1="142"
                 x2="540"
                 y2="142"
-                stroke="#ea580c"
+                stroke="var(--md-tertiary)"
                 strokeWidth="2.4"
                 strokeDasharray="6 4"
               />
               <text
                 x="48"
                 y="147"
-                fill="#ea580c"
+                fill="var(--md-on-tertiary-container)"
                 fontFamily="var(--mono)"
-                fontSize="13.5"
+                fontSize="14"
                 fontWeight="700"
                 textAnchor="end"
               >
                 300
               </text>
-              {/*  MODE 1: Single Threshold exaggerated jitter with clear 296 / 305 labels!  */}
+              {/*  MODE 1: Single threshold, readings straddle 300  */}
               <g id="hyst-single-plot">
-                <text x="298" y="34" fill="#dc2626" fontSize="15.5" fontWeight="700" textAnchor="middle">
-                  แสงแกว่งนิดเดียว (296 ↔ 305) ข้ามเส้น 300 ตลอด → ไฟติด–ดับรัว!
-                </text>
-                <text x="536" y="128" fill="#64748b" fontSize="11.5" fontWeight="700" textAnchor="end">
+                <text x="536" y="128" fill="var(--md-on-surface-variant)" fontSize="12.5" fontWeight="700" textAnchor="end">
                   เหนือ 300 = ดับ
                 </text>
-                <text x="536" y="162" fill="#c2410c" fontSize="11.5" fontWeight="700" textAnchor="end">
+                <text x="536" y="162" fill="var(--md-on-tertiary-container)" fontSize="12.5" fontWeight="700" textAnchor="end">
                   ต่ำกว่า 300 = ติด
                 </text>
                 <path
                   d="M78 168 L138 112 L198 166 L258 114 L318 170 L378 110 L438 166"
                   fill="none"
-                  stroke="#dc2626"
+                  stroke="var(--md-error)"
                   strokeWidth="3.8"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
-                <text
-                  x="78"
-                  y="192"
-                  fill="#c2410c"
-                  fontFamily="var(--mono)"
-                  fontSize="12"
-                  fontWeight="700"
-                  textAnchor="middle"
-                >
-                  296 ติด
-                </text>
-                <text
-                  x="138"
-                  y="100"
-                  fill="#475569"
-                  fontFamily="var(--mono)"
-                  fontSize="12"
-                  fontWeight="700"
-                  textAnchor="middle"
-                >
-                  305 ดับ
-                </text>
-                <text
-                  x="198"
-                  y="192"
-                  fill="#c2410c"
-                  fontFamily="var(--mono)"
-                  fontSize="12"
-                  fontWeight="700"
-                  textAnchor="middle"
-                >
-                  297 ติด
-                </text>
-                <text
-                  x="258"
-                  y="100"
-                  fill="#475569"
-                  fontFamily="var(--mono)"
-                  fontSize="12"
-                  fontWeight="700"
-                  textAnchor="middle"
-                >
-                  304 ดับ
-                </text>
-                <text
-                  x="318"
-                  y="192"
-                  fill="#c2410c"
-                  fontFamily="var(--mono)"
-                  fontSize="12"
-                  fontWeight="700"
-                  textAnchor="middle"
-                >
-                  295 ติด
-                </text>
-                <text
-                  x="378"
-                  y="100"
-                  fill="#475569"
-                  fontFamily="var(--mono)"
-                  fontSize="12"
-                  fontWeight="700"
-                  textAnchor="middle"
-                >
-                  306 ดับ
-                </text>
-                <text
-                  x="438"
-                  y="192"
-                  fill="#c2410c"
-                  fontFamily="var(--mono)"
-                  fontSize="12"
-                  fontWeight="700"
-                  textAnchor="middle"
-                >
-                  298 ติด
-                </text>
+                {[
+                  [78, 192, '296 ติด', true],
+                  [138, 98, '305 ดับ', false],
+                  [198, 192, '297 ติด', true],
+                  [258, 98, '304 ดับ', false],
+                  [318, 192, '295 ติด', true],
+                  [378, 98, '306 ดับ', false],
+                  [438, 192, '298 ติด', true],
+                ].map(([x, y, text, on]) => (
+                  <text
+                    key={x}
+                    x={x}
+                    y={y}
+                    {...plotLabel}
+                    fill={on ? 'var(--md-on-tertiary-container)' : 'var(--md-on-surface-variant)'}
+                  >
+                    {text}
+                  </text>
+                ))}
                 <circle
                   id="hyst-jitter-dot"
                   cx="78"
                   cy="168"
                   r="10"
                   fill="#ea580c"
-                  stroke="#fff"
+                  stroke="var(--md-surface-container-lowest)"
                   strokeWidth="3"
                 />
               </g>
-              {/*  MODE 2: Dual Threshold (Hysteresis)  */}
+              {/*  MODE 2: Dual threshold (hysteresis)  */}
               <g id="hyst-dual-plot" style={{ display: 'none' }}>
                 <path
                   d="M92 34 L196 176 L300 108 L404 54 L508 108"
                   fill="none"
-                  stroke="#0f172a"
+                  stroke="var(--md-on-surface)"
                   strokeWidth="3.8"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
-                <circle cx="92" cy="34" r="7" fill="#64748b" stroke="#fff" strokeWidth="2.5" />
-                <circle cx="196" cy="176" r="7" fill="#ea580c" stroke="#fff" strokeWidth="2.5" />
-                <circle cx="300" cy="108" r="8" fill="#ea580c" stroke="#fff" strokeWidth="2.5" />
-                <circle cx="404" cy="54" r="7" fill="#64748b" stroke="#fff" strokeWidth="2.5" />
-                <circle cx="508" cy="108" r="8" fill="#64748b" stroke="#fff" strokeWidth="2.5" />
+                {[
+                  [92, 34, 7, 'var(--md-outline)'],
+                  [196, 176, 7, 'var(--md-tertiary)'],
+                  [300, 108, 8, 'var(--md-tertiary)'],
+                  [404, 54, 7, 'var(--md-outline)'],
+                  [508, 108, 8, 'var(--md-outline)'],
+                ].map(([cx, cy, r, fill]) => (
+                  <circle
+                    key={cx}
+                    cx={cx}
+                    cy={cy}
+                    r={r}
+                    fill={fill}
+                    stroke="var(--md-surface-container-lowest)"
+                    strokeWidth="2.5"
+                  />
+                ))}
                 <circle
                   id="hyst-active-ring"
                   cx="300"
                   cy="108"
                   r="15"
                   fill="none"
-                  stroke="#00878f"
+                  stroke="var(--md-primary)"
                   strokeWidth="3.2"
                 />
-                <text
-                  x="92"
-                  y="21"
-                  fill="#475569"
-                  fontFamily="var(--mono)"
-                  fontSize="13"
-                  fontWeight="700"
-                  textAnchor="middle"
-                >
+                <text x="92" y="21" {...plotLabel} fill="var(--md-on-surface-variant)">
                   470 ดับ
                 </text>
-                <text
-                  x="196"
-                  y="200"
-                  fill="#c2410c"
-                  fontFamily="var(--mono)"
-                  fontSize="13"
-                  fontWeight="700"
-                  textAnchor="middle"
-                >
-                  280 ติด!
+                <text x="196" y="200" {...plotLabel} fill="var(--md-on-tertiary-container)">
+                  280 ติด
                 </text>
-                <text
-                  x="300"
-                  y="90"
-                  fill="#c2410c"
-                  fontFamily="var(--mono)"
-                  fontSize="13"
-                  fontWeight="700"
-                  textAnchor="middle"
-                >
-                  340 ยังติด
+                <text x="300" y="90" {...plotLabel} fill="var(--md-on-tertiary-container)">
+                  340
                 </text>
-                <text
-                  x="404"
-                  y="40"
-                  fill="#475569"
-                  fontFamily="var(--mono)"
-                  fontSize="13"
-                  fontWeight="700"
-                  textAnchor="middle"
-                >
-                  420 ดับ!
+                <text x="404" y="40" {...plotLabel} fill="var(--md-on-surface-variant)">
+                  420 ดับ
                 </text>
-                <text
-                  x="508"
-                  y="132"
-                  fill="#475569"
-                  fontFamily="var(--mono)"
-                  fontSize="13"
-                  fontWeight="700"
-                  textAnchor="middle"
-                >
-                  340 ยังดับ
+                <text x="508" y="138" {...plotLabel} fill="var(--md-on-surface-variant)">
+                  340
                 </text>
               </g>
             </svg>
           </div>
-          {/*  RIGHT PANEL: Swaps cleanly between Mode 1 explanation & Mode 2 table+stepper (NO confusion!)  */}
-          <div style={{ display: 'grid', gap: '0.75cqw' }}>
-            <div id="hyst-right-single" style={{ display: 'grid', gap: '0.75cqw' }}>
-              <div className="card card-amber" style={{ display: 'grid', gap: '0.45em' }}>
-                <h2 style={{ color: '#b91c1c' }}>ปัญหาของ "1 เกณฑ์" (เส้นเดียวที่ 300)</h2>
-                <p style={{ fontSize: '0.86em', color: 'var(--ink-soft)' }}>
-                  เวลาแสงในห้องอยู่แถวขอบเกณฑ์ ตัวเลขจะแกว่งขึ้นลงนิดเดียว (<code>296 ↔ 305</code>)
-                  ทำให้เงื่อนไขสลับจริง–เท็จตลอดเวลา <strong>ไฟเลยกะพริบรัวไม่หยุด!</strong>
-                </p>
-              </div>
-              <div className="callout">
-                <div>
-                  <strong>เทียบกับชีวิตจริง:</strong> แอร์ในห้องนอนก็ไม่ได้เปิดที่ 25.0°C แล้วดับที่ 25.1°C — มันจะเย็นถึง 24°C
-                  แล้วค่อยตัด รอให้ร้อนถึง 26°C ค่อยเปิดใหม่!
-                </div>
-              </div>
+          {/*  RIGHT PANEL: swaps between the single-threshold rule and the dual-threshold rule + stepper  */}
+          <div className="hy-side">
+            <div id="hyst-right-single" className="hy-panel">
+              <ul className="hy-rules">
+                <li>
+                  <code>&lt; 300</code>
+                  <span>เปิดไฟ</span>
+                </li>
+                <li>
+                  <code>≥ 300</code>
+                  <span>ปิดไฟ</span>
+                </li>
+              </ul>
               <button type="button" className="btn" id="hyst-goto-dual">
-                ดูวิธีแก้ด้วย "2 เกณฑ์" →
+                ดูวิธีแก้ด้วย 2 เกณฑ์ →
               </button>
             </div>
-            <div id="hyst-right-dual" style={{ display: 'none', gap: '0.72cqw' }}>
-              <table>
-                <thead>
-                  <tr>
-                    <th>ค่าแสงที่วัดได้</th>
-                    <th>บอร์ดทำอะไร?</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>
-                      <code>≤ 300</code>
-                    </td>
-                    <td style={{ color: '#c2410c', fontWeight: '700' }}>เปิดไฟ (จำว่าเปิดอยู่)</td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <code>301 – 399</code>
-                    </td>
-                    <td style={{ color: 'var(--teal-dark)', fontWeight: '700' }}>ไม่เปลี่ยน! คงสถานะเดิมไว้</td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <code>≥ 400</code>
-                    </td>
-                    <td style={{ color: 'var(--muted)', fontWeight: '700' }}>ปิดไฟ (จำว่าปิดอยู่)</td>
-                  </tr>
-                </tbody>
-              </table>
-              <div className="card card-tint" style={{ display: 'grid', gap: '0.42em' }}>
-                <strong style={{ fontSize: '0.84em', color: 'var(--teal-dark)' }}>
-                  ที่ค่า 340 ทั้งสองครั้ง ไฟเหมือนกันไหม?
-                </strong>
+            <div id="hyst-right-dual" className="hy-panel" style={{ display: 'none' }}>
+              <ul className="hy-rules">
+                <li>
+                  <code>≤ 300</code>
+                  <span>เปิดไฟ</span>
+                </li>
+                <li>
+                  <code>301 – 399</code>
+                  <span>คงสถานะเดิม</span>
+                </li>
+                <li>
+                  <code>≥ 400</code>
+                  <span>ปิดไฟ</span>
+                </li>
+              </ul>
+              <div className="hy-ask">
+                <strong>ที่ค่า 340 ทั้งสองครั้ง ไฟเหมือนกันไหม?</strong>
                 <div className="step-pills" id="hyst-stepper">
                   <button type="button" className="step-pill" data-hstep="0">
                     1) 470
@@ -376,9 +253,6 @@ export default function Hysteresis() {
                     5) 340
                   </button>
                 </div>
-                <p id="hyst-step-note" style={{ fontSize: '0.82em', color: 'var(--ink-soft)' }}>
-                  ขยับมา 340 (อยู่ในโซนกันกะพริบ) → จำว่าเปิดอยู่ → ยังติด!
-                </p>
               </div>
             </div>
           </div>

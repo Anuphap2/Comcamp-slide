@@ -36,7 +36,6 @@ if (pwmBtns.length) {
       b: 15,
       bg: 'rgb(255,110,15)',
       glow: '0 0 32px rgba(255,110,15,.85)',
-      title: 'ห้องมืด: เปิดแสงส้มอุ่นช่วยอ่านหนังสือ',
     },
     dim: {
       r: 0,
@@ -44,9 +43,8 @@ if (pwmBtns.length) {
       b: 220,
       bg: 'rgb(0,140,220)',
       glow: '0 0 28px rgba(0,140,220,.65)',
-      title: 'แสงสลัว: เปิดแสงฟ้าอ่อนสบายตา',
     },
-    bright: { r: 0, g: 0, b: 0, bg: '#e2e8f0', glow: 'none', title: 'ห้องสว่างแล้ว: ปิดไฟประหยัดพลังงาน' },
+    bright: { r: 0, g: 0, b: 0, bg: '#e2e8f0', glow: 'none' },
   };
   const makeWave = (val, yBase, yHigh) => {
     const startX = 82,
@@ -68,7 +66,6 @@ if (pwmBtns.length) {
     const orb = document.getElementById('rgb-mood-orb');
     orb.style.background = p.bg;
     orb.style.boxShadow = p.glow;
-    document.getElementById('rgb-mood-title').textContent = p.title;
     document.getElementById('rgb-mood-code').textContent = `R = ${p.r} · G = ${p.g} · B = ${p.b}`;
     document.getElementById('pwm-code-r').textContent = p.r;
     document.getElementById('pwm-code-g').textContent = p.g;
@@ -106,11 +103,11 @@ if (hystSim) {
     { x: 438, y: 166, v: 298 },
   ];
   const dualSteps = [
-    { x: 92, y: 34, on: false, txt: '1) เริ่มที่ 470 (≥ 400) → ไฟดับ' },
-    { x: 196, y: 176, on: true, txt: '2) มืดลงเหลือ 280 (≤ 300) → เปิดไฟ! (บอร์ดจำว่าเปิดอยู่)' },
-    { x: 300, y: 108, on: true, txt: '3) ขยับมา 340 (อยู่ในโซนกันกะพริบ) → จำว่าเปิดอยู่ → ยังติด!' },
-    { x: 404, y: 54, on: false, txt: '4) สว่างขึ้นเป็น 420 (≥ 400) → ปิดไฟ! (บอร์ดจำว่าปิดอยู่)' },
-    { x: 508, y: 108, on: false, txt: '5) กลับมา 340 เท่าเดิม → จำว่าปิดอยู่ → ยังดับสนิท!' },
+    { x: 92, y: 34, on: false },
+    { x: 196, y: 176, on: true },
+    { x: 300, y: 108, on: true },
+    { x: 404, y: 54, on: false },
+    { x: 508, y: 108, on: false },
   ];
   const led = document.getElementById('hyst-led'),
     ledTxt = document.getElementById('hyst-led-txt');
@@ -125,7 +122,6 @@ if (hystSim) {
       .forEach((p, idx) => p.classList.toggle('active', idx === i));
     document.getElementById('hyst-active-ring').setAttribute('cx', s.x);
     document.getElementById('hyst-active-ring').setAttribute('cy', s.y);
-    document.getElementById('hyst-step-note').textContent = s.txt;
     if (hystMode === 'dual') setLed(s.on);
   };
   const setMode = (mode) => {

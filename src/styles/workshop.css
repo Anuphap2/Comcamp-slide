@@ -252,7 +252,7 @@
   font-size: 3.4cqw;
   line-height: 1.22;
 }
-.teaching:is(#timer, #day-one) .lesson-split h1 {
+.teaching#timer .lesson-split h1 {
   font-size: 3.1cqw;
 }
 .keep-together {
@@ -665,24 +665,24 @@
 }
 /* Page 2 (night-before): the question stands on its own; choices are an M3 Expressive
    connected list. Number leads in a filled circle (readable from the back row), icon trails. */
-.teaching:is(#night-before, #bell-hook) .hub-quiz {
+.teaching:is(#night-before, #bell-hook, #rule-predict) .hub-quiz {
   grid-template-columns: minmax(0, 43cqw) minmax(0, 1fr);
   gap: 5cqw;
   align-content: center;
 }
-.teaching:is(#night-before, #bell-hook) .hub-quiz .card {
+.teaching:is(#night-before, #bell-hook, #rule-predict) .hub-quiz .card {
   background: none;
   padding: 0;
 }
-.teaching:is(#night-before, #bell-hook) .hub-quiz h1 {
+.teaching:is(#night-before, #bell-hook, #rule-predict) .hub-quiz h1 {
   font-size: 4.2cqw;
   line-height: 1.14;
   margin: 0;
 }
-.teaching:is(#night-before, #bell-hook) .hub-quiz > div:last-child {
+.teaching:is(#night-before, #bell-hook, #rule-predict) .hub-quiz > div:last-child {
   gap: 0.3cqw;
 }
-.teaching:is(#night-before, #bell-hook) .hub-quiz .choice-item {
+.teaching:is(#night-before, #bell-hook, #rule-predict) .hub-quiz .choice-item {
   align-items: center;
   gap: 1.6cqw;
   width: 100%;
@@ -694,15 +694,15 @@
   font-weight: 600;
   line-height: 1.3;
 }
-.teaching:is(#night-before, #bell-hook) .hub-quiz .choice-item:first-child {
+.teaching:is(#night-before, #bell-hook, #rule-predict) .hub-quiz .choice-item:first-child {
   border-top-left-radius: 2cqw;
   border-top-right-radius: 2cqw;
 }
-.teaching:is(#night-before, #bell-hook) .hub-quiz .choice-item:last-child {
+.teaching:is(#night-before, #bell-hook, #rule-predict) .hub-quiz .choice-item:last-child {
   border-bottom-left-radius: 2cqw;
   border-bottom-right-radius: 2cqw;
 }
-.teaching:is(#night-before, #bell-hook) .hub-quiz .choice-item b {
+.teaching:is(#night-before, #bell-hook, #rule-predict) .hub-quiz .choice-item b {
   display: grid;
   place-items: center;
   flex: none;
@@ -714,10 +714,10 @@
   color: var(--md-quiz-surface);
   font: 700 2.3cqw/1 var(--mono);
 }
-.teaching:is(#night-before, #bell-hook) .hub-quiz .choice-item > span {
+.teaching:is(#night-before, #bell-hook, #rule-predict) .hub-quiz .choice-item > span {
   flex: 1;
 }
-.teaching:is(#night-before, #bell-hook) .hub-quiz .choice-icon {
+.teaching:is(#night-before, #bell-hook, #rule-predict) .hub-quiz .choice-icon {
   order: 1;
   flex: none;
   width: 2.7cqw;
@@ -729,10 +729,10 @@
   stroke-linejoin: round;
   opacity: 0.85;
 }
-.teaching:is(#night-before, #bell-hook) .hub-quiz .choice-icon :is(path, rect) {
+.teaching:is(#night-before, #bell-hook, #rule-predict) .hub-quiz .choice-icon :is(path, rect) {
   stroke: inherit;
 }
-.teaching:is(#night-before, #bell-hook) .hub-quiz .choice-item > span {
+.teaching:is(#night-before, #bell-hook, #rule-predict) .hub-quiz .choice-item > span {
   text-wrap: pretty;
 }
 .teaching .hub-quiz .choice-item:hover,
@@ -1243,7 +1243,7 @@
   border-top: 0;
   padding-top: 0;
 }
-:is(#bell-wires, #rfid-wires) .static-step {
+:is(#bell-wires, #rfid-wires, #curtain-wires, #security-wires) .static-step {
   background: var(--md-surface-container-high);
   border-radius: 1.6cqw;
   padding: 0.7cqw 1.3cqw;
@@ -1433,4 +1433,582 @@
 #arduino-ide-steps .ide-steps code {
   padding: 0;
   background: none;
+}
+
+/* Slides 51–60 (room-twin … team-test): action cues only. Tonal tiles without hairlines. */
+:is(#room-twin, #room-scenes, #timer-offline, #room-rule, #ota-bonus, #transfer, #ai-prompting, #room-project) .lesson-visual rect {
+  stroke: none;
+}
+/* Long cues get the wider column so headings stay on two lines. */
+@media screen and (min-width: 681px), print {
+  :is(#room-twin, #timer-offline, #room-rule, #ota-bonus, #transfer, #ai-prompting, #room-project) .cue-stage {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+}
+/* rule-predict: the thresholds and each room's history are the question's data. */
+#rule-predict .predict-data {
+  display: grid;
+  gap: 1.5cqw;
+  margin-bottom: 1.2cqw;
+  padding: 1.7cqw 2cqw;
+  font-size: 2.1cqw;
+  line-height: 1.3;
+}
+#rule-predict .predict-data dl {
+  display: grid;
+  gap: 1cqw;
+  margin: 0;
+}
+#rule-predict .predict-data dl > div {
+  display: grid;
+  grid-template-columns: 8.8cqw minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.2cqw;
+}
+#rule-predict .predict-data .pd-rule dd {
+  grid-column: 2 / -1;
+}
+#rule-predict .predict-data dt {
+  justify-self: start;
+  padding: 0.3cqw 1.4cqw;
+  border-radius: 99cqw;
+  background: var(--md-quiz-accent);
+  color: var(--md-quiz-surface);
+  font-weight: 700;
+  white-space: nowrap;
+}
+#rule-predict .predict-data .pd-rooms dt {
+  background: var(--md-quiz-container-high);
+  color: var(--md-quiz-on);
+}
+#rule-predict .predict-data dd {
+  margin: 0;
+  color: var(--md-quiz-on);
+  font-weight: 600;
+}
+#rule-predict .predict-data dd b {
+  color: var(--md-quiz-accent);
+  font: 700 1.08em var(--mono);
+}
+/* ota-bonus: the constant to edit sits above the three-step flow. */
+#ota-bonus .ota-stack {
+  display: grid;
+  gap: 2cqw;
+}
+/* team-test: the three QC stamps as tonal rows. */
+#team-test .qc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.2cqw;
+}
+#team-test .qc-badge {
+  --tone-bg: var(--lv-ok-container);
+  --tone-on: var(--lv-ok-on);
+  --tone-solid: var(--lv-ok-solid);
+  --tone-on-solid: var(--lv-ok-on-solid);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 2cqw;
+  padding: 1.9cqw 2.3cqw;
+  border-radius: 2.2cqw;
+  background: var(--tone-bg);
+  color: var(--tone-on);
+}
+#team-test .qc-badge.tone-info {
+  --tone-bg: var(--lv-info-container);
+  --tone-on: var(--lv-info-on);
+  --tone-solid: var(--lv-info-solid);
+  --tone-on-solid: var(--lv-info-on-solid);
+}
+#team-test .qc-badge.tone-warn {
+  --tone-bg: var(--lv-warn-container);
+  --tone-on: var(--lv-warn-on);
+  --tone-solid: var(--lv-warn-solid);
+  --tone-on-solid: var(--lv-warn-on-solid);
+}
+#team-test .qc-badge b {
+  display: grid;
+  place-items: center;
+  width: 4.6cqw;
+  height: 4.6cqw;
+  border-radius: 50%;
+  background: var(--tone-solid);
+  color: var(--tone-on-solid);
+  font: 700 2.4cqw/1 var(--mono);
+}
+#team-test .qc-badge strong {
+  display: block;
+  font-size: 2.4cqw;
+  line-height: 1.25;
+}
+#team-test .qc-badge span {
+  display: block;
+  margin-top: 0.4cqw;
+  font-size: 1.85cqw;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Slides 41–50 (LAB 5 morning): same M3 treatment as slides 2–30. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .scene-on:is(#uno-web, #meet-wifi, #room-power, #rgb-pwm, #map-math, #room-wiring,
+      #room-button, #room-api, #room-connect, #network) {
+    & :is(h1, .lesson-hint, .intro-cues li, figure, pre, .pwm-mood, .pwm-wave, .room-demo) {
+      animation: page-enter 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    & .intro-cues li:nth-child(1) { animation-delay: 70ms; }
+    & .intro-cues li:nth-child(2) { animation-delay: 130ms; }
+    & .intro-cues li:nth-child(n + 3) { animation-delay: 190ms; }
+    & :is(figure, .lesson-hint, pre, .pwm-wave, .room-demo) { animation-delay: 120ms; }
+  }
+}
+:is(#room-wiring, #room-button) .static-step {
+  background: var(--md-surface-container-high);
+  border-radius: 1.6cqw;
+  padding: 0.7cqw 1.3cqw;
+}
+/* NodeMCU photo callouts (EspPhoto.jsx): ok = safe pin, bad = never power from it. */
+.esp-call-ok .uno-call-leader { stroke: var(--md-primary); }
+.esp-call-ok .uno-call-dot,
+.esp-call-ok .uno-call-pill { fill: var(--md-primary); }
+.esp-call-ok .uno-call-text { fill: var(--md-on-primary); }
+.esp-call-bad .uno-call-leader { stroke: var(--md-error); }
+.esp-call-bad .uno-call-dot,
+.esp-call-bad .uno-call-pill { fill: var(--md-error); }
+.esp-call-bad .uno-call-text { fill: var(--md-on-error); }
+/* Slide 44 (#rgb-pwm): one tonal tile for the live colour, code underneath, waves on the right. */
+#rgb-pwm .pwm-grid {
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  gap: 3cqw;
+}
+#rgb-pwm .pwm-controls {
+  display: grid;
+  gap: 1.5cqw;
+}
+#rgb-pwm .intro-cues {
+  font-size: 2.05cqw;
+  line-height: 1.4;
+}
+#rgb-pwm .intro-cues li {
+  padding: 1.15cqw 1.7cqw;
+  border-radius: 1.6cqw;
+}
+#rgb-pwm .pwm-mood {
+  display: grid;
+  gap: 1.3cqw;
+  padding: 1.8cqw 2cqw;
+  border-radius: 2.4cqw;
+  background: var(--md-surface-container);
+}
+#rgb-pwm .pwm-mood-head {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+}
+#rgb-pwm .rgb-orb {
+  width: 5cqw;
+  height: 5cqw;
+}
+#rgb-pwm #rgb-mood-code {
+  padding: 0;
+  background: none;
+  color: var(--md-on-surface);
+  font: 700 2.1cqw/1.2 var(--mono);
+  white-space: nowrap;
+}
+#rgb-pwm .pwm-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8cqw;
+}
+#rgb-pwm .seg-btn {
+  min-height: 0;
+  padding: 0.7cqw 1.5cqw;
+  border: 0;
+  background: var(--md-surface-container-highest);
+  font-size: 1.75cqw;
+}
+#rgb-pwm .seg-btn.active {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+#rgb-pwm .snippet {
+  padding: 2cqw 2.2cqw;
+  border-radius: 2cqw;
+  background: var(--md-inverse-surface);
+  color: var(--md-inverse-on-surface);
+  font-size: 1.55cqw;
+  white-space: pre;
+}
+#rgb-pwm .pwm-wave svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Slides 31–40 (LAB 2 end → day-one): cues + sketch excerpt, tonal tiles, no spoken text. */
+:is(#rfid-lab, #security-lab) .cue-stage figure {
+  display: grid;
+  gap: 2.2cqw;
+}
+.cue-stage figure pre.lab-code {
+  font-size: 1.85cqw;
+}
+
+/* Slide 33 (#analog-light): live LDR reading beside the divider circuit. */
+:is(#analog-light, #dht-signal) :is(.al-cue, .dht-cue) {
+  margin: 0;
+  padding: 0.9cqw 2cqw;
+  border-radius: var(--md-shape-full);
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface);
+  font-size: 1.9cqw;
+  font-weight: 600;
+  width: fit-content;
+}
+#analog-light .al-stage {
+  gap: 4cqw;
+  align-items: center;
+}
+#analog-light .al-side {
+  display: grid;
+  gap: 1.6cqw;
+  justify-items: stretch;
+}
+#analog-light .al-cue {
+  justify-self: start;
+}
+#analog-light .al-panel {
+  display: grid;
+  gap: 1.5cqw;
+  padding: 2.3cqw;
+  border-radius: 2.6cqw;
+  background: var(--md-surface-container);
+}
+#analog-light .al-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1cqw;
+  font-size: 1.9cqw;
+  font-weight: 700;
+}
+#analog-light .al-tag {
+  padding: 0.35cqw 1.3cqw;
+  border-radius: var(--md-shape-full);
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+  font-size: 1.6cqw;
+  white-space: nowrap;
+}
+#analog-light .al-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8cqw;
+}
+#analog-light .seg-btn {
+  padding: 0.5cqw 1.4cqw;
+  border: 0;
+  background: var(--md-surface-container-highest);
+  color: var(--md-on-surface);
+  font-size: 1.65cqw;
+}
+#analog-light .seg-btn.active {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+#analog-light .al-read {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1cqw;
+}
+#analog-light .al-unit {
+  font-size: 1.6cqw;
+  color: var(--md-on-surface-variant);
+}
+#analog-light .al-unit code {
+  padding: 0;
+  background: none;
+  font-weight: 600;
+}
+#analog-light .big-mono {
+  font-size: 5cqw;
+}
+#analog-light .al-volt {
+  text-align: right;
+}
+#analog-light .al-volt div {
+  font: 700 2.6cqw/1.2 var(--mono);
+}
+#analog-light .analog-bar-wrap {
+  height: 1.2cqw;
+  background: var(--md-surface-container-highest);
+}
+#analog-light .analog-bar-fill {
+  background: var(--md-primary-container);
+}
+#analog-light .al-diagram {
+  padding: 0;
+}
+#analog-light .al-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#analog-light .al-tile { fill: var(--md-surface-container); }
+#analog-light .al-note,
+#analog-light .al-name { fill: var(--md-on-surface); }
+#analog-light .al-wire { stroke: var(--md-primary); }
+#analog-light .al-wire-gnd { stroke: var(--md-on-surface-variant); }
+#analog-light .al-node { fill: var(--md-on-surface); }
+#analog-light .al-pin { fill: var(--md-inverse-surface); }
+#analog-light .al-pin-label { fill: var(--md-inverse-on-surface); }
+#analog-light .al-pin-value { fill: var(--md-inverse-primary); }
+#analog-light .al-gnd { fill: var(--md-on-surface-variant); }
+#analog-light .al-gnd-text { fill: var(--md-surface); }
+
+/* Slide 34 (#dht-signal): two sensors, two readouts. */
+#dht-signal .dht-stage {
+  gap: 2.4cqw;
+  align-items: stretch;
+}
+#dht-signal .dht-tile {
+  display: grid;
+  gap: 1.5cqw;
+  align-content: start;
+  padding: 2.3cqw;
+  border-radius: 2.6cqw;
+  background: var(--md-surface-container);
+}
+#dht-signal .dht-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1cqw;
+}
+#dht-signal .dht-head h2 {
+  margin: 0;
+  font-size: 2.5cqw;
+  line-height: 1.2;
+  color: var(--md-on-surface);
+}
+#dht-signal .dht-pin {
+  padding: 0.4cqw 1.4cqw;
+  border-radius: var(--md-shape-full);
+  background: var(--md-inverse-surface);
+  color: var(--md-inverse-on-surface);
+  font: 700 1.7cqw/1.2 var(--mono);
+}
+#dht-signal .dht-tile svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#dht-signal .dht-pane { fill: var(--md-surface-container-lowest); }
+#dht-signal .dht-wave { stroke: var(--md-tertiary); }
+#dht-signal .dht-chip { fill: var(--md-inverse-surface); }
+#dht-signal .dht-chip-text { fill: var(--md-inverse-on-surface); }
+#dht-signal .dht-packet { fill: var(--md-secondary-container); }
+#dht-signal .dht-packet-text { fill: var(--md-on-secondary-container); }
+#dht-signal .dht-read {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.6cqw 1.8cqw;
+}
+#dht-signal .dht-read .big-mono {
+  font-size: 4.4cqw;
+}
+#dht-signal .dht-tile:first-child .big-mono {
+  color: var(--md-on-tertiary-container);
+}
+#dht-signal .dht-read-2 {
+  color: var(--md-on-surface-variant);
+}
+#dht-signal .dht-unit {
+  padding: 0.3cqw 1.2cqw;
+  border-radius: var(--md-shape-full);
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface-variant);
+  font: 700 1.6cqw/1.2 var(--mono);
+}
+
+/* Slide 36 (#hysteresis): plot + rule + the stepper question. */
+#hysteresis .hy-stage {
+  gap: 3cqw;
+  align-items: center;
+}
+#hysteresis .hy-plot {
+  display: grid;
+  gap: 1.3cqw;
+  padding: 2cqw;
+  border-radius: 2.6cqw;
+  background: var(--md-surface-container);
+}
+#hysteresis .hy-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1cqw;
+}
+#hysteresis .hy-top .seg-group {
+  padding: 0.25cqw;
+  gap: 0.25cqw;
+  border: 0;
+  background: var(--md-surface-container-high);
+}
+#hysteresis .hy-top .seg-group > .seg-btn {
+  border: 0;
+  border-radius: var(--md-shape-full);
+  padding: 0.5cqw 1.5cqw;
+  font-size: 1.65cqw;
+}
+#hysteresis .hy-top .seg-group > .seg-btn.active {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+#hysteresis .hy-plot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#hysteresis .hy-tile { fill: var(--md-surface-container-lowest); }
+#hysteresis #hyst-band-lbl {
+  stroke: none;
+}
+#hysteresis .hy-side {
+  display: grid;
+}
+#hysteresis .hy-panel {
+  display: grid;
+  gap: 1.8cqw;
+  align-content: start;
+}
+#hysteresis .hy-panel .btn {
+  justify-self: start;
+  padding: 1cqw 2.4cqw;
+  font-size: 1.9cqw;
+}
+#hysteresis .hy-rules {
+  display: grid;
+  gap: 0.8cqw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#hysteresis .hy-rules li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1cqw;
+  padding: 1.1cqw 1.9cqw;
+  border-radius: 1.8cqw;
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface);
+  font-size: 1.9cqw;
+  font-weight: 700;
+}
+#hysteresis .hy-rules li:first-child {
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+}
+#hysteresis .hy-rules li:nth-child(2):not(:last-child) {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+#hysteresis .hy-rules code {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: 700 1.9cqw/1.2 var(--mono);
+}
+#hysteresis .hy-ask {
+  display: grid;
+  gap: 1.1cqw;
+  padding: 1.9cqw;
+  border-radius: 2.2cqw;
+  background: var(--md-surface-container);
+}
+#hysteresis .hy-ask strong {
+  font-size: 1.9cqw;
+  line-height: 1.35;
+}
+#hysteresis .step-pills {
+  gap: 0.7cqw;
+}
+#hysteresis .step-pill {
+  padding: 0.55cqw 1.3cqw;
+  border: 0;
+  border-radius: var(--md-shape-full);
+  background: var(--md-surface-container-highest);
+  color: var(--md-on-surface);
+  font-size: 1.6cqw;
+}
+#hysteresis .step-pill.active {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+#hysteresis .step-pill.dup {
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+}
+#hysteresis .step-pill.dup.active {
+  background: var(--md-tertiary);
+  color: var(--md-on-tertiary);
+}
+@media screen and (min-width: 681px), print {
+  #room-project .cue-stage { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  #room-project .cue-stage .intro-explain { font-size: 1.85cqw; }
+  #team-test .cue-stage { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  #team-test .cue-stage h1 { font-size: 3.4cqw; }
+  #ota-bonus .cue-stage h1 { font-size: 3.25cqw; }
+  .teaching#rule-predict .hub-quiz .choice-item { min-height: 6.4cqw; }
+}
+
+@media screen and (min-width: 681px), print {
+  #map-math .cue-stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+  #map-math .cue-stage h1,
+  #room-connect .cue-stage h1 {
+    font-size: 3.4cqw;
+  }
+  #room-connect .cue-stage {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+  #map-math .cue-stage figure pre {
+    font-size: 1.6cqw;
+  }
+}
+#dht-signal .dht-tile .dht-cue {
+  background: var(--md-surface-container-highest);
+}
+@media screen and (min-width: 681px), print {
+  :is(#rfid-lab, #curtain-lab, #security-lab, #day-one) .cue-stage {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+  :is(#rfid-lab, #curtain-lab, #security-lab) .cue-stage h1 {
+    font-size: 3.5cqw;
+  }
+}
+#analog-light .al-stage {
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+}
+#analog-light .al-presets {
+  gap: 0.6cqw;
+}
+#analog-light .seg-btn {
+  padding: 0.5cqw 1.2cqw;
+  font-size: 1.55cqw;
+  white-space: nowrap;
+}
+@media screen and (min-width: 681px), print {
+  #day-one .cue-stage h1 {
+    font-size: 3.3cqw;
+  }
 }
