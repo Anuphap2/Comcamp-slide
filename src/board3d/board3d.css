@@ -47,62 +47,71 @@
   bottom: max(8px, 1.6cqw);
   display: grid;
   place-items: center;
-  width: max(40px, 6.4cqw);
-  height: max(40px, 6.4cqw);
+  width: max(48px, 6.4cqw);
+  aspect-ratio: 1;
   padding: 0;
-  border: 0;
+  border: 1px solid rgb(255 255 255 / 0.4);
   border-radius: 50%;
-  /* Glass lens (user request): magnified, saturated backdrop with a bright rim and lower caustic. */
+  /* Keep the glyph on smoked glass, leaving the rim clear for refraction. */
   background:
-    radial-gradient(120% 70% at 50% 100%, rgb(255 255 255 / 0.28), transparent 55%),
-    radial-gradient(90% 55% at 35% 18%, rgb(255 255 255 / 0.32), transparent 60%),
-    rgb(255 255 255 / 0.06);
-  -webkit-backdrop-filter: blur(1.5px) saturate(1.8) contrast(1.1);
-  backdrop-filter: blur(1.5px) saturate(1.8) contrast(1.1);
-  /* Chromium: add lens refraction; other engines drop this line and keep the plain glass above. */
-  backdrop-filter: url(#b3d-lens) blur(0.6px) saturate(1.8) contrast(1.1);
-  color: var(--md-on-surface);
+    radial-gradient(ellipse 68% 32% at 32% 3%, rgb(255 255 255 / 0.48), transparent),
+    radial-gradient(ellipse 58% 20% at 68% 100%, rgb(204 242 255 / 0.38), transparent),
+    radial-gradient(circle, rgb(9 19 32 / 0.64) 20%, rgb(9 19 32 / 0.5) 53%, rgb(9 19 32 / 0.16) 72%);
+  -webkit-backdrop-filter: blur(5px) saturate(1.4);
+  backdrop-filter: blur(5px) saturate(1.4);
+  backdrop-filter: url(#b3d-lens) blur(3px) saturate(1.4);
+  color: white;
   box-shadow:
     inset 0 1px 1px rgb(255 255 255 / 0.85),
-    inset 0 -2px 4px rgb(255 255 255 / 0.35),
-    inset 0 0 0 1px rgb(255 255 255 / 0.35),
-    inset 0 -10px 18px -10px rgb(0 0 0 / 0.25),
-    0 4px 14px rgb(0 0 0 / 0.22);
+    inset 0 -1px 2px rgb(212 240 255 / 0.52),
+    inset 0 0 6px rgb(255 255 255 / 0.22),
+    0 1px 3px rgb(0 10 24 / 0.28),
+    0 5px 14px rgb(0 10 24 / 0.2);
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
   transition:
-    opacity 500ms var(--md-ease-standard, ease),
-    visibility 0s linear 500ms;
+    opacity 160ms ease-out,
+    visibility 0s linear 160ms;
 }
 .b3d-reset.is-shown {
   opacity: 1;
   visibility: visible;
-  transition:
-    opacity 500ms var(--md-ease-standard, ease),
-    visibility 0s;
+  transition-delay: 0s;
 }
 /* !important: deck rule `.teaching .lesson-stage figure.card svg { height: 28cqw }` also matches this icon. */
 .b3d-reset svg {
   display: block;
-  width: 60%;
+  width: 56%;
   height: auto !important;
   aspect-ratio: 1;
   fill: currentColor;
+  filter: drop-shadow(0 1px 1px rgb(0 10 24 / 0.55));
 }
-.b3d-reset:hover {
-  -webkit-backdrop-filter: blur(1.5px) saturate(2.2) contrast(1.15) brightness(1.08);
-  backdrop-filter: blur(1.5px) saturate(2.2) contrast(1.15) brightness(1.08);
-  backdrop-filter: url(#b3d-lens) blur(0.6px) saturate(2.2) contrast(1.15) brightness(1.08);
+@media (hover: hover) {
+  .b3d-reset:hover {
+    border-color: rgb(255 255 255 / 0.85);
+    background-color: rgb(186 226 255 / 0.16);
+  }
+}
+.b3d-reset:active {
+  background-color: rgb(0 10 24 / 0.36);
+}
+@media (prefers-reduced-motion: reduce) {
+  .b3d-reset { transition: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .b3d .b3d-reset {
+    background: #263442;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 .b3d-lens-defs {
   position: absolute;
   width: 0;
   height: 0;
   overflow: hidden;
-}
-.b3d-reset svg {
-  filter: drop-shadow(0 1px 1px rgb(255 255 255 / 0.6));
 }
 .b3d-reset:focus-visible {
   outline: 2px solid var(--md-primary);
