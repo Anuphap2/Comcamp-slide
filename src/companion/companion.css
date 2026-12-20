@@ -552,13 +552,19 @@ strong {
   background: var(--md-sys-color-primary);
   color: var(--md-sys-color-on-primary);
   box-shadow: var(--md-elev-3);
-  animation: cmp-fab-in var(--md-dur-fast) var(--md-spring-fast-spatial) both;
+  transform-origin: center;
+  /* Scale from its own centre on a damped spring (ζ≈0.55, ~13% overshoot, settles in 600ms). */
+  animation: cmp-fab-in 600ms
+    linear(0, 0.044, 0.154, 0.302, 0.464, 0.624, 0.768, 0.889, 0.984, 1.052, 1.096, 1.12, 1.126, 1.121, 1.106, 1.088, 1.067, 1.047, 1.029, 1.014, 1.002, 0.993, 0.988, 0.985, 1)
+    both;
 }
 
 @keyframes cmp-fab-in {
   from {
-    transform: scale(0.6) translateY(16px);
-    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
   }
 }
 
