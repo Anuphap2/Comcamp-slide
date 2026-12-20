@@ -202,9 +202,10 @@ export function Board3D({
       const c = el.getBoundingBoxCenter();
       const ex = (p[0] - c.x) / (d.x / 2);
       const ez = (p[2] - c.z) / (d.z / 2);
-      // A wire pair (Uno pin -> part in front of it) reads best from the front.
-      const side =
-        ends.length > 1 ? 0 : Math.abs(ex) > Math.abs(ez) ? (ex >= 0 ? 90 : -90) : ez >= 0 ? 0 : 180;
+      // Look along the ESP header so the rail plug doesn't hide the socket underneath.
+      const railFeed = focusKeys.includes('BB_RP') || focusKeys.includes('BB_RN');
+      const side = railFeed ? -55 : ends.length > 1 ? 0
+        : Math.abs(ex) > Math.abs(ez) ? (ex >= 0 ? 90 : -90) : ez >= 0 ? 0 : 180;
       el.cameraOrbit = `${side}deg 42deg ${Math.max((radius.current ?? 10) * FOCUS_RADIUS, span * 1.9)}m`;
     } else {
       const [t, ph] = overview;
