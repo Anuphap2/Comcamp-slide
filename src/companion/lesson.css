@@ -181,7 +181,6 @@
   cursor: pointer;
 }
 .pin-picker button[aria-pressed=true] { color: var(--md-sys-color-on-primary); background: var(--md-sys-color-primary); }
-.pin-picker button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
 .pin-picker button:active, .lesson-list label:active { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
 /* Same breadboard drawings as the deck (Strip / Rails in Foundation.jsx), on companion tokens. */
 .cmp-bb {

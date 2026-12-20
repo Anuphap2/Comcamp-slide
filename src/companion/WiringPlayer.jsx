@@ -136,7 +136,9 @@ export function WiringPlayer({ item }) {
     }
   });
   if (steps.some((s) => s.from === 'USB')) pins3.push({ key: 'USB', label: 'USB', color: 'red' });
-  const focus3 = step.end ? [step.pin, step.end] : step.pin || (isSafety ? 'USB' : null);
+  // A scene with modelled wires shows the whole set-up on the safety step, so the added parts are in view at once.
+  const hasParts = steps.some((s) => s.end);
+  const focus3 = step.end ? [step.pin, step.end] : step.pin || (isSafety && !hasParts ? 'USB' : null);
   for (const key of [focus3 ?? []].flat()) {
     const cur = pins3.find((p) => p.key === key);
     if (cur) cur.color = color;
@@ -201,7 +203,7 @@ export function WiringPlayer({ item }) {
 
       <div className="wp-stage-wrap" ref={stage}>
         <div className="wp-stepbar">
-          <strong>{boardName}</strong>
+          <strong>{view3d ? BOARD_NAMES[model3] : boardName}</strong>
           <div className="wp-seg" role="group" aria-label="มุมมองบอร์ด">
             <button type="button" aria-pressed={!view3d} className="wp-seg-btn" onClick={() => chooseView(false)}>
               2D

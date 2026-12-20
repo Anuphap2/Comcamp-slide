@@ -59,7 +59,6 @@
 }
 
 .wp-seg-btn:focus-visible { outline-offset: -4px; }
-.wp-seg-btn:active { background: var(--md-sys-color-surface-container-high); }
 .wp-seg-btn[aria-pressed='true'] {
   background: var(--md-sys-color-secondary-container);
   color: var(--md-sys-color-on-secondary-container);
