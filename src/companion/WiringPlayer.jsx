@@ -110,7 +110,8 @@ export function WiringPlayer({ item }) {
     }
     if (s.end) {
       pins3.push({ key: s.end, label: s.from, color: s.color || FALLBACK_COLOR });
-      wires3[s.end] = i === index || done[i] === true;
+      // Only wires up to the current step: going back hides the later ones again.
+      wires3[s.end] = i === index || (done[i] === true && i < index);
     }
   });
   if (steps.some((s) => s.from === 'USB')) pins3.push({ key: 'USB', label: 'USB', color: 'red' });
@@ -157,7 +158,7 @@ export function WiringPlayer({ item }) {
   );
 
   const doneWires = steps.map((s, i) => {
-    if (!done[i] || i === index || s.from === 'USB') return null;
+    if (!done[i] || i >= index || s.from === 'USB') return null;
     const p = board.pins[s.pin];
     if (!p) return null;
     const c = chipSpot(p.x, p.y, W, H);
