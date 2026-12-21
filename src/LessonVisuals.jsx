@@ -738,31 +738,6 @@ export function SecurityFlowVisual() {
   );
 }
 
-// 23. Free Idea + Idea Wall Claim Flow (50 students / 10 teams)
-export function IdeaWallVisual() {
-  return (
-    <Box label="ขั้นตอน Free Idea และ Idea Wall: คิดอิสระในทีม, จองคอนเซปต์บนกระดานกันซ้ำ, ให้พี่ TA เช็กสโคปใน 2 นาที" h={184}>
-      {[
-        ['1 · คิดอิสระ', '5–10 นาที', 'info', 'ไม่บังคับหัวข้อ'],
-        ['2 · Idea Wall', 'มาก่อนจองก่อน!', 'warn', 'กันปัญหา+กลไกซ้ำ'],
-        ['3 · Scope Check', 'TA 2 นาที', 'ok', 'ของครบ · ทันเวลา'],
-      ].map(([t0, s, tone, sub], i) => {
-        const x = 6 + i * 174;
-        return (
-          <g key={t0}>
-            <rect x={x} y={14} width={158} height={154} rx={16} fill={t(tone, 'container')} stroke={OUTLINE} strokeWidth="1" />
-            <text x={x + 79} y={52} textAnchor="middle" fill={t(tone, 'on')} fontSize="15.5" fontWeight="700">{t0}</text>
-            <rect x={x + 14} y={70} width={130} height={42} rx={12} fill={CODE_BG} />
-            <text x={x + 79} y={96} textAnchor="middle" fill={CODE_MINT} fontSize="13.5" fontWeight="700">{s}</text>
-            <text x={x + 79} y={140} textAnchor="middle" fill={t(tone, 'on')} fontSize="13.5" fontWeight="600">{sub}</text>
-            {i < 2 && <path d={`M${x + 160} 91 H${x + 170}`} stroke={ON_VARIANT} strokeWidth="4" />}
-          </g>
-        );
-      })}
-    </Box>
-  );
-}
-
 // 25. I2C vs SPI quick visual for high schoolers
 export function I2cSpiVisual() {
   const cards = [

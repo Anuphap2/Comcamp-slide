@@ -1,0 +1,47 @@
+.idea-workshop { gap: 12px; }
+.idea-modes {
+  display: flex;
+  padding: 4px;
+  background: var(--panel);
+  border-radius: 99px;
+}
+.idea-modes button, .idea-workshop .idea-copy {
+  cursor: pointer;
+  min-height: 46px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  border: 0;
+  border-radius: 99px;
+}
+.idea-modes button { flex: 1; }
+.idea-modes [aria-pressed=true], .idea-workshop .idea-copy {
+  background: var(--accent);
+  color: var(--md-sys-color-on-primary);
+}
+.idea-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  background: var(--panel);
+  border-radius: 24px;
+  padding: 16px;
+}
+.idea-fields label { font-size: 1rem; font-weight: 650; }
+.idea-fields input, .idea-workshop textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px 12px;
+  min-height: 46px;
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--ink);
+  border: none;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 450;
+}
+.idea-fields input::placeholder { color: var(--soft); }
+.idea-copy { display: flex; justify-content: center; align-items: center; gap: 8px; }
+.idea-workshop .idea-copy:disabled { background: var(--panel); color: var(--soft); cursor: default; }

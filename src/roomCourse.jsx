@@ -1,3 +1,4 @@
+import { IdeaWallVisual } from './IdeaWallVisual.jsx';
 import { RuleDemo } from './RuleDemo.jsx';
 import { RoomDemo, RoomCheck } from './SmartRoom.jsx';
 import { BoardGuide, Wiring } from './QueueLab.jsx';
@@ -12,7 +13,6 @@ import {
   RfidAuthFlowVisual,
   SmartHomeZonesVisual,
   SecurityFlowVisual,
-  IdeaWallVisual,
   I2cSpiVisual,
   ServoDetachVisual,
   AiPromptVisual,
@@ -1236,16 +1236,17 @@ export const roomCourse = {
   transfer: lesson(
     'Smart Home Hackathon · 50 คน (10 ทีม)',
     '13.15–13.30',
-    'Free Idea + Idea Wall\nคิดอิสระได้เลย!',
+    'จองไอเดีย\nบน Idea Wall',
     null,
     '',
     'ใช้หลัก First-Come First-Claim บนกระดาน Idea Wall เพื่อให้ทั้ง 10 ทีมมีไอเดียของตัวเอง 100% โดยไม่ซ้ำกัน',
     {
       view: <IdeaWallVisual />,
       cues: [
-        'สร้าง Smart Home Gadget อะไรก็ได้ (Uno + ESP8266) ที่แก้ปัญหาจริงในชีวิตประจำวัน',
-        'เขียน “ชื่อสินค้า | แก้ปัญหาใคร | กลไกหลัก” บนกระดานกลางใน 10 นาที มาก่อนจองก่อน',
-        'ถ้าปัญหาและกลไกซ้ำกับทีมอื่น ให้เปลี่ยนผู้ใช้หรือกลไก',
+        'ใครเจอปัญหาอะไรที่บ้าน?\nให้ Uno กับ ESP8266 ช่วยคนละอย่าง',
+        'เขียนลงกระดานให้ครบใน 10 นาที · ชื่อ\u2060สินค้า · แก้ปัญหาใคร · ทำงานยังไง',
+        'ทีมที่เขียนก่อนจองก่อน ถ้าซ้ำทั้งปัญหาและวิธีแก้ ให้เปลี่ยนผู้ใช้หรือกลไก',
+        'ให้พี่ TA เช็กใน 2 นาทีว่าของครบ ทำทันไหม',
       ],
       numbered: true,
     },

@@ -12,8 +12,8 @@
 }
 .lesson-prompt { line-height: 1.55; font-size: 1.125rem; font-weight: 520; }
 .lesson-tip { font-size: 1rem; color: var(--soft); }
-.lesson:has(.rule-demo) { gap: 12px; }
-.rule-demo + .lesson-list label { padding: 8px 12px; gap: 10px; line-height: 1.4; }
+.lesson:has(.rule-demo, .idea-example) { gap: 12px; }
+:is(.rule-demo, .idea-example) + .lesson-list label { padding: 8px 12px; gap: 10px; line-height: 1.4; }
 .lesson-data { margin: 0; display: grid; gap: 3px; }
 .lesson-data > div {
   display: flex;

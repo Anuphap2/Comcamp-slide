@@ -1,5 +1,5 @@
 // Local files and some classroom browsers lack the async Clipboard API.
-async function copyText(text) {
+export async function copyText(text) {
   if (navigator.clipboard) {
     try {
       await navigator.clipboard.writeText(text);

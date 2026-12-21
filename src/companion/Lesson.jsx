@@ -1,6 +1,7 @@
 import { thaiKeep } from '../thaiWrap.js';
 import { Icon } from './icons.jsx';
 import { Activity } from './Activity.jsx';
+import { IdeaWorkshop } from './IdeaWorkshop.jsx';
 import './lesson.css';
 
 // Keep source text intact, including whitespace, when students copy a snippet.
@@ -51,6 +52,12 @@ function Choices({ choices, answer, onAnswer, result }) {
 
 export function Lesson({ id, item, answer, onAnswer, result }) {
   const { prompt, warning, pairs, choices, steps, code, marks, tip } = item;
+  if (id === 'transfer') {
+    return <IdeaWorkshop draft={answer?.draft} onDraft={draft => onAnswer({ ...answer, draft })}>
+      <Tasks steps={steps} done={answer?.done} setDone={done => onAnswer({ ...answer, done })} />
+      <p className="lesson-tip">{tip}</p>
+    </IdeaWorkshop>;
+  }
   return <article className="lesson">
     <p className="lesson-prompt">{thaiKeep(prompt)}</p>
     {warning && <p className="wp-warn"><Icon name="warning" /><span>{thaiKeep(warning)}</span></p>}
