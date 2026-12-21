@@ -258,46 +258,50 @@ function NoticeScreen({ icon, title, message }) {
   );
 }
 
-// M3 Expressive loading indicator: a shape that morphs through soft polygons.
-function blobPath(lobes, depth, turn) {
-  const points = 72;
-  let d = '';
-  for (let i = 0; i < points; i++) {
-    const a = (i / points) * Math.PI * 2;
-    const r = 18 * (1 + depth * Math.cos(lobes * (a + turn)));
-    d += `${i ? 'L' : 'M'}${(24 + r * Math.cos(a)).toFixed(2)} ${(24 + r * Math.sin(a)).toFixed(2)}`;
-  }
-  return d + 'Z';
-}
-const LOADING_SHAPES = [
-  blobPath(9, 0.08, 0),
-  blobPath(5, 0.14, 0.3),
-  blobPath(4, 0.17, 0),
-  blobPath(8, 0.07, 0.2),
-  blobPath(2, 0.12, 0),
-];
-const LOADING_VALUES = [...LOADING_SHAPES, LOADING_SHAPES[0]].join(';');
-
-function LoadingIndicator() {
-  const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function WaitingBot() {
   return (
-    <span className="cmp-loading" role="progressbar" aria-label="กำลังรอ">
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <path d={LOADING_SHAPES[0]}>
-          {still ? null : (
-          <animate
-            attributeName="d"
-            dur="4.2s"
-            repeatCount="indefinite"
-            values={LOADING_VALUES}
-            calcMode="spline"
-            keyTimes="0;0.2;0.4;0.6;0.8;1"
-            keySplines="0.42 0 0.2 1;0.42 0 0.2 1;0.42 0 0.2 1;0.42 0 0.2 1;0.42 0 0.2 1"
-          />
-          )}
-        </path>
-      </svg>
-    </span>
+    <svg className="cmp-bot" viewBox="0 0 200 170" aria-hidden="true">
+      <defs>
+        <radialGradient id="bot-shell" cx=".38" cy=".22" r=".82">
+          <stop stopColor="#fff" />
+          <stop offset=".68" stopColor="#e6ffef" />
+          <stop offset="1" stopColor="#8ac7ae" />
+        </radialGradient>
+        <linearGradient id="bot-screen" x2="0" y2="1">
+          <stop stopColor="#203c37" />
+          <stop offset="1" stopColor="#071715" />
+        </linearGradient>
+      </defs>
+      <ellipse className="bot-shadow" cx="100" cy="156" rx="33" ry="4" fill="currentColor" opacity=".14" />
+      <g fill="var(--md-sys-color-primary)">
+        <path className="bot-star" d="M34 36q1 10 9 11-8 1-9 11-1-10-9-11 8-1 9-11" />
+        <path className="bot-star" d="M163 28q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8" />
+      </g>
+      <g className="bot-float" fill="url(#bot-shell)" stroke="#598e78" strokeWidth="1">
+        <ellipse cx="100" cy="114" rx="30" ry="24" />
+        <path d="M94 123h12" stroke="#197652" strokeWidth="5" strokeLinecap="round" />
+        <ellipse cx="57" cy="116" rx="9" ry="15" transform="rotate(32 57 116)" />
+        <g className="bot-wave">
+          <ellipse cx="145" cy="114" rx="9" ry="15" transform="rotate(-30 145 114)" />
+        </g>
+        <g className="bot-head">
+          <path d="M100 44V30" strokeWidth="4" />
+          <circle cx="100" cy="24" r="7" fill="#8cef87" />
+          <circle cx="98" cy="22" r="2" fill="white" stroke="none" />
+          <rect x="39" y="64" width="122" height="28" rx="11" fill="#6bcd99" />
+          <rect x="46" y="38" width="108" height="76" rx="34" />
+          <rect x="55" y="49" width="90" height="54" rx="24" fill="url(#bot-screen)" />
+          <g className="bot-face" fill="#a4ffcd" stroke="none">
+            <g className="bot-eyes">
+              <rect x="77" y="64" width="10" height="19" rx="5" />
+              <rect x="113" y="64" width="10" height="19" rx="5" />
+            </g>
+            <path d="M94 82q6 7 12 0" fill="none" stroke="#a4ffcd" strokeWidth="3" strokeLinecap="round" />
+            <path d="M70 84h5m50 0h5" stroke="#ffa6a8" strokeWidth="4" strokeLinecap="round" />
+          </g>
+        </g>
+      </g>
+    </svg>
   );
 }
 
@@ -473,7 +477,7 @@ function Companion({ sid }) {
           <h1 className="cmp-title" aria-live="polite">{hasLive ? thaiKeep(title) : 'ComCamp #25'}</h1>
           {!hasLive ? (
             <section className="cmp-waiting" role="status">
-              <LoadingIndicator />
+              <WaitingBot />
               <h2>{connection === 'connected' ? 'รอวิทยากรเริ่มสไลด์' : 'กำลังเข้าห้อง'}</h2>
               <p>เปิดหน้านี้ไว้ได้เลย สไลด์จะเปลี่ยนตามวิทยากร</p>
             </section>
