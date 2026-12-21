@@ -693,34 +693,6 @@ export function RfidAuthFlowVisual() {
   );
 }
 
-// 20. IF-THEN Automation Rule Builder Visual
-export function IfThenRuleVisual() {
-  return (
-    <Box label="กฎอัตโนมัติ IF-THEN ที่แก้ไขสดจากมือถือได้ ผ่านช่วงกันกะพริบก่อนสั่งงาน" h={150}>
-      <rect x={8} y={14} width={504} height={124} rx={16} fill={CODE_BG} />
-      <text x={260} y={44} textAnchor="middle" fill={CODE_MINT} fontSize="15.5" fontWeight="700" fontFamily="var(--mono)">
-        IF-THEN RULE ENGINE
-      </text>
-      <rect x={28} y={62} width={128} height={54} rx={12} fill={t('info', 'container')} />
-      <text x={92} y={85} textAnchor="middle" fill={t('info', 'on')} fontSize="13.5" fontWeight="700">IF (เซนเซอร์)</text>
-      <text x={92} y={106} textAnchor="middle" fill={t('info', 'on')} fontSize="15" fontWeight="700" fontFamily="var(--mono)">Temp &gt; 30°C</text>
-
-      <path d="M160 89 H192" stroke={CODE_MINT} strokeWidth="4" markerEnd="url(#arr-teal)" />
-
-      <rect x={196} y={62} width={128} height={54} rx={12} fill={t('ok', 'container')} />
-      <text x={260} y={85} textAnchor="middle" fill={t('ok', 'on')} fontSize="13.5" fontWeight="700">Hysteresis</text>
-      <text x={260} y={106} textAnchor="middle" fill={t('ok', 'on')} fontSize="14.5" fontWeight="700" fontFamily="var(--mono)">±0.8°C / ±25</text>
-
-      <path d="M328 89 H360" stroke={CODE_MINT} strokeWidth="4" markerEnd="url(#arr-teal)" />
-
-      <rect x={364} y={62} width={128} height={54} rx={12} fill={t('danger', 'container')} />
-      <text x={428} y={85} textAnchor="middle" fill={t('danger', 'on')} fontSize="13.5" fontWeight="700">THEN (สั่งงาน)</text>
-      <text x={428} y={106} textAnchor="middle" fill={t('danger', 'on')} fontSize="15" fontWeight="700">เตือนสีแดง!</text>
-
-    </Box>
-  );
-}
-
 // 21. Multi-Zone Smart Home Group Hackathon Visual
 export function SmartHomeZonesVisual() {
   const zones = [

@@ -1,0 +1,87 @@
+.rule-demo {
+  container-type: inline-size;
+  min-width: 0;
+  color: #f4f8fb;
+  text-align: left;
+}
+.rd-panel {
+  padding: 4.5cqw;
+  background: #202a38;
+  border-radius: 7cqw;
+  font-size: max(14px, 4.6cqw);
+  line-height: 1.4;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  --mint: #90f3cf;
+}
+.rd-switch {
+  display: flex;
+  border-radius: 99px;
+  padding: 4px;
+  background: #111925;
+}
+.rd-switch button {
+  flex: 1;
+  min-height: max(44px, 11cqw);
+  border: 0;
+  border-radius: 99px;
+  background: transparent;
+  font: inherit;
+  font-weight: 650;
+  color: #d1dbe8;
+  cursor: pointer;
+}
+.rd-switch button[aria-pressed=true] { color: #072d24; background: var(--mint); }
+.rd-rule, .rd-limits, .rd-result { display: flex; align-items: center; }
+.rd-rule {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2cqw;
+  margin-block: 5cqw 3cqw;
+  font-weight: 650;
+}
+.rd-rule b { color: var(--mint); font-family: ui-monospace, monospace; }
+.rd-rule b + b { margin-left: 1cqw; }
+.rd-sensor {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+.rd-sensor strong { font-size: 1.55em; }
+.rule-demo .rd-sensor input[type=range] {
+  grid-column: 1/-1;
+  width: 100%;
+  height: max(44px, 10cqw);
+  margin: 0;
+  appearance: none;
+  background: linear-gradient(to right, #627589 40%, var(--mint) 40% 60%, #627589 60%)
+    center / calc(100% - 24px) 9px no-repeat;
+  cursor: pointer;
+}
+.rd-sensor input::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 5px #0009;
+}
+.rd-sensor input::-moz-range-thumb {
+  border: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: white;
+}
+.rd-limits { justify-content: space-between; color: #d0dbea; font-size: .94em; }
+.rd-result {
+  margin-top: 4cqw;
+  background: #111925;
+  padding: 3cqw;
+  gap: 3cqw;
+  border-radius: 4.5cqw;
+  color: #d0dbea;
+  font-size: .9em;
+}
+.rd-result strong { color: var(--lamp); font-size: 1.25em; }
+.rule-demo .rd-result svg { width: 10cqw; flex: none; color: var(--lamp); }

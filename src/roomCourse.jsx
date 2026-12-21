@@ -1,3 +1,4 @@
+import { RuleDemo } from './RuleDemo.jsx';
 import { RoomDemo, RoomCheck } from './SmartRoom.jsx';
 import { BoardGuide, Wiring } from './QueueLab.jsx';
 import { Walk, Predict } from './HubSlides.jsx';
@@ -9,7 +10,6 @@ import {
   CampRoadmapVisual,
   SmartHomeRoadmapVisual,
   RfidAuthFlowVisual,
-  IfThenRuleVisual,
   SmartHomeZonesVisual,
   SecurityFlowVisual,
   IdeaWallVisual,
@@ -1150,12 +1150,12 @@ export const roomCourse = {
     '',
     '',
     {
-      view: <IfThenRuleVisual />,
+      view: <RuleDemo />,
       codeFile: wifi,
       cues: [
-        'อัปโหลด SmartRoom.ino แล้วเลื่อนลงไปที่กล่อง "กฎอัตโนมัติ IF-THEN" บนจอมือถือ',
-        'ตั้งกฎของห้องเราเอง เช่น IF Temp > 30°C THEN เตือนสีแดง หรือ IF Light < 350 THEN เปิดไฟอุ่น',
-        'กดบันทึก → ปิด Wi-Fi มือถือ → เอามือบัง LDR',
+        'อัปโหลด SmartRoom.ino แล้วเปิด “กฎอัตโนมัติ IF-THEN” บนมือถือ',
+        'เลือกเซนเซอร์ ตั้งเกณฑ์และสีไฟ แล้วติ๊ก “เปิดใช้”',
+        'กด “บันทึกกฎ” แล้วปิด Wi-Fi มือถือ ลองบัง LDR ถ้าใช้กฎแสง',
       ],
       numbered: true,
     },

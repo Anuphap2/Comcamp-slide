@@ -1,3 +1,4 @@
+import { RuleDemo } from '../RuleDemo.jsx';
 import { useState } from 'react';
 import { Board3D } from '../board3d/Board3D.jsx';
 import { Board3DSheet } from '../board3d/Board3DSheet.jsx';
@@ -135,6 +136,7 @@ export function Activity({ id }) {
     case 'circuit-path': case 'circuit-closed': case 'digital': case 'sense-button':
       return <Switch digital={id === 'digital' || id === 'sense-button'} initial={id === 'circuit-closed'} />;
     case 'analog-light': return <Light />;
+    case 'room-rule': return <RuleDemo />;
     case 'rgb-pwm': return <Mixer />;
     default: return null;
   }
