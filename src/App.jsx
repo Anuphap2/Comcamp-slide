@@ -18,7 +18,7 @@ const extra = new Set(
   ),
 );
 const expanded = options.get('all') === '1' || extra.has(location.hash.slice(1));
-const quizSlides = new Set(['night-before', 'bell-hook', 'rule-predict']);
+const quizSlides = new Set(['night-before', 'bell-hook', 'calibrate', 'twin-lesson', 'rule-predict', 'rules-conflict']);
 const labSlides = new Set([
   'first-boot', 'button-peek', 'lab1', 'rfid-lab', 'curtain-lab', 'security-lab',
   'room-connect', 'room-rule', 'ota-bonus', 'room-project', 'team-test', 'room-show',

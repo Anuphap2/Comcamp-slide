@@ -156,10 +156,7 @@ export function Workshop({ id, lesson }) {
     );
   } else if (quiz) {
     body = (
-      <>
-        <Predict {...readyView.props} heading={heading} visual={id === 'bell-hook' ? <div className="bell-signal"><BellSignal /></div> : quizVisual} />
-        {hint}
-      </>
+      <Predict {...readyView.props} heading={heading} hint={hint} visual={id === 'bell-hook' ? <div className="bell-signal"><BellSignal /></div> : quizVisual} />
     );
   } else if (steps && id !== 'plan') {
     body = (

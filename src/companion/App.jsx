@@ -484,6 +484,7 @@ function Companion({ sid }) {
               id={slideId}
               item={item}
               answer={answers[slideId]}
+              result={live?.quizResults?.[slideId]}
               onAnswer={value => setAnswers(previous => ({ ...previous, [slideId]: value }))}
             />
           ) : (

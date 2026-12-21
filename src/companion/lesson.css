@@ -135,6 +135,16 @@
 .lesson-choices .md-icon { margin-left: auto; visibility: hidden; }
 .lesson-choices input:checked ~ .md-icon { visibility: visible; animation: confirm var(--md-dur-effects) var(--md-spring-fast-effects); }
 @keyframes confirm { from { transform: scale(1.35); } }
+.lesson-choices:disabled label:has(:checked):not(.correct) {
+  color: inherit;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.lesson-choices:disabled label:not(.correct) .md-icon { visibility: hidden; }
+.lesson-choices:disabled label.correct { background: #b8f5d0; color: #003920; }
+.lesson-choices:disabled label.correct b { background: #006c43; color: white; }
+.lesson-choices:disabled .correct .md-icon { visibility: visible; }
+.lesson-choices:disabled label { cursor: default; }
 .lesson-code {
   margin: 0;
   border-radius: var(--md-shape-lg-up);

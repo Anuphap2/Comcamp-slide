@@ -79,11 +79,13 @@ export const roomCourse = {
     '09.00–09.05',
     'ถ้าให้ของหนึ่งอย่าง "คิดเองได้" จะเลือกอะไร?',
     null,
-    'ชูนิ้ว 1 · 2 · 3',
+    'เลือกคำตอบบนมือถือ',
     'ชวนน้องยกมือเลือกตามประสบการณ์จริง (ไม่มีใครต้องเดาคำตอบหลอก!) แล้วเชื่อมกลับไปที่หน้าแรกว่าทั้ง 3 ข้อใช้หลักการเดียวกันหมดคือ Sense → Decide → Act',
     {
       view: (
         <Predict
+          quizId="night-before"
+          solution="poll"
           prompt={null}
           choices={[
             ['ไฟหรือม่านที่ปรับเองตามแสงรอบตัว', '', 'lamp'],
@@ -114,7 +116,7 @@ export const roomCourse = {
           <SmartHomeRoadmapVisual />
           <div className="slide-legend" aria-label="กติกาสีสไลด์">
             <span className="lg-concept">● ขาว = ฟังคอนเซปต์</span>
-            <span className="lg-quiz">● น้ำเงิน = ยกมือทาย (Quiz)</span>
+            <span className="lg-quiz">● น้ำเงิน = ลองตอบบนมือถือ (Quiz)</span>
             <span className="lg-lab">● ดำ = ลงมือทำ (LAB)</span>
           </div>
         </div>
@@ -206,11 +208,13 @@ export const roomCourse = {
     '10.00–10.04',
     'กดกริ่งค้าง 3 วินาที ควรนับกี่ครั้ง?',
     null,
-    'ยกมือเลือก 1 หรือ 2',
+    'เลือกคำตอบบนมือถือ',
     'ใช้นิ้วแตะโต๊ะค้างให้เห็นความต่างระหว่างกำลังกดกับเพิ่งกด คำตอบคือข้อ 2 (นับเฉพาะจังหวะเปลี่ยนจากปล่อยเป็นกด = edge detection)',
     {
       view: (
         <Predict
+          quizId="bell-hook"
+          solution={2}
           prompt={null}
           choices={[
             ['นับทุกครั้งที่อ่านได้ LOW', ''],
@@ -617,6 +621,8 @@ export const roomCourse = {
     {
       view: (
         <Predict
+          quizId="calibrate"
+          solution={2}
           situation={'โค้ดกำหนดว่า ถ้า light < 450 ให้เปิดไฟส้มอุ่น กรณีอื่นให้ดับ ตอนนี้วัดแสงได้ 450 พอดี'}
           choices={[
             ['เปิดไฟส้มอุ่น', 'ลองอ่านเครื่องหมาย < อีกครั้ง 450 ยังไม่น้อยกว่า 450 ถ้าอยากให้ติดด้วยต้องใช้ <='],
@@ -821,6 +827,8 @@ export const roomCourse = {
     {
       view: (
         <Predict
+          quizId="twin-lesson"
+          solution={2}
           situation={
             'ออกแบบบนสไลด์ สมมติหน้าต่างเสมือนปิดเมื่อ light > 700 เราอ่าน light:820 จากบอร์ด อะไรเกิดขึ้นจริงบนโต๊ะ?'
           }
@@ -1116,12 +1124,14 @@ export const roomCourse = {
     '10.37–10.42',
     'แสงเท่ากันที่ 400 ไฟต้องเหมือนกันไหม?',
     null,
-    'ยกมือเลือก 1 · 2 หรือ 3',
+    'เลือกคำตอบบนมือถือ',
     'เฉลยข้อ 2: ห้อง A ยังเปิดอยู่ ส่วนห้อง B ยังดับอยู่ เพราะค่า 400 อยู่กลางช่วงรักษาสถานะเดิม (370–430)',
     {
       quizVisual: <RulePredictData />,
       view: (
         <Predict
+          quizId="rule-predict"
+          solution={2}
           prompt={null}
           choices={[
             ['เปิดทั้งคู่', ''],
@@ -1172,6 +1182,8 @@ export const roomCourse = {
     {
       view: (
         <Predict
+          quizId="rules-conflict"
+          solution={2}
           situation={'จำลองการออกแบบสองกฎ แสงเหลือ 200 แต่ผู้ใช้เพิ่งเลือก Sleep คำสั่งไหนควรมีสิทธิ์ก่อน?'}
           choices={[
             ['ให้ Auto ทำงานเสมอ', 'สว่างขึ้นทันทีทั้งที่ตั้งใจนอน ลองหาวิธีให้เจ้าของห้องเลือกได้'],

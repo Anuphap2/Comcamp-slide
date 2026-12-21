@@ -80,8 +80,18 @@ function slideKicker(slide) {
   return cleanText(slide.querySelector('.kicker, .eyebrow'));
 }
 
+// Carry earlier reveals on every slide so rewinding and reconnecting agree.
+const quizResults = {};
+
+export function publishQuiz(id, result) {
+  if (result == null) delete quizResults[id];
+  else quizResults[id] = result;
+  publishSlide();
+}
+
 function slideState(slide, index, total) {
   return {
+    quizResults: { ...quizResults },
     slideId: slide.id,
     index,
     total,

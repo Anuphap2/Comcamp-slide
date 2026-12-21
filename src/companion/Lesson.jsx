@@ -32,17 +32,24 @@ function Tasks({ steps, done = [], setDone }) {
   </div>;
 }
 
-function Choices({ choices, answer, onAnswer }) {
-  return <fieldset className="lesson-choices">
-    <legend>ลองเลือกคำตอบบนเครื่องนี้</legend>
-    {choices.map((choice, i) => <label key={choice}>
+function Choices({ choices, answer, onAnswer, result }) {
+  const closed = result === 'poll' || (Number.isInteger(result) && result >= 1 && result <= choices.length);
+  const message = !closed
+    ? answer == null ? 'เลือกได้ 1 ข้อ' : 'เลือกข้อ ' + (answer + 1) + ' แล้ว · เปลี่ยนคำตอบได้'
+    : result === 'poll' ? 'ปิดโหวตแล้ว · ข้อนี้ไม่มีถูกผิด'
+    : answer == null ? 'เฉลยข้อ ' + result
+    : answer + 1 === result ? 'ถูกแล้ว! คำตอบคือข้อ ' + result
+    : 'เราเลือกข้อ ' + (answer + 1) + ' · คำตอบที่ถูกคือข้อ ' + result;
+  return <fieldset className="lesson-choices" disabled={closed}>
+    <legend aria-live="polite">{message}</legend>
+    {choices.map((choice, i) => <label key={choice} className={result === i + 1 ? 'correct' : ''}>
       <input type="radio" name="guess" checked={i === answer} onChange={() => onAnswer(i)} />
       <b>{i + 1}</b><span>{thaiKeep(choice)}</span><Icon name="check" />
     </label>)}
   </fieldset>;
 }
 
-export function Lesson({ id, item, answer, onAnswer }) {
+export function Lesson({ id, item, answer, onAnswer, result }) {
   const { prompt, warning, pairs, choices, steps, code, marks, tip } = item;
   return <article className="lesson">
     <p className="lesson-prompt">{thaiKeep(prompt)}</p>
@@ -52,7 +59,7 @@ export function Lesson({ id, item, answer, onAnswer }) {
       <div key={name}><dt>{thaiKeep(name)}</dt><dd>{thaiKeep(text)}</dd></div>
     )}</dl>}
     {code && <Snippet code={code} marks={marks} />}
-    {choices && <Choices choices={choices} answer={answer} onAnswer={onAnswer} />}
+    {choices && <Choices choices={choices} answer={answer} onAnswer={onAnswer} result={result} />}
     {steps && <Tasks steps={steps} done={answer} setDone={onAnswer} />}
     {tip && <p className="lesson-tip">{thaiKeep(tip)}</p>}
   </article>;

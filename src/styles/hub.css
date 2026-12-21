@@ -85,6 +85,21 @@
 }
 
 /* Predict: M3 tonal quiz card and choice rows (base skin) */
+.hub-quiz .quiz-reveal {
+  display: block;
+  width: fit-content;
+  margin-top: 1.4cqw;
+  padding: .6em 1.5em;
+  border: 0;
+  border-radius: 100px;
+  background: var(--md-quiz-accent);
+  color: var(--md-quiz-surface);
+  font: inherit;
+  font-size: max(16px, 1.6cqw);
+  font-weight: 650;
+  cursor: pointer;
+}
+.hub-quiz .quiz-reveal:hover { filter: brightness(1.15); }
 .hub-quiz .card {
   background: var(--md-surface-container-high);
   color: var(--md-on-surface);

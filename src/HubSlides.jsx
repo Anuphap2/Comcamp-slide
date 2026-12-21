@@ -1,5 +1,6 @@
 import { Cue, useFrame, useSequence } from './Playback.jsx';
 import { useState } from 'react';
+import { publishQuiz } from './live/sync.js';
 import { KeepTerms, Syntax } from './SlideText.jsx';
 import './styles/hub.css';
 
@@ -52,19 +53,28 @@ function keepAside(text) {
   );
 }
 
-export function Predict({ situation, choices, heading, visual, prompt = 'ยกมือเลือกคำตอบ' }) {
-  return (
+export function Predict({ quizId, solution, situation, choices, heading, hint, visual, prompt = 'เลือกคำตอบบนมือถือ' }) {
+  const [revealed, setRevealed] = useState(false);
+  const poll = solution === 'poll';
+  function toggleReveal() {
+    publishQuiz(quizId, revealed ? null : solution);
+    setRevealed(!revealed);
+  }
+  const quiz = (
     <div className="grid-2 hub-quiz">
       <div className="card card-accent">
         {heading || <h2>ชวนคิดก่อนลงมือ</h2>}
         {situation && <p><KeepTerms>{situation}</KeepTerms></p>}
+        <button type="button" className="quiz-reveal" onClick={toggleReveal}>
+          {revealed ? 'เปิดให้ตอบอีกครั้ง' : poll ? 'ปิดโหวต' : 'เฉลย'}
+        </button>
       </div>
       <div>
-        {prompt && <h2>{prompt}</h2>}
+        {prompt && <h2>{revealed ? 'เฉลยข้อ ' + solution : prompt}</h2>}
         {visual}
         {choices.map(([choice, , icon], i) => (
-          <div className="room-net choice-item" key={choice}>
-            <b>{i + 1}</b>
+          <div className="room-net choice-item" key={choice} data-current={revealed && solution === i + 1}>
+            <b>{revealed && solution === i + 1 ? '✓' : i + 1}</b>
             {icon && (
               <svg className="choice-icon" viewBox="0 0 24 24" aria-hidden="true">
                 {CHOICE_ICONS[icon]}
@@ -75,6 +85,15 @@ export function Predict({ situation, choices, heading, visual, prompt = 'ยก�
         ))}
       </div>
     </div>
+  );
+  if (!hint) return quiz;
+  return (
+    <>
+      {quiz}
+      {revealed && !prompt
+        ? <p className="lesson-hint" role="status">{poll ? 'ข้อนี้ไม่มีถูกผิด' : 'คำตอบที่ถูกคือข้อ ' + solution}</p>
+        : hint}
+    </>
   );
 }
 export function WireList({ rows }) {
