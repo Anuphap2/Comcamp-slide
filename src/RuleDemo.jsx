@@ -98,7 +98,7 @@ function RulePreview({ rule }) {
       <span>{below ? 'เริ่ม' : 'หยุด'} &lt; {low}{unit}</span>
       <span>{below ? 'หยุด' : 'เริ่ม'} &gt; {high}{unit}</span>
     </div>
-    <div className="rd-result" role="status" data-lit={active} style={{ '--lamp': active ? color : '#abb9c7' }}>
+    <div className="rd-result" role="status" data-lit={active} style={{ '--glow': color }}>
       <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round">
         <path d="M12 22C12 18 8 18 8 12a8 8 0 1 1 16 0c0 6-4 6-4 10Z" fill={active ? 'currentColor' : 'none'} />
         <path d="M13 26h6m-4 3h2" />
