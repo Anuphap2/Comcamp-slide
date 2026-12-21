@@ -15,12 +15,24 @@
   --mint: #90f3cf;
 }
 .rd-switch {
+  position: relative;
   display: flex;
   border-radius: 99px;
   padding: 4px;
   background: #111925;
 }
+.rd-switch::before {
+  content: '';
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: calc(50% - 4px);
+  border-radius: inherit;
+  background: var(--mint);
+  pointer-events: none;
+}
+.rd-switch[data-metric="Temp"]::before { transform: translateX(100%); }
 .rd-switch button {
+  position: relative;
   flex: 1;
   min-height: max(44px, 11cqw);
   border: 0;
@@ -31,7 +43,24 @@
   color: #d1dbe8;
   cursor: pointer;
 }
-.rd-switch button[aria-pressed=true] { color: #072d24; background: var(--mint); }
+.rd-switch button[aria-pressed=true] { color: #072d24; }
+.rd-play {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: .4em;
+  min-height: 44px;
+  padding: .3em .85em;
+  font: inherit;
+  font-weight: 650;
+  border: none;
+  border-radius: 99px;
+  background: #30494c;
+  color: var(--mint);
+  cursor: pointer;
+}
+.rule-demo .rd-play svg { width: 1em; }
+.rd-sensor[data-holding=true] strong { color: var(--mint); }
 .rd-rule, .rd-limits, .rd-result { display: flex; align-items: center; }
 .rd-rule {
   justify-content: center;
@@ -85,3 +114,20 @@
 }
 .rd-result strong { color: var(--lamp); font-size: 1.25em; }
 .rule-demo .rd-result svg { width: 10cqw; flex: none; color: var(--lamp); }
+.rd-result[data-lit=true] {
+  background: radial-gradient(circle at 8cqw center, color-mix(in srgb, var(--lamp) 20%, transparent), transparent 18cqw), #111925;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rd-panel { --rd-land: cubic-bezier(.16, .82, .24, 1); }
+  .rd-switch::before { transition: transform 330ms var(--rd-land); }
+  .rd-switch button { transition: color 160ms; }
+  .rd-play { transition: transform 160ms var(--rd-land); }
+  .rd-play:active { transform: scale(.96); transition-duration: 55ms; }
+  .rd-rule { animation: rd-enter 360ms var(--rd-land); }
+  .rd-result[data-lit=true] svg { animation: rd-ignite 450ms var(--rd-land); }
+  .rd-result[data-lit=false] svg { animation: rd-off 200ms ease-out; }
+  .rd-sensor strong { transition: color 140ms; }
+}
+@keyframes rd-enter { from { transform: translateY(6px); clip-path: inset(0 0 90%); } to { clip-path: inset(0); } }
+@keyframes rd-ignite { from { transform: scale(1.24); } }
+@keyframes rd-off { from { transform: scale(.86); } }

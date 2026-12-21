@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './styles/rule-demo.css';
 
 const rules = [
@@ -10,7 +10,7 @@ export function RuleDemo() {
   const [rule, select] = useState(rules[0]);
   return <div className="rule-demo">
     <div className="rd-panel">
-      <div className="rd-switch" role="group" aria-label="จำลองกฎ">
+      <div className="rd-switch" data-metric={rule.metric} role="group" aria-label="จำลองกฎ">
         {rules.map(item => <button type="button" key={item.metric} aria-pressed={item === rule}
           onClick={() => select(item)}>{item.name}</button>)}
       </div>
@@ -23,34 +23,82 @@ function RulePreview({ rule }) {
   const { name, metric, center, band, step, unit, action, color } = rule;
   const low = center - band, high = center + band;
   const below = metric === 'Light';
-  const [value, setValue] = useState(center + (below ? -2 : 2) * band);
+  const offset = (below ? -2 : 2) * band;
+  const [value, setValue] = useState(center + offset);
   const [active, setActive] = useState(true);
+  const [playing, setPlaying] = useState(false);
+  const slider = useRef(null);
+  const frame = useRef(null);
   const holding = value >= low && value <= high;
 
   // Match evalUserRule() in SmartRoom.ino, including equality at both edges.
-  function update(event) {
-    const next = event.target.valueAsNumber;
+  function update(next) {
     setValue(next);
     if (next < low) setActive(below);
     if (next > high) setActive(!below);
+  }
+
+  function stop() {
+    cancelAnimationFrame(frame.current);
+    setPlaying(false);
+  }
+
+  useEffect(() => {
+    const slide = slider.current.closest('.slide');
+    slide?.addEventListener('slideleave', stop);
+    return () => {
+      slide?.removeEventListener('slideleave', stop);
+      cancelAnimationFrame(frame.current);
+    };
+  }, []);
+
+  function play() {
+    if (playing) return stop();
+    // Visit the center from both directions so the same reading shows two outcomes.
+    const stops = [center + offset, center, center - offset, center];
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let leg = 0;
+    let start = performance.now() + 600;
+    update(stops[0]);
+    setPlaying(true);
+    function tick(now) {
+      if (now >= start) {
+        const t = reduced ? 1 : Math.min(1, (now - start) / 1050);
+        const eased = 1 - (1 - t) ** 3;
+        const next = stops[leg] + (stops[leg + 1] - stops[leg]) * eased;
+        update(Number((Math.round(next / step) * step).toFixed(1)));
+        if (t === 1) {
+          leg++;
+          if (leg === stops.length - 1) return stop();
+          start = now + (reduced ? 1650 : 950);
+        }
+      }
+      frame.current = requestAnimationFrame(tick);
+    }
+    frame.current = requestAnimationFrame(tick);
   }
 
   return <>
     <div className="rd-rule"><b>IF</b> {metric} {below ? '<' : '>'} {center}{unit}
       <b>THEN</b> {action}
     </div>
-    <label className="rd-sensor">
-      <span>ค่า{name}จำลอง</span>
+    <div className="rd-sensor" data-holding={holding}>
+      <button className="rd-play" type="button" onClick={play}>
+        <svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor">
+          <path d={playing ? 'M4 4h12v12H4Z' : 'M5 2 18 10 5 18Z'} />
+        </svg>
+        {playing ? 'หยุดตัวอย่าง' : 'เล่นตัวอย่าง'}
+      </button>
       <strong>{value}{unit}</strong>
-      <input type="range" min={center - 5 * band} max={center + 5 * band} step={step}
+      <input ref={slider} type="range" min={center - 5 * band} max={center + 5 * band} step={step}
         aria-label={'ค่า' + name + 'จำลอง'} aria-valuetext={value + unit}
-        value={value} onChange={update} />
-    </label>
+        value={value} onPointerDown={stop} onChange={event => { stop(); update(event.target.valueAsNumber); }} />
+    </div>
     <div className="rd-limits">
       <span>{below ? 'เริ่ม' : 'หยุด'} &lt; {low}{unit}</span>
       <span>{below ? 'หยุด' : 'เริ่ม'} &gt; {high}{unit}</span>
     </div>
-    <div className="rd-result" role="status" style={{ '--lamp': active ? color : '#abb9c7' }}>
+    <div className="rd-result" role="status" data-lit={active} style={{ '--lamp': active ? color : '#abb9c7' }}>
       <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round">
         <path d="M12 22C12 18 8 18 8 12a8 8 0 1 1 16 0c0 6-4 6-4 10Z" fill={active ? 'currentColor' : 'none'} />
         <path d="M13 26h6m-4 3h2" />
