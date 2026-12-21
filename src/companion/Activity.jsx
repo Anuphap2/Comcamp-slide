@@ -78,16 +78,51 @@ function Light() {
   </label>;
 }
 
+const presets = [
+  ['ส้มอุ่น', [255, 110, 15]],
+  ['ฟ้าอ่อน', [0, 140, 220]],
+  ['ปิดไฟ', [0, 0, 0]],
+];
+const channels = ['แดง', 'เขียว', 'น้ำเงิน'];
+
+const duty = value => Math.round(value / 255 * 100);
+
+function PwmWave({ value }) {
+  const width = value / 255 * 40;
+  const path = value === 0 ? 'M0 16H120' : value === 255 ? 'M0 2H120'
+    : [0, 40, 80].map(x => `M${x} 16V2H${x + width}V16H${x + 40}`).join('');
+  return <svg viewBox="0 0 120 18" preserveAspectRatio="none" aria-hidden="true">
+    <path d={path} stroke="currentColor" strokeWidth="2" fill="none" vectorEffect="non-scaling-stroke" />
+  </svg>;
+}
+
 function Mixer() {
-  const [values, mix] = useState([0, 140, 220]);
+  const [values, mix] = useState(presets[1][1]);
   return <div className="mixer">
-    <div className="swatch" style={{ backgroundColor: `rgb(${values.join(',')})` }} />
-    {values.map((v, i) => <label key={i}>{'RGB'[i]}
-      <input type="range" aria-label={'PWM ' + 'RGB'[i]} max="255" value={v}
+    <div className="mix-preview">
+      <div className="mix-led" style={{ color: 'rgb(' + values.join(',') + ')' }} />
+      <div className="mix-waves">
+        <span>เวลาเปิดไฟในแต่ละรอบ</span>
+        {values.map((v, i) => <div key={i} data-channel={i}>
+          <b>{'RGB'[i]}</b><PwmWave value={v} />{duty(v)}%
+        </div>)}
+      </div>
+    </div>
+    <div className="mix-presets" role="group" aria-label="สีตัวอย่าง">
+      {presets.map(([name, rgb]) => <button type="button" key={name}
+        aria-pressed={rgb.every((v, i) => values[i] === v)} onClick={() => mix(rgb)}>
+        <span style={{ backgroundColor: 'rgb(' + rgb.join(',') + ')' }} />{name}
+      </button>)}
+    </div>
+    {values.map((v, i) => <label key={i} data-channel={i}>
+      <b>{'RGB'[i]}</b>
+      <input type="range" aria-label={'PWM สี' + channels[i] + ' ขา ' + (9 + i)}
+        aria-valuetext={v + ' จาก 255 เปิดไฟ ' + duty(v) + '%'}
+        max="255" value={v} style={{ '--level': v / 255 * 100 + '%' }}
         onChange={e => mix(values.map((n, j) => i === j ? e.target.valueAsNumber : n))} />
       <output>{v}</output>
     </label>)}
-    <pre className="lesson-code"><code>{values.map((v, i) => <span key={i}>analogWrite({9 + i}, <mark>{v}</mark>);{i < 2 && '\n'}</span>)}</code></pre>
+    <pre className="lesson-code"><code>{values.map((v, i) => <span key={i}>analogWrite({9 + i}, <mark>{v}</mark>); <span className="comment">// {'RGB'[i]}</span>{i < 2 && '\n'}</span>)}</code></pre>
   </div>;
 }
 
