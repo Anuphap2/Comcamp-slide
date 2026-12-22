@@ -51,20 +51,10 @@ function hasWebGL() {
 
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Smallest camera distance at which the whole board and every hotspot pill fit the
-// stage, for the overview orbit. The camera looks at the bounding-box centre under a
-// perspective projection, so each point constrains the radius R independently:
-//   |X| / (R - Z) <= tan(fov/2) * aspect * (1 - margin)   (same for Y with fov only)
-// where X/Y/Z are the point's offsets along the camera's right/up/back axes. Pills
-// hang above their pin by a few em (em tracks .b3d-card's max(11px, 1.9cqw)), so their
-// extent is converted to a fraction of the stage and folded into the margin.
-function fitRadius(el, board, keys, theta, phi) {
-  const d = el.getDimensions();
-  const c = el.getBoundingBoxCenter();
+function projection(el, theta, phi, fov = el.getFieldOfView()) {
   const W = el.clientWidth;
   const H = el.clientHeight;
-  if (!W || !H) return null;
-  const ty = Math.tan((el.getFieldOfView() * Math.PI) / 360);
+  const ty = Math.tan((fov * Math.PI) / 360);
   const tx = ty * (W / H);
   const th = (theta * Math.PI) / 180;
   const ph = (phi * Math.PI) / 180;
@@ -79,6 +69,107 @@ function fitRadius(el, board, keys, theta, phi) {
     back[0] * right[1] - back[1] * right[0],
   ];
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  return { right, up, back, dot, tx, ty };
+}
+
+// Solve for the smallest orbit with a nonempty target interval on both axes.
+// Each point reserves its own pixel margins, including the actual label and stem.
+function fitWiring(el, board, keys, theta, phi, fov) {
+  const W = el.clientWidth;
+  const H = el.clientHeight;
+  if (!W || !H) return;
+  const { right, up, back, dot, tx, ty } = projection(el, theta, phi, fov);
+  const pins = pins3d[board];
+  const points = [];
+  function include(p, left = 0, above = 0, below = 0, rightPad = left) {
+    points.push({
+      x: dot(p, right), y: dot(p, up), z: dot(p, back),
+      left: tx * (0.92 - 2 * left / W),
+      right: tx * (0.92 - 2 * rightPad / W),
+      top: ty * (0.64 - 2 * above / H),
+      bottom: ty * (0.88 - 2 * below / H),
+    });
+  }
+  function box(xs, ys, zs) {
+    for (const x of xs) for (const y of ys) for (const z of zs) include([x, y, z]);
+  }
+  if (keys.length) {
+    for (const key of keys) {
+      const p = pins[key];
+      const card = el.querySelector(`[slot="hotspot-${key}"] .b3d-card`);
+      const lower = card.style.flexDirection === 'column-reverse';
+      const sideways = card.style.flexDirection.startsWith('row');
+      const extent = card.offsetHeight + 12;
+      if (sideways) {
+        const onLeft = card.style.flexDirection === 'row';
+        const width = card.offsetWidth + 4;
+        include(p, onLeft ? width : 8, extent / 2, extent / 2, onLeft ? 8 : width);
+      } else include(p, card.offsetWidth / 2 + 5, lower ? 8 : extent, lower ? extent : 8);
+      // A unit around the hole, plus the connector and its first bend.
+      const x = dot(p, right);
+      const y = dot(p, up);
+      const z = dot(p, back);
+      for (const sign of [-1, 1]) {
+        points.push({ x: x + sign, y: y + sign, z, left: tx * 0.92, right: tx * 0.92, top: ty * 0.64, bottom: ty * 0.88 });
+      }
+      if (!key.startsWith('LCD_')) include([p[0], 2.8, p[2]]);
+    }
+    // The A2 lead and the LCD leads turn outside the segment between the pins.
+    if (keys.includes('LEDR_A')) box([3.75], [0.25, 1.65], [-3.5, 4.0]);
+    if (keys.some((k) => /^LCD_(VCC|SDA|SCL)$/.test(k))) {
+      box([pins[keys[0]][0], 4.4], [0.25, 2.8], [3.91]);
+    }
+  } else {
+    // Bound the three separate assemblies. Empty corners of the combined
+    // bounding box would waste most of the available height in perspective.
+    const d = el.getDimensions();
+    const c = el.getBoundingBoxCenter();
+    const floor = c.y - d.y / 2;
+    box([c.x - d.x / 2, 3.5], [floor, 1.3], [-2.7, 2.7]);
+    box([-3.8, 4.75], [floor, pins.BTN1_A[1]], [c.z - d.z / 2, -3.85]);
+    box([pins.LCD_GND[0], c.x + d.x / 2], [floor, 1.9], [-1, 2.6]);
+    box([0.3, 4.4], [0.2, 2.8], [c.z + d.z / 2]);
+    for (const pin of Object.values(pins)) include([pin[0], 2.8, pin[2]]);
+  }
+  const z0 = (Math.min(...points.map((p) => p.z)) + Math.max(...points.map((p) => p.z))) / 2;
+  function bounds(radius) {
+    let l = -Infinity, r = Infinity, b = -Infinity, t = Infinity;
+    for (const p of points) {
+      const depth = radius + z0 - p.z;
+      l = Math.max(l, p.x - depth * p.right);
+      r = Math.min(r, p.x + depth * p.left);
+      b = Math.max(b, p.y - depth * p.top);
+      t = Math.min(t, p.y + depth * p.bottom);
+    }
+    return { fits: l <= r && b <= t, x: (l + r) / 2, y: (b + t) / 2 };
+  }
+  // Keep a short jumper in context even at the closest zoom.
+  let lo = keys.length ? 3.25 / Math.min(tx, ty) : 0;
+  let hi = 100;
+  for (let i = 0; i < 20; i++) {
+    const mid = (lo + hi) / 2;
+    if (bounds(mid).fits) hi = mid;
+    else lo = mid;
+  }
+  const { x, y } = bounds(hi);
+  el.cameraTarget = right.map((v, i) => `${v * x + up[i] * y + back[i] * z0}m`).join(' ');
+  el.cameraOrbit = `${theta}deg ${phi}deg ${hi}m`;
+}
+
+// Smallest camera distance at which the whole board and every hotspot pill fit the
+// stage, for the overview orbit. The camera looks at the bounding-box centre under a
+// perspective projection, so each point constrains the radius R independently:
+//   |X| / (R - Z) <= tan(fov/2) * aspect * (1 - margin)   (same for Y with fov only)
+// where X/Y/Z are the point's offsets along the camera's right/up/back axes. Pills
+// hang above their pin by a few em (em tracks .b3d-card's max(11px, 1.9cqw)), so their
+// extent is converted to a fraction of the stage and folded into the margin.
+function fitRadius(el, board, keys, theta, phi) {
+  const d = el.getDimensions();
+  const c = el.getBoundingBoxCenter();
+  const W = el.clientWidth;
+  const H = el.clientHeight;
+  if (!W || !H) return null;
+  const { right, up, back, dot, tx, ty } = projection(el, theta, phi);
   let R = 0;
   const need = (p, mx, my, extraUp = 0) => {
     const v = [p[0] - c.x, p[1] - c.y, p[2] - c.z];
@@ -116,10 +207,12 @@ export function Board3D({
   label,
   touchAction = 'pan-y',
 }) {
+  const wiring = board === 'uno-bell' && wires != null;
   const ref = useRef(null);
+
   const radius = useRef(null);
   const [state, setState] = useState('loading'); // loading | ready | failed
-  const [width, setWidth] = useState(0); // stage width: the overview fit depends on the aspect
+  const [size, setSize] = useState(0); // Refit on aspect changes
   const [moved, setMoved] = useState(false); // user orbited/zoomed away from the framed view
   const [resets, setResets] = useState(0); // bump to re-apply the framed view
   const table = pins3d[board] ?? {};
@@ -131,10 +224,10 @@ export function Board3D({
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof ResizeObserver === 'undefined') return;
-    const ro = new ResizeObserver(() => setWidth(Math.round(el.clientWidth)));
+    const ro = new ResizeObserver(() => setSize(wiring ? `${el.clientWidth}x${el.clientHeight}` : Math.round(el.clientWidth)));
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [wiring]);
 
   useEffect(() => {
     let cancelled = false;
@@ -191,6 +284,15 @@ export function Board3D({
     if (!el || state !== 'ready') return;
     setMoved(false);
     el.fieldOfView = 'auto'; // undo user zoom
+    if (wiring) {
+      const [theta, phi] = focusKeys.length ? [focusKeys.some((k) => /_(K|B|N)$/.test(k)) ? -24 : 0, 32] : overview;
+      // Use the unzoomed vertical FoV, including model-viewer's portrait adjustment.
+      const aspect = el.clientWidth / el.clientHeight;
+      const tangent = Math.tan(Math.PI / 12) * Math.max(1, el.getIdealAspect() / aspect);
+      fitWiring(el, board, focusKeys, theta, phi, Math.atan(tangent) * 360 / Math.PI);
+      if (!focusKeys.length || reducedMotion()) el.jumpCameraToGoal();
+      return;
+    }
     const ends = focusKeys.map((k) => toViewer(board, table[k]));
     const p = ends.length ? [0, 1, 2].map((i) => ends.reduce((s, q) => s + q[i], 0) / ends.length) : null;
     // A pair needs the whole wire in frame: back off with its length.
@@ -214,7 +316,7 @@ export function Board3D({
       el.cameraOrbit = `${t}deg ${ph}deg ${r ? `${r}m` : 'auto'}`;
     }
     if (reducedMotion()) el.jumpCameraToGoal();
-  }, [focusKey, state, board, pinKeys, width, resets, overview]);
+  }, [focusKey, state, board, pinKeys, size, resets, overview, wiring]);
 
   if (state === 'failed') {
     return (
@@ -263,6 +365,8 @@ export function Board3D({
         shadow-softness="1"
         exposure="1.05"
         camera-orbit={`${t0}deg ${p0}deg auto`}
+        min-camera-orbit={wiring ? 'auto auto 4m' : undefined}
+        max-camera-orbit={wiring ? 'auto auto 100m' : undefined}
         min-field-of-view="10deg"
         interpolation-decay="120"
         loading="eager"
@@ -271,7 +375,14 @@ export function Board3D({
         {pins.map(({ key, label: text, color, stem }) => {
           const p = table[key];
           if (!p) return null;
-          const [x, y, z] = toViewer(board, p);
+          const [x, y, z] = wiring ? p : toViewer(board, p);
+          const below = wiring && focusKeys.length === 2 && p[2] > table[focusKeys.find((k) => k !== key)][2];
+          const sideways = wiring && /^(BTN[12]_B|BZ_[PN]|LED[GR]_[AK])$/.test(key);
+          const toLeft = key.startsWith('LEDG') || key === 'BTN2_B';
+          const cardStyle = sideways
+            ? { flexDirection: toLeft ? 'row' : 'row-reverse',
+                transform: toLeft ? 'translate(calc(-100% + 0.35em), 50%)' : 'translate(-0.35em, 50%)' }
+            : below ? { flexDirection: 'column-reverse', transform: 'translate(-50%, calc(100% - 0.35em))' } : undefined;
           return (
             <button
               key={key}
@@ -281,15 +392,15 @@ export function Board3D({
               data-normal="0 1 0"
               data-visibility-attribute="visible"
               className={`b3d-pin${markFocus && focusKeys.includes(key) ? ' b3d-pin-focus' : ''}`}
-              style={{ '--pin': color, '--stem': stem ?? stems.get(key) }}
+              style={{ opacity: wiring ? 1 : undefined, '--pin': color, '--stem': wiring ? '1.5em' : stem ?? stems.get(key) }}
               tabIndex={-1}
             >
-              <span className="b3d-card">
+              <span className="b3d-card" style={cardStyle}>
                 <span className="b3d-label">
                   <i className="b3d-dot" />
                   {text ?? key}
                 </span>
-                <i className="b3d-stem" />
+                <i className="b3d-stem" style={sideways ? { width: '1.5em', height: 2 } : undefined} />
                 <i className="b3d-anchor" />
               </span>
             </button>

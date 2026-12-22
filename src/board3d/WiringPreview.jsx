@@ -2,6 +2,8 @@ import { Board3D } from './Board3D.jsx';
 import { BoardStepper } from './BoardStepper.jsx';
 import { pinLabel3d } from './pins3d.js';
 
+const WIRING_ORBIT = [10, 40];
+
 // The part end of a supply jumper is a rail hole, not a part leg.
 const isRail = (key) => /^(LINK|BB)_/.test(key);
 
@@ -33,7 +35,7 @@ export function WiringPreview({ steps, index, done, finished, onBack, onNext, ..
       <BoardStepper onBack={index ? onBack : null} onNext={onNext} final={index === steps.length - 1} finished={finished}>
         {`${step.from} ${step.kind ? '·' : '→'} ${step.to}`}
       </BoardStepper>
-      <Board3D {...viewer} pins={pins} focus={pins.map((p) => p.key)} wires={wires} />
+      <Board3D {...viewer} overview={viewer.board === 'uno-bell' ? WIRING_ORBIT : undefined} pins={pins} focus={pins.map((p) => p.key)} wires={wires} />
     </>
   );
 }

@@ -6,8 +6,9 @@ Parts and helpers come from E:/Blender_save/build_scenes.py; the scene layouts b
 
 One breadboard is used for LAB 1-4, so a part keeps its holes from one lab to the next:
   D2 button e12-f14 (a12 -> D2, j14 -> GND)     D3 button e20-f22 (a20 -> D3, j22 -> rail -)
-  LDR f1-f3 + R 10k g3-g6                       buzzer g8-g11
-  green LED + R220  15-19                       red LED + R220  24-28
+  LDR f1-f3 + R 10k g3-g6                       buzzer g27 (+), g30 (-), j27/j30
+  green LED h19 (+), h18 (-), R220 i19-i15, j15/j18
+  red LED h7 (+), h8 (-), R220 i7-i11, j11/j8
 Each Uno hole takes one wire: shared 5V / GND go through the rails.
 "Wire <KEY>" materials appear step by step; "Jumper <KEY>" (wired in an earlier lab) always show.
 """
@@ -18,6 +19,10 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARTS = r"E:\Blender_save"
 PI = math.pi
 PINK = (0.72, 0.02, 0.22)  # red-light signals: red itself means power
+
+if not bpy.app.background:
+    raise RuntimeError('Run this builder only in factory-startup background Blender')
+sys.dont_write_bytecode = True
 
 base = {'__name__': 'base'}
 exec(compile(open(os.path.join(PARTS, 'build_scenes.py'), encoding='utf-8').read(), 'build_scenes.py', 'exec'), base)
@@ -42,12 +47,113 @@ def export(model, W):
     print('SCENE', model, os.path.getsize(out), len(W.pins))
 
 
+def rounded(points, radius=0.265):
+    """Trim each straight run at its tangent points, then sample circular fillets."""
+    points = list(map(Vector, points))
+    path = [points[0]]
+    for a, b, c in zip(points, points[1:], points[2:]):
+        u, v = (b - a).normalized(), (c - b).normalized()
+        angle = u.angle(v)
+        if angle < 1e-4:
+            continue
+        trim = radius * math.tan(angle / 2)
+        start = b - trim * u
+        if (start - path[-1]).dot(u) < -1e-5 or trim > (c - b).length:
+            raise ValueError(f'Insufficient bend clearance at {b}')
+        inward = u.cross(v).cross(u).normalized()
+        count = math.ceil(angle / (PI / 18))
+        if (start - path[-1]).length > 1e-5:
+            path.append(start)
+        for i in range(1, count + 1):
+            t = angle * i / count
+            path.append(start + radius * (math.sin(t) * u + (1 - math.cos(t)) * inward))
+    if (points[-1] - path[-1]).length > 1e-5:
+        path.append(points[-1])
+    return path
+
+
+def route(W, key, a, b, color, via, static=False):
+    """via(start, finish) gives corners in world space, starting along the plug axis."""
+    name = ('Jumper ' if static else 'Wire ') + key
+    wm = W.material(name, base['COLORS'][color] if isinstance(color, str) else color)
+    pm = W.material(name + ' plug', (0.02, 0.02, 0.022), 0.5)
+    tm = W.material(name + ' tin', (0.8, 0.81, 0.82), 0.25)
+    next(n for n in tm.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Metallic'].default_value = 1
+    s = W.end(a, key + ' A', pm, tm)
+    t = W.end(b, key + ' B', pm, tm)
+    path = rounded([s, *via(s, t), t])
+    # Parallel transport keeps the circular cross-section stable at vertical bends.
+    verts, faces = [], []
+    sides = 12
+    normal = (path[1] - s).orthogonal().normalized()
+    for i, p in enumerate(path):
+        prev = (p - path[max(0, i - 1)]).normalized()
+        after = (path[min(i + 1, len(path) - 1)] - p).normalized()
+        axis = (prev + after).normalized()
+        side = axis.cross(normal).normalized()
+        normal = side.cross(axis)
+        for j in range(sides):
+            angle = 2 * PI * j / sides
+            verts.append(p + base['R_WIRE'] * (normal * math.cos(angle) + side * math.sin(angle)))
+            if i:
+                k, l = i * sides + j, i * sides + (j + 1) % sides
+                faces.append((k - sides, l - sides, l, k))
+    mesh = bpy.data.meshes.new(key + ' wire')
+    mesh.from_pydata(verts, [], faces)
+    for f in mesh.polygons:
+        f.use_smooth = True
+    W._link(bpy.data.objects.new(mesh.name, mesh), wm)
+
+
+def arch(s, t, height=2.70):
+    return [(s.x, s.y, height), (t.x, t.y, height)]
+
+
+def button_path(s, t):
+    # Clear the button cap before heading towards its digital pin.
+    if s.x < 0:
+        return [(s.x, s.y, 2.67), (0.32, 6.89, 2.67), (0.59, 5.66, 2.67),
+                (1.48, 4.28, 2.67), (t.x, 3.32, 2.70), (t.x, t.y, 2.70)]
+    x = 2.15
+    return [(s.x, s.y, 2.61), (x, 6.94, 2.61), (x, 5.18, 2.61),
+            (t.x, 3.35, 2.70), (t.x, t.y, 2.70)]
+
+
+def buzzer_path(s, t):
+    return [(s.x, s.y, 2.43), (s.x, 4.77, 2.43), (s.x, 3.5, 1.38),
+            (t.x, 3.5, 1.38), (t.x, 2.98, 2.70), (t.x, t.y, 2.70)]
+
+
+def green_path(s, t):
+    return [(s.x, s.y, 2.42), (s.x, 4.08, 2.42),
+            (t.x, 3.03, 2.70), (t.x, t.y, 2.70)]
+
+
+def red_path(s, t):
+    return [(s.x, s.y, 2.42), (s.x, 4.6, 2.42), (s.x, 3.49, 1.57),
+            (3.63, 3.49, 1.57), (3.63, 2.78, 0.63), (3.63, -3.00, 0.63),
+            (t.x, -3.00, 0.63), (t.x, -3.00, 2.70), (t.x, t.y, 2.70)]
+
+
+def lcd_path(x, y):
+    # Three nested turns. Keep the pink A2 return above the low I2C bundle.
+    def corners(s, t):
+        return [(x, s.y, s.z), (x, y, s.z), (t.x, y, s.z),
+                (t.x, y, 2.70), (t.x, t.y, 2.70)]
+    return corners
+
+
+def lcd_ground(s, t):
+    return [(4.27, s.y, s.z), (4.27, 2.57, 0.65),
+            (t.x, 3.64, 2.45), (t.x, t.y, 2.45)]
+
+
 class Uno:
     """Uno with the course breadboard behind it."""
 
     def __init__(self):
         self.P, self.floor, self.W = start('uno')
-        self.bb = base['Breadboard'](self.P, (0.6, 6.1, self.floor))
+        self.bb = base['Breadboard'](self.P, (0.6, 6.6, self.floor))
         self.used = set()
 
     def rail(self, which, x):
@@ -59,12 +165,18 @@ class Uno:
 
     def to_rail(self, key, end, which, x, color, pin, static=False, **k):
         hole = self.rail(which, x)
-        self.W.jumper(key, end, male(hole), color, static=static, **k)
+        if end[2] == 'male' and end[1] == UP:
+            route(self.W, key, end, male(hole), color, lambda s, t: arch(s, t, 2.42), static)
+        else:
+            self.W.jumper(key, end, male(hole), color, static=static, **k)
         self.W.pin(pin, hole)
 
     def link(self, volt=True, static=False):
-        gnd = self.rail('B-', 0.65)
-        self.W.jumper('LINK_GND', male(gnd), male(uno_hole('GND')), 'black', static=static)
+        gnd = self.rail('B-', 0.65 if volt else -0.67)
+        if volt:
+            self.W.jumper('LINK_GND', male(gnd), male(uno_hole('GND')), 'black', static=static)
+        else:
+            route(self.W, 'LINK_GND', male(gnd), male(uno_hole('GND2')), 'black', arch, static)
         self.W.pin('LINK_GND', gnd)
         if volt:
             v5 = self.rail('B+', 0.4)
@@ -73,33 +185,43 @@ class Uno:
 
     def button(self, key, c, sig, static=False, gnd_hole=None):
         b = place(self.P['button']((0, 0, 0), key), self.bb.seat(c + 1, 'E', 0), (0, 0, PI / 2))
+        # Form the stamped feet to the 5.08 x 7.62 mm socket grid below the case.
+        for leg in b.col.objects:
+            if leg.name.startswith('Switch leg'):
+                for v in leg.data.vertices:
+                    x, y, z = v.co
+                    bend = min(1.0, max(0.0, (0.9 - z) / 0.9))
+                    v.co.x += math.copysign(0.56 * bend, x)
+                    v.co.y += math.copysign(0.29 * bend, y)
         b.root.location.y = self.bb.loc.y  # centred on the channel
         bpy.context.view_layer.update()
         a, j = self.bb.hole(c, 'A'), self.bb.hole(c + 2, 'J')
-        self.W.jumper(f'{key}_A', male(a), male(uno_hole(sig)), 'blue', static=static, k=2.6)
+        route(self.W, f'{key}_A', male(a), male(uno_hole(sig)), 'blue', button_path, static)
         self.W.pin(f'{key}_A', a)
         if gnd_hole:
             self.W.jumper(f'{key}_B', male(j), male(uno_hole(gnd_hole)), 'black', static=static)
         else:
-            self.to_rail(f'{key}_B', male(j), 'B-', j.x, 'black', f'RN_{key}', static=static, k=0.45)
+            self.to_rail(f'{key}_B', male(j), 'B-', j.x, 'black', f'RN_{key}', static=static)
         self.W.pin(f'{key}_B', j)
 
     def signals(self, static=False):
         """Buzzer on D8, green LED on D5, red LED on A2, each LED with its R220."""
         P, W, bb = self.P, self.W, self.bb
-        place(P['buzzer']((0, 0, 0), 'Buzzer'), bb.seat(9.5, 'G', 0.6))
-        W.jumper('BZ_P', male(bb.hole(8, 'J')), male(uno_hole('D8')), 'orange', static=static)
-        self.to_rail('BZ_N', male(bb.hole(11, 'J')), 'B-', bb.hole(11, 'J').x, 'black', 'RN_BZ', static=static, k=0.45)
-        W.pin('BZ_P', bb.hole(8, 'J'))
-        W.pin('BZ_N', bb.hole(11, 'J'))
-        for key, rgb, c, sig, color in (('LEDG', (0.08, 0.9, 0.16), 15, 'D5', 'green'),
-                                        ('LEDR', (0.95, 0.04, 0.02), 24, 'A2', PINK)):
-            place(P['led']((0, 0, 0), key, rgb, leads=(8.5, 8.0)), bb.seat(c + 0.5, 'H', 0.5))
+        place(P['buzzer']((0, 0, 0), 'Buzzer'), bb.seat(28.5, 'G', 0.6))
+        positive, negative = bb.hole(27, 'J'), bb.hole(30, 'J')
+        route(W, 'BZ_P', male(positive), male(uno_hole('D8')), 'orange', buzzer_path, static)
+        self.to_rail('BZ_N', male(negative), 'B-', negative.x, 'black', 'RN_BZ', static=static)
+        W.pin('BZ_P', positive)
+        W.pin('BZ_N', negative)
+        for key, rgb, c, step, sig, color in (('LEDG', (0.08, 0.9, 0.16), 19, -1, 'D5', 'green'),
+                                              ('LEDR', (0.95, 0.04, 0.02), 7, 1, 'A2', PINK)):
+            place(P['led']((0, 0, 0), key, rgb, leads=(8.5, 8.0)),
+                  bb.seat(c + step * 0.5, 'H', 0.5), (0, 0, PI if step < 0 else 0))
             place(P['resistor']((0, 0, 0), key + '_R', 'resistor_220.png', span=4 * 2.54, drop=3.0),
-                  bb.seat(c + 2, 'I', 0.0), (0, 0, PI))
-            a, k = bb.hole(c + 4, 'J'), bb.hole(c + 1, 'J')
-            W.jumper(f'{key}_A', male(a), male(uno_hole(sig)), color, static=static)
-            self.to_rail(f'{key}_K', male(k), 'B-', k.x, 'black', f'RN_{key}', static=static, k=0.45)
+                  bb.seat(c + step * 2, 'I'), (0, 0, PI))
+            a, k = bb.hole(c + step * 4, 'J'), bb.hole(c + step, 'J')
+            route(W, f'{key}_A', male(a), male(uno_hole(sig)), color, green_path if step < 0 else red_path, static)
+            self.to_rail(f'{key}_K', male(k), 'B-', k.x, 'black', f'RN_{key}', static=static)
             W.pin(f'{key}_A', a)
             W.pin(f'{key}_K', k)
 
@@ -122,7 +244,7 @@ def bell():
     lcd.location = (0, 0, 0)
     bpy.context.view_layer.update()
     low = min((o.matrix_world @ Vector(c)).z for o in lcd.children_recursive if o.type == 'MESH' for c in o.bound_box)
-    lcd.location = (2.4, -6.0, s.floor - low)
+    lcd.location = (9.85, -0.80, s.floor - low)
     bpy.context.view_layer.update()
     s.link(volt=False)
     left = Vector((-1, 0, 0))
@@ -130,9 +252,12 @@ def bell():
     def tip(p):
         return bpy.data.objects[f'LCD1602_I2C_pin_{p}'].matrix_world.translation.copy()
 
-    for key, up, color, arc in (('VCC', '5V', 'red', 1.3), ('SDA', 'A4', 'teal', 1.6), ('SCL', 'A5', 'teal', 1.9)):
-        W.jumper(f'LCD_{key}', (tip(key), left, 'female'), male(uno_hole(up)), color, ka=0.9, kb=arc)
-    s.to_rail('LCD_GND', (tip('GND'), left, 'female'), 'B-', -3.0, 'black', 'RN_LCD', ka=3.4, kb=3.0)
+    for i, (key, up, color) in enumerate((('VCC', '5V', 'red'), ('SDA', 'A4', 'teal'), ('SCL', 'A5', 'teal'))):
+        route(W, f'LCD_{key}', (tip(key), left, 'female'), male(uno_hole(up)), color,
+              lcd_path(3.77 + 0.27 * i, -3.27 - 0.31 * i))
+    ground = s.rail('B-', 4.1)
+    route(W, 'LCD_GND', (tip('GND'), left, 'female'), male(ground), 'black', lcd_ground)
+    W.pin('RN_LCD', ground)
     for key in ('VCC', 'GND', 'SDA', 'SCL'):
         W.pin(f'LCD_{key}', tip(key))
     s.button('BTN1', 12, 'D2')
