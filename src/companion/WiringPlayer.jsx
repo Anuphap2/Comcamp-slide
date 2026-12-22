@@ -18,7 +18,7 @@ const keep = (text) =>
   thaiKeep(text)
     .replace(/ → /g, '\u00a0→\u00a0')
     .replace(/(ราง|ขา|R) ([+−]|220Ω)/g, '$1\u00a0$2')
-    .replace(/ขา(ซ้าย|ขวา|แรก|ยาว|สั้น)(บน|ล่าง)?/g, (_, a, b) => ['ขา', a, b].filter(Boolean).join('\u2060'));
+    .replace(/ขา(แรก|ยาว|สั้น)/g, 'ขา\u2060$1');
 
 // Ticks are stored as the texts of the finished steps: a reworded or moved step can never inherit another one's tick.
 function readDone(key, steps) {

@@ -808,16 +808,17 @@ export function ButtonMapVisual() {
         );
       })}
       {rows.map((n) => (
-        <text key={n} x={54} y={(n === 12 ? 63 : 80) + (n - 11) * 49} textAnchor="middle" fontSize="18" fill={ON_VARIANT}>
+        <text key={n} x={62} y={80 + (n - 11) * 49} textAnchor="middle" fontSize="18" fill={ON_VARIANT}>
           {n}
         </text>
       ))}
       <path d="M111 122H239" stroke={t('ok', 'accent')} strokeOpacity=".28" strokeWidth="21" />
-      <path d="M111 122H29V68" fill="none" stroke={t('ok', 'accent')} strokeWidth="8" strokeLinecap="round" />
-      {pill(29, 48, 44, '2', t('ok', 'solid'), t('ok', 'on-solid'))}
-      <path d="M301 220H429" stroke={t('warn', 'accent')} strokeOpacity=".3" strokeWidth="21" />
-      <path d="M429 220H496V262" fill="none" stroke={t('warn', 'accent')} strokeWidth="8" strokeLinecap="round" />
-      {pill(496, 290, 72, 'GND', t('warn', 'solid'), t('warn', 'on-solid'))}
+      {/* Drops between the row numbers and column a, so every number stays on its row. */}
+      <path d="M111 122H86V97H25V68" fill="none" strokeLinejoin="round" stroke={t('ok', 'accent')} strokeWidth="8" strokeLinecap="round" />
+      {pill(25, 48, 44, '2', t('ok', 'solid'), t('ok', 'on-solid'))}
+      <path d="M301 220H429" stroke="#334155" strokeOpacity=".3" strokeWidth="21" />
+      <path d="M429 220H496V262" fill="none" stroke="#334155" strokeWidth="8" strokeLinecap="round" />
+      {pill(496, 290, 72, 'GND', '#334155', '#fff')}
       <rect x={218} y={123} width={104} height={96} rx={14} fill={CODE_BG} />
       {[239, 301].map((x) =>
         [122, 220].map((y) => (

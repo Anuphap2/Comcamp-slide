@@ -408,7 +408,7 @@ export const roomCourse = {
     '13.15–13.30',
     'เพิ่ม DHT11 (D4) และ LDR+10kΩ (A0) ทำม่านอัตโนมัติ',
     null,
-    'ถอด USB ก่อน! LDR คู่ R 10 kΩ (น้ำตาล-ดำ-ส้ม) · DATA ของ DHT11 เข้า D4',
+    'ถอด USB ก่อน! R 10 kΩ คือแถบสีน้ำตาล-ดำ-ส้ม',
     'ใช้ LCD A4/A5, Servo D6 และปุ่ม D2/D3 ต่อจาก LAB 1–2 ได้ทันที ดึงเฉพาะโมดูล RC522 ออกได้เพื่อไม่ให้สายรก',
     { view: <SmartCurtainBoard />, tone: 'caution' },
   ),
@@ -971,7 +971,7 @@ export const roomCourse = {
     '08.55–09.00',
     'กฎเหล็ก 3 ข้อ ก่อนเสียบสาย NodeMCU',
     null,
-    'ถอด USB ก่อนต่อสายทุกครั้ง',
+    '',
     '',
     {
       view: <EspPowerFigure />,
@@ -980,7 +980,6 @@ export const roomCourse = {
         'ใช้ DHT11 และ RGB ชุด 3.3V ที่พี่ตรวจแล้ว',
         'เก็บ Uno ออกหมด ใช้สาย USB ของ NodeMCU เส้นเดียว',
       ],
-      warn: true,
     },
   ),
   'room-wiring': lesson(

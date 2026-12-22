@@ -12,9 +12,12 @@ const GREEN = '#059669';
 const AMBER = '#d95b0c';
 const PURPLE = '#6d28d9';
 const SLATE = '#334155';
+const GREEN_INK = '#047857';
+const ORANGE = '#b84a00';
+const PINK = '#be185d'; // red-light signals: red itself means power
 
 // `wiringId` (a key of companion wiring.js) adds the 2D | 3D switch to the figure.
-function StepLayout({ label, caption, steps, children, wiringId }) {
+function StepLayout({ label, caption, steps, children, wiringId, h = 362 }) {
   const { ref, mode, setMode, dark } = useBoard3D();
   return (
     <div className="grid-2 board-steps">
@@ -26,13 +29,13 @@ function StepLayout({ label, caption, steps, children, wiringId }) {
             dark={dark}
             onClose={() => setMode('2d')}
             fallback={
-              <svg viewBox="0 0 560 362" width="100%" role="img" aria-label={label}>
+              <svg viewBox={`0 0 560 ${h}`} width="100%" role="img" aria-label={label}>
                 {children}
               </svg>
             }
           />
         ) : (
-          <svg viewBox="0 0 560 362" width="100%" role="img" aria-label={label}>
+          <svg viewBox={`0 0 560 ${h}`} width="100%" role="img" aria-label={label}>
             {children}
           </svg>
         )}
@@ -149,6 +152,92 @@ function HoleGrid({ x = 104, y = 44, rows = [12, 14, 16, 18, 20], cols = ['a', '
     </g>
   );
 }
+
+// Wiring map: board pins on the left, the breadboard rails in the middle, parts on the right.
+// Every row is one wire at one height, so each can be followed on its own. A dot is a hole in a rail;
+// a wire that only crosses a rail has a gap around it. Rows: [board pin, part leg, colour, rail].
+const RAIL_X = { '+': 152, '−': 218 };
+const RAIL_INK = { '+': RED, '−': INK };
+
+// Lines break only between wires, never inside "X → Y".
+const list = (text) => text.split(' · ').flatMap((part, i, all) => [
+  <span className="keep-together" key={i}>{part}{i < all.length - 1 && ' ·'}</span>, ' ',
+]);
+
+function WireMap({ board, parts, pitch, gap = 10, h, plusFrom = 0, foot = 26, size = 17, children }) {
+  let y = 10;
+  const boxes = parts.map((part) => {
+    const top = y;
+    const rows = part.rows.map((row, i) => ({ row, y: top + pitch * (i + 0.5) }));
+    y = top + pitch * part.rows.length + gap;
+    return { ...part, top, height: pitch * part.rows.length, rows };
+  });
+  const rows = boxes.flatMap((box) => box.rows);
+  const bottom = y - gap;
+  const rails = ['+', '−'].filter((sign) => rows.some(({ row }) => row[3] === sign));
+  const wire = (x1, x2, cy, color) => (
+    <g key={x1}>
+      <path d={`M${x1} ${cy}H${x2}`} stroke="var(--md-surface)" strokeWidth="11" />
+      <path d={`M${x1} ${cy}H${x2}`} stroke={color} strokeWidth="4.5" />
+    </g>
+  );
+  return (
+    <g fontWeight="700" fontSize={size}>
+      <rect x={4} y={4} width={104} height={bottom + foot} rx={14} fill="#0b0f19" />
+      <text x={56} y={bottom + foot - 6} textAnchor="middle" fill="white">{board}</text>
+      {rails.map((sign) => (
+        <g key={sign}>
+          <path d={`M${RAIL_X[sign]} ${sign === '+' && plusFrom ? rows[plusFrom].y - pitch / 2 + 3 : 8}V${bottom + 2}`} stroke={RAIL_INK[sign]} strokeWidth="9" strokeLinecap="round" />
+          <text x={RAIL_X[sign]} y={bottom + foot - 6} textAnchor="middle" fill={RAIL_INK[sign]}>{`ราง ${sign}`}</text>
+        </g>
+      ))}
+      {boxes.map(({ name, top, height, rows: own, art }) => (
+        <g key={name}>
+          <rect x={272} y={top} width={284} height={height} rx={10} fill="var(--md-surface-container-lowest)" stroke="var(--md-outline-variant)" strokeWidth="1.5" />
+          {own.map(({ row: [pin, leg, color, rail], y: cy }) => (
+            <g key={cy} fill="none">
+              {rail ? (
+                <>
+                  {pin && wire(104, RAIL_X[rail], cy, color)}
+                  {wire(RAIL_X[rail], 278, cy, color)}
+                  <circle cx={RAIL_X[rail]} cy={cy} r="7" fill="white" stroke={color} strokeWidth="4" />
+                </>
+              ) : wire(104, 278, cy, color)}
+              <text x={286} y={cy + size * 0.36} fill={color}>{leg}</text>
+              {pin && (
+                <>
+                  <rect x={46} y={cy - pitch * 0.45} width={62} height={pitch * 0.9} rx={7} fill={color} stroke="white" strokeWidth="1" />
+                  <text x={77} y={cy + size * 0.36} textAnchor="middle" fill="white" fontFamily="var(--mono)">{pin}</text>
+                </>
+              )}
+            </g>
+          ))}
+          <text x={544} y={top + height / 2 + size * 0.36} textAnchor="end" fill={INK}>{name}</text>
+          {art && art(own.map((row) => row.y))}
+        </g>
+      ))}
+      {children?.(bottom)}
+    </g>
+  );
+}
+
+// Voltage divider between its three rows: LDR on top, R 10k below, sharing the middle row.
+const divider = (ldr, res) => ([a, b, c]) => (
+  <g>
+    <path d={`M376 ${a}V${c}`} stroke={SLATE} strokeWidth="3" />
+    {[a, b, c].map((y) => <circle key={y} cx={376} cy={y} r="4.5" fill={SLATE} />)}
+    <circle cx={376} cy={(a + b) / 2} r="10" fill="#fde68a" stroke="#b45309" strokeWidth="2.5" />
+    <rect x={368} y={(b + c) / 2 - 10} width={16} height={20} rx={4} fill="#edc788" stroke="#926b32" strokeWidth="2.5" />
+    <text x={394} y={(a + b) / 2 + 6} fill={INK}>{ldr}</text>
+    <text x={394} y={(b + c) / 2 + 6} fill={INK}>{res}</text>
+  </g>
+);
+const button = (name, pin) => ({ name, rows: [[pin, 'ขาซ้ายบน', BLUE], [null, 'ขาขวาล่าง', SLATE, '−']] });
+const signalParts = [
+  { name: 'LED เขียว', rows: [['D5', 'ขา + ผ่าน R 220Ω', GREEN_INK], [null, 'ขา −', SLATE, '−']] },
+  { name: 'LED แดง', rows: [['A2', 'ขา + ผ่าน R 220Ω', PINK], [null, 'ขา −', SLATE, '−']] },
+  { name: 'Buzzer', rows: [['D8', 'ขา +', ORANGE], [null, 'ขา −', SLATE, '−']] },
+];
 
 // LAB 1B: D2 bell (existing) + D3 quiet button + D8 passive Piezo
 export function DoorbellBoard() {
@@ -477,291 +566,186 @@ export function IrBoard() {
 
 // LAB 5.1: NodeMCU 3.3V Smart Room Breadboard
 export function EspRoomBoard() {
-  const [step, setStep] = useSequence(4);
   const steps = [
-    ['จ่ายไฟ 3V3 เข้าราง + และ GND เข้าราง −', 'ใช้สายจากขา 3V3 ของ NodeMCU เท่านั้น ห้ามใช้ VIN หรือ 5V'],
-    ['ต่อแสง LDR + R 10 kΩ → A0', 'LDR ที่ a12–a16 · R 10 kΩ ที่ b16–b20 · c12 ไปราง + · c20 ไปราง − · จุดร่วม c16 ไป A0'],
-    ['ต่อโมดูล DHT11 → D6', 'ใช้ DHT11 รุ่น 3.3V ต่อ VCC เข้าราง +, GND เข้าราง − และขา DATA ไป D6'],
-    ['ต่อโมดูล RGB → D1, D2, D5', 'ต่อ R → D1, G → D2, B → D5 และขาลบร่วม (−) ลงราง −'],
+    ['3V3 → ราง + และ GND → ราง −', list('ห้ามใช้ VIN, VU หรือ 5V')],
+    ['ต่อแสง LDR + R 10 kΩ → A0', list('LDR ที่ a12–a16 · R 10 kΩ ที่ b16–b20 แล้วโยงสายจากช่อง c')],
+    ['ต่อโมดูล DHT11 → D6', list('ใช้รุ่น 3.3V · VCC → ราง + · GND → ราง − · DATA → D6')],
+    ['ต่อโมดูล RGB → D1, D2, D5', list('R → D1 · G → D2 · B → D5 · ขา − → ราง −')],
   ];
   return (
     <StepLayout
       wiringId="room-wiring"
-      label="ผังเบรดบอร์ด LAB 5 ต่อ NodeMCU 3.3V กับ LDR A0, DHT11 D6 และ RGB D1 D2 D5"
+      h={400}
+      label="ผังต่อสาย LAB 5: 3V3 เข้าราง + และ GND เข้าราง − · c12 ไปราง +, c16 ไป A0, c20 ไปราง − · DHT11 DATA ไป D6 · RGB ไป D1 D2 D5 ขาลบลงราง −"
       caption="ให้พี่ TA ตรวจก่อนเสียบ USB"
       steps={steps}
-      onSelect={setStep}
     >
-      {/* 3.3V Safety Banner */}
-      <rect x={14} y={8} width={532} height={30} rx={8} fill="#fee2e2" stroke={RED} strokeWidth="1.8" />
-      <text x={280} y={28} textAnchor="middle" fill="#991b1b" fontSize="14" fontWeight="700">
-        ใช้ไฟ 3V3 จาก NodeMCU เท่านั้น · ห้ามใช้ VIN / VU / 5V เด็ดขาด
-      </text>
-
-      <Rails x={16} y={48} h={280} plus="3V3" />
-      <HoleGrid
-        x={92}
-        y={48}
-        rows={[12, 16, 20]}
-        cols={['a', 'b', 'c', 'd', 'e']}
-        rowGap={54}
-        colGap={28}
-        highlightRow={step === 1 ? 16 : null}
+      <WireMap
+        board="NodeMCU"
+        pitch={33}
+        gap={12}
+        size={18}
+        parts={[
+          {
+            name: '',
+            rows: [['3V3', 'รู c12', RED, '+'], ['A0', 'รู c16', TEAL_DARK], ['GND', 'รู c20', SLATE, '−']],
+            art: divider('LDR a12–a16', 'R 10 kΩ b16–b20'),
+          },
+          { name: 'DHT11', rows: [[null, 'VCC', RED, '+'], ['D6', 'DATA', BLUE], [null, 'GND', SLATE, '−']] },
+          { name: 'โมดูล RGB', rows: [['D1', 'R', PINK], ['D2', 'G', GREEN_INK], ['D5', 'B', BLUE], [null, 'ขา −', SLATE, '−']] },
+        ]}
       />
-
-      {/* Step 1: 3V3 + GND from NodeMCU */}
-      <g>
-        <PinBadge x={136} y={336} text="ESP 3V3" color={RED} w={82} />
-        <PinBadge x={236} y={336} text="ESP GND" color={SLATE} w={84} />
-        <path d="M28 314 V336 H95" fill="none" stroke={RED} strokeWidth="4.5" />
-        <path d="M56 322 V311 H236 V321" fill="none" stroke={SLATE} strokeWidth="4.5" />
-      </g>
-
-      {/* Step 2: LDR + 10kΩ -> A0 */}
-      <g>
-        <line x1={128} y1={78} x2={128} y2={132} stroke="#92400e" strokeWidth="4.5" />
-        <circle cx={128} cy={105} r={15} fill="#fde68a" stroke="#b45309" strokeWidth="2.8" />
-        <line x1={156} y1={132} x2={156} y2={186} stroke="#475569" strokeWidth="4.5" />
-        <rect x={147} y={145} width={18} height={28} rx={4} fill="#edc788" stroke="#926b32" strokeWidth="2" />
-        <path d="M184 78 H198 V44 H7 V72 H28" fill="none" stroke={RED} strokeWidth="4" />
-        <path d="M184 186 V218 H56" fill="none" stroke={SLATE} strokeWidth="4" />
-        <path d="M184 132 H302" fill="none" stroke={TEAL} strokeWidth="5" />
-        <PinBadge x={340} y={132} text="ESP A0" color={TEAL_DARK} w={76} />
-      </g>
-
-      {/* Step 3: DHT11 -> D6 */}
-      <g>
-        <rect x={302} y={208} width={120} height={82} rx={10} fill="#0284c7" stroke="#0369a1" strokeWidth="2.5" />
-        <text x={362} y={248} textAnchor="middle" fill="white" fontSize="15" fontWeight="700">
-          DHT11
-        </text>
-        <text x={362} y={272} textAnchor="middle" fill="#bae6fd" fontSize="12.5" fontFamily="var(--mono)">
-          3V3 · DATA · GND
-        </text>
-        <path d="M302 224 H270 V206 H28" fill="none" stroke={RED} strokeWidth="3.5" strokeDasharray="6 3" />
-        <path d="M302 278 H56" fill="none" stroke={SLATE} strokeWidth="3.5" strokeDasharray="6 3" />
-        <path d="M422 249 H468" fill="none" stroke={BLUE} strokeWidth="5" />
-        <PinBadge x={510} y={249} text="ESP D6" color={BLUE} w={76} />
-      </g>
-
-      {/* Step 4: RGB -> D1 / D2 / D5 */}
-      <g>
-        <rect x={398} y={62} width={150} height={116} rx={12} fill="#1e293b" stroke="#64748b" strokeWidth="2.5" />
-        <text x={473} y={88} textAnchor="middle" fill="white" fontSize="14" fontWeight="700">
-          โมดูล RGB
-        </text>
-        <text x={473} y={114} textAnchor="middle" fill="#fca5a5" fontSize="13.5" fontWeight="700" fontFamily="var(--mono)">
-          R → D1
-        </text>
-        <text x={473} y={136} textAnchor="middle" fill="#6ee7b7" fontSize="13.5" fontWeight="700" fontFamily="var(--mono)">
-          G → D2
-        </text>
-        <text x={473} y={158} textAnchor="middle" fill="#93c5fd" fontSize="13" fontWeight="700" fontFamily="var(--mono)">
-          B → D5 · − → GND
-        </text>
-      </g>
     </StepLayout>
   );
 }
 
 // Upgraded Smart Home LAB 1: LCD 1602 I2C + 2 Buttons + Buzzer + LEDs
 export function SmartDisplayBoard() {
-  const step = 3;
   const steps = [
-    ['จอ LCD 1602 I2C', 'GND → GND · VCC → 5V · SDA → A4 · SCL → A5 (Tinkercad: Type = PCF8574 · LCD_ADDR = 0x20)'],
-    ['ปุ่มกด 2 ตัว', 'วางปุ่มคร่อมร่องกลาง · D2 (กริ่ง) · D3 (DND) · ขาแนวทแยงต่อสายลง GND'],
-    ['Buzzer', 'ขาบวก (+) → D8 · ขาลบ (−) → GND'],
-    ['ไฟสถานะ', 'LED เขียว → R 220Ω → D5 · LED แดง → R 220Ω → A2'],
+    ['จอ LCD 1602 I2C', list('GND → ราง − · VCC → 5V · SDA → A4 · SCL → A5 · ตั้ง Type = PCF8574 · LCD_ADDR = 0x20')],
+    ['ปุ่มกด 2 ตัว', list('วางคร่อมร่องกลาง · ขาซ้ายบน → D2 / D3 · ขาขวาล่าง → ราง −')],
+    ['Buzzer', list('ขา + → D8 · ขา − → ราง −')],
+    ['ไฟสถานะ', list('LED เขียว → R 220Ω → D5 · LED แดง → R 220Ω → A2 · ขา − → ราง −')],
   ];
   return (
     <StepLayout
       wiringId="bell-wires"
-      label="ผังต่อสาย LAB 1 Smart Doorbell Display: LCD 1602 I2C A4/A5, ปุ่ม D2/D3, Buzzer D8 และ LED D5/A2"
-      caption="ถอด USB ก่อนต่อสาย"
+      h={410}
+      label="ผังต่อสาย LAB 1: GND เข้าราง − เส้นเดียว · LCD VCC ไป 5V, SDA ไป A4, SCL ไป A5 · ปุ่ม D2 และ D3 · LED D5 และ A2 ผ่าน R 220Ω · Buzzer D8 · ขาลบทุกตัวลงราง −"
+      caption="หยุด Simulation ก่อนต่อสาย"
       steps={steps}
     >
-      {/* Tinkercad Circuits capture of the finished LAB 1 circuit (1346×870 → viewBox 560×362). */}
-      <defs>
-        <clipPath id="tc-lab1-clip">
-          <rect x={0} y={0} width={560} height={362} rx={12} />
-        </clipPath>
-      </defs>
-      <rect x={0} y={0} width={560} height={362} rx={12} fill="#fff" />
-      <image href="images/tinkercad-lab1.webp" x={0} y={0} width={560} height={362} clipPath="url(#tc-lab1-clip)" />
-
-      {/* Which button is which (left button → D3, right button → D2) */}
-      {[['D3', 306], ['D2', 339]].map(([pin, x]) => (
-        <text key={pin} x={x} y={27} textAnchor="middle" fill={BLUE} fontSize="11.5" fontWeight="700" fontFamily="var(--mono)" stroke="#fff" strokeWidth="3" paintOrder="stroke">
-          {pin}
-        </text>
-      ))}
-
-      {/* LCD settings, written on the LCD's own screen */}
-      <text x={448} y={305} textAnchor="middle" fill="#d9f99d" fontSize="13" fontWeight="700" fontFamily="var(--mono)">
-        Type: PCF8574
-      </text>
-      <text x={448} y={324} textAnchor="middle" fill="#d9f99d" fontSize="13" fontWeight="700" fontFamily="var(--mono)">
-        LCD_ADDR 0x20
-      </text>
-
-      {/* Wire colour legend in the empty area right of the Uno */}
-      <g fontSize="12.5" fontWeight="700" fontFamily="var(--mono)">
-        {[
-          ['D2 กริ่ง · D3 DND', BLUE],
-          ['D8 Buzzer (+)', AMBER],
-          ['D5 LED เขียว + 220Ω', GREEN],
-          ['A2 LED แดง + 220Ω', RED],
-          ['A4 SDA · A5 SCL', TEAL],
-          ['5V แดง · GND ดำ', SLATE],
-        ].map(([label, col], i) => (
-          <g key={label} transform={`translate(372 ${96 + i * 24})`}>
-            <rect x={0} y={-5} width={18} height={6} rx={3} fill={col} />
-            <text x={26} y={1} dominantBaseline="middle" fill={col}>
-              {label}
-            </text>
-          </g>
-        ))}
-      </g>
+      <WireMap
+        board="Uno"
+        pitch={24}
+        gap={6}
+        parts={[
+          { name: 'จอ LCD', rows: [['GND', 'GND', SLATE, '−'], ['5V', 'VCC', RED], ['A4', 'SDA', TEAL_DARK], ['A5', 'SCL', TEAL_DARK]] },
+          button('ปุ่มกริ่ง', 'D2'),
+          button('ปุ่ม DND', 'D3'),
+          ...signalParts,
+        ]}
+      />
     </StepLayout>
   );
 }
 
 // Upgraded Smart Home LAB 2: RC522 RFID (3.3V!) + 9G Servo (D6) + LCD
 export function RfidDoorBoard() {
-  const step = 2;
   const steps = [
-    ['RC522 RFID', 'VCC → 3.3V (ห้าม 5V!) · GND → GND · RST → D9 · SDA → D10 · MOSI → D11 · MISO → D12 · SCK → D13'],
-    ['9G Servo', 'สายส้ม → D6 · สายแดง → 5V · สายน้ำตาล → GND · ห้ามบิดแกน'],
-    ['ปุ่ม D2 ใช้ตัวเดิม แล้วต่อเพิ่ม', 'LED เขียว → D5 · LED แดง → A2 · Buzzer → D8 · LED ผ่าน R 220Ω ลง GND'],
+    ['RC522 RFID', list('VCC → 3.3V ห้ามลงราง + · GND → ราง − · RST → D9 · SDA → D10 · MOSI → D11 · MISO → D12 · SCK → D13')],
+    ['9G Servo', list('สายส้ม → D6 · สายแดง → ราง + (5V) · สายน้ำตาล → ราง − · ห้ามบิดแกน')],
+    ['ปุ่ม D2 ใช้ตัวเดิม แล้วต่อเพิ่ม', list('LED เขียว → D5 · LED แดง → A2 · LED ต้องผ่าน R 220Ω · Buzzer → D8 · ขา − → ราง −')],
   ];
   return (
     <StepLayout
       wiringId="rfid-wires"
-      label="ผังต่อสาย LAB 2 Smart Door Lock: RC522 RFID ที่ไฟ 3.3V และขา D9–D13, Servo 9G ที่ขา D6"
+      h={432}
+      label="ผังต่อสาย LAB 2: RC522 VCC ไป 3.3V เท่านั้น, GND ลงราง −, RST D9, SDA D10, MOSI D11, MISO D12, SCK D13 · Servo ส้ม D6, แดงราง + 5V, น้ำตาลราง − · LED D5 และ A2 ผ่าน R 220Ω · Buzzer D8"
       caption="ให้พี่ TA ตรวจก่อนเสียบ USB"
       steps={steps}
     >
-      <rect x={14} y={18} width={174} height={324} rx={14} fill="#0b0f19" stroke="#1e293b" strokeWidth="2.5" />
-      <text x={101} y={48} textAnchor="middle" fill="white" fontSize="16" fontWeight="700">Arduino Uno R3</text>
-      <rect x={28} y={66} width={146} height={28} rx={6} fill="#991b1b" />
-      <text x={101} y={85} textAnchor="middle" fill="#fef08a" fontSize="12.5" fontWeight="700" fontFamily="var(--mono)">3.3V → RC522 !</text>
-      {[['D9  RST', 120], ['D10 SDA', 148], ['D11 MOSI', 176], ['D12 MISO', 204], ['D13 SCK', 232]].map(([lbl, y]) => (
-        <g key={lbl}>
-          <circle cx={182} cy={y} r={5.5} fill={PURPLE} stroke="white" strokeWidth="1.6" />
-          <text x={168} y={y + 4.5} textAnchor="end" fill="#f1f5f9" fontSize="12.5" fontWeight="700" fontFamily="var(--mono)">{lbl}</text>
-        </g>
-      ))}
-      <circle cx={182} cy={274} r={6} fill={AMBER} stroke="white" strokeWidth="1.8" />
-      <text x={168} y={279} textAnchor="end" fill="#fde68a" fontSize="12.5" fontWeight="700" fontFamily="var(--mono)">D6 Servo</text>
-      <text x={101} y={322} textAnchor="middle" fill="#99f6e4" fontSize="12.5" fontFamily="var(--mono)">5V → Servo</text>
-
-      {/* Step 1: RC522 */}
-      <g>
-        <rect x={284} y={30} width={258} height={198} rx={12} fill="#1e3a8a" stroke="#60a5fa" strokeWidth="3" />
-        <text x={413} y={58} textAnchor="middle" fill="white" fontSize="17" fontWeight="700">RC522 RFID Module</text>
-        <rect x={306} y={72} width={214} height={32} rx={6} fill="#dc2626" />
-        <text x={413} y={93} textAnchor="middle" fill="#fef08a" fontSize="13.5" fontWeight="700">VCC = 3.3V เท่านั้น!</text>
-        <text x={413} y={132} textAnchor="middle" fill="#dbeafe" fontSize="13" fontWeight="700" fontFamily="var(--mono)">RST→D9 · SDA→D10</text>
-        <text x={413} y={156} textAnchor="middle" fill="#dbeafe" fontSize="13" fontWeight="700" fontFamily="var(--mono)">MOSI→D11 · MISO→D12</text>
-        <text x={413} y={180} textAnchor="middle" fill="#dbeafe" fontSize="13" fontWeight="700" fontFamily="var(--mono)">SCK→D13 · GND→GND</text>
-        {[120, 148, 176, 204, 232].map((y, i) => (
-          <path key={y} d={`M188 ${y} H248 V${112 + i * 18} H284`} fill="none" stroke={PURPLE} strokeWidth="3" />
-        ))}
-      </g>
-
-      {/* Step 2: Servo 9G */}
-      <g>
-        <rect x={284} y={248} width={258} height={82} rx={12} fill="#fff7ed" stroke={AMBER} strokeWidth="2.8" />
-        <text x={413} y={276} textAnchor="middle" fill={AMBER} fontSize="16" fontWeight="700">9G Servo (กลอนประตู)</text>
-        <text x={413} y={300} textAnchor="middle" fill={INK} fontSize="12.5" fontWeight="700" fontFamily="var(--mono)">ส้ม→D6 · แดง→5V · น้ำตาล→GND</text>
-        <path d="M188 274 H284" fill="none" stroke={AMBER} strokeWidth="4.5" />
-      </g>
+      {/* RC522 rows follow the header order printed on the module; the + rail starts below the 3.3V wire. */}
+      <WireMap
+        board="Uno"
+        pitch={22.8}
+        gap={6}
+        plusFrom={1}
+        parts={[
+          {
+            name: 'RC522',
+            rows: [
+              ['3.3V', 'VCC', RED],
+              ['D9', 'RST', PURPLE],
+              ['GND', 'GND', SLATE, '−'],
+              ['D12', 'MISO', PURPLE],
+              ['D11', 'MOSI', PURPLE],
+              ['D13', 'SCK', PURPLE],
+              ['D10', 'SDA', PURPLE],
+            ],
+            art: ([y]) => (
+              <g>
+                <rect x={336} y={y - 10} width={122} height={21} rx={6} fill={RED} />
+                <text x={397} y={y + 6} textAnchor="middle" fill="white">ห้าม 5V</text>
+              </g>
+            ),
+          },
+          { name: 'Servo', rows: [['D6', 'สายส้ม', ORANGE], ['5V', 'สายแดง', RED, '+'], [null, 'สายน้ำตาล', SLATE, '−']] },
+          ...signalParts,
+        ]}
+      />
     </StepLayout>
   );
 }
 
 // Upgraded Smart Home LAB 3: Add DHT11 (D4) + LDR+10k (A0)
 export function SmartCurtainBoard() {
-  const step = 2;
   const steps = [
-    ['เพิ่ม DHT11 (DATA → D4)', 'อ่านป้าย + / DATA / − บนโมดูลให้ชัวร์: + → 5V · − → GND · DATA → D4 (ห้ามเสียบ A4!)'],
-    ['เพิ่ม LDR + R 10 kΩ (→ A0)', '5V → LDR → แถวร่วม → A0 และต่อ R 10 kΩ (น้ำตาล-ดำ-ส้ม) ลง GND'],
-    ['ใช้ Servo D6 เดิม', 'ใช้ต่อจาก LAB 2 · ดึงโมดูล RC522 ออกได้ถ้าไม่ใช้'],
+    ['เพิ่ม DHT11', list('ขา + → ราง + · ขา − → ราง − · DATA → D4 (ไม่ใช่ A4)')],
+    ['เพิ่ม LDR + R 10 kΩ', list('LDR → ราง + · แถวร่วม → A0 · R 10 kΩ → ราง −')],
+    ['ปุ่ม D3 (ใหม่)', list('วางคร่อมร่องกลาง · ขาซ้ายบน → D3 · ขาขวาล่าง → ราง −')],
+    ['ใช้ของเดิมจาก LAB 2', list('รางไฟ 5V / GND · ปุ่ม D2 · Servo D6 · LED D5 กับ A2 · Buzzer D8 · ถอด RC522 ออกได้')],
   ];
   return (
     <StepLayout
       wiringId="curtain-wires"
-      label="ผังเพิ่มเซนเซอร์ LAB 3 Smart Climate & Auto-Curtain: DHT11 ที่ D4 และ LDR+10kΩ ที่ A0"
+      h={362}
+      label="ผังเพิ่มสาย LAB 3: DHT11 ขาบวกลงราง +, DATA ไป D4, ขาลบลงราง − · LDR ลงราง +, แถวร่วมไป A0, R 10 kΩ ลงราง − · ปุ่ม D3 ใหม่ ขาซ้ายบนไป D3 ขาขวาล่างลงราง −"
       caption="ให้พี่ TA ตรวจก่อนเสียบ USB"
       steps={steps}
     >
-      <rect x={14} y={24} width={166} height={310} rx={14} fill="#0b0f19" stroke="#1e293b" strokeWidth="2.5" />
-      <text x={97} y={58} textAnchor="middle" fill="white" fontSize="16" fontWeight="700">Uno R3 (เดิม)</text>
-      {[['5V', 98, RED], ['GND', 132, SLATE], ['D4 DHT11', 176, BLUE], ['A0 LDR', 228, TEAL], ['D6 Servo', 278, AMBER]].map(([lbl, y, col]) => (
-        <g key={lbl}>
-          <circle cx={174} cy={y} r={6} fill={col} stroke="white" strokeWidth="1.8" />
-          <text x={158} y={y + 5} textAnchor="end" fill="#f1f5f9" fontSize="12.5" fontWeight="700" fontFamily="var(--mono)">{lbl}</text>
-        </g>
-      ))}
-
-      <g>
-        <rect x={282} y={40} width={256} height={114} rx={12} fill="#0284c7" stroke="#0369a1" strokeWidth="2.8" />
-        <text x={410} y={76} textAnchor="middle" fill="white" fontSize="19" fontWeight="700">DHT11 Module</text>
-        <text x={410} y={104} textAnchor="middle" fill="#e0f2fe" fontSize="13.5" fontWeight="700" fontFamily="var(--mono)">+ → 5V · − → GND</text>
-        <text x={410} y={128} textAnchor="middle" fill="#fef08a" fontSize="13.5" fontWeight="700" fontFamily="var(--mono)">DATA → D4</text>
-        <path d="M180 176 H244 V120 H282" fill="none" stroke={BLUE} strokeWidth="4.5" />
-      </g>
-
-      <g>
-        <rect x={282} y={176} width={256} height={114} rx={12} fill="#f0fdfa" stroke={TEAL} strokeWidth="2.8" />
-        <text x={410} y={208} textAnchor="middle" fill={TEAL_DARK} fontSize="17" fontWeight="700">LDR + R 10 kΩ</text>
-        <text x={410} y={236} textAnchor="middle" fill={INK} fontSize="13" fontWeight="700" fontFamily="var(--mono)">5V —[LDR]—●—[10kΩ]— GND</text>
-        <text x={410} y={264} textAnchor="middle" fill={TEAL_DARK} fontSize="13" fontWeight="700" fontFamily="var(--mono)">จุดร่วม ● → A0</text>
-        <path d="M180 228 H282" fill="none" stroke={TEAL} strokeWidth="4.5" />
-      </g>
-
-      <g>
-        <rect x={282} y={304} width={256} height={38} rx={10} fill="#fff7ed" stroke={AMBER} strokeWidth="2" />
-        <text x={410} y={329} textAnchor="middle" fill={AMBER} fontSize="13.5" fontWeight="700">Servo D6 ใช้ต่อจาก LAB 2 · ดูค่าใน Serial</text>
-      </g>
+      <WireMap
+        board="Uno"
+        pitch={36}
+        gap={12}
+        size={18}
+        parts={[
+          { name: 'DHT11', rows: [['5V', 'ขา +', RED, '+'], ['D4', 'DATA', BLUE], ['GND', 'ขา −', SLATE, '−']] },
+          {
+            name: '',
+            rows: [[null, 'ขา LDR', RED, '+'], ['A0', 'แถวร่วม', TEAL_DARK], [null, 'ขา R', SLATE, '−']],
+            art: divider('LDR', 'R 10 kΩ'),
+          },
+          button('ปุ่ม D3 (ใหม่)', 'D3'),
+        ]}
+      />
     </StepLayout>
   );
 }
 
 // Upgraded Smart Home LAB 4: Choice Security Sensor (Flame / Sound / Water -> A1)
 export function SecuritySensorBoard() {
-  const step = 2;
   const steps = [
-    ['เลือก 1 จาก 3 โมดูลในกล่อง', 'Flame (ไฟไหม้) · Sound (เสียง/ปรบมือ) · Water Level (น้ำรั่ว/ล้น)'],
-    ['ต่อขา Analog (AO / S) → A1', 'VCC → 5V · GND → GND · ขาสัญญาณ AO (หรือ S) → Uno ขา A1'],
-    ['เลือก SENSOR_MODE ให้ตรง', 'ในโค้ด SmartSecurity.ino ตั้ง 1 = Flame · 2 = Sound · 3 = Water'],
+    ['เลือก 1 จาก 3 โมดูลในกล่อง', list('Flame (ไฟไหม้) · Sound (เสียง/ปรบมือ) · Water Level (น้ำรั่ว/ล้น)')],
+    ['ต่อ 3 สาย', list('VCC → ราง + · GND → ราง − · ขา AO (หรือ S) → A1')],
+    ['ตั้ง SENSOR_MODE ให้ตรงโมดูล', list('1 = Flame · 2 = Sound · 3 = Water')],
   ];
   return (
     <StepLayout
       wiringId="security-wires"
-      label="ผัง LAB 4 Smart Security Sensor: เลือก Flame, Sound หรือ Water Level ต่อเข้า A1 บน Uno"
-      caption="สลับเซนเซอร์ได้ที่ขา A1 เส้นเดียว"
+      label="ผัง LAB 4: เลือกโมดูล Flame, Sound หรือ Water Level หนึ่งตัว ต่อ VCC ลงราง +, GND ลงราง − และ AO หรือ S ไป A1 · ปุ่ม D3, LED D5 กับ A2 และ Buzzer D8 ใช้ของเดิม"
+      caption="ปุ่ม D3, LED D5 / A2 และ Buzzer D8 ใช้ของเดิม"
       steps={steps}
     >
-      {[
-        ['1 · Flame Sensor', 'กันไฟไหม้ / ความร้อน', 'ค่าลดลงเมื่อเจอเปลวไฟ', '#fef2f2', RED, 28],
-        ['2 · Sound Sensor', 'ตรวจเสียง / ปรบมือ', 'หมุน Pot บนบอร์ดปรับความไวได้', '#fff7ed', AMBER, 134],
-        ['3 · Water Level', 'เตือนน้ำรั่ว / น้ำล้น', 'หยดน้ำแค่แตะแผ่นโลหะ', '#eff6ff', BLUE, 240],
-      ].map(([title, sub, note, bg, fg, y], i) => (
-        <g key={title}>
-          <rect x={22} y={y} width={286} height={90} rx={12} fill={bg} stroke={fg} strokeWidth="2.5" />
-          <text x={42} y={y + 32} fill={fg} fontSize="17" fontWeight="700">{title}</text>
-          <text x={42} y={y + 56} fill={INK} fontSize="13.5" fontWeight="600">{sub}</text>
-          <text x={42} y={y + 77} fill={SLATE} fontSize="12">{note}</text>
-          <path d={`M308 ${y + 45} H368 V182 H396`} fill="none" stroke={fg} strokeWidth="3.5" />
-        </g>
-      ))}
-      <rect x={396} y={108} width={144} height={154} rx={14} fill="#0b0f19" stroke="#1e293b" strokeWidth="2.5" />
-      <text x={468} y={144} textAnchor="middle" fill="white" fontSize="15" fontWeight="700">Uno R3</text>
-      <rect x={414} y={160} width={108} height={38} rx={8} fill="#14b8a6" />
-      <text x={468} y={185} textAnchor="middle" fill="#042f2e" fontSize="16" fontWeight="700" fontFamily="var(--mono)">A1 (AO)</text>
-      <text x={468} y={222} textAnchor="middle" fill="#99f6e4" fontSize="12" fontFamily="var(--mono)">D3 = Reset</text>
-      <text x={468} y={242} textAnchor="middle" fill="#fde68a" fontSize="12" fontFamily="var(--mono)">D8 = Alarm</text>
+      <WireMap
+        board="Uno"
+        pitch={48}
+        size={19}
+        foot={30}
+        parts={[{ name: 'โมดูลที่เลือก', rows: [['5V', 'VCC', RED, '+'], ['A1', 'AO / S', TEAL_DARK], ['GND', 'GND', SLATE, '−']] }]}
+      >
+        {(bottom) =>
+          [['1 · Flame', 'เจอเปลวไฟ', 'ค่าลดลง'], ['2 · Sound', 'หมุนปรับ', 'ความไวได้'], ['3 · Water', 'ให้น้ำแตะ', 'แค่แผ่นโลหะ']].map(([title, a, b], i) => (
+            <g key={title}>
+              <rect x={4 + i * 188} y={bottom + 56} width={176} height={132} rx={14} fill="var(--md-surface-container-lowest)" stroke="var(--md-outline-variant)" strokeWidth="1.5" />
+              <text x={92 + i * 188} y={bottom + 94} textAnchor="middle" fontSize="22" fill={INK}>{title}</text>
+              {[a, b].map((line, k) => (
+                <text key={line} x={92 + i * 188} y={bottom + 128 + k * 27} textAnchor="middle" fontWeight="600" fill={SLATE}>{line}</text>
+              ))}
+            </g>
+          ))
+        }
+      </WireMap>
     </StepLayout>
   );
 }
