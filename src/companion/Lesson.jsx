@@ -61,7 +61,7 @@ export function Lesson({ id, item, answer, onAnswer, result }) {
   return <article className="lesson">
     <p className="lesson-prompt">{thaiKeep(prompt)}</p>
     {warning && <p className="wp-warn"><Icon name="warning" /><span>{thaiKeep(warning)}</span></p>}
-    <Activity id={id} />
+    <Activity id={id} Snippet={Snippet} />
     {pairs && <dl className="lesson-data">{pairs.map(([name, text], i) =>
       <div key={i}><dt>{thaiKeep(name)}</dt><dd>{thaiKeep(text)}</dd></div>
     )}</dl>}

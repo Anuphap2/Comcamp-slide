@@ -448,9 +448,6 @@ body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
 .win-uno-text {
   fill: #fff;
 }
-.win-board {
-  fill: var(--md-surface-container-high);
-}
 
 /* Slide 14 (#first-path): the editable constants sit in their own block above the logic. */
 .code-stack {
