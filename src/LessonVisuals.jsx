@@ -916,8 +916,8 @@ export function AiPromptVisual() {
     ['ข้อจำกัด', ['USB เส้นเดียว ใช้ 3V3 เท่านั้น', 'ห้ามใช้ delay() นาน และใส่ Hysteresis'], 'warn'],
   ];
   return (
-    <figure className="lesson-visual ai-prompt" aria-label="ตัวอย่าง prompt สำหรับงานฮาร์ดแวร์">
-      <figcaption>ตัวอย่าง prompt</figcaption>
+    <div className="lesson-visual ai-prompt" role="group" aria-label="ตัวอย่าง prompt สำหรับงานฮาร์ดแวร์">
+      <p>ตัวอย่าง prompt</p>
       <ul role="list">
         {parts.map(([name, lines, tone]) => (
           <li key={name} style={{ background: t(tone, 'container'), color: t(tone, 'on') }}>
@@ -928,6 +928,6 @@ export function AiPromptVisual() {
           </li>
         ))}
       </ul>
-    </figure>
+    </div>
   );
 }

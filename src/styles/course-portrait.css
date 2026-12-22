@@ -195,7 +195,7 @@
   #rule-predict .predict-data dt { padding: 0.6cqw 3cqw; }
   #ai-prompting .ai-prompt { gap: 2.4cqw; }
   #ai-prompting .ai-prompt ul { gap: 1.8cqw; }
-  #ai-prompting .ai-prompt figcaption, #ai-prompting .ai-prompt b { font-size: 4.2cqw; }
+  #ai-prompting .ai-prompt p, #ai-prompting .ai-prompt b { font-size: 4.2cqw; }
   #ai-prompting .ai-prompt li { font-size: 4cqw; gap: 1cqw; padding: 3.6cqw 4.4cqw; border-radius: 4.6cqw; }
   #room-project .code-trigger kbd { font-size: .82em; }
   #room-project .zone-roof { height: 12cqw; }

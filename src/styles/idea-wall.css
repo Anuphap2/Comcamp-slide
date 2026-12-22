@@ -49,6 +49,7 @@
   --iw-hill-far: var(--iw-blue);
   --iw-hill-near: color-mix(in srgb, var(--iw-blue) 70%, #000);
   --iw-curtain: color-mix(in srgb, var(--iw-green) 30%, var(--iw-green-deep));
+  --iw-arm: color-mix(in srgb, var(--md-quiz-outline, #b4c5ff) 65%, var(--iw-blue));
 }
 .idea-sheet {
   padding: 4cqw;
