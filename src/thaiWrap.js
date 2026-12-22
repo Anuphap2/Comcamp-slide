@@ -204,5 +204,8 @@ export function thaiTree(node) {
     if (next !== value) changed = true;
     props[key] = next;
   }
-  return changed ? cloneElement(node, props) : node;
+  if (!changed) return node;
+  // Pass children as arguments: a rebuilt array prop makes React ask for keys on static children.
+  const { children, ...rest } = props;
+  return Array.isArray(children) ? cloneElement(node, rest, ...children) : cloneElement(node, props);
 }

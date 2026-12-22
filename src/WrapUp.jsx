@@ -12,7 +12,7 @@ const keepSolid = (text) =>
         {part}
       </span>
     ) : (
-      keep(part)
+      <KeepTerms key={i}>{thaiKeep(part)}</KeepTerms>
     ),
   );
 

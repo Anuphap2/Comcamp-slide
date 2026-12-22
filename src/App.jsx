@@ -74,7 +74,8 @@ function ArrowMarkers() {
             markerHeight="6.5"
             orient="auto-start-reverse"
           >
-            <path d="M1 1.5 L9 5 L1 8.5 Z" fill={color} />
+            {/* context-stroke = colour of the line; `fill` is the fallback for older browsers. */}
+            <path d="M1 1.5 L9 5 L1 8.5 Z" fill={color} style={{ fill: 'context-stroke' }} />
           </marker>
         ))}
       </defs>

@@ -21,9 +21,10 @@ const KNOB = 'var(--lv-knob)';
 const KNOB_RIM = 'var(--lv-knob-rim)';
 const KNOB_NEEDLE = 'var(--lv-knob-needle)';
 
-function Box({ label, children, h = 210 }) {
+// Default 520 wide; pass a narrower `w` to compose a taller figure.
+function Box({ label, children, w = 520, h = 210 }) {
   return (
-    <svg className="lesson-visual" viewBox={`0 0 520 ${h}`} width="100%" role="img" aria-label={label} style={{ display: 'block' }}>
+    <svg className="lesson-visual" viewBox={`0 0 ${w} ${h}`} width="100%" role="img" aria-label={label} style={{ display: 'block' }}>
       {children}
     </svg>
   );

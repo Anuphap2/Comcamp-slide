@@ -137,6 +137,7 @@ if (hystSim) {
     document.getElementById('hyst-right-single').style.display = isDual ? 'none' : 'grid';
     document.getElementById('hyst-right-dual').style.display = isDual ? 'grid' : 'none';
     if (isDual) selectDualStep(2);
+    else setLed(jitterPts[jitterIdx].v < 300);
   };
   hystSim
     .querySelectorAll('[data-hyst-mode]')
@@ -178,7 +179,7 @@ if (hystSim) {
   slide.addEventListener('slideenter', () => {
     clearInterval(timer);
     if (hystMode === 'single') setLed(jitterPts[jitterIdx].v < 300);
-    timer = setInterval(tick, 540);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(tick, 540);
   });
   slide.addEventListener('slideleave', () => clearInterval(timer));
 }
