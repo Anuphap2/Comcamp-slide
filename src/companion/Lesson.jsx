@@ -1,7 +1,8 @@
 import { thaiKeep } from '../thaiWrap.js';
 import { Icon } from './icons.jsx';
-import { Activity, PitchTimer } from './Activity.jsx';
+import { Activity } from './Activity.jsx';
 import { IdeaWorkshop, PromptWorkshop } from './IdeaWorkshop.jsx';
+import { PitchTimer } from './PitchTimer.jsx';
 import './lesson.css';
 
 // Keep source text intact, including whitespace, when students copy a snippet.
@@ -63,7 +64,7 @@ function Symptoms({ symptoms }) {
 }
 
 export function Lesson({ id, item, answer, onAnswer, result }) {
-  const { prompt, warning, pairs, stack, choices, steps, parts, symptoms, code, marks, tip } = item;
+  const { prompt, warning, pairs, choices, steps, code, marks, tip } = item;
   if (id === 'transfer') {
     return <IdeaWorkshop draft={answer?.draft} onDraft={draft => onAnswer({ ...answer, draft })}>
       <Tasks steps={steps} done={answer?.done} setDone={done => onAnswer({ ...answer, done })} />
@@ -79,7 +80,7 @@ export function Lesson({ id, item, answer, onAnswer, result }) {
       <Tasks steps={steps} done={answer?.done} setDone={done => onAnswer({ ...answer, done })} />
     </PromptWorkshop>;
   }
-  return <article className={stack ? 'lesson lesson--stack' : 'lesson'}>
+  return <article className={item.stack ? 'lesson lesson--stack' : 'lesson'}>
     <p className="lesson-prompt">{thaiKeep(prompt)}</p>
     {warning && <p className="wp-warn"><Icon name="warning" /><span>{thaiKeep(warning)}</span></p>}
     <Activity id={id} />
@@ -89,8 +90,8 @@ export function Lesson({ id, item, answer, onAnswer, result }) {
     {code && <Snippet code={code} marks={marks} />}
     {choices && <Choices choices={choices} answer={answer} onAnswer={onAnswer} result={result} />}
     {steps && <Tasks steps={steps} done={answer} setDone={onAnswer} />}
-    {parts && <PitchTimer parts={parts} saved={answer} onSave={onAnswer} />}
-    {symptoms && <Symptoms symptoms={symptoms} />}
+    {item.parts && <PitchTimer parts={item.parts} saved={answer} onSave={onAnswer} />}
+    {item.symptoms && <Symptoms symptoms={item.symptoms} />}
     {tip && <p className="lesson-tip">{thaiKeep(tip)}</p>}
   </article>;
 }
