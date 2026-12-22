@@ -1101,6 +1101,10 @@
 .cue-stage .code-trigger {
   margin: 0.8cqw 0 0 -0.75cqw;
 }
+/* These cues carry their own "\n": automatic wrapping split "ถอด USB" and "ออกเลย". */
+:is(#button-peek, #lab1, #bell-state) .cue-stage .intro-cues li {
+  white-space: pre-line;
+}
 .cue-stage figure {
   align-self: center;
 }

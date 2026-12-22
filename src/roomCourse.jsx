@@ -266,7 +266,7 @@ export const roomCourse = {
     '10.13–10.20',
     'มินิแล็บ 6 บรรทัด\nดูค่าปุ่มจริงวิ่งบนหน้าจอ',
     null,
-    'ไม่ได้กดปุ่มแต่เลข 0 ค้าง? ถอด USB แล้วเช็กแถว a12 กับ j14',
+    'ไม่ได้กดปุ่มแต่เลข 0 ค้าง?\nถอด USB แล้วเช็กแถว a12 กับ j14',
     'ขั้นกลางที่สำคัญมากก่อนเข้า Doorbell: ให้น้องอัปโหลด ButtonPeek.ino ลง Uno จริง เห็นกับตาว่าปล่อย=1 กดค้าง=0 วิ่งรัว! น้องจะเข้าใจเหตุผลของ INPUT_PULLUP และ edge detection ทันที',
     {
       view: (
@@ -346,8 +346,8 @@ export const roomCourse = {
       view: <DoorbellFlowVisual />,
       codeFile: 'SmartDisplay.ino',
       cues: [
-        'คัดลอก SmartDisplay.ino ลง Tinkercad (จอ Type = PCF8574) ตั้ง LCD_ADDR = 0x20 · จอจริงใช้ 0x27',
-        'แก้ ROOM_LABEL เป็นชื่อห้อง แล้วกด Start Simulation ลองกด D2 / D3',
+        'คัดลอก SmartDisplay.ino ลง Tinkercad\nจอ Type = PCF8574\nตั้ง LCD_ADDR = 0x20 (จอจริง 0x27)',
+        'แก้ ROOM_LABEL เป็นชื่อห้อง\nกด Start Simulation แล้วลองกด D2 / D3',
         'Challenge Lv.1–3: กด D3 ค้าง 2 วิรีเซ็ตตัวนับ · เสียงเมโลดี้ 3 โน้ต · ไฟแดงกะพริบเมื่อ missed >= 3',
       ],
       numbered: true,
@@ -514,8 +514,8 @@ export const roomCourse = {
       ),
       codeFile: 'SmartDisplay.ino',
       cues: [
-        'เข้าโหมดเงียบแล้วกด D3 ออกเลย missed จะเปลี่ยนไหม?',
-        'อยากให้เสียงยาวขึ้น ต้องแก้ RING_HZ หรือ 150?',
+        'เข้าโหมดเงียบแล้วกด D3 ออกเลย\nmissed จะเปลี่ยนไหม?',
+        'อยากให้เสียงยาวขึ้น\nต้องแก้ RING_HZ หรือ 150?',
       ],
     },
   ),
