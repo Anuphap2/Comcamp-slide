@@ -16,7 +16,7 @@ const promptFields = [
   ['board', 'บอร์ดที่ใช้', 'เช่น NodeMCU ESP8266'],
   ['pins', 'อุปกรณ์กับขาที่ต่อจริง', 'เช่น DHT11=D6, LDR=A0, RGB=D1/D2/D5'],
   ['goal', 'อยากให้โค้ดทำอะไร', 'เช่น เปิดไฟเมื่อแสงน้อย'],
-  ['limits', 'ข้อจำกัดที่ห้ามพัง', 'เช่น ไม่ใช้ delay() นาน และคง Hysteresis'],
+  ['limits', 'ข้อจำกัดที่ห้ามพัง', 'เช่น ไฟ USB เส้นเดียว ไม่ใช้ delay() นาน และคง Hysteresis'],
 ];
 
 function readDraft(key) {
