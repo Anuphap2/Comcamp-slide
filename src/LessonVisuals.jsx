@@ -759,9 +759,9 @@ export function SmartHomeZonesVisual() {
 // 22. Security Lab compact flow visual (prevents overflow in lesson-split)
 export function SecurityFlowVisual() {
   const steps = [
-    ['1 · Plotter', 'ตั้ง SENSOR_LIMIT', 'info'],
-    ['2 · กัน Noise', 'เข้าเกณฑ์ติดกัน 3 รอบ', 'warn'],
-    ['3 · Alarm Latch', 'ค้างเตือน จนกด D3', 'danger'],
+    ['Plotter', 'ตั้ง SENSOR_LIMIT', 'info'],
+    ['กัน Noise', 'เข้าเกณฑ์ติดกัน 3 รอบ', 'warn'],
+    ['Alarm Latch', 'ค้างเตือน จนกด D3', 'danger'],
   ];
   return (
     <Box label="ขั้นตอนตรวจจับภัย: ดูค่าใน Serial Plotter แล้วตั้ง SENSOR_LIMIT ต้องเข้าเกณฑ์ติดกัน 3 รอบ แล้วค้างเตือนจนกด D3" h={228}>
