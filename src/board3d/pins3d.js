@@ -3,17 +3,17 @@ import { scenePins } from './scenePins.js';
 export const BOARD_NAMES = {
   uno: 'Arduino Uno R3',
   esp: 'NodeMCU ESP8266',
-  'uno-bell': 'Arduino Uno R3 + LCD, ปุ่ม, Buzzer, LED',
-  'uno-rfid': 'Arduino Uno R3 + RC522, Servo และเบรดบอร์ด',
-  'uno-curtain': 'Arduino Uno R3 + DHT11, LDR, Servo และเบรดบอร์ด',
-  'uno-security': 'Arduino Uno R3 + ปุ่ม, Buzzer, LED บนเบรดบอร์ด',
-  'esp-room': 'NodeMCU ESP8266 + เบรดบอร์ด, LDR, DHT11, RGB',
+  'uno-bell': 'Arduino Uno R3 + breadboard, LCD, ปุ่ม, Buzzer, LED',
+  'uno-rfid': 'Arduino Uno R3 + RC522, Servo และ breadboard',
+  'uno-curtain': 'Arduino Uno R3 + DHT11, LDR, Servo และ breadboard',
+  'uno-security': 'Arduino Uno R3 + เซนเซอร์, ปุ่ม, Buzzer, LED  บน breadboard',
+  'esp-room': 'NodeMCU ESP8266 + breadboard, LDR, DHT11, RGB',
 };
 
 export function pinLabel3d(key) {
   if (key === 'GND2' || key === 'GND3') return 'GND';
-  if (key.startsWith('RP_')) return 'ราง +';
-  if (key.startsWith('RN_')) return 'ราง −';
+  if (key.startsWith('RP_') || key === 'LINK_5V' || key === 'BB_RP') return 'ราง +';
+  if (key.startsWith('RN_') || key === 'LINK_GND' || key === 'BB_RN') return 'ราง −';
   return key;
 }
 

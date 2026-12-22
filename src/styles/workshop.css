@@ -1255,6 +1255,10 @@
   padding: 0.7cqw 1.3cqw;
 }
 
+@media not all and (max-width: 680px) and (orientation: portrait) {
+  :is(#bell-wires, #rfid-wires, #room-wiring) :is(figure.card > svg, .slide-b3d) { height: 32cqw; }
+}
+
 /* Slide 19 (#digital): one diagram, the live reading, one button. */
 #digital .pullup-stage {
   align-items: center;

@@ -99,8 +99,10 @@ export function Wiring({ esp = false, second = false, room = false }) {
         (room ? 'D7 บน NodeMCU' : second ? 'D5 บน NodeMCU' : esp ? 'D6 บน NodeMCU' : 'เลข 2 บน Uno'),
     ],
     [
-      'สายกลับ · GND → j' + (14 + offset),
-      second
+      (room ? 'สายกลับ · ราง − → j' : 'สายกลับ · GND → j') + (14 + offset),
+      room
+        ? 'เสียบรู j ที่เลขเดียวกับขาขวาล่าง อีกปลายลงราง −'
+        : second
         ? 'ใช้สายอีกสี จาก j22 ไป GND อีกขาบน NodeMCU ห้ามเสียบทับสายปุ่มแรก'
         : 'เสียบรู j ที่เลขเดียวกับขาขวาล่าง อีกปลายไป GND บนบอร์ด อ่านตามป้ายจริง',
     ],
@@ -112,7 +114,7 @@ export function Wiring({ esp = false, second = false, room = false }) {
           viewBox="0 0 540 330"
           width="100%"
           role="img"
-          aria-label={pin + ' → a' + (12 + offset) + ' และ GND → j' + (14 + offset)}
+          aria-label={pin + ' → a' + (12 + offset) + (room ? ' และ ราง − → j' : ' และ GND → j') + (14 + offset)}
         >
           <rect x="81" y="12" width="378" height="298" rx="16" fill="#edf2f7" />
           <rect x="258" y="12" width="24" height="298" fill="#c9d6e3" />
@@ -130,25 +132,25 @@ export function Wiring({ esp = false, second = false, room = false }) {
             );
           })}
           {[11, 12, 13, 14, 15].map((n) => (
-              <text key={n} x="54" y={(step >= 1 && n === 12 ? 63 : 80) + (n - 11) * 49} fontSize="18">
+              <text key={n} x={room ? 51 : 54} y={(!room && step >= 1 && n === 12 ? 63 : 80) + (n - 11) * 49} fontSize="18">
               {n + offset}
             </text>
           ))}
           {step >= 1 && (
             <g>
               <path d="M111 122H239" stroke="#00878f" strokeOpacity=".35" strokeWidth="21" />
-              <path d="M111 122H29V65" fill="none" stroke="#00878f" strokeWidth="8" />
-              <text x="28" y="46" fontSize="24" fill="#005f66" textAnchor="middle">
+              <path d={room ? 'M111 122H86V97H29V58' : 'M111 122H29V65'} fill="none" stroke="#00878f" strokeWidth="8" />
+              <text x="28" y="46" fontSize="24" fontWeight={room ? 700 : undefined} fill="#005f66" textAnchor="middle">
                 {pin}
               </text>
             </g>
           )}
           {step >= 2 && (
             <g>
-              <path d="M301 220H429" stroke="#ea580c" strokeOpacity=".35" strokeWidth="21" />
-              <path d="M429 220H496V263" fill="none" stroke="#9a3412" strokeWidth="8" />
-              <text x="496" y="291" fontSize="21" fill="#9a3412" textAnchor="middle">
-                GND
+              <path d="M301 220H429" stroke={room ? '#334155' : '#ea580c'} strokeOpacity=".35" strokeWidth="21" />
+              <path d="M429 220H496V263" fill="none" stroke={room ? '#334155' : '#9a3412'} strokeWidth="8" />
+              <text x="496" y="291" fontSize="21" fontWeight={room ? 700 : undefined} fill={room ? '#334155' : '#9a3412'} textAnchor="middle">
+                {room ? 'ราง −' : 'GND'}
               </text>
             </g>
           )}

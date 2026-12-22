@@ -4,43 +4,75 @@ import { Icon } from './icons.jsx';
 import { WiringPreview } from '../board3d/WiringPreview.jsx';
 import { Board3DSheet } from '../board3d/Board3DSheet.jsx';
 import { BOARD_NAMES } from '../board3d/pins3d.js';
+import { thaiKeep } from '../thaiWrap.js';
 import './wiring.css';
 
 const ZOOM = 1.55;
+const STAGE_RATIO = 5 / 3; // .wp-stage aspect-ratio
 const FALLBACK_COLOR = '#00878f';
-const LEGEND = [
-  ['ไฟเลี้ยง', '#dc2626'],
-  ['สัญญาณ', '#00878f'],
-  ['GND', '#475569'],
-];
+const POWER = 'red';
+const GROUND = 'black';
 
-function readDone(key, count) {
-  const empty = Array.from({ length: count }, () => false);
+// Keep "A → B" and "ราง +" on one line.
+const keep = (text) =>
+  thaiKeep(text)
+    .replace(/ → /g, '\u00a0→\u00a0')
+    .replace(/(ราง|ขา|R) ([+−]|220Ω)/g, '$1\u00a0$2')
+    .replace(/ขา(แรก|ยาว|สั้น)/g, 'ขา\u2060$1');
+
+// Ticks are stored as the texts of the finished steps: a reworded or moved step can never inherit another one's tick.
+function readDone(key, steps) {
+  let saved = [];
   try {
-    if (typeof localStorage === 'undefined') return empty;
-    const raw = localStorage.getItem(key);
-    if (!raw) return empty;
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return empty;
-    return empty.map((_, i) => parsed[i] === true || parsed.includes(i));
-  } catch {
-    return empty;
-  }
+    const parsed = JSON.parse(localStorage.getItem(key));
+    if (Array.isArray(parsed)) saved = parsed;
+  } catch {}
+  return steps.map((step) => saved.includes(step.text));
 }
 
-function writeDone(key, value) {
+function writeDone(key, steps, value) {
   try {
-    if (typeof localStorage !== 'undefined') localStorage.setItem(key, JSON.stringify(value));
+    localStorage.setItem(key, JSON.stringify(steps.filter((_, i) => value[i]).map((step) => step.text)));
   } catch {}
 }
 
-function chipSpot(px, py, W, H) {
-  const dx = px <= W / 2 ? W * 0.16 : -W * 0.16;
-  const dy = py <= H / 2 ? H * 0.12 : -H * 0.12;
-  return {
-    x: Math.min(W * 0.86, Math.max(W * 0.14, px + dx)),
-    y: Math.min(H * 0.84, Math.max(H * 0.16, py + dy)),
+const firstUndone = (done) => Math.max(0, done.indexOf(false));
+
+// Every wire that uses a rail gets its own hole, in step order.
+function placeSteps(steps, board) {
+  const used = { RP: 0, RN: 0 };
+  const hole = (rail) => {
+    const { x, y, step } = board.rail[rail];
+    return { x: x + step * used[rail]++, y };
   };
+  return steps.map((step) => {
+    const links = (step.links ?? []).map(([pin, rail]) => ({ pin: board.pins[pin], hole: hole(rail), rail }));
+    const at = board.rail[step.pin] ? hole(step.pin) : board.pins[step.pin] ?? (step.from === 'USB' ? board.usb : null);
+    return { at, links, onRail: links.length > 0 || !!board.rail[step.pin] };
+  });
+}
+
+// The part of the board shown in the stage, in board units. Only rail steps look past the photo's edge.
+function frame({ at, links, onRail }, board, overview) {
+  const zoom = overview ? 1.2 : ZOOM;
+  const w = board.width / zoom;
+  const h = w / STAGE_RATIO;
+  const cx = links.length ? (links[0].pin.x + links[0].hole.x) / 2 : at ? at.x : board.width / 2;
+  const cy = at && !overview ? at.y : board.height / 2;
+  const x = Math.max(0, Math.min(board.width - w, cx - w / 2));
+  const y = onRail
+    ? board.rail.from < 0 ? board.rail.from : board.rail.to - h
+    : Math.max(0, Math.min(board.height - h, cy - h / 2));
+  return { x, y, w, h };
+}
+
+// Label spot inside the frame: the half away from the target, shifted toward the middle.
+function chipSpot(point, view) {
+  if (!point) return { x: view.x + view.w / 2, y: view.y + view.h / 2 };
+  const px = (point.x - view.x) / view.w;
+  const py = (point.y - view.y) / view.h;
+  const x = Math.max(0.27, Math.min(0.73, px + (px <= 0.5 ? 0.25 : -0.25)));
+  return { x: view.x + x * view.w, y: view.y + (py < 0.5 ? 0.76 : 0.22) * view.h };
 }
 
 function wirePath(a, b) {
@@ -53,22 +85,37 @@ function wirePath(a, b) {
   return `M ${a.x} ${a.y} Q ${cx} ${cy} ${b.x} ${b.y}`;
 }
 
+function Rails({ board }) {
+  const { from, to, RP, RN } = board.rail;
+  const holes = Array.from({ length: Math.floor(board.width / 37) }, (_, i) => 18 + i * 37);
+  return (
+    <g className="wp-rails">
+      <rect x="0" y={from + 14} width={board.width} height={to - from - 28} rx="16" />
+      {[['+', RP, '#dc2626'], ['−', RN, '#111827']].map(([sign, { y }, color]) => (
+        <g key={sign} fill={color} stroke={color}>
+          {holes.map((x) => <circle key={x} cx={x} cy={y} r="5" opacity="0.35" stroke="none" />)}
+          <path d={`M0 ${y + (sign === '+' ? -25 : 25)}H${board.width}`} strokeWidth="5" />
+        </g>
+      ))}
+    </g>
+  );
+}
+
 export function WiringPlayer({ item }) {
   const steps = Array.isArray(item?.steps) ? item.steps : [];
   const count = steps.length;
   const slideKey = item?.id || item?.title || 'slide';
   const storageKey = `companion.wiring.${slideKey}.done`;
-  const [stepIndex, setStepIndex] = useState(0);
-  const [done, setDone] = useState(() => readDone(storageKey, count));
+  const [done, setDone] = useState(() => readDone(storageKey, steps));
+  const [stepIndex, setStepIndex] = useState(() => firstUndone(done));
   const [view3d, setView3d] = useState(false); // the 3D box is open (same dialog as "ดู 3D" on the other boards)
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const maskId = `wp-mask-${uid}`;
 
-  const stage = useRef(null);
+  const player = useRef(null);
+  const card = useRef(null);
 
   const board = boards[item?.board] || boards.uno;
-  const W = board.width;
-  const H = board.height;
   const boardName = BOARD_NAMES[item?.board] || BOARD_NAMES.uno;
   const index = Math.max(0, Math.min(stepIndex, count - 1));
   const step = steps[index] || null;
@@ -82,30 +129,36 @@ export function WiringPlayer({ item }) {
     );
   }
 
-  const isSafety = step.from === 'USB';
-  const pin = board.pins[step.pin] || (isSafety && board.usb) || {};
-  const pinPoint = {
-    x: typeof pin.x === 'number' ? pin.x : W / 2,
-    y: typeof pin.y === 'number' ? pin.y : H / 2,
-  };
+  const isSafety = step.kind === 'safety';
+  const places = placeSteps(steps, board);
+  const place = places[index];
+  const view = frame(place, board, !!step.avoid); // step back to show the pins to avoid too
   const color = step.color || FALLBACK_COLOR;
-  const chip = chipSpot(pinPoint.x, pinPoint.y, W, H);
-  const currentPath = isSafety ? null : wirePath(chip, pinPoint);
-  const pxPct = (pinPoint.x / W) * 100;
-  const pyPct = (pinPoint.y / H) * 100;
-  // Centre the pin, but never pan past the photo's edge (scaled board must cover the stage).
-  const maxPan = ((ZOOM - 1) / 2) * 100;
-  const tx = Math.max(-maxPan, Math.min(maxPan, ZOOM * (50 - pxPct)));
-  const ty = Math.max(-maxPan, Math.min(maxPan, ZOOM * (50 - pyPct)));
-  const doneCount = steps.reduce((n, _, i) => n + (done[i] ? 1 : 0), 0);
+  const target = place.links[0]?.hole ?? place.at;
+  const chip = chipSpot(place.links.length ? { x: place.links[0].pin.x, y: board.rail.from < 0 ? 0 : board.height } : target, view);
+  const newWire = !step.kind;
+  const currentPaths = place.links.length
+    ? place.links.map(({ pin, hole }) => wirePath(pin, hole))
+    : newWire && target ? [wirePath(chip, target)] : [];
+  const rings = place.links.length ? place.links.flatMap(({ pin, hole, rail }) => [pin, hole].map((p) => ({ ...p, color: rail === 'RP' ? POWER : color })))
+    : target ? [{ ...target, color }] : [];
+  // Which colours this slide really uses.
+  const colors = [...new Set(steps.filter((s) => s.pin).map((s) => s.color))];
+  const signals = colors.filter((c) => c !== POWER && c !== GROUND);
+  const legend = [
+    colors.includes(POWER) && [item.board === 'esp' ? 'ไฟ 3V3' : 'ไฟเลี้ยง', [POWER]],
+    colors.includes(GROUND) && ['GND', ['#475569']],
+    signals.length > 0 && ['สัญญาณ', signals],
+  ].filter(Boolean);
+  const doneCount = done.filter(Boolean).length;
   const model3 = item?.model ?? (item?.board === 'esp' ? 'esp' : 'uno');
   const name3 = `${BOARD_NAMES[model3]} แบบ 3 มิติ`;
 
   const setDoneAt = (i, value) => {
     setDone((prev) => {
-      const next = Array.from({ length: count }, (_, k) => prev[k] === true);
+      const next = [...prev];
       next[i] = typeof value === 'boolean' ? value : !next[i];
-      writeDone(storageKey, next);
+      writeDone(storageKey, steps, next);
       return next;
     });
   };
@@ -136,151 +189,139 @@ export function WiringPlayer({ item }) {
     </div>
   );
 
-  const doneWires = steps.map((s, i) => {
-    if (!done[i] || i >= index || s.from === 'USB') return null;
-    const p = board.pins[s.pin];
-    if (!p) return null;
-    const c = chipSpot(p.x, p.y, W, H);
-    return (
-      <path
-        key={`done-${i}`}
-        d={wirePath(c, p)}
-        className="wp-wire wp-wire--done"
-        fill="none"
-        stroke={s.color || FALLBACK_COLOR}
-        strokeWidth="8"
-        strokeDasharray="18 12"
-        strokeLinecap="round"
-      />
-    );
+  // Finished wires: a jumper stays drawn, any other wire leaves a short lead out of its hole.
+  const doneWires = places.map(({ at, links }, i) => {
+    if (!done[i] || i === index || !steps[i].pin || (!links.length && !at)) return null;
+    const out = at && at.y < board.height / 2 ? -46 : 46;
+    const paths = links.length
+      ? links.map(({ pin, hole }) => wirePath(pin, hole))
+      : [`M ${at.x} ${at.y} v ${out}`];
+    return paths.map((d, k) => (
+      <path key={`${i}-${k}`} d={d} fill="none" stroke={steps[i].color} strokeWidth="11" strokeLinecap="round" opacity={links.length ? 0.5 : 0.8} />
+    ));
   });
+  const railSigns = place.onRail ? [['+', board.rail.RP, '#dc2626'], ['−', board.rail.RN, '#111827']] : [];
+  const pct = (value, from, size) => `${(((value - from) / size) * 100).toFixed(2)}%`;
 
   return (
-    <div className="wiring-player">
-      {item.intro ? <p className="wp-intro">{item.intro}</p> : null}
+    <div className="wiring-player" ref={player}>
+      {index === 0 && item.intro ? <p className="wp-intro">{keep(item.intro)}</p> : null}
 
-      <div className="wp-stage-wrap" ref={stage}>
-        <div className="wp-stepbar">
-          <strong>{boardName}</strong>
-          <button type="button" className="wp-btn wp-btn--tonal" aria-haspopup="dialog" onClick={() => setView3d(true)}>
-            ดู 3D
-          </button>
-        </div>
-        <div className="wp-stage" style={{ aspectRatio: `${W} / ${H}` }}>
+      <div className="wp-stage-wrap">
+        <div className="wp-stage">
           <div
             className="wp-board"
             style={{
-              transform: `translate(${tx.toFixed(2)}%, ${ty.toFixed(2)}%) scale(${ZOOM})`,
+              width: pct(board.width, 0, view.w),
+              aspectRatio: `${board.width} / ${board.height}`,
+              transform: `translate(${pct(-view.x, 0, board.width)}, ${pct(-view.y, 0, board.height)})`,
             }}
           >
             <img
               className="wp-board-img"
               src={board.image}
-              width={W}
-              height={H}
+              width={board.width}
+              height={board.height}
               alt={`ภาพบอร์ด ${boardName}`}
               draggable={false}
             />
             <svg
               className="wp-overlay"
-              viewBox={`0 0 ${W} ${H}`}
+              viewBox={`0 0 ${board.width} ${board.height}`}
               aria-hidden="true"
               focusable="false"
             >
-              <defs>
-                <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
-                  {currentPath ? (
-                    <path
-                      key={`mask-${index}`}
-                      d={currentPath}
-                      className="wp-mask-draw"
-                      pathLength="1"
-                      fill="none"
-                      stroke="#fff"
-                      strokeWidth="36"
-                      strokeLinecap="round"
-                      strokeDasharray="1"
-                      strokeDashoffset="1"
-                    />
-                  ) : null}
-                </mask>
-              </defs>
+              <Rails board={board} />
               {doneWires}
-              {currentPath ? (
-                <path
-                  key={`wire-${index}`}
-                  d={currentPath}
-                  className="wp-wire wp-wire--current"
-                  fill="none"
-                  stroke={color}
-                  strokeWidth="10"
-                  strokeDasharray="18 12"
-                  strokeLinecap="round"
-                  mask={`url(#${maskId})`}
-                />
+              {currentPaths.length ? (
+                <g key={`wire-${index}`}>
+                  <mask id={maskId} maskUnits="userSpaceOnUse" x="-100" y="-300" width={board.width + 200} height={board.height + 600}>
+                    {currentPaths.map((d) => (
+                      <path
+                        key={d}
+                        d={d}
+                        className="wp-mask-draw"
+                        pathLength="1"
+                        fill="none"
+                        stroke="#fff"
+                        strokeWidth="36"
+                        strokeLinecap="round"
+                        strokeDasharray="1"
+                        strokeDashoffset="1"
+                      />
+                    ))}
+                  </mask>
+                  <g mask={`url(#${maskId})`} fill="none" strokeLinecap="round">
+                    {currentPaths.map((d, i) => (
+                      <g key={d}>
+                        <path d={d} stroke="#fff" strokeWidth="18" />
+                        <path d={d} stroke={place.links[i]?.rail === 'RP' ? POWER : color} strokeWidth="11" />
+                      </g>
+                    ))}
+                  </g>
+                </g>
               ) : null}
-              <g key={`pin-${index}`}>
-                <circle cx={pinPoint.x} cy={pinPoint.y} r="36" fill={color} opacity="0.2" />
-                <circle
-                  cx={pinPoint.x}
-                  cy={pinPoint.y}
-                  r="36"
-                  fill="none"
-                  stroke={color}
-                  strokeWidth="8"
-                />
-                <circle
-                  cx={pinPoint.x}
-                  cy={pinPoint.y}
-                  r="36"
-                  className="wp-ping"
-                  fill="none"
-                  stroke={color}
-                  strokeWidth="8"
-                />
-              </g>
+              {rings.map((p, i) => (
+                <g key={`pin-${index}-${i}`} fill="none">
+                  <circle cx={p.x} cy={p.y} r="25" stroke="#fff" strokeWidth="14" />
+                  <circle cx={p.x} cy={p.y} r="25" stroke={p.color} strokeWidth="8" />
+                  <circle cx={p.x} cy={p.y} r="25" className="wp-ping" stroke={p.color} strokeWidth="8" />
+                </g>
+              ))}
+              {(step.avoid ?? []).map((key) => {
+                const { x, y } = board.pins[key];
+                return (
+                  <g key={key} fill="none" strokeLinecap="round">
+                    <path d={`M${x - 22} ${y - 22}l44 44m0 -44l-44 44`} stroke="#fff" strokeWidth="20" />
+                    <path d={`M${x - 22} ${y - 22}l44 44m0 -44l-44 44`} stroke="#dc2626" strokeWidth="11" />
+                  </g>
+                );
+              })}
             </svg>
-            <div
-              className={`wp-chip${isSafety ? ' wp-chip--safety' : ''}`}
-              style={{
-                left: `${((chip.x / W) * 100).toFixed(2)}%`,
-                top: `${((chip.y / H) * 100).toFixed(2)}%`,
-                borderColor: isSafety ? undefined : color,
-              }}
-            >
-              {isSafety ? <Icon name="usbOff" className="wp-chip-icon" /> : null}
-              <span className="wp-chip-from">{step.from}</span>
-              <span className="wp-chip-to">{isSafety ? step.to : `→ ${step.to}`}</span>
-            </div>
+          </div>
+          {railSigns.map(([sign, { y }, fill]) => (
+            <span className="wp-rail-sign" key={sign} style={{ top: pct(y, view.y, view.h), background: fill }}>{sign}</span>
+          ))}
+          <div
+            className={`wp-chip${isSafety ? ' wp-chip--safety' : ''}`}
+            style={{
+              left: pct(chip.x, view.x, view.w),
+              top: pct(chip.y, view.y, view.h),
+              borderColor: isSafety ? undefined : color === GROUND ? '#94a3b8' : color,
+            }}
+          >
+            {step.from === 'USB' ? <Icon name="usbOff" className="wp-chip-icon" /> : null}
+            <span className="wp-chip-from">{keep(step.from)}</span>
+            <span className="wp-chip-to">{keep(newWire ? `→ ${step.to}` : step.to)}</span>
           </div>
         </div>
-        <div className="wp-legend" aria-hidden="true">
-          {LEGEND.map(([label, swatch]) => (
+        <div className="wp-legend">
+          {legend.map(([label, swatches]) => (
             <span className="wp-legend-item" key={label}>
-              <i className="wp-swatch" style={{ background: swatch }} />
+              <span className="wp-swatch">{swatches.map((c) => <i key={c} style={{ background: c }} />)}</span>
               {label}
             </span>
           ))}
+          <button type="button" className="wp-btn wp-btn--tonal wp-3d" aria-haspopup="dialog" onClick={() => setView3d(true)}>
+            ดู 3D
+          </button>
         </div>
       </div>
 
-      <section className="wp-current" aria-label="ขั้นปัจจุบัน">
-        <div className="wp-stepbar">
-          <span className="wp-counter">
-            ขั้น <strong>{index + 1}</strong> จาก {count}
-          </span>
-          <strong>{isSafety ? 'USB' : step.pin}</strong>
-        </div>
+      <section className="wp-current" aria-label="ขั้นปัจจุบัน" tabIndex={-1} ref={card}>
+        <span className="wp-counter">
+          ขั้น <strong>{index + 1}</strong> จาก {count}
+        </span>
         <div className="wp-progress" aria-hidden="true">
           <span style={{ width: `${((index + 1) / count) * 100}%` }} />
         </div>
         <p key={`text-${index}`} className="wp-step-text" aria-live="polite">
-          {step.text}
+          {keep(step.text)}
         </p>
         {step.warn ? (
           <div className="wp-warn" role="alert">
             <Icon name="warning" />
-            <span>{step.warn}</span>
+            <span>{keep(step.warn)}</span>
           </div>
         ) : null}
         {navButtons}
@@ -292,8 +333,8 @@ export function WiringPlayer({ item }) {
           onClose={() => setView3d(false)}
           footer={
             <p key={index} className="wp-sheet-step" tabIndex={0}>
-              <strong>{finished ? 'ครบทุกขั้นแล้ว' : `ขั้น ${index + 1}/${count}`}</strong> {step.text}
-              {step.warn && <span className="wp-warn">{step.warn}</span>}
+              <strong>{finished ? 'ครบทุกขั้นแล้ว' : `ขั้น ${index + 1}/${count}`}</strong> {keep(step.text)}
+              {step.warn && <span className="wp-warn">{keep(step.warn)}</span>}
             </p>
           }
         >
@@ -344,12 +385,12 @@ export function WiringPlayer({ item }) {
                   className="wp-step-link"
                   onClick={() => {
                     setStepIndex(i);
-                    stage.current.scrollIntoView({ block: 'start' });
-                    stage.current.querySelector('[aria-pressed=true]').focus({ preventScroll: true });
+                    player.current.scrollIntoView({ block: 'start' });
+                    card.current.focus({ preventScroll: true });
                   }}
                   aria-current={current ? 'step' : undefined}
                 >
-                  <span className="wp-step-label">{s.text}</span>
+                  <span className="wp-step-label">{keep(s.text)}</span>
                   <span className="wp-step-num">{i + 1}</span>
                 </button>
               </li>
@@ -358,7 +399,7 @@ export function WiringPlayer({ item }) {
         </ol>
       </section>
 
-      {item.outro ? <footer className="wp-outro">{item.outro}</footer> : null}
+      {item.outro ? <footer className="wp-outro">{keep(item.outro)}</footer> : null}
     </div>
   );
 }
