@@ -724,7 +724,7 @@ export function SecuritySensorBoard() {
     <StepLayout
       wiringId="security-wires"
       label="ผัง LAB 4: เลือกโมดูล Flame, Sound หรือ Water Level หนึ่งตัว ต่อ VCC ลงราง +, GND ลงราง − และ AO หรือ S ไป A1 · ปุ่ม D3, LED D5 กับ A2 และ Buzzer D8 ใช้ของเดิม"
-      caption="ปุ่ม D3, LED D5 / A2 และ Buzzer D8 ใช้ของเดิม"
+      caption="รางไฟ, ปุ่ม D3, LED D5 / A2 และ Buzzer D8 ใช้ของเดิม"
       steps={steps}
     >
       <WireMap
