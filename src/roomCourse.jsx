@@ -116,9 +116,9 @@ export const roomCourse = {
         <div className="roadmap-stage">
           <SmartHomeRoadmapVisual />
           <div className="slide-legend" aria-label="กติกาสีสไลด์">
-            <span className="lg-concept">● ขาว = ฟังคอนเซปต์</span>
-            <span className="lg-quiz">● น้ำเงิน = ลองตอบบนมือถือ (Quiz)</span>
-            <span className="lg-lab">● ดำ = ลงมือทำ (LAB)</span>
+            <span className="lg-concept">ขาว = ฟังคอนเซปต์</span>
+            <span className="lg-quiz">น้ำเงิน = ลองตอบบนมือถือ (Quiz)</span>
+            <span className="lg-lab">ดำ = ลงมือทำ (LAB)</span>
           </div>
         </div>
       ),

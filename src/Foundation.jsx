@@ -81,31 +81,35 @@ function Board() {
 
 // Hover (or tap) a hole: a soft yellow band pulses over the 5 holes it shares a metal strip
 // with, so the class sees power travel along a row half and stop at the centre gap.
-export function Strip() {
+// `compact` (companion phone): starts unlit, taller rows for fingers, the tapped strip stays solid.
+export function Strip({ compact = false }) {
   const [on, setOn] = useState(null); // { row, right } of the hovered strip
   const show = (row, right) => () => setOn({ row, right });
+  const pitch = compact ? 74 : 50;
+  const band = compact ? 56 : 46;
+  const mid = (j) => 52 + pitch / 2 + j * pitch;
   return (
     <>
     <svg
       className="bb-art"
-      viewBox="0 0 540 322"
+      viewBox={`0 0 540 ${72 + 5 * pitch}`}
       role="img"
       aria-label="แถว 12 รู a ถึง e เชื่อมกัน ร่องกลางแยกจาก f ถึง j และแถว 13 ไม่เชื่อมกับแถว 12"
       // Touch fires pointerleave right after the tap: keep the tapped strip lit there.
       onPointerLeave={(e) => e.pointerType !== 'touch' && setOn(null)}
     >
-      <rect className="bb-body" x="10" y="46" width="520" height="266" rx="28" />
-      <rect className="bb-gap" x="258" y="46" width="24" height="266" />
-      <rect className="bb-link" x="51" y="154" width="202" height="46" rx="23" />
+      <rect className="bb-body" x="10" y="46" width="520" height={16 + 5 * pitch} rx="28" />
+      <rect className="bb-gap" x="258" y="46" width="24" height={16 + 5 * pitch} />
+      {!compact && <rect className="bb-link" x="51" y="154" width="202" height="46" rx="23" />}
       {on && (
         <rect
           key={`${on.row}-${on.right}`}
-          className="bb-hover"
+          className={compact ? 'bb-link' : 'bb-hover'}
           x={on.right ? 287 : 51}
-          y={54 + on.row * 50}
+          y={mid(on.row) - band / 2}
           width="202"
-          height="46"
-          rx="23"
+          height={band}
+          rx={band / 2}
         />
       )}
       {Array.from('abcdefghij', (s, i) => {
@@ -119,15 +123,15 @@ export function Strip() {
                 <circle
                   key={j}
                   className={
-                    j === 2 && i < 5
+                    (compact ? on && j === on.row && i >= 5 === on.right : j === 2 && i < 5)
                       ? 'bb-hole bb-hole-on'
-                      : (j === 2 && i === 5) || (j === 3 && i === 0)
+                      : !compact && ((j === 2 && i === 5) || (j === 3 && i === 0))
                         ? 'bb-hole bb-hole-probe'
                         : 'bb-hole'
                   }
                   cx={x}
-                  cy={77 + j * 50}
-                  r="10"
+                  cy={mid(j)}
+                  r={compact ? 12 : 10}
                 />
             ))}
           </g>
@@ -140,9 +144,9 @@ export function Strip() {
             key={`${j}${right}`}
             className="bb-hit"
             x={right ? 284 : 46}
-            y={52 + j * 50}
+            y={52 + j * pitch}
             width="210"
-            height="50"
+            height={pitch}
             tabIndex={0}
             role="button"
             aria-label={`แถว ${10 + j} รู ${right ? 'f ถึง j' : 'a ถึง e'}`}
@@ -154,12 +158,14 @@ export function Strip() {
         )),
       )}
       {[10, 11, 12, 13, 14].map((n, i) => (
-        <text className="bb-label" key={n} y={86 + i * 50} x="22" fontSize="22" fontWeight="700">
+        <text className="bb-label" key={n} y={mid(i) + 9} x="22" fontSize="22" fontWeight="700">
           {n}
         </text>
       ))}
     </svg>
-    <figcaption className="bb-note">ชี้หรือแตะรูไหนก็ได้ แถบเหลืองคือรูที่ไฟเดินถึงกัน</figcaption>
+    <figcaption className="bb-note">
+      {compact ? 'แตะรูไหนก็ได้ รูที่ต่อถึงกันจะสว่าง' : 'รูในแถบเดียวกันต่อถึงกัน ชี้หรือแตะรูอื่นดูได้'}
+    </figcaption>
     </>
   );
 }
@@ -343,7 +349,11 @@ function Parts({ electric = false }) {
       <text x="133" y="368">
         ตัวส่งเสียง
       </text>
-      <image href="./images/breadboard.webp" x="314" y="214" height="118" width="186" />
+      <g transform="translate(407 273) rotate(-90)">
+        <svg x="-58" y="-88" width="116" height="176" viewBox="57 55 520 785">
+          <image href="./images/breadboard.webp" width="1250" height="920" />
+        </svg>
+      </g>
       <text x="407" y="368">
         เบรดบอร์ด
       </text>
@@ -394,63 +404,81 @@ function Circuit({ closed }) {
         −
       </text>
       <text className={closed ? 'state state-on' : 'state state-off'} x="270" y="360" fontSize="30">
-        {closed ? 'กดสวิตช์ · ไฟติด' : 'ปล่อยสวิตช์ · ไฟดับ'}
+        {closed ? 'กดสวิตช์ · ไฟติด' : 'ไฟดับ'}
       </text>
     </Picture>
   );
 }
 // Same hover band as Strip: a rail hole lights its whole rail, a middle hole its 5-hole row half.
 const RAIL_X = [103, 131, 188, 219, 250, 281, 312, 368, 399, 430, 461, 492];
-function railBand(i, j) {
-  if (i < 2) return { x: RAIL_X[i] - 11, y: 38, width: 22, height: 258, rx: 11 };
-  return { x: i < 7 ? 176 : 356, y: 38 + j * 32, width: 148, height: 28, rx: 14 };
-}
-// `compact` (companion phone): crop to the board and drop the two tags, which the phone lists below.
+// `compact` (companion phone): rails and the left half only, so targets are finger-sized; starts
+// unlit, the tapped strip stays solid, and the two tags are dropped (the phone lists them below).
 export function Rails({ compact = false }) {
-  const [band, setBand] = useState(null);
+  const [on, setOn] = useState(null); // [column, row] of the hovered hole
+  const rows = compact ? 6 : 8;
+  const pitch = compact ? 38 : 32;
+  const length = rows * pitch;
+  const columns = compact ? RAIL_X.slice(0, 7) : RAIL_X;
+  const lit = (i, j) =>
+    on && (on[0] < 2 ? i === on[0] : j === on[1] && i >= 2 && i < 7 === on[0] < 7);
   return (
     <>
     <Picture
       className="pic bb-art"
-      box={compact ? '64 8 464 340' : undefined}
+      box={compact ? '64 6 276 314' : undefined}
       h={418}
       label="รางบวกและลบต่อยาวตามแนวตั้ง แถวกลางเชื่อมแนวนอนด้านละห้ารู ต่อ 5V ของ Uno เข้าราง + และ GND เข้าราง −"
-      onPointerLeave={(e) => e.pointerType !== 'touch' && setBand(null)}
+      onPointerLeave={(e) => e.pointerType !== 'touch' && setOn(null)}
     >
       {/* Shifted down 26 so the + / − signs sit above their rails. */}
       <g transform="translate(0 26)">
-      <rect className="bb-body" x="70" y="20" width="452" height="296" rx="24" />
-      <rect className="bb-gap" x="329" y="20" width="22" height="296" />
-      <path className="rail-pos-line" strokeWidth={6} d="M82 40V296" />
-      <path stroke="#174878" strokeWidth={6} d="M152 40V296" />
+      <rect className="bb-body" x="70" y="20" width={compact ? 264 : 452} height={length + 40} rx="24" />
+      {!compact && <rect className="bb-gap" x="329" y="20" width="22" height="296" />}
+      <path className="rail-pos-line" strokeWidth={6} d={`M82 40V${40 + length}`} />
+      <path stroke="#174878" strokeWidth={6} d={`M152 40V${40 + length}`} />
       <text className="mark-pos" x="103" y="10" fontSize="34">
         +
       </text>
       <text fill="#174878" x="131" y="10" fontSize="34">
         −
       </text>
-      {[103, 131].map((x, i) => (
+      {[103, 131].map((x, i) =>
+        !compact || on?.[0] === i ? (
+          <rect
+            key={x}
+            className={i ? undefined : 'rail-pos'}
+            x={x - 11}
+            y={38}
+            width={22}
+            height={length + 2}
+            rx={11}
+            fill={i ? '#174878' : undefined}
+          />
+        ) : null,
+      )}
+      {!compact && <rect className="bb-link" x="176" y="102" width="148" height="28" rx="14" />}
+      {on && !compact && on[0] < 2 && (
+        <rect key={`rail-${on[0]}`} className="bb-hover" x={RAIL_X[on[0]] - 11} y={38} width={22} height={258} rx={11} />
+      )}
+      {on && on[0] >= 2 && (
         <rect
-          key={x}
-          className={i ? undefined : 'rail-pos'}
-          x={x - 11}
-          y={38}
-          width={22}
-          height={258}
-          rx={11}
-          fill={i ? '#174878' : undefined}
+          key={`${on[0]}-${on[1]}`}
+          className={compact ? 'bb-link' : 'bb-hover'}
+          x={on[0] < 7 ? 176 : 356}
+          y={38 + on[1] * pitch}
+          width="148"
+          height={pitch - 4}
+          rx={(pitch - 4) / 2}
         />
-      ))}
-      <rect className="bb-link" x="176" y="102" width="148" height="28" rx="14" />
-      {band && <rect key={`${band.x}-${band.y}`} className="bb-hover" {...band} />}
-      {Array.from({ length: 8 }, (_, j) => (
+      )}
+      {Array.from({ length: rows }, (_, j) => (
         <g key={j}>
-          {RAIL_X.map((x, i) => (
+          {columns.map((x, i) => (
             <circle
               key={x}
-              className={i < 2 || (j === 2 && i < 7) ? 'bb-hole bb-hole-on' : 'bb-hole'}
+              className={(compact ? lit(i, j) : i < 2 || (j === 2 && i < 7)) ? 'bb-hole bb-hole-on' : 'bb-hole'}
               cx={x}
-              cy={52 + j * 32}
+              cy={36 + pitch / 2 + j * pitch}
               r={7}
             />
           ))}
@@ -458,14 +486,14 @@ export function Rails({ compact = false }) {
       ))}
       {/* Targets cover a whole rail or a whole 5-hole row half. */}
       {[
-        [0, 0, 89, 36, 28, 264, 'รางบวก'],
-        [1, 0, 117, 36, 28, 264, 'รางลบ'],
-        ...Array.from({ length: 8 }, (_, j) => [
-          [2, j, 172, 36 + j * 32, 156, 32, `แถว ${j + 1} ซ้าย`],
-          [7, j, 351, 36 + j * 32, 157, 32, `แถว ${j + 1} ขวา`],
+        [0, 0, compact ? 70 : 89, 36, compact ? 47 : 28, length + 8, 'รางบวก'],
+        [1, 0, 117, 36, compact ? 55 : 28, length + 8, 'รางลบ'],
+        ...Array.from({ length: rows }, (_, j) => [
+          [2, j, 172, 36 + j * pitch, compact ? 162 : 156, pitch, `แถว ${j + 1} ซ้าย`],
+          ...(compact ? [] : [[7, j, 351, 36 + j * pitch, 157, pitch, `แถว ${j + 1} ขวา`]]),
         ]).flat(),
       ].map(([i, j, x, y, width, height, label]) => {
-        const pick = () => setBand(railBand(i, j));
+        const pick = () => setOn([i, j]);
         return (
           <rect
             key={label}
@@ -492,7 +520,9 @@ export function Rails({ compact = false }) {
       )}
       </g>
     </Picture>
-    <figcaption className="bb-note">ชี้หรือแตะรูไหนก็ได้ แถบเหลืองคือรูที่ไฟเดินถึงกัน</figcaption>
+    <figcaption className="bb-note">
+      {compact ? 'แตะรางหรือแถวไหนก็ได้ รูที่ต่อถึงกันจะสว่าง' : 'รูในแถบเดียวกันต่อถึงกัน ชี้หรือแตะรูอื่นดูได้'}
+    </figcaption>
     </>
   );
 }
@@ -575,8 +605,12 @@ function Signals() {
 }
 function Toolbar() {
   return (
-    <Picture className="pic" h={268} label="หน้าจอ Tinkercad Circuits ที่ใช้ต่อวงจรทดลองร่วมกันบนจอใหญ่">
-      <rect className="win" width="540" height="268" rx="22" />
+    <Picture
+      className="pic"
+      h={370}
+      label="หน้าจอ Tinkercad Circuits ต่อ 5V ของ Uno ผ่านตัวต้านทาน 330 โอห์มเข้าขายาวของ LED แล้วต่อขาสั้นกลับ GND ยังไม่ได้เริ่มจำลอง"
+    >
+      <rect className="win" width="540" height="370" rx="22" />
       <path className="win-bar" d="M0 22A22 22 0 0 1 22 0H518A22 22 0 0 1 540 22V56H0Z" />
       <text className="win-title" x="30" y="37" textAnchor="start" fontSize="22" fontWeight="700">
         Tinkercad Circuits
@@ -586,19 +620,32 @@ function Toolbar() {
       <text className="win-start-text" x="370" y="34" textAnchor="start" fontSize="17" fontWeight="700">
         Start Simulation
       </text>
-      <rect className="win-uno" x="30" y="96" width="184" height="128" rx="14" />
-      <rect className="win-usb" x="16" y="138" width="28" height="44" rx="4" />
-      <text className="win-uno-text" x="122" y="168" fontSize="24" fontWeight="700">
-        UNO R3
-      </text>
-      <rect className="win-board" x="276" y="84" width="234" height="152" rx="14" />
-      <path className="wire wire-hot" d="M214 132H300" />
-      <path className="wire wire-gnd" d="M214 190H300" />
-      <circle className="node node-hot" cx="300" cy="132" r="7" />
-      <circle className="node" cx="300" cy="190" r="7" />
-      <g transform="translate(393 152) scale(0.85)">
-        <Lamp lit />
+      <rect className="win-usb" x="16" y="196" width="28" height="44" rx="4" />
+      <rect className="win-uno" x="30" y="100" width="170" height="236" rx="16" />
+      <g className="win-uno-text" fontSize="24" fontWeight="700">
+        <text x="96" y="227">UNO R3</text>
+        <text x="164" y="149">5V</text>
+        <text x="160" y="305">GND</text>
       </g>
+      <path className="wire wire-hot" d="M200 140H428V207" />
+      <path className="wire wire-gnd" d="M428 233V296H200" />
+      <circle className="node node-hot" cx="200" cy="140" r="8" />
+      <circle className="node" cx="200" cy="296" r="8" />
+      <g transform="translate(300 140)">
+        <Resistor />
+      </g>
+      <text x="300" y="100">
+        330 Ω
+      </text>
+      <g transform="translate(488 220) rotate(90)">
+        <Lamp />
+      </g>
+      <text className="mark-pos" x="386" y="200" fontSize="32">
+        +
+      </text>
+      <text x="386" y="262" fontSize="32">
+        −
+      </text>
     </Picture>
   );
 }
@@ -664,7 +711,9 @@ export const foundation = {
     'วงจรเปิด',
     'ต่อสายเกือบครบ\nทำไมไฟยังดับ?',
     <ul className="intro-cues" role="list">
-      <li>ใช้นิ้วไล่ทางไฟจาก 5V ตามเส้นสีแดง</li>
+      <li>
+        ใช้นิ้วไล่ทางไฟจาก 5V <span className="nw">ไปให้ถึง GND</span>
+      </li>
     </ul>,
     <Circuit closed={false} />,
     '**09.28–09.30** ให้เพื่อนชี้ช่องว่างที่สวิตช์ก่อนเฉลย ถามว่าต้องทำอย่างไรให้มีทางกลับถึง GND ภาพนี้เป็นวงจรตัวอย่างสำหรับอธิบายเท่านั้น ยังไม่ต้องต่อบนโต๊ะ',
@@ -716,7 +765,7 @@ export const foundation = {
     'อ่านโปรแกรมแรก · Input → Rule → Output',
     'ชื่อเราขึ้นครั้งเดียว\nทำไม READY ขึ้นซ้ำ?',
     <ul className="intro-cues" role="list">
-      <li>แก้ MY_NAME เป็นชื่อเล่นตัวเอง</li>
+      <li>บนมือถือ: แก้ MY_NAME เป็นชื่อเล่นตัวเอง</li>
       <li>ลองเปลี่ยน WAIT_MS เป็น 500</li>
     </ul>,
     <div className="code-stack">
@@ -734,9 +783,9 @@ export const foundation = {
   ),
   'code-basics': step(
     '3 คำในโค้ดที่เจอทุกแล็บ',
-    'ไม่เคยเขียนโค้ดมาก่อน\nอ่านแค่ 3 บล็อกนี้ก็พอ',
+    'ไม่เคยเขียนโค้ดมาก่อน\nอ่านแค่ 3 คำนี้ก็พอ',
     <ul className="intro-cues" role="list">
-      <li>ดู 3 บล็อกในกล่องโค้ดทีละบรรทัด</li>
+      <li>หา 3 คำที่ไฮไลต์ แล้วอ่านทีละบรรทัด</li>
     </ul>,
     <pre marks={['int', 'bool', 'if']}>
       {'int missed = 0;      // ตัวเลข\nbool quiet = false;  // จริง/เท็จ\n\nif (btn == LOW) {    // เทียบค่า\n  missed = missed + 1;\n} else {\n  Serial.println("OK");\n}'}
