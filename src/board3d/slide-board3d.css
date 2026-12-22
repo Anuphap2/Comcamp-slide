@@ -6,7 +6,7 @@
   border: 1px solid var(--md-outline);
   border-radius: var(--md-shape-full);
   overflow: hidden;
-  font-size: max(11px, 1.15cqw);
+  font-size: max(11px, 1.25cqw);
 }
 .b3d-seg {
   display: inline-flex;
