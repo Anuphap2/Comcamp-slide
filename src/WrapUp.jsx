@@ -68,7 +68,7 @@ export function SharkRound() {
           ))}
         </ul>
         <p className="wu-max">{keep('ทีมเดียวได้ไม่เกิน 4,000฿')}</p>
-        <p>{keep('ทั้ง 10,000฿ ต้องแบ่งซื้ออย่างน้อย 3 ทีม')}</p>
+        <p>{keep('กรรมการแต่ละคนต้องซื้ออย่างน้อย 3 ทีม')}</p>
       </div>
       <div className="wu-round">
         <h2>{keep('ทีมละ 4 นาที')}</h2>

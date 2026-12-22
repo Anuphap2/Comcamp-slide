@@ -176,7 +176,7 @@
   .wu-notes b { font-size: 4.2cqw; }
   .wu-notes span { font-size: 6cqw; }
   .wu-money p, .wu-money p.wu-max { grid-column: 1 / -1; font-size: 4.4cqw; }
-  .wu-money p.wu-max { border-top-width: 1cqw; }
+  .wu-money p.wu-max { border-top: 0; padding-top: 0; }
   .wu-round { gap: 2cqw; }
   .wu-round h2 { font-size: 4.2cqw; }
   .wu-round ol { flex-direction: column; gap: 1.6cqw; }
