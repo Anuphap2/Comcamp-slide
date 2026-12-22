@@ -64,10 +64,6 @@ function Symptoms({ symptoms }) {
 
 export function Lesson({ id, item, answer, onAnswer, result }) {
   const { prompt, warning, pairs, stack, choices, steps, parts, symptoms, code, marks, tip } = item;
-  const intro = <>
-    <p className="lesson-prompt">{thaiKeep(prompt)}</p>
-    {warning && <p className="wp-warn"><Icon name="warning" /><span>{thaiKeep(warning)}</span></p>}
-  </>;
   if (id === 'transfer') {
     return <IdeaWorkshop draft={answer?.draft} onDraft={draft => onAnswer({ ...answer, draft })}>
       <Tasks steps={steps} done={answer?.done} setDone={done => onAnswer({ ...answer, done })} />
@@ -75,21 +71,26 @@ export function Lesson({ id, item, answer, onAnswer, result }) {
     </IdeaWorkshop>;
   }
   if (id === 'ai-prompting') {
+    const intro = <>
+      <p className="lesson-prompt">{thaiKeep(prompt)}</p>
+      <p className="wp-warn"><Icon name="warning" /><span>{thaiKeep(warning)}</span></p>
+    </>;
     return <PromptWorkshop intro={intro} draft={answer?.draft} onDraft={draft => onAnswer({ ...answer, draft })}>
       <Tasks steps={steps} done={answer?.done} setDone={done => onAnswer({ ...answer, done })} />
     </PromptWorkshop>;
   }
-  return <article className="lesson">
-    {intro}
+  return <article className={stack ? 'lesson lesson--stack' : 'lesson'}>
+    <p className="lesson-prompt">{thaiKeep(prompt)}</p>
+    {warning && <p className="wp-warn"><Icon name="warning" /><span>{thaiKeep(warning)}</span></p>}
     <Activity id={id} />
-    {parts && <PitchTimer parts={parts} saved={answer} onSave={onAnswer} />}
-    {symptoms && <Symptoms symptoms={symptoms} />}
-    {pairs && <dl className={stack ? 'lesson-data lesson-data--stack' : 'lesson-data'}>{pairs.map(([name, text], i) =>
+    {pairs && <dl className="lesson-data">{pairs.map(([name, text], i) =>
       <div key={i}><dt>{thaiKeep(name)}</dt><dd>{thaiKeep(text)}</dd></div>
     )}</dl>}
     {code && <Snippet code={code} marks={marks} />}
     {choices && <Choices choices={choices} answer={answer} onAnswer={onAnswer} result={result} />}
     {steps && <Tasks steps={steps} done={answer} setDone={onAnswer} />}
+    {parts && <PitchTimer parts={parts} saved={answer} onSave={onAnswer} />}
+    {symptoms && <Symptoms symptoms={symptoms} />}
     {tip && <p className="lesson-tip">{thaiKeep(tip)}</p>}
   </article>;
 }
