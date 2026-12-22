@@ -11,7 +11,7 @@ export default function Digital() {
       </div>
       <h1 id="heading-digital">ทำไมกดปุ่มแล้วบอร์ดอ่านได้ LOW? (INPUT_PULLUP)</h1>
       <div className="body">
-        <div className="grid-2-wide pullup-stage" data-pressed="false">
+        <div className="grid-2-wide pullup-stage" id="pu-stage">
           <div className="diagram-box" id="pullup-sim">
             <svg
               viewBox="0 0 540 410"

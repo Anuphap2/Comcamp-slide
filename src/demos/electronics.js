@@ -172,7 +172,7 @@ if (puBtn) {
     pressed = value;
     // --pu-n only counts up, so the colour always runs from the node into the reading, both ways.
     stage.style.setProperty('--pu-n', ++turns);
-    stage.dataset.pressed = String(pressed);
+    stage.classList.toggle('is-pressed', pressed); // class and style on an id: the presenter preview copies those
     document.getElementById('pu-sw-label').textContent = pressed ? 'กดปุ่ม' : 'ปล่อยปุ่ม';
     document.getElementById('pu-sw-sub').textContent = pressed ? 'D2 ต่อถึง GND แล้ว' : 'ทางลง GND ขาดอยู่';
     puBtn.textContent = pressed ? 'ปล่อยปุ่ม' : 'ลองกดปุ่ม';
@@ -180,7 +180,7 @@ if (puBtn) {
     clearTimeout(titleTimer);
     titleTimer = setTimeout(() => {
       title.textContent = pressed ? 'ตอนนี้:\nกดปุ่ม → อ่านได้ LOW' : 'ตอนนี้:\nปล่อยปุ่ม → อ่านได้ HIGH';
-      title.dataset.low = String(pressed);
+      title.classList.toggle('is-low', pressed);
     }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : pressed ? 340 : 200);
   }
   const slide = puBtn.closest('.autoplay');
