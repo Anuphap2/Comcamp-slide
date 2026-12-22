@@ -104,11 +104,16 @@ export default {
     type: 'lab',
     prompt: 'อัปโหลดโค้ดขึ้น NodeMCU แล้วลองอ่านและสั่งงานผ่าน API',
     steps: [
-      'เปิด SmartHome_Starter.ino แก้ ROOM_NAME และตั้ง USE_LAB_WIFI=1',
-      'เลือกบอร์ด NodeMCU 1.0 อัปโหลด แล้วเปิด Serial Monitor ที่ 115200',
-      'เติม TODO ใน handleStatus() และ evaluateRule() แล้วอัปโหลดใหม่',
-      'เปิด /api/status ดู JSON แล้วลอง /api/control?mode=1',
+      'บนคอม เปิด SmartHome_Starter.ino แก้ ROOM_NAME และตั้ง USE_LAB_WIFI=1',
+      'เลือกบอร์ด NodeMCU 1.0 แล้วอัปโหลด',
+      'เปิด Serial Monitor ที่ 115200 กด RST แล้วอ่าน IP หรือรหัส Wi-Fi',
+      'ต่อ Wi-Fi และเปิดที่อยู่ตามตารางข้างบน ต่อท้ายด้วย /api/status เพื่อดู JSON',
+      'ลอง /api/control?mode=1 แล้วดูค่า mode ใน JSON ที่ตอบกลับ',
+      'หา TODO ใน handleStatus() และ evaluateRule() แล้วอ่านว่าโค้ดตรงนั้นทำอะไร',
     ],
-    tip: 'ถ้าต่อ Wi-Fi ห้อง LAB ไม่ได้ (STA) ให้ต่อ Wi-Fi ที่บอร์ดปล่อย (AP) แล้วเปิด http://192.168.4.1',
+    pairs: [
+      ['Connected!', 'ต่อ Wi-Fi SmartHome_25 แล้วเปิด IP ที่ขึ้น'],
+      ['AP SSID', 'ต่อ Wi-Fi ห้องเรา แล้วเปิด http://192.168.4.1'],
+    ],
   },
 };

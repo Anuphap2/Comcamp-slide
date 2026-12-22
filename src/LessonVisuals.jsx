@@ -370,26 +370,34 @@ export function DayOneWrapVisual() {
   );
 }
 
-// 12. room-connect: 3 must-remember steps on Day 2 morning
+// 12. room-connect: what Serial prints decides which Wi-Fi to join and which address to open
 export function EspConnectVisual() {
-  const steps = [
-    ['1 · เปลี่ยนบอร์ด', 'NodeMCU 1.0', 'info'],
-    ['2 · Serial Monitor', '115200', 'warn'],
-    ['3 · เปิดเว็บ', '192.168.4.1', 'ok'],
+  const paths = [
+    ['ต่อ Wi-Fi กลางติด (STA)', 'Connected! Open: http://…', 'ต่อ Wi-Fi SmartHome_25', 'แล้วเปิด IP ที่ขึ้น', 'ok'],
+    ['ต่อไม่ติด (AP)', 'AP SSID: …  PASS: …', 'ต่อ Wi-Fi ห้องเรา', 'แล้วเปิด 192.168.4.1', 'info'],
   ];
   return (
-    <Box label="3 จุดห้ามลืมเช้าวันที่ 2: เปลี่ยนบอร์ดเป็น NodeMCU, ตั้ง Serial 115200, เปิด http 192.168.4.1" h={160}>
-      {steps.map(([k, v, tone], i) => {
-        const x = 6 + i * 174;
+    <Box label="อ่าน Serial 115200: ถ้าขึ้น Connected ให้ต่อ Wi-Fi SmartHome_25 แล้วเปิด IP ที่ขึ้น ถ้าขึ้น AP SSID ให้ต่อ Wi-Fi ห้องเรา แล้วเปิด 192.168.4.1" h={404}>
+      <text x={260} y={28} textAnchor="middle" fill={ON} fontSize="22" fontWeight="700">
+        กด RST แล้วดู Serial 115200
+      </text>
+      {paths.map(([name, line, join, open, tone], i) => {
+        const y = 46 + i * 182;
         return (
-          <g key={k}>
-            <rect x={x} y={16} width={160} height={126} rx={16} fill={t(tone, 'container')} stroke={OUTLINE} strokeWidth="1" />
-            <text x={x + 80} y={56} textAnchor="middle" fill={t(tone, 'on')} fontSize="16" fontWeight="700">
-              {k}
+          <g key={name}>
+            <rect x={6} y={y} width={508} height={170} rx={18} fill={t(tone, 'container')} />
+            <text x={28} y={y + 34} fill={t(tone, 'on')} fontSize="19" fontWeight="700">
+              {name}
             </text>
-            <rect x={x + 14} y={76} width={132} height={42} rx={12} fill={CODE_BG} />
-            <text x={x + 80} y={103} textAnchor="middle" fill={CODE_MINT} fontSize="16" fontWeight="700" fontFamily="var(--mono)">
-              {v}
+            <rect x={22} y={y + 48} width={476} height={44} rx={12} fill={CODE_BG} />
+            <text x={40} y={y + 77} fill={CODE_MINT} fontSize="19" fontWeight="700" fontFamily="var(--mono)" xmlSpace="preserve">
+              {line}
+            </text>
+            <text x={28} y={y + 124} fill={t(tone, 'on')} fontSize="23" fontWeight="700">
+              {join}
+            </text>
+            <text x={28} y={y + 154} fill={t(tone, 'on')} fontSize="23" fontWeight="700">
+              {open}
             </text>
           </g>
         );
@@ -439,30 +447,29 @@ export function LocalWifiVisual() {
 
 // 14. room-scenes: 6 color mode swatches
 export function SixModesVisual() {
+  // Swatches follow the light SmartRoom.ino drives in each scene.
   const modes = [
-    ['Auto', 'ติด/ดับตามแสง', '#f59e0b'],
-    ['Focus', 'หรี่อ่านหนังสือ', '#38bdf8'],
+    ['Auto', 'ติด/ดับตามแสง', '#ff9132'],
+    ['Focus', 'ไฟอ่านหนังสือ', '#ffcc7f'],
     ['Gaming', 'สลับสีวนลูป', '#a855f7'],
-    ['Sleep', 'ค่อย ๆ ดับ 10s', '#ea580c'],
-    ['Morning', 'ค่อย ๆ สว่าง 10s', '#eab308'],
-    ['Custom', 'เลือกสีเอง', '#14b8a6'],
+    ['Sleep', 'ค่อย ๆ ดับใน 10 วิ', '#ea580c'],
+    ['Morning', 'ค่อย ๆ สว่างใน 10 วิ', '#eab308'],
+    ['Custom', 'เลือกสีเอง', '#67dbff'],
   ];
   return (
-    <Box label="6 โหมดสีของ Smart Room: Auto, Focus, Gaming, Sleep, Morning, Custom" h={195}>
+    <Box label="6 โหมดสีของ Smart Room: Auto, Focus, Gaming, Sleep, Morning, Custom" h={376}>
       {modes.map(([name, desc, color], i) => {
         // D7 cycles the modes in this order, left to right, top to bottom.
-        const col = i % 3;
-        const row = Math.floor(i / 3);
-        const x = 6 + col * 172;
-        const y = 10 + row * 92;
+        const x = 4 + (i % 2) * 260;
+        const y = 4 + Math.floor(i / 2) * 126;
         return (
           <g key={name}>
-            <rect x={x} y={y} width={160} height={80} rx={16} fill={t('neutral', 'container')} stroke={OUTLINE} strokeWidth="1" />
-            <circle cx={x + 26} cy={y + 40} r={14} fill={color} />
-            <text x={x + 48} y={y + 34} fill={ON} fontSize="16" fontWeight="700">
+            <rect x={x} y={y} width={252} height={116} rx={18} fill={t('neutral', 'container')} stroke={OUTLINE} strokeWidth="1" />
+            <circle cx={x + 34} cy={y + 58} r={19} fill={color} />
+            <text x={x + 64} y={y + 51} fill={ON} fontSize="24" fontWeight="700">
               {name}
             </text>
-            <text x={x + 48} y={y + 58} fill={ON_VARIANT} fontSize="13.5" fontWeight="600">
+            <text x={x + 64} y={y + 83} fill={ON_VARIANT} fontSize="18" fontWeight="600">
               {desc}
             </text>
           </g>
@@ -474,29 +481,36 @@ export function SixModesVisual() {
 
 // 15. timer-offline: the phone's Wi-Fi drops mid-round; what the board does is the open question.
 export function OfflineTimerVisual() {
+  const phone = [
+    ['0 วิ', 'กด “ลอง 20 วินาที”', 34, 90, 'ok'],
+    ['ระหว่างรอบ', 'ปิด Wi-Fi มือถือ', 132, 158, 'warn'],
+    ['ครบ 20 วิ', 'ต่อ Wi-Fi กลับ', 298, 90, 'ok'],
+  ];
   return (
-    <Box label="ไทม์ไลน์ 20 วินาที: มือถือต่อ Wi-Fi แล้วปิด Wi-Fi แล้วเชื่อมกลับ ส่วนบอร์ดระหว่างนั้นทำอะไรอยู่" h={170}>
-      <text x={6} y={52} fill={ON} fontSize="18" fontWeight="700">
+    <Box label="ไทม์ไลน์ 20 วินาที: มือถือกดเริ่ม ปิด Wi-Fi แล้วต่อกลับ ส่วนบอร์ดระหว่างนั้นทำอะไรอยู่" h={392}>
+      <text x={136} y={22} textAnchor="middle" fill={ON} fontSize="21" fontWeight="700">
         มือถือ
       </text>
-      {[
-        ['Wi-Fi ต่ออยู่', 80, 120, 'ok'],
-        ['ปิด Wi-Fi มือถือ', 204, 190, 'warn'],
-        ['เชื่อมกลับ', 398, 114, 'ok'],
-      ].map(([label, x, w, tone]) => (
-        <g key={label}>
-          <rect x={x} y={18} width={w} height={48} rx={14} fill={t(tone, 'container')} />
-          <text x={x + w / 2} y={49} textAnchor="middle" fill={t(tone, 'on')} fontSize="16" fontWeight="700">
+      <text x={400} y={22} textAnchor="middle" fill={ON} fontSize="21" fontWeight="700">
+        บอร์ด
+      </text>
+      {phone.map(([when, label, y, h, tone]) => (
+        <g key={when}>
+          <rect x={4} y={y} width={264} height={h} rx={16} fill={t(tone, 'container')} />
+          <text x={136} y={y + h / 2 - 9} textAnchor="middle" fill={t(tone, 'on')} fontSize="18" fontWeight="600">
+            {when}
+          </text>
+          <text x={136} y={y + h / 2 + 23} textAnchor="middle" fill={t(tone, 'on')} fontSize="22" fontWeight="700">
             {label}
           </text>
         </g>
       ))}
-      <text x={6} y={129} fill={ON} fontSize="18" fontWeight="700">
-        บอร์ด
+      <rect x={284} y={34} width={232} height={354} rx={18} fill={t('neutral', 'container-high')} />
+      <text x={400} y={188} textAnchor="middle" fill={ON} fontSize="64" fontWeight="700">
+        ?
       </text>
-      <rect x={80} y={96} width={432} height={58} rx={16} fill={t('neutral', 'container-high')} />
-      <text x={296} y={133} textAnchor="middle" fill={ON} fontSize="20" fontWeight="700">
-        บอร์ดทำอะไรอยู่?
+      <text x={400} y={244} textAnchor="middle" fill={ON} fontSize="26" fontWeight="700">
+        ทำอะไรอยู่
       </text>
     </Box>
   );
@@ -562,42 +576,36 @@ export function DeadbandVisual() {
   );
 }
 
-// 17. ota-bonus: Wireless OTA 3-step visual flow
-export function OtaFlowVisual() {
-  return (
-    <Box label="ขั้นตอนอัปเดตไร้สาย OTA: แก้ v2 แล้ว Export bin ส่งผ่าน Wi-Fi หน้า /update บอร์ดรีบูตเป็น v2" h={175}>
-      {[
-        ['1 · Export .bin', 'แก้เป็น "v2"', 'info'],
-        ['2 · ส่งผ่าน Wi-Fi', '/update', 'warn'],
-        ['3 · รีบูต 10 วิ', 'ขึ้น v2 ทันที!', 'ok'],
-      ].map(([t0, s, tone], i) => {
-        const x = 6 + i * 174;
-        return (
-          <g key={t0}>
-            <rect x={x} y={18} width={158} height={136} rx={16} fill={t(tone, 'container')} stroke={OUTLINE} strokeWidth="1" />
-            <text x={x + 79} y={66} textAnchor="middle" fill={t(tone, 'on')} fontSize="16.5" fontWeight="700">
-              {t0}
-            </text>
-            <rect x={x + 18} y={84} width={122} height={40} rx={12} fill={CODE_BG} />
-            <text x={x + 79} y={110} textAnchor="middle" fill={CODE_MINT} fontSize="16" fontWeight="700" fontFamily="var(--mono)">
-              {s}
-            </text>
-            {i < 2 && <path d={`M${x + 160} 86 H${x + 170}`} stroke={ON_VARIANT} strokeWidth="4" />}
-          </g>
-        );
-      })}
-    </Box>
-  );
-}
-
-// 17b. ota-bonus: the one constant to edit, above the three-step flow.
+// 17. ota-bonus: the constant to edit, above what the /update page asks for.
 export function OtaEditVisual() {
   return (
     <div className="ota-stack">
       <pre>
         <Syntax marks={['"v1"']}>{'const char* FW_VER = "v1";'}</Syntax>
       </pre>
-      <OtaFlowVisual />
+      <Box label="ล็อกอินหน้า /update: ชื่อ admin รหัสเดียวกับ Wi-Fi ใน Serial และเสียบ USB ค้างไว้" h={258}>
+        <rect x={4} y={4} width={512} height={170} rx={18} fill={t('info', 'container')} />
+        <text x={28} y={42} fill={t('info', 'on')} fontSize="22" fontWeight="700">
+          ล็อกอินหน้า /update
+        </text>
+        <text x={28} y={93} fill={t('info', 'on')} fontSize="21" fontWeight="600">
+          ชื่อ
+        </text>
+        <rect x={110} y={64} width={384} height={42} rx={12} fill={CODE_BG} />
+        <text x={128} y={93} fill={CODE_MINT} fontSize="22" fontWeight="700" fontFamily="var(--mono)">
+          admin
+        </text>
+        <text x={28} y={145} fill={t('info', 'on')} fontSize="21" fontWeight="600">
+          รหัส
+        </text>
+        <text x={110} y={145} fill={t('info', 'on')} fontSize="21" fontWeight="700">
+          รหัส Wi-Fi ห้องเรา (อยู่ใน Serial)
+        </text>
+        <rect x={4} y={186} width={512} height={66} rx={18} fill={t('warn', 'container')} />
+        <text x={260} y={227} textAnchor="middle" fill={t('warn', 'on')} fontSize="21" fontWeight="700">
+          เสียบ USB ค้างไว้ให้บอร์ดมีไฟ
+        </text>
+      </Box>
     </div>
   );
 }
