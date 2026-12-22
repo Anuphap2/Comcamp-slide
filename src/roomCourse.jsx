@@ -380,7 +380,7 @@ export const roomCourse = {
   'rfid-lab': lesson(
     'LAB 2 · Smart Door Lock (RFID)',
     '11.24–12.00',
-    'ปลดล็อกประตูด้วยบัตรตัวเอง\n+ Challenge 3 ระดับ',
+    'ปลดล็อกประตูด้วยบัตรตัวเอง',
     null,
     'พักเที่ยง: ถอดแค่สาย USB · อุปกรณ์อื่นปล่อยไว้',
     '',
@@ -396,9 +396,9 @@ export const roomCourse = {
       ),
       codeFile: 'SmartDoorRFID.ino',
       cues: [
-        'เปิด Serial 9600 แตะบัตรขาว + พวงกุญแจ จดเลข UID',
-        'ใส่ UID ใน ALLOW_UIDS[] อัปโหลดใหม่ แล้วลองแตะ',
-        'Lv.2–3: แตะบัตรผิด 3 ครั้ง · เพิ่ม Master Card (Party Mode)',
+        'อัปโหลดก่อน เปิด Serial 9600\nแตะบัตรขาว + พวงกุญแจ จด UID',
+        'ใส่ UID ใน ALLOW_UIDS[]\nอัปโหลดซ้ำ แล้วลองแตะ',
+        'Lv.2–3: แตะบัตรผิด 3 ครั้ง\nเพิ่ม Master Card (Party Mode)',
       ],
       numbered: true,
       warn: true,
@@ -430,9 +430,9 @@ export const roomCourse = {
       ),
       codeFile: 'SmartCurtain.ino',
       cues: [
-        'อัปโหลด SmartCurtain.ino เปิด Serial 9600 ดูค่า L / T / H / CURTAIN',
-        'ทดสอบปุ่ม D2 / D3 · บัง LDR ดูม่าน Servo หมุนปิด–เปิด · D3 สลับ AUTO ↔ MANUAL',
-        'TODO Lv.1–3: จูนเกณฑ์ LIGHT_CLOSE / LIGHT_OPEN · เพิ่มเสียงเตือนร้อน · ร้อนจัด + แดดแรง = ปิดม่าน',
+        'อัปโหลด SmartCurtain.ino\nเปิด Serial 9600 ดู L / T / H / CURTAIN',
+        'บัง LDR ดูม่านหมุนปิด–เปิด\nกด D3 สลับ AUTO ↔ MANUAL',
+        'Lv.1–3: จูนเกณฑ์ม่าน · เตือนเสียงตอนร้อน\nร้อนจัด + แดดแรง = ปิดม่าน',
       ],
       numbered: true,
     },
@@ -449,9 +449,9 @@ export const roomCourse = {
   'security-lab': lesson(
     'LAB 4 · Smart Security Sensor Lab',
     '15.00–15.45',
-    'วัดค่าจริง + Alarm Latch\n+ ลด False Alarm',
+    'วัดค่าจริง ตั้งเกณฑ์เตือนภัย',
     null,
-    'Flame Sensor: เจอเปลวไฟค่าจะลดลง · กด D3 ปิดเสียง/รีเซ็ต',
+    'Flame Sensor: เจอเปลวไฟ ค่าจะลดลง',
     '',
     {
       view: (
@@ -465,9 +465,9 @@ export const roomCourse = {
       ),
       codeFile: 'SmartSecurity.ino',
       cues: [
-        'ตั้ง SENSOR_MODE ให้ตรงกับโมดูลที่เสียบ',
-        'เปิด Serial Plotter เทียบค่าปกติกับค่าตอนเกิดเหตุ แล้วแก้ SENSOR_LIMIT',
-        'Lv.2–3: REQUIRED_HITS = 1 vs 5 · Sound: ปรบมือ 2 ครั้งเปิดไฟ',
+        'ตั้ง SENSOR_MODE ให้ตรงกับโมดูล\nแล้วอัปโหลด',
+        'Serial Plotter: ดูค่าปกติกับตอนเกิดเหตุ\nแก้ SENSOR_LIMIT แล้วอัปโหลดใหม่',
+        'Lv.2–3: ลอง REQUIRED_HITS = 1 กับ 5\nSound: ปรบมือ 2 ครั้งเปิดไฟ',
       ],
       numbered: true,
     },
@@ -771,17 +771,17 @@ export const roomCourse = {
     'ย้ำว่า delay() ยาว ๆ ทำให้บอร์ดตาบอด กดปุ่มหรือเปิดเว็บไม่ตอบสนอง ต้องใช้ millis() เทียบเวลาแทน',
     {
       view: (
-        <pre marks={['started = millis()', 'duration = units * UNIT_MS', 'millis() - started >= duration']}>
+        <pre marks={['doorOpenedAt = millis()', 'now - doorOpenedAt >= AUTO_LOCK_MS']}>
           {
-            'started = millis();\nduration = units * UNIT_MS;\n\n// ระหว่างจับเวลาใน loop\nif (millis() - started >= duration) {\n  finishSession();\n}'
+            '// ตอนปลดล็อก จดเวลาเริ่ม\ndoorOpenedAt = millis();\n\n// ใน loop() เช็กทุกรอบ\nunsigned long now = millis();\nif (doorOpen &&\n    now - doorOpenedAt >= AUTO_LOCK_MS)\n  lockDoor();'
           }
         </pre>
       ),
       codeFile: 'SmartDoorRFID.ino',
       cues: [
-        'ถ้า units = 10 และ UNIT_MS = 1000 แล้ว duration เท่าไร?',
-        'เริ่มตอน 2000 ตอนนี้ 9000 ครบเวลาหรือยัง?',
-        'ถ้าใช้ delay(10000) แทน จะพลาดอะไร?',
+        'AUTO_LOCK_MS = 3500\nคือรอกี่วินาที?',
+        'ปลดล็อกตอน 2000\nตอนนี้ 5000 ล็อกกลับหรือยัง?',
+        'ถ้าใช้ delay(10000) แทน\nจะพลาดอะไร?',
       ],
       numbered: true,
     },
@@ -934,7 +934,7 @@ export const roomCourse = {
     'จุดพีคทางเรื่องเล่า: ชวนน้องถอยออกมามองว่าสิ่งที่ทำมาทั้งวันประกอบเป็น Smart Home ครบชุดแล้ว!',
     {
       view: <DayOneWrapVisual />,
-      cues: ['ปิด Serial Monitor เหลือแค่ไฟ USB แล้วลองโต๊ะตัวเอง'],
+      cues: ['ปิด Serial Monitor เหลือแค่ไฟ USB\nแล็บล่าสุดยังทำงานเองไหม?'],
     },
   ),
   'uno-web': lesson(

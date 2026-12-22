@@ -1,5 +1,5 @@
 export const meta = { act: 'บทที่ 4 · แก้ไฟกะพริบรัว (2 เกณฑ์)' };
-const plotLabel = { className: 'hy-pt', fontFamily: 'var(--mono)', fontSize: 13, fontWeight: 700, textAnchor: 'middle' };
+const plotLabel = { className: 'hy-pt', fontFamily: 'var(--mono)', fontSize: 17, fontWeight: 700, textAnchor: 'middle' };
 export default function Hysteresis() {
   return (
     <>
@@ -51,7 +51,7 @@ export default function Hysteresis() {
                 y="132"
                 fill="var(--md-on-secondary-container)"
                 fontFamily="var(--mono)"
-                fontSize="13"
+                fontSize="17"
                 fontWeight="700"
                 textAnchor="start"
                 style={{ display: 'none' }}
@@ -75,7 +75,7 @@ export default function Hysteresis() {
                 y="75"
                 fill="var(--md-primary)"
                 fontFamily="var(--mono)"
-                fontSize="14"
+                fontSize="17"
                 fontWeight="700"
                 textAnchor="end"
                 style={{ display: 'none' }}
@@ -97,7 +97,7 @@ export default function Hysteresis() {
                 y="147"
                 fill="var(--md-on-tertiary-container)"
                 fontFamily="var(--mono)"
-                fontSize="14"
+                fontSize="17"
                 fontWeight="700"
                 textAnchor="end"
               >
@@ -105,14 +105,8 @@ export default function Hysteresis() {
               </text>
               {/*  MODE 1: Single threshold, readings straddle 300  */}
               <g id="hyst-single-plot">
-                <text x="536" y="128" fill="var(--md-on-surface-variant)" fontSize="12.5" fontWeight="700" textAnchor="end">
-                  เหนือ 300 = ดับ
-                </text>
-                <text x="536" y="162" fill="var(--md-on-tertiary-container)" fontSize="12.5" fontWeight="700" textAnchor="end">
-                  ต่ำกว่า 300 = ติด
-                </text>
                 <path
-                  d="M78 168 L138 112 L198 166 L258 114 L318 170 L378 110 L438 166"
+                  d="M92 168 L158 112 L224 166 L290 114 L356 170 L422 110 L488 166"
                   fill="none"
                   stroke="var(--md-error)"
                   strokeWidth="3.8"
@@ -120,13 +114,13 @@ export default function Hysteresis() {
                   strokeLinejoin="round"
                 />
                 {[
-                  [78, 192, '296 ติด', true],
-                  [138, 98, '305 ดับ', false],
-                  [198, 192, '297 ติด', true],
-                  [258, 98, '304 ดับ', false],
-                  [318, 192, '295 ติด', true],
-                  [378, 98, '306 ดับ', false],
-                  [438, 192, '298 ติด', true],
+                  [92, 198, '296 ติด', true],
+                  [158, 94, '305 ดับ', false],
+                  [224, 198, '297 ติด', true],
+                  [290, 94, '304 ดับ', false],
+                  [356, 200, '295 ติด', true],
+                  [422, 92, '306 ดับ', false],
+                  [488, 198, '298 ติด', true],
                 ].map(([x, y, text, on]) => (
                   <text
                     key={x}
@@ -140,7 +134,7 @@ export default function Hysteresis() {
                 ))}
                 <circle
                   id="hyst-jitter-dot"
-                  cx="78"
+                  cx="92"
                   cy="168"
                   r="10"
                   fill="#ea580c"
@@ -190,13 +184,13 @@ export default function Hysteresis() {
                 <text x="196" y="200" {...plotLabel} fill="var(--md-on-tertiary-container)">
                   280 ติด
                 </text>
-                <text x="300" y="90" {...plotLabel} fill="var(--md-on-tertiary-container)">
+                <text x="300" y="86" {...plotLabel} fill="var(--md-on-tertiary-container)">
                   340
                 </text>
                 <text x="404" y="40" {...plotLabel} fill="var(--md-on-surface-variant)">
                   420 ดับ
                 </text>
-                <text x="508" y="138" {...plotLabel} fill="var(--md-on-surface-variant)">
+                <text x="508" y="86" {...plotLabel} fill="var(--md-on-surface-variant)">
                   340
                 </text>
               </g>

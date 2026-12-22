@@ -51,7 +51,7 @@ function Choices({ choices, answer, onAnswer, result }) {
 }
 
 export function Lesson({ id, item, answer, onAnswer, result }) {
-  const { prompt, warning, pairs, choices, steps, code, marks, tip } = item;
+  const { prompt, warning, pairs, choices, steps, code, marks, tip, endWarning } = item;
   if (id === 'transfer') {
     return <IdeaWorkshop draft={answer?.draft} onDraft={draft => onAnswer({ ...answer, draft })}>
       <Tasks steps={steps} done={answer?.done} setDone={done => onAnswer({ ...answer, done })} />
@@ -69,5 +69,6 @@ export function Lesson({ id, item, answer, onAnswer, result }) {
     {choices && <Choices choices={choices} answer={answer} onAnswer={onAnswer} result={result} />}
     {steps && <Tasks steps={steps} done={answer} setDone={onAnswer} />}
     {tip && <p className="lesson-tip">{thaiKeep(tip)}</p>}
+    {endWarning && <p className="wp-warn"><Icon name="warning" /><span>{thaiKeep(endWarning)}</span></p>}
   </article>;
 }

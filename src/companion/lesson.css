@@ -244,7 +244,10 @@
 .light-demo { display: grid; grid-template-columns: 1fr 1fr; }
 .light-demo output, .light-demo input { grid-column: 1/-1; }
 .light-demo output { font-size: 1.4rem; }
-.light-demo span:last-child { text-align: right; }
+.light-demo [role=group] { grid-column: 1/-1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 4px; }
+.light-demo button { min-height: 48px; padding: 6px 4px; border: 0; border-radius: var(--md-shape-xl); background: var(--md-sys-color-surface-container-highest); color: var(--ink); font: inherit; font-size: .9375rem; touch-action: manipulation; }
+.light-demo button b { display: block; }
+.light-demo button[aria-pressed=true] { background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
 .lesson input[type=range] { min-width: 0; width: 100%; height: 48px; margin: 0; accent-color: var(--accent); }
 .mixer { padding: 10px; min-width: 0; }
 .mixer [data-channel="0"] { --channel: #da394d; --trace: #ff8a92; }

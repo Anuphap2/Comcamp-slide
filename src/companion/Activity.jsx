@@ -70,13 +70,17 @@ function Switch({ digital, initial }) {
   </div>;
 }
 
+const lightPresets = [['มือบัง', 240], ['บนโต๊ะ', 500], ['ใต้โคมไฟ', 810]];
+
 function Light() {
   const [level, change] = useState(500);
-  return <label className="light-demo">
+  return <div className="light-demo">
     <output>A0 = {level} · {(5 * level / 1023).toFixed(2)} V</output>
-    <input type="range" aria-label="จำลองความสว่าง" min="0" max="1023" value={level} onChange={e => change(e.target.valueAsNumber)} />
-    <span>มือบัง</span><span>ใต้โคมไฟ</span>
-  </label>;
+    <input type="range" aria-label="จำลองความสว่าง" min="240" max="810" value={level} onChange={e => change(e.target.valueAsNumber)} />
+    <div role="group" aria-label="ค่าแสงตัวอย่าง">
+      {lightPresets.map(([name, value]) => <button type="button" key={value} aria-pressed={level === value} onClick={() => change(value)}>{name} <b>{value}</b></button>)}
+    </div>
+  </div>;
 }
 
 const presets = [

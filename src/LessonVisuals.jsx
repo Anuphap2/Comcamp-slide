@@ -358,26 +358,26 @@ export function SilentTestVisual() {
 
 // 10. day-one: Standalone desk check without Serial screen
 export function DayOneWrapVisual() {
+  const labs = [
+    ['LAB 1', 'กริ่งหน้าห้อง', 'มีโหมดห้ามรบกวน', 'info'],
+    ['LAB 2', 'ประตูคีย์การ์ด', 'ล็อกกลับเองได้', 'ok'],
+    ['LAB 3', 'ม่านอัตโนมัติ', 'ปรับตามแสง · วัดอากาศ', 'warn'],
+    ['LAB 4', 'ระบบเตือนภัย', 'เลือกเซนเซอร์เอง', 'danger'],
+  ];
   return (
-    <Box label="ปิด Serial Monitor เหลือแค่ไฟ USB แล้วโต๊ะ Smart Home ยังทำงานเองได้" h={150}>
-      <rect x={6} y={10} width={226} height={130} rx={20} fill={t('neutral', 'container-high')} />
-      <text x={119} y={58} textAnchor="middle" fill={ON} fontSize="19" fontWeight="700">
-        ปิด Serial Monitor
-      </text>
-      <text x={119} y={92} textAnchor="middle" fill={ON_VARIANT} fontSize="16" fontWeight="600">
-        เหลือแค่ไฟ USB
-      </text>
-
-      <path d="M244 75 h18 m-6 -7 l7 7 l-7 7" fill="none" stroke={ON_VARIANT} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-
-      <rect x={274} y={10} width={240} height={130} rx={20} fill={t('ok', 'container')} />
-      <text x={394} y={58} textAnchor="middle" fill={t('ok', 'on')} fontSize="19" fontWeight="700">
-        โต๊ะยังทำงานเอง
-      </text>
-      <rect x={294} y={74} width={200} height={42} rx={14} fill={CODE_BG} />
-      <text x={394} y={101} textAnchor="middle" fill={CODE_MINT} fontSize="15" fontWeight="700">
-        จอ · ประตู · ม่าน · กันภัย
-      </text>
+    <Box label="สิ่งที่สร้างวันนี้ 4 แล็บ: กริ่งหน้าห้อง ประตูคีย์การ์ด ม่านอัตโนมัติ และระบบเตือนภัย" h={332}>
+      {labs.map(([lab, title, sub, tone], i) => {
+        const x = i % 2 ? 266 : 0;
+        const y = i < 2 ? 0 : 172;
+        return (
+          <g key={lab} fill={t(tone, 'on')} textAnchor="middle">
+            <rect x={x} y={y} width={254} height={160} rx={24} fill={t(tone, 'container')} />
+            <text x={x + 127} y={y + 40} fontSize="18" fontWeight="700">{lab}</text>
+            <text x={x + 127} y={y + 90} fontSize="27" fontWeight="700">{title}</text>
+            <text x={x + 127} y={y + 128} fontSize="19" fontWeight="600">{sub}</text>
+          </g>
+        );
+      })}
     </Box>
   );
 }
@@ -711,24 +711,22 @@ export function SmartHomeRoadmapVisual() {
 
 // 19. RFID Smart Door Lock Flow
 export function RfidAuthFlowVisual() {
+  const results = [
+    ['UID ตรงใน ALLOW_UIDS', 'ปลดล็อก 90°', 'ok', 0],
+    ['ไม่ตรง ครบ 3 ครั้ง', 'LOCKOUT 10 วิ', 'danger', 266],
+  ];
   return (
-    <Box label="ขั้นตอน Smart Door Lock: แตะบัตร RFID อ่าน UID ตรวจ ALLOW_LIST ผ่านหมุน Servo 90 องศา ผิด 3 ครั้ง Lockout 10 วินาที" h={120}>
-      {[
-        ['แตะบัตร RC522', 'อ่าน UID', 'info'],
-        ['ALLOW_LIST', 'ตรง → ปลดล็อก 90°', 'ok'],
-        ['ผิดครบ 3 ครั้ง', 'LOCKOUT 10 วิ', 'danger'],
-      ].map(([t0, s, tone], i) => {
-        const x = 6 + i * 174;
-        return (
-          <g key={t0}>
-            <rect x={x} y={8} width={158} height={104} rx={20} fill={t(tone, 'container')} />
-            <text x={x + 79} y={40} textAnchor="middle" fill={t(tone, 'on')} fontSize="16.5" fontWeight="700">{t0}</text>
-            <rect x={x + 12} y={54} width={134} height={42} rx={14} fill={CODE_BG} />
-            <text x={x + 79} y={81} textAnchor="middle" fill={CODE_MINT} fontSize="14" fontWeight="700">{s}</text>
-            {i < 2 && <path d={`M${x + 162} 60 h8 m-4 -6 l5 6 l-5 6`} fill="none" stroke={ON_VARIANT} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />}
-          </g>
-        );
-      })}
+    <Box label="ขั้นตอน Smart Door Lock: แตะบัตรแล้วอ่าน UID ถ้าตรงใน ALLOW_UIDS ปลดล็อก 90 องศา ถ้าไม่ตรงครบ 3 ครั้ง Lockout 10 วินาที" h={220}>
+      <rect x={100} y={0} width={320} height={64} rx={20} fill={t('info', 'container')} />
+      <text x={260} y={40} textAnchor="middle" fill={t('info', 'on')} fontSize="22" fontWeight="700">แตะบัตร · อ่าน UID</text>
+      <path d="M186 72 L140 104 m1 -11 l-1 11 l11 1 M334 72 L380 104 m-1 -11 l1 11 l-11 1" fill="none" stroke={ON_VARIANT} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+      {results.map(([when, then, tone, x]) => (
+        <g key={when} fill={t(tone, 'on')} textAnchor="middle">
+          <rect x={x} y={112} width={254} height={108} rx={20} fill={t(tone, 'container')} />
+          <text x={x + 127} y={151} fontSize="19" fontWeight="600">{when}</text>
+          <text x={x + 127} y={193} fontSize="26" fontWeight="700">{then}</text>
+        </g>
+      ))}
     </Box>
   );
 }
@@ -760,21 +758,21 @@ export function SmartHomeZonesVisual() {
 
 // 22. Security Lab compact flow visual (prevents overflow in lesson-split)
 export function SecurityFlowVisual() {
+  const steps = [
+    ['1 · Plotter', 'ตั้ง SENSOR_LIMIT', 'info'],
+    ['2 · กัน Noise', 'เข้าเกณฑ์ติดกัน 3 รอบ', 'warn'],
+    ['3 · Alarm Latch', 'ค้างเตือน จนกด D3', 'danger'],
+  ];
   return (
-    <Box label="ขั้นตอนตรวจจับภัย Smart Security: วัดค่า Plotter, กรองสัญญาณรบกวน REQUIRED_HITS 3 รอบ, ค้างเตือน Alarm Latch กด D3 รับทราบ" h={120}>
-      {[
-        ['1 · Plotter', 'ตั้ง SENSOR_LIMIT', 'info'],
-        ['2 · Noise Filter', 'ติดกัน 3 รอบ', 'warn'],
-        ['3 · Alarm Latch', 'กด D3 ปิดเสียง', 'danger'],
-      ].map(([t0, s, tone], i) => {
-        const x = 6 + i * 174;
+    <Box label="ขั้นตอนตรวจจับภัย: ดูค่าใน Serial Plotter แล้วตั้ง SENSOR_LIMIT ต้องเข้าเกณฑ์ติดกัน 3 รอบ แล้วค้างเตือนจนกด D3" h={228}>
+      {steps.map(([name, detail, tone], i) => {
+        const y = i * 84;
         return (
-          <g key={t0}>
-            <rect x={x} y={8} width={158} height={104} rx={20} fill={t(tone, 'container')} />
-            <text x={x + 79} y={40} textAnchor="middle" fill={t(tone, 'on')} fontSize="16.5" fontWeight="700">{t0}</text>
-            <rect x={x + 12} y={54} width={134} height={42} rx={14} fill={CODE_BG} />
-            <text x={x + 79} y={81} textAnchor="middle" fill={CODE_MINT} fontSize="13.5" fontWeight="700">{s}</text>
-            {i < 2 && <path d={`M${x + 162} 60 h8 m-4 -6 l5 6 l-5 6`} fill="none" stroke={ON_VARIANT} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />}
+          <g key={name} fill={t(tone, 'on')}>
+            <rect x={0} y={y} width={520} height={60} rx={20} fill={t(tone, 'container')} />
+            <text x={24} y={y + 38} fontSize="22" fontWeight="700">{name}</text>
+            <text x={496} y={y + 37} textAnchor="end" fontSize="20" fontWeight="600">{detail}</text>
+            {i < 2 && <path d={`M260 ${y + 63} v17 m-7 -7 l7 7 l7 -7`} fill="none" stroke={ON_VARIANT} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />}
           </g>
         );
       })}
@@ -896,25 +894,16 @@ export function RfidTapVisual() {
     ['หมุนกลอน', 'Servo D6', 'ok', 'เมื่อ UID ตรงในรายการ'],
   ];
   return (
-    <Box label="ลำดับของประตูคีย์การ์ด: แตะบัตรที่ RC522 อ่าน UID ตรวจรายชื่อ แล้วสั่ง Servo ที่ D6 หมุนกลอนเฉพาะเมื่อ UID ตรงในรายการ" h={150}>
-      {nodes.map(([head, chip, tone, sub], i) => {
-        const x = 6 + i * 174;
+    <Box label="ลำดับของประตูคีย์การ์ด: แตะบัตรที่ RC522 อ่าน UID ตรวจรายชื่อ แล้วสั่ง Servo ที่ D6 หมุนกลอนเฉพาะเมื่อ UID ตรงในรายการ" h={360}>
+      {nodes.map(([head, part, tone, sub], i) => {
+        const y = i * 130;
         return (
-          <g key={head}>
-            <rect x={x} y={10} width={158} height={130} rx={20} fill={t(tone, 'container')} />
-            <text x={x + 79} y={42} textAnchor="middle" fill={t(tone, 'on')} fontSize="19" fontWeight="700">
-              {head}
-            </text>
-            <rect x={x + 16} y={56} width={126} height={44} rx={14} fill={CODE_BG} />
-            <text x={x + 79} y={85} textAnchor="middle" fill={CODE_MINT} fontSize="17" fontWeight="700" fontFamily="var(--mono)">
-              {chip}
-            </text>
-            {sub && (
-              <text x={x + 79} y={124} textAnchor="middle" fill={t(tone, 'on')} fontSize="13.5" fontWeight="600">
-                {sub}
-              </text>
-            )}
-            {i < 2 && <path d={`M${x + 162} 75 h8 m-4 -6 l5 6 l-5 6`} fill="none" stroke={ON_VARIANT} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />}
+          <g key={head} fill={t(tone, 'on')}>
+            <rect x={0} y={y} width={520} height={100} rx={24} fill={t(tone, 'container')} />
+            <text x={32} y={y + (sub ? 46 : 60)} fontSize="28" fontWeight="700">{head}</text>
+            <text x={488} y={y + 60} textAnchor="end" fontSize="27" fontWeight="700" fontFamily="var(--mono)">{part}</text>
+            {sub && <text x={32} y={y + 80} fontSize="19" fontWeight="600">{sub}</text>}
+            {i < 2 && <path d={`M260 ${y + 105} v20 m-8 -8 l8 8 l8 -8`} fill="none" stroke={ON_VARIANT} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />}
           </g>
         );
       })}
@@ -925,22 +914,21 @@ export function RfidTapVisual() {
 // 26. Servo angle + detach() engineering trick visual
 export function ServoDetachVisual() {
   return (
-    <Box label="หลักการทำงานของ 9G Servo: หมุน 0 ถึง 180 องศา ด้วยสัญญาณ PWM ขา D6 และใช้คำสั่ง detach เพื่อตัดสัญญาณหลังหมุนเสร็จกันร้อน" h={184}>
-      <rect x={8} y={12} width={504} height={160} rx={16} fill={CODE_BG} />
-      <text x={260} y={40} textAnchor="middle" fill={CODE_GREEN} fontSize="15.5" fontWeight="700" fontFamily="var(--mono)">
-        9G SERVO · PWM ANGLE CONTROL (ขา D6)
-      </text>
-      <path d="M138 128 A 76 76 0 0 1 290 128" fill="none" stroke={CODE_TRACK} strokeWidth="10" strokeLinecap="round" />
-      <path d="M138 128 A 76 76 0 0 1 214 52" fill="none" stroke={CODE_GREEN} strokeWidth="10" strokeLinecap="round" />
-      <line x1={214} y1={128} x2={214} y2={60} stroke={CODE_AMBER} strokeWidth="6" strokeLinecap="round" />
-      <circle cx={214} cy={128} r={10} fill={CODE_TEXT} />
-      <text x={118} y={148} textAnchor="middle" fill={CODE_DIM} fontSize="13" fontWeight="700" fontFamily="var(--mono)">0° ล็อก</text>
-      <text x={214} y={156} textAnchor="middle" fill={CODE_AMBER} fontSize="13" fontWeight="700" fontFamily="var(--mono)">90° เปิด</text>
-      <text x={306} y={148} textAnchor="middle" fill={CODE_DIM} fontSize="13" fontWeight="700" fontFamily="var(--mono)">180°</text>
-
-      <rect x={324} y={64} width={172} height={80} rx={12} fill={CODE_HEADER} />
-      <text x={410} y={97} textAnchor="middle" fill={CODE_TEXT} fontSize="15" fontWeight="700" fontFamily="var(--mono)">servo.detach();</text>
-      <text x={410} y={126} textAnchor="middle" fill={CODE_DIM} fontSize="13">หลังหมุน 0.7 วิ</text>
+    <Box label="9G Servo ที่ขา D6: 0 องศาล็อก 90 องศาเปิด หมุนได้ถึง 180 องศา แล้วสั่ง detach หลังหมุน 0.7 วินาที" h={360}>
+      <rect x={0} y={0} width={520} height={272} rx={24} fill={t('neutral', 'container-high')} />
+      <path d="M128 212 A 132 132 0 0 1 392 212" fill="none" stroke={OUTLINE} strokeWidth="18" strokeLinecap="round" />
+      <path d="M128 212 A 132 132 0 0 1 260 80" fill="none" stroke={t('ok', 'accent')} strokeWidth="18" strokeLinecap="round" />
+      <line x1={260} y1={212} x2={260} y2={102} stroke={t('warn', 'accent')} strokeWidth="10" strokeLinecap="round" />
+      <circle cx={260} cy={212} r={18} fill={ON} />
+      <g fill={ON} textAnchor="middle" fontSize="24" fontWeight="700">
+        <text x={260} y={47}>90° เปิด</text>
+        <text x={128} y={250}>0° ล็อก</text>
+        <text x={392} y={250}>180°</text>
+        <text x={260} y={256} fill={ON_VARIANT} fontSize="21">ขา D6</text>
+      </g>
+      <rect x={0} y={284} width={520} height={76} rx={20} fill={CODE_BG} />
+      <text x={28} y={332} fill={CODE_TEXT} fontSize="28" fontWeight="700" fontFamily="var(--mono)">detach();</text>
+      <text x={492} y={330} textAnchor="end" fill={CODE_TEXT} fontSize="21" fontWeight="600">หลังหมุน 0.7 วิ</text>
     </Box>
   );
 }
