@@ -113,6 +113,7 @@ const tokens = [
   'Idea Wall',
   '(ปกติ + แกล้ง)',
   'Uno + ESP8266',
+  'knob ≈ 512',
 ];
 
 const units = [

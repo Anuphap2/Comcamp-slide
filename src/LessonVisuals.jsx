@@ -406,40 +406,58 @@ export function EspConnectVisual() {
   );
 }
 
+// map-math: the same position on both ranges. The value to guess stays a question mark.
+export function MapScaleVisual() {
+  const rows = [
+    ['knob', '512', '1023', 62],
+    ['level', '?', '255', 186],
+  ];
+  return (
+    <Box label="แถบ knob 0 ถึง 1023 อยู่ที่ 512 และแถบ level 0 ถึง 255 ที่ตำแหน่งเดียวกันยังเป็นเครื่องหมายคำถาม" h={236}>
+      <path d="M260 92 V142" stroke={ON_VARIANT} strokeWidth="3" strokeDasharray="6 6" />
+      {rows.map(([name, value, max, y], i) => (
+        <g key={name}>
+          <rect x={8} y={y} width={504} height={26} rx={13} fill={t('neutral', 'container-high')} />
+          <path d={`M21 ${y} H260 V${y + 26} H21 A13 13 0 0 1 21 ${y} Z`} fill={t(i ? 'warn' : 'ok', 'solid')} />
+          <text x={8} y={y - 14} fill={ON} fontSize="20" fontWeight="700" fontFamily="var(--mono)">{name}</text>
+          <text x={260} y={y - 14} textAnchor="middle" fill={ON} fontSize="24" fontWeight="700" fontFamily="var(--mono)" stroke="var(--md-surface)" strokeWidth="8" paintOrder="stroke">{value}</text>
+          <text x={8} y={y + 50} fill={ON_VARIANT} fontSize="18" fontWeight="600" fontFamily="var(--mono)">0</text>
+          <text x={512} y={y + 50} textAnchor="end" fill={ON_VARIANT} fontSize="18" fontWeight="600" fontFamily="var(--mono)">{max}</text>
+        </g>
+      ))}
+    </Box>
+  );
+}
+
 // 13. network: Phone <-> Board Local Wi-Fi (no internet needed!)
 export function LocalWifiVisual() {
   return (
-    <Box label="มือถือคุยกับ NodeMCU ที่ 192.168.4.1 ส่วนอินเทอร์เน็ตด้านนอกไม่มี" h={180}>
-      <rect x={12} y={32} width={136} height={116} rx={18} fill={CODE_BG} />
-      <text x={80} y={82} textAnchor="middle" fill={CODE_TEXT} fontSize="18" fontWeight="700">
-        มือถือเรา
-      </text>
-      <text x={80} y={110} textAnchor="middle" fill={CODE_MINT} fontSize="13.5" fontFamily="var(--mono)">
-        Room_Ton
-      </text>
-
-      <path d="M156 76 H244" stroke={t('ok', 'accent')} strokeWidth="5" markerEnd="url(#arr-teal)" />
-      <path d="M244 106 H156" stroke={t('warn', 'accent')} strokeWidth="5" markerEnd="url(#arr-amber)" />
-      <text x={200} y={62} textAnchor="middle" fill={ON} fontSize="20" fontWeight="700">
-        ?
-      </text>
-
-      <rect x={254} y={32} width={144} height={116} rx={16} fill={t('ok', 'container')} stroke={OUTLINE} strokeWidth="1" />
-      <text x={326} y={78} textAnchor="middle" fill={t('ok', 'on')} fontSize="18" fontWeight="700">
+    <Box label="มือถือคุยกับ NodeMCU ที่ 192.168.4.1 ผ่าน Wi-Fi ชื่อห้องเรา โดยไม่ต้องใช้เน็ตนอก" w={440} h={390}>
+      <rect x={6} y={6} width={428} height={124} rx={20} fill={t('ok', 'container')} />
+      <text x={220} y={58} textAnchor="middle" fill={t('ok', 'on')} fontSize="26" fontWeight="700">
         NodeMCU
       </text>
-      <text x={326} y={108} textAnchor="middle" fill={t('ok', 'on')} fontSize="13.5" fontFamily="var(--mono)">
+      <text x={220} y={98} textAnchor="middle" fill={t('ok', 'on')} fontSize="22" fontWeight="600" fontFamily="var(--mono)">
         192.168.4.1
       </text>
 
-      {/* Crossed internet cloud */}
-      <line x1={404} y1={90} x2={428} y2={90} stroke={OUTLINE} strokeWidth="4" strokeDasharray="5 5" />
-      <rect x={432} y={48} width={80} height={84} rx={16} fill={PANEL} stroke={OUTLINE} strokeWidth="1" />
-      <text x={472} y={84} textAnchor="middle" fill={ON_VARIANT} fontSize="14" fontWeight="700">
+      <path d="M88 252 V142" stroke={t('ok', 'accent')} strokeWidth="5" markerEnd="url(#arr-teal)" />
+      <path d="M140 138 V248" stroke={t('warn', 'accent')} strokeWidth="5" markerEnd="url(#arr-amber)" />
+      <text x={166} y={202} fill={ON} fontSize="20" fontWeight="700">
+        Wi-Fi ชื่อห้องเรา
+      </text>
+
+      <rect x={6} y={260} width={216} height={124} rx={20} fill={CODE_BG} />
+      <text x={114} y={330} textAnchor="middle" fill={CODE_TEXT} fontSize="24" fontWeight="700">
+        มือถือเรา
+      </text>
+
+      <rect x={266} y={260} width={168} height={124} rx={20} fill={PANEL} stroke={ON_VARIANT} strokeWidth="2" strokeDasharray="7 7" />
+      <text x={350} y={314} textAnchor="middle" fill={ON_VARIANT} fontSize="22" fontWeight="700">
         เน็ตนอก
       </text>
-      <text x={472} y={110} textAnchor="middle" fill={t('danger', 'accent')} fontSize="15" fontWeight="700">
-        ไม่มี
+      <text x={350} y={348} textAnchor="middle" fill={ON_VARIANT} fontSize="20" fontWeight="600">
+        ไม่ต้องใช้
       </text>
     </Box>
   );

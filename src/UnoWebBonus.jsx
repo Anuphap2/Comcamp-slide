@@ -207,8 +207,9 @@ export function UnoWebBonus() {
           style={{
             margin: 0,
             padding: '.55em .8em',
-            background: '#102740',
-            color: '#9ef3df',
+            borderRadius: 'var(--md-shape-sm)',
+            background: 'var(--md-inverse-surface)',
+            color: 'var(--md-inverse-on-surface)',
             font: '500 .8em/1.4 var(--mono)',
             overflow: 'hidden',
             textOverflow: 'ellipsis',

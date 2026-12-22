@@ -59,20 +59,13 @@ export default {
   },
   'uno-web': {
     type: 'concept',
-    prompt: 'กดเริ่มจับเวลาบนหน้าเว็บแล้วดูว่า Uno ตอบกลับยังไง',
-    steps: [
-      'ใช้ FocusHub.ino เชื่อม Uno R3 ผ่าน USB (Web Serial ที่ 9600)',
-      'ดูค่าแสง A0 อุณหภูมิ และความชื้นบนเว็บ',
-      'ลองหยุดจับเวลา แล้วกดกริ่งจากหน้าเว็บ',
-    ],
-    pairs: [['T', 'เริ่ม / หยุดจับเวลา'], ['B', 'กดกริ่ง']],
-    warning: 'ปิด Serial Monitor ใน Arduino IDE ก่อนกดเชื่อมต่อ',
-    tip: 'ถ้ายังไม่ต่อบอร์ด ลองโหมดจำลองบนสไลด์หลักได้',
+    prompt: 'ดูวิทยากรสั่ง Uno จากหน้าเว็บ แล้วทายว่า ถ้ากดกริ่งตอนกำลังจับเวลา จะเกิดอะไรขึ้น?',
+    pairs: [['ส่ง T', 'เริ่ม / หยุดจับเวลา'], ['ส่ง B', 'กดกริ่ง']],
+    choices: ['กริ่งดังทันที', 'กริ่งเงียบ แต่เลข “พลาด” เพิ่ม', 'หยุดจับเวลา'],
   },
   'meet-wifi': {
     type: 'concept',
-    prompt: 'หา USB, D6, D7 และ A0 บน NodeMCU ให้ครบ',
-    steps: ['ถอด Uno ออกทั้งชุด เริ่มจากแผงว่าง'],
+    prompt: 'เก็บ Uno กับสายเดิมออกจากแผงให้หมดก่อน แล้วหา USB, D6, D7 และ A0 บน NodeMCU',
     pairs: [['D6', 'DHT11'], ['D7', 'ปุ่มเปลี่ยนโหมด'], ['A0', 'LDR']],
     warning: 'ใช้ USB ของ NodeMCU เส้นเดียว จ่ายไฟจาก 3V3 เท่านั้น ห้ามใช้ 5V, VIN หรือ VU',
   },
@@ -83,9 +76,10 @@ export default {
   },
   'map-math': {
     type: 'concept',
-    prompt: 'ถ้าหมุนตัวปรับไปครึ่งทางจน knob ≈ 512 ค่า level จะได้ประมาณเท่าไร?',
-    pairs: [['ค่าดิบจาก A1', '0–1023'], ['PWM ที่ขา 9', '0–255']],
-    code: 'int knob = analogRead(A1);\nint level = map(knob, 0, 1023, 0, 255);\nanalogWrite(9, level);',
+    prompt: 'ถ้า A0 อ่านได้ครึ่งทาง (knob ≈ 512) ค่า level จะได้ประมาณเท่าไร?',
+    pairs: [['ค่าดิบจาก A0', '0–1023'], ['PWM ที่ขา D1', '0–255']],
+    code: 'int knob = analogRead(A0);\nint level = map(knob, 0, 1023, 0, 255);\nanalogWrite(D1, level);',
+    choices: ['ประมาณ 64', 'ประมาณ 127', 'ประมาณ 255', 'ประมาณ 512'],
   },
   'room-button': {
     type: 'concept',
@@ -95,10 +89,10 @@ export default {
   },
   'room-api': {
     type: 'concept',
-    prompt: 'กดปุ่ม D7 แล้วโหลดหน้า /status ซ้ำ ดูว่าค่า mode เปลี่ยนไหม',
-    steps: ['เปิด http://192.168.4.1/status ในอีกแท็บ', 'เลือก Auto บนเว็บ แล้วกลับมาโหลดหน้า /status ซ้ำ'],
-    pairs: [['mode 0', 'Auto'], ['mode 1', 'Focus']],
+    prompt: 'อ่าน JSON ที่บอร์ดตอบกลับมา แล้วทายว่าค่าคู่ไหนมาจากเซนเซอร์?',
     code: 'GET /status\n\n{ "mode": 1, "light": 625,\n  "temp": 28, "left": 12 }\n\nPOST /control\nmode=0',
+    choices: ['mode กับ left', 'light กับ temp', 'temp กับ left'],
+    tip: 'ทายต่อกับเพื่อนข้าง ๆ: ถ้ากดปุ่ม D7 ค่าไหนใน JSON จะเปลี่ยน?',
   },
   'room-connect': {
     type: 'lab',
