@@ -1,9 +1,61 @@
-.idea-example { container-type: inline-size; min-width: 0; }
+/* Deck (--md-*) and phone (--md-sys-color-*) name their tokens differently. */
+.idea-example {
+  container-type: inline-size;
+  min-width: 0;
+  --iw-card: var(--md-sys-color-surface-container-high, var(--md-surface-container-high));
+  --iw-on: var(--md-sys-color-on-surface, var(--md-on-surface));
+  --iw-on-soft: var(--md-sys-color-on-surface-variant, var(--md-on-surface-variant));
+  --iw-raised: var(--md-sys-color-surface-container-lowest, var(--md-surface-container-lowest));
+  --iw-accent: var(--md-sys-color-primary, var(--md-primary));
+  --iw-picked: var(--md-sys-color-primary-container, var(--md-primary-container));
+  --iw-on-picked: var(--md-sys-color-on-primary-container, var(--md-on-primary-container));
+
+  /* The room keeps day and night colours in both themes; fallbacks are the deck values for the phone. */
+  --iw-blue: var(--md-quiz-container, #002979);
+  --iw-green: var(--md-primary-container, #22d31e);
+  --iw-green-deep: var(--md-on-primary-container, #00390b);
+  --iw-orange: var(--md-tertiary, #ea580c);
+  --iw-peach: var(--md-tertiary-container, #ffdbc8);
+  --iw-brown: var(--md-on-tertiary-container, #5a1f00);
+  --iw-yellow: var(--md-quiz-accent, #fcce64);
+  --iw-white: var(--md-quiz-on, #fff);
+
+  --iw-wall: var(--iw-peach);
+  --iw-sky: var(--md-quiz-outline, #b4c5ff);
+  --iw-hill-far: color-mix(in srgb, var(--iw-green) 45%, var(--iw-white));
+  --iw-hill-near: color-mix(in srgb, var(--iw-green) 55%, var(--iw-green-deep));
+  --iw-curtain: color-mix(in srgb, var(--iw-green) 45%, var(--iw-green-deep));
+  --iw-fold: color-mix(in srgb, var(--iw-green) 22%, var(--iw-green-deep));
+  --iw-sheen: color-mix(in srgb, var(--iw-green) 70%, var(--iw-green-deep));
+  --iw-frame: var(--iw-white);
+  --iw-moon: color-mix(in srgb, var(--iw-yellow) 45%, var(--iw-white));
+  --iw-sun: var(--iw-yellow);
+  --iw-rod: var(--iw-brown);
+  --iw-desk: color-mix(in srgb, var(--iw-orange) 45%, var(--iw-brown));
+  --iw-edge: color-mix(in srgb, var(--iw-orange) 40%, var(--iw-peach));
+  --iw-stem: var(--iw-green-deep);
+  --iw-leaf: color-mix(in srgb, var(--iw-green) 65%, var(--iw-green-deep));
+  --iw-pot: color-mix(in srgb, var(--iw-orange) 55%, var(--iw-peach));
+  --iw-arm: color-mix(in srgb, var(--iw-blue) 45%, #000);
+  --iw-shade: var(--iw-orange);
+  --iw-bulb: var(--iw-moon);
+  --iw-spine: var(--iw-blue);
+  --iw-page: color-mix(in srgb, var(--iw-yellow) 14%, var(--iw-white));
+  --iw-ink: color-mix(in srgb, var(--iw-orange) 30%, var(--iw-peach));
+}
+.idea-example[data-dim=true] {
+  --iw-wall: color-mix(in srgb, var(--iw-blue) 55%, #000);
+  --iw-sky: var(--md-quiz-container-high, #003daa);
+  --iw-hill-far: var(--iw-blue);
+  --iw-hill-near: color-mix(in srgb, var(--iw-blue) 70%, #000);
+  --iw-curtain: color-mix(in srgb, var(--iw-green) 30%, var(--iw-green-deep));
+  --iw-arm: color-mix(in srgb, var(--md-quiz-outline, #b4c5ff) 65%, var(--iw-blue));
+}
 .idea-sheet {
   padding: 4cqw;
   border-radius: 6cqw;
-  background: #142538;
-  color: #fff;
+  background: var(--iw-card);
+  color: var(--iw-on);
   font-size: max(14px, 4.5cqw);
   text-align: left;
   line-height: 1.4;
@@ -13,11 +65,11 @@
 .idea-sheet header span {
   padding: .25em .7em;
   border-radius: 2em;
-  background: #354966;
+  background: var(--iw-raised);
   font-size: .72em;
-  color: #e3efff;
+  color: var(--iw-on-soft);
 }
-.idea-example .idea-sheet p { margin: 2cqw 0 3cqw; color: #d5e1f1; font: inherit; text-wrap: balance; }
+.idea-example .idea-sheet p { margin: 2cqw 0 3cqw; color: var(--iw-on-soft); font: inherit; text-wrap: balance; }
 .idea-example .idea-desk { width: 100%; display: block; border-radius: 3cqw; }
 .idea-curtain { transform-origin: 26px 0; }
 [data-dim=true] .idea-curtain { transform: scaleX(.28); }
@@ -33,13 +85,13 @@
   cursor: pointer;
   border: 0;
   border-radius: 99px;
-  min-height: max(44px, 11cqw);
-  background: #30455e;
-  color: #fff;
+  min-height: max(48px, 11cqw);
+  background: var(--iw-raised);
+  color: var(--iw-on);
   font: inherit;
   font-weight: 650;
 }
-.idea-light button[aria-pressed=true] { background: #99f0ca; color: #103b2e; }
+.idea-light button[aria-pressed=true] { background: var(--iw-picked); color: var(--iw-on-picked); }
 .idea-outputs { display: grid; gap: 1cqw; }
 .idea-outputs > div { display: grid; grid-template-columns: 25% 1fr; align-items: baseline; }
-.idea-outputs b { color: #99f0ca; font: 700 .94em ui-monospace, monospace; }
+.idea-outputs b { color: var(--iw-accent); font: 700 .94em ui-monospace, monospace; }

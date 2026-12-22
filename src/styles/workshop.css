@@ -1494,6 +1494,56 @@
   display: grid;
   gap: 2cqw;
 }
+/* transfer: each cue breaks between its two thoughts. */
+#transfer .cue-stage .intro-cues li { white-space: pre-line; }
+/* ai-prompting: one prompt split into named parts. */
+#ai-prompting .ai-prompt { margin: 0; display: grid; gap: 1.1cqw; }
+#ai-prompting .ai-prompt p {
+  margin: 0;
+  font-size: 1.7cqw;
+  font-weight: 700;
+  color: var(--md-on-surface-variant);
+}
+#ai-prompting .ai-prompt ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.8cqw; }
+#ai-prompting .ai-prompt li {
+  display: grid;
+  gap: 0.5cqw;
+  padding: 1.7cqw 2.2cqw;
+  border-radius: 2cqw;
+  font-size: 1.95cqw;
+  font-weight: 600;
+  line-height: 1.4;
+}
+#ai-prompting .ai-prompt b { font-size: 1.5cqw; }
+/* room-project: the four rooms of the house. */
+#room-project .cue-stage .intro-cues li { white-space: pre-line; }
+#room-project .code-trigger kbd { font-size: 1.3cqw; }
+#room-project .zone-roof {
+  height: 5cqw;
+  margin-bottom: 0.8cqw;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: var(--md-surface-container-highest);
+}
+#room-project .zone-house ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8cqw;
+}
+#room-project .zone-house li {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 0.4cqw;
+  padding: 1.8cqw 0.6cqw 2cqw;
+  border-radius: 2cqw;
+  font-size: 1.7cqw;
+  font-weight: 600;
+  line-height: 1.3;
+}
+#room-project .zone-house strong { font-size: 1.95cqw; margin-bottom: 0.5cqw; }
 /* team-test: the three QC stamps as tonal rows. */
 #team-test .qc-list {
   list-style: none;
@@ -1511,7 +1561,7 @@
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 2cqw;
-  padding: 1.9cqw 2.3cqw;
+  padding: 1.5cqw 2.3cqw;
   border-radius: 2.2cqw;
   background: var(--tone-bg);
   color: var(--tone-on);
@@ -1540,15 +1590,15 @@
 }
 #team-test .qc-badge strong {
   display: block;
-  font-size: 2.4cqw;
+  font-size: 2.6cqw;
   line-height: 1.25;
 }
 #team-test .qc-badge span {
   display: block;
   margin-top: 0.4cqw;
-  font-size: 1.85cqw;
+  font-size: 2.1cqw;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.3;
 }
 
 /* Slides 41–50 (LAB 5 morning): same M3 treatment as slides 2–30. */
@@ -1961,9 +2011,9 @@
   color: var(--md-on-tertiary);
 }
 @media screen and (min-width: 681px), print {
-  #room-project .cue-stage { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
-  #room-project .cue-stage .intro-explain { font-size: 1.85cqw; }
-  #team-test .cue-stage { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  #room-project .cue-stage { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  #team-test .cue-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); }
+  #ai-prompting .cue-stage { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
   #team-test .cue-stage h1 { font-size: 3.25cqw; }
   #ota-bonus .cue-stage h1 { font-size: 3.25cqw; }
   :is(#room-connect, #ota-bonus) .cue-stage .intro-cues li { white-space: pre-line; }
