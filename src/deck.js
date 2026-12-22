@@ -184,6 +184,22 @@ function toggleFullScreen() {
   else if (document.fullscreenEnabled) document.documentElement.requestFullscreen().catch(() => {});
 }
 
+// After a mouse or touch click, give the keys back to the deck. Keyboard users keep their focus.
+function releaseFocus(event) {
+  const control = event.target.closest?.('.slide :is(button, a, [role="button"], input[type="range"])');
+  if (control && control === document.activeElement) control.blur();
+}
+document.addEventListener('click', (event) => {
+  if (event.detail > 0) releaseFocus(event);
+});
+// A slider dragged off its track ends without a click on it.
+for (const type of ['pointerup', 'pointercancel']) {
+  document.addEventListener(type, () => {
+    const active = document.activeElement;
+    if (active?.matches('.slide input[type="range"]')) active.blur();
+  });
+}
+
 function handleKeys(event) {
   if (event.altKey || event.ctrlKey || event.metaKey) return;
   const key = event.key,
@@ -211,7 +227,10 @@ function handleKeys(event) {
     }
   }
   if (!codeModal.hidden || !mapModal.hidden) return;
-  if (event.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName)) return;
+  const target = event.target;
+  if (target?.matches?.('input[type="range"]')) {
+    if (/^(Arrow|Home$|End$)/.test(key)) return;
+  } else if (['INPUT', 'TEXTAREA', 'SELECT'].includes(target?.tagName)) return;
   if ((key.toLowerCase() === 'q' || key === 'ๆ' || code === 'KeyQ') && !event.repeat) {
     audience.close();
     qrOverlay.toggle();
@@ -223,8 +242,18 @@ function handleKeys(event) {
     return;
   }
   if (qrOverlay.isOpen() || audience.isOpen()) return;
+  if (key === ' ' || key === 'Enter') {
+    if (target?.tagName === 'BUTTON') return;
+    const link = target?.closest?.('a[href]');
+    if (link && key === 'Enter') return;
+    const control = link || target?.closest?.('[role="button"]');
+    if (control) {
+      event.preventDefault();
+      if (!event.repeat) control.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+      return;
+    }
+  }
   if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(key)) {
-    if (key === ' ' && event.target && event.target.tagName === 'BUTTON') return;
     event.preventDefault();
     showSlide(state.index + (key === ' ' && event.shiftKey ? -1 : 1));
   } else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(key)) {

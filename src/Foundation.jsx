@@ -149,6 +149,7 @@ export function Strip() {
             onPointerEnter={show(j, right)}
             onPointerDown={show(j, right)}
             onFocus={show(j, right)}
+            onClick={show(j, right)}
           />
         )),
       )}
@@ -479,6 +480,7 @@ export function Rails({ compact = false }) {
             onPointerEnter={pick}
             onPointerDown={pick}
             onFocus={pick}
+            onClick={pick}
           />
         );
       })}
