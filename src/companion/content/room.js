@@ -76,7 +76,7 @@ export default {
   },
   'map-math': {
     type: 'concept',
-    prompt: 'ถ้า A0 อ่านได้ครึ่งทาง (knob ≈ 512) ค่า level จะได้ประมาณเท่าไร?',
+    prompt: 'ถ้า A0 อ่านได้ครึ่งทาง (knob ≈ 512) ค่า level จะได้ประมาณเท่าไร?',
     pairs: [['ค่าดิบจาก A0', '0–1023'], ['PWM ที่ขา D1', '0–255']],
     code: 'int knob = analogRead(A0);\nint level = map(knob, 0, 1023, 0, 255);\nanalogWrite(D1, level);',
     choices: ['ประมาณ 64', 'ประมาณ 127', 'ประมาณ 255', 'ประมาณ 512'],
