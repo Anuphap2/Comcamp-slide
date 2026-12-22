@@ -102,7 +102,7 @@ export const wiring = {
     intro: 'วาง Uno, breadboard และจอ LCD I2C ใน Tinkercad แล้วต่อทีละเส้น',
     steps: [
       { kind: 'safety', text: 'หยุด Simulation ก่อนต่อสาย', from: 'Simulation', to: 'หยุดก่อน' },
-      gndRail(),
+      { ...gndRail(), pin3: 'GND2' },
       { text: 'จอ LCD: GND → ราง −', from: 'LCD GND', to: 'ราง −', color: 'black', pin: 'RN', end: 'LCD_GND', pin3: 'RN_LCD' },
       {
         text: 'จอ LCD: VCC → 5V',
@@ -238,7 +238,7 @@ export const wiring = {
     intro: 'หยิบโมดูล 1 ตัว: Flame, Sound หรือ Water Level',
     steps: [
       usbOff,
-      railsCheck,
+      { ...railsCheck, pin3: 'GND2' },
       { text: 'เซนเซอร์: VCC (+) → ราง +', from: 'เซนเซอร์ VCC', to: 'ราง +', color: 'red', pin: 'RP', end: 'SENS_V', pin3: 'RP_SENS' },
       { text: 'เซนเซอร์: GND (−) → ราง −', from: 'เซนเซอร์ GND', to: 'ราง −', color: 'black', pin: 'RN', end: 'SENS_G', pin3: 'RN_SENS' },
       {
