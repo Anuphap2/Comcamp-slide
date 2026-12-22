@@ -30,6 +30,7 @@ import {
   DayOneWrapVisual,
   EspConnectVisual,
   LocalWifiVisual,
+  MapScaleVisual,
   SixModesVisual,
   OfflineTimerVisual,
   DeadbandVisual,
@@ -599,13 +600,17 @@ export const roomCourse = {
     '09.00–09.04',
     'เซนเซอร์ให้เลขถึง 1023\nแต่ไฟ RGB รับได้แค่ 255',
     null,
-    'ถ้าหมุนครึ่งทาง (knob ≈ 512) ฟังก์ชัน map จะได้ค่า level ประมาณเท่าไร?',
+    'ถ้า A0 อ่านได้ครึ่งทาง (knob ≈ 512) ค่า level จะได้ประมาณเท่าไร?',
     'ชี้ว่านี่คือสูตรแปลงช่วงตัวเลขที่ใช้ซ้ำใน LAB 3 ตอนบ่าย (แปลง 0–1023 เป็นเวลา 5–25 วินาที)',
     {
       view: (
-        <pre marks={['1023', '255']}>
-          {'int knob = analogRead(A1);\nint level = map(knob, 0, 1023, 0, 255);\nanalogWrite(9, level);'}
-        </pre>
+        <>
+          {labCode(
+            'int knob = analogRead(A0);\nint level = map(knob, 0, 1023, 0, 255);\nanalogWrite(D1, level);',
+            ['1023', '255'],
+          )}
+          <MapScaleVisual />
+        </>
       ),
       codeFile: 'SmartRoom.ino',
       cues: ['ดูเลขที่ไฮไลต์ในบรรทัด map'],
@@ -1022,13 +1027,19 @@ export const roomCourse = {
   network: lesson(
     wifiLab,
     '09.37–09.45',
-    'มือถือขึ้น "ไม่มีเน็ต" แต่ทำไมเปิดเว็บได้?',
+    'มือถือขึ้น "ไม่มีเน็ต"\nแต่ทำไมเปิดเว็บได้?',
     null,
     'เอามือบัง LDR แล้วดูกราฟบนมือถือ',
     '',
     {
       view: <LocalWifiVisual />,
-      cues: ['ต่อ Wi-Fi Room_Ton แล้วพิมพ์ http://192.168.4.1 บนมือถือ'],
+      codeFile: wifi,
+      cues: [
+        'บนคอม: เปิด SmartRoom.ino แก้ ROOM_NAME ตั้ง USE_LAB_WIFI 0 แล้วอัปโหลด',
+        'เปิด Serial 115200 กด RST แล้วจดรหัสใหม่',
+        'มือถือต่อ Wi-Fi ชื่อห้องเรา ถ้าเตือนว่าไม่มีเน็ต กด “เชื่อมต่อต่อไป”',
+        'เปิดแท็บใหม่ พิมพ์ http://192.168.4.1',
+      ],
       numbered: true,
     },
   ),
@@ -1068,18 +1079,18 @@ export const roomCourse = {
     '10.00–10.06',
     'มือถือรู้ได้ยังไงว่าเพื่อนกด D7?',
     null,
-    'ชี้ว่าค่าไหนมาจากเซนเซอร์ ค่าไหนมาจากโปรแกรม',
+    'ค่าไหนมาจากเซนเซอร์ ค่าไหนมาจากโปรแกรม?',
     'ตัวอย่างแสดงเนื้อหาย่อ ไม่ต้องพิมพ์ POST เข้าช่องที่อยู่ left คือวินาทีที่ยังเหลือในรอบที่เริ่มผ่านปุ่มจับเวลา',
     {
       view: (
-        <pre marks={['"mode": 1', 'mode=0']}>
-          {'GET /status\n\n{ "mode": 1, "light": 625,\n  "temp": 28, "left": 12 }\n\nPOST /control\nmode=0'}
+        <pre marks={['GET /status', 'POST /control']}>
+          {'GET /status\n\n{\n  "mode": 1,\n  "light": 625,\n  "temp": 28,\n  "left": 12\n}\n\nPOST /control\nmode=0'}
         </pre>
       ),
       cues: [
-        'เปิด http://192.168.4.1/status ในอีกแท็บ',
-        'กด D7 แล้วโหลดแท็บซ้ำ mode 0 = Auto, 1 = Focus',
-        'เลือก Auto บนเว็บ แล้วโหลดแท็บซ้ำ',
+        'หา GET กับ POST บนจอ อันไหนถาม อันไหนสั่ง?',
+        'อ่าน JSON ใน { } แล้วเดาว่าแต่ละค่าคืออะไร',
+        'ทายว่าถ้าเพื่อนกด D7 ค่าไหนจะเปลี่ยน',
       ],
       numbered: true,
     },
@@ -1153,7 +1164,7 @@ export const roomCourse = {
       view: <RuleDemo />,
       codeFile: wifi,
       cues: [
-        'อัปโหลด SmartRoom.ino แล้วเปิด “กฎอัตโนมัติ IF-THEN” บนมือถือ',
+        'เปิด http://192.168.4.1 บนมือถือ เลื่อนหา “กฎอัตโนมัติ IF-THEN”',
         'เลือกเซนเซอร์ ตั้งเกณฑ์และสีไฟ แล้วติ๊ก “เปิดใช้”',
         'กด “บันทึกกฎ” แล้วปิด Wi-Fi มือถือ ลองบัง LDR ถ้าใช้กฎแสง',
       ],

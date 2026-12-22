@@ -1569,6 +1569,12 @@
   border-radius: 1.6cqw;
   padding: 0.7cqw 1.3cqw;
 }
+/* Slide 41: an outline marks "not yet usable"; the label must still be readable from the back. */
+#uno-web .room-demo .btn:disabled {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--md-outline);
+  color: var(--md-on-surface-variant);
+}
 /* NodeMCU photo callouts (EspPhoto.jsx): ok = safe pin, bad = never power from it. */
 .esp-call-ok .uno-call-leader { stroke: var(--md-primary); }
 .esp-call-ok .uno-call-dot,
@@ -1982,6 +1988,19 @@
   }
   #map-math .cue-stage figure pre {
     font-size: 1.6cqw;
+  }
+  #map-math .cue-stage figure {
+    display: grid;
+    gap: 2.4cqw;
+  }
+  #network .cue-stage {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+  #network .cue-stage .intro-explain {
+    font-size: 1.85cqw;
+  }
+  #network .cue-stage h1 {
+    font-size: 3.25cqw;
   }
 }
 #dht-signal .dht-tile .dht-cue {

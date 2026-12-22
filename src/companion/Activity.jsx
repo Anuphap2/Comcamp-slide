@@ -85,6 +85,7 @@ const presets = [
   ['ปิดไฟ', [0, 0, 0]],
 ];
 const channels = ['แดง', 'เขียว', 'น้ำเงิน'];
+const rgbPins = ['D1', 'D2', 'D5'];
 
 const duty = value => Math.round(value / 255 * 100);
 
@@ -97,8 +98,7 @@ function PwmWave({ value }) {
   </svg>;
 }
 
-function Mixer() {
-  const [values, mix] = useState(presets[1][1]);
+function Mixer({ values = presets[1][1], mix }) {
   return <div className="mixer">
     <div className="mix-preview">
       <div className="mix-led" style={{ color: 'rgb(' + values.join(',') + ')' }} />
@@ -117,17 +117,17 @@ function Mixer() {
     </div>
     {values.map((v, i) => <label key={i} data-channel={i}>
       <b>{'RGB'[i]}</b>
-      <input type="range" aria-label={'PWM สี' + channels[i] + ' ขา ' + (9 + i)}
+      <input type="range" aria-label={'PWM สี' + channels[i] + ' ขา ' + rgbPins[i]}
         aria-valuetext={v + ' จาก 255 เปิดไฟ ' + duty(v) + '%'}
         max="255" value={v} style={{ '--level': v / 255 * 100 + '%' }}
         onChange={e => mix(values.map((n, j) => i === j ? e.target.valueAsNumber : n))} />
       <output>{v}</output>
     </label>)}
-    <pre className="lesson-code"><code>{values.map((v, i) => <span key={i}>analogWrite({9 + i}, <mark>{v}</mark>); <span className="comment">// {'RGB'[i]}</span>{i < 2 && '\n'}</span>)}</code></pre>
+    <pre className="lesson-code"><code>{values.map((v, i) => <span key={i}>analogWrite({rgbPins[i]}, <mark>{v}</mark>); <span className="comment">// {'RGB'[i]}</span>{i < 2 && '\n'}</span>)}</code></pre>
   </div>;
 }
 
-export function Activity({ id }) {
+export function Activity({ id, answer, onAnswer }) {
   if (pinGroups[id]) return <PinFinder id={id} />;
   switch (id) {
     case 'welcome': return <img className="camp-uno" src={boards.uno.image} alt="Arduino Uno R3" />;
@@ -137,7 +137,7 @@ export function Activity({ id }) {
       return <Switch digital={id === 'digital' || id === 'sense-button'} initial={id === 'circuit-closed'} />;
     case 'analog-light': return <Light />;
     case 'room-rule': return <RuleDemo />;
-    case 'rgb-pwm': return <Mixer />;
+    case 'rgb-pwm': return <Mixer values={answer} mix={onAnswer} />;
     default: return null;
   }
 }
