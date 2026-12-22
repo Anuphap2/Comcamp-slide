@@ -4,6 +4,8 @@ export const boards = {
     width: 1400,
     height: 921,
     usb: { x: 275, y: 296 }, // USB-B connector (safety "unplug USB" step)
+    // Breadboard rails drawn past the photo's edge, beside the power pins; `x` + `step` * n is the n-th wire.
+    rail: { from: 921, to: 1098, RP: { x: 763, y: 985, step: -74 }, RN: { x: 874, y: 1045, step: 74 } },
     pins: {
       '3V3': { x: 763, y: 804, label: '3.3V' },
       '5V': { x: 800, y: 804, label: '5V' },
@@ -33,10 +35,13 @@ export const boards = {
     width: 1400,
     height: 875,
     usb: { x: 1292, y: 440 }, // micro-USB connector
+    rail: { from: -177, to: 0, RP: { x: 1137, y: -118, step: 55 }, RN: { x: 975, y: -58, step: -55 } },
     pins: {
-      '3V3': { x: 591, y: 135, label: '3V3' },
-      GND: { x: 645, y: 135, label: 'GND' },
+      '3V3': { x: 1083, y: 135, label: '3V3' },
+      GND: { x: 1028, y: 135, label: 'GND' },
       A0: { x: 318, y: 738, label: 'A0' },
+      VIN: { x: 1083, y: 738, label: 'VIN' },
+      VU: { x: 427, y: 738, label: 'VU' },
       D1: { x: 373, y: 135, label: 'D1' },
       D2: { x: 427, y: 135, label: 'D2' },
       D5: { x: 700, y: 135, label: 'D5' },

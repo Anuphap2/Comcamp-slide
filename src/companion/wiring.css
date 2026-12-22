@@ -22,13 +22,32 @@
 .wp-stage {
   position: relative;
   width: 100%;
+  aspect-ratio: 5 / 3; /* STAGE_RATIO in WiringPlayer.jsx */
   overflow: hidden;
   border-radius: var(--md-shape-xl);
-  background: var(--md-sys-color-surface-container-lowest);
+  background: #f1f2f4; /* the photos' own white, in both themes */
+}
+.wp-rails rect { fill: #fff; stroke: #cbd5e1; stroke-width: 3; }
+.wp-rail-sign {
+  position: absolute;
+  left: 6px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
 }
 
-/* The "ดู 3D" button matches the board picker on the other pages. */
-.wp-stepbar .wp-btn { padding: 0 18px; }
+.wp-legend .wp-3d {
+  min-height: 48px;
+  margin-left: auto;
+  padding: 0 18px;
+}
 
 /* 3D box: Board3D and the box read the deck's --md-* tokens */
 .wp-sheet {
@@ -132,8 +151,8 @@ body:has(.wp-sheet) .cmp-app { visibility: hidden; }
 
 .wp-board {
   position: absolute;
-  inset: 0;
-  transform-origin: 50% 50%;
+  left: 0;
+  top: 0;
   transition: transform var(--md-dur-fast) var(--md-spring-fast-effects);
 }
 
@@ -155,11 +174,8 @@ body:has(.wp-sheet) .cmp-app { visibility: hidden; }
   display: block;
   width: 100%;
   height: 100%;
+  overflow: visible;
   pointer-events: none;
-}
-
-.wp-wire--done {
-  opacity: 0.3;
 }
 
 .wp-mask-draw {
@@ -203,20 +219,18 @@ body:has(.wp-sheet) .cmp-app { visibility: hidden; }
   flex-direction: column;
   align-items: center;
   gap: 1px;
-  /* The board zooms 1.55× and the label is 16% of its width from the pin. */
-  max-width: 25%;
-  padding: 5px 6px;
+  width: max-content;
+  white-space: nowrap;
+  padding: 5px 12px;
   border: 2px solid var(--md-sys-color-primary);
   border-radius: var(--md-shape-md);
   background: var(--md-sys-color-inverse-surface);
   color: var(--md-sys-color-inverse-on-surface);
   box-shadow: var(--md-elev-1);
-  font-size: clamp(10.5px, 2.9vw, 13px);
+  font-size: 14px;
   font-weight: 650;
-  line-height: 1.25;
+  line-height: 1.4;
   text-align: center;
-  white-space: normal;
-  overflow-wrap: anywhere;
 }
 
 .wp-chip--safety {
@@ -226,20 +240,18 @@ body:has(.wp-sheet) .cmp-app { visibility: hidden; }
 .wp-chip-icon {
   width: 18px;
   height: 18px;
-  color: var(--md-sys-color-error);
 }
 
 .wp-chip-to {
-  font-size: 0.88em;
-  font-weight: 500;
-  opacity: 0.85;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .wp-legend {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-  padding: 0 8px;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 0 0 0 8px;
   color: var(--md-sys-color-on-surface-variant);
   font-size: 13px;
   font-weight: 500;
@@ -253,8 +265,12 @@ body:has(.wp-sheet) .cmp-app { visibility: hidden; }
 }
 
 .wp-swatch {
-  width: 16px;
-  height: 4px;
+  display: flex;
+  gap: 2px;
+}
+.wp-swatch i {
+  width: 12px;
+  height: 5px;
   border-radius: 2px;
 }
 
@@ -262,19 +278,12 @@ body:has(.wp-sheet) .cmp-app { visibility: hidden; }
 
 .wp-current {
   display: grid;
-  gap: 14px;
-  padding: 20px;
+  gap: 10px;
+  padding: 14px 16px 16px;
   border-radius: var(--md-shape-xl);
   background: var(--md-sys-color-surface-container);
 }
-
-.wp-stepbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
+.wp-current:focus { outline: 0; }
 
 .wp-counter {
   color: var(--md-sys-color-on-surface-variant);
@@ -307,7 +316,7 @@ body:has(.wp-sheet) .cmp-app { visibility: hidden; }
 }
 
 .wp-step-text {
-  font-size: 24px;
+  font-size: 21px;
   font-weight: 650;
   line-height: 1.45;
   letter-spacing: -0.01em;
