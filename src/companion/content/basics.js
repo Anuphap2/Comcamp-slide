@@ -75,7 +75,7 @@ export default {
   'circuit-closed': {
     type: 'concept',
     prompt: 'ไล่ลูกศรในรูปตอนกดสวิตช์ให้ครบวง',
-    steps: ['5V → ตัวต้านทาน 330 Ω → LED → สวิตช์ → GND'],
+    steps: ['5V → ตัวต้านทาน 330 Ω → LED → สวิตช์\u00a0→\u00a0GND'],
     warning: 'ห้ามต่อสายจาก 5V ไป GND ตรง ๆ',
   },
   breadboard: {

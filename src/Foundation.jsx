@@ -350,7 +350,7 @@ function Parts({ electric = false }) {
         ตัวส่งเสียง
       </text>
       <g transform="translate(407 273) rotate(-90)">
-        <svg x="-66" y="-100" width="132" height="200" viewBox="57 55 520 785">
+        <svg x="-58" y="-88" width="116" height="176" viewBox="57 55 520 785">
           <image href="./images/breadboard.webp" width="1250" height="920" />
         </svg>
       </g>
