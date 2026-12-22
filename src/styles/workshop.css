@@ -1118,6 +1118,9 @@
   #lab1 .cue-stage {
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   }
+  #bell-code .cue-stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
 }
 .teaching.slide-lab .cue-stage figure pre {
   background: var(--md-surface-container-low);
@@ -1252,6 +1255,17 @@
 #digital .pullup-stage {
   align-items: center;
   gap: 4cqw;
+}
+@media screen and (min-width: 681px), print {
+  .teaching#digital .pullup-stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.62fr);
+  }
+}
+.teaching#digital :is(.pu-label, .pu-rail-text, .pu-pin-text, .pu-read-label, .pu-cap-text, .pu-gnd-text) {
+  font-size: 15.5px;
+}
+.teaching#digital :is(.pu-code-text, .pu-code-res) {
+  font-size: 15.5px;
 }
 #digital .pullup-side {
   display: grid;

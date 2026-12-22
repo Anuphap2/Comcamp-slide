@@ -69,66 +69,78 @@ export function CampRoadmapVisual() {
   );
 }
 
-// 2. first-boot: Uno -> USB -> Serial Monitor visual
+// 2. first-boot: computer -> Uno -> back to the computer's Serial Monitor
 export function FirstBootVisual() {
+  const tile = (x, title, sub) => (
+    <g>
+      <rect x={x} y={8} width={190} height={96} rx={16} fill={t('ok', 'container')} stroke={OUTLINE} strokeWidth="1" />
+      <text x={x + 95} y={50} textAnchor="middle" fill={t('ok', 'on')} fontSize="23" fontWeight="700">
+        {title}
+      </text>
+      <text x={x + 95} y={84} textAnchor="middle" fill={t('ok', 'on')} fontSize="18" fontWeight="600">
+        {sub}
+      </text>
+    </g>
+  );
   return (
-    <Box label="ส่งโค้ด FirstBoot ผ่าน USB แล้วอ่านชื่อตัวเองบน Serial Monitor 9600" h={185}>
-      <rect x={8} y={32} width={138} height={112} rx={16} fill={t('ok', 'container')} stroke={OUTLINE} strokeWidth="1" />
-      <text x={77} y={78} textAnchor="middle" fill={t('ok', 'on')} fontSize="19" fontWeight="700">
-        Uno R3
-      </text>
-      <text x={77} y={108} textAnchor="middle" fill={t('ok', 'on')} fontSize="15" fontWeight="600">
-        เสียบสาย USB
-      </text>
+    <Box label="คอมอัปโหลดโค้ดลง Uno แล้ว Uno ส่งข้อความกลับมาที่ Serial Monitor 9600 บนคอม" h={322}>
+      {tile(8, 'คอม', 'Arduino IDE')}
+      {tile(322, 'Uno R3', 'เสียบสาย USB')}
 
-      <path d="M150 88 H212" stroke={t('ok', 'accent')} strokeWidth="5" markerEnd="url(#arr-teal)" />
-      <text x={181} y={74} textAnchor="middle" fill={t('ok', 'accent')} fontSize="14" fontWeight="700">
+      <path d="M206 56 H312" stroke={t('ok', 'accent')} strokeWidth="5" markerEnd="url(#arr-teal)" />
+      <text x={260} y={42} textAnchor="middle" fill={t('ok', 'accent')} fontSize="18" fontWeight="700">
         Upload
       </text>
 
-      <rect x={222} y={14} width={290} height={154} rx={16} fill={CODE_BG} />
-      <rect x={222} y={14} width={290} height={34} rx={14} fill={CODE_HEADER} />
-      <text x={240} y={36} fill={CODE_MINT} fontSize="14" fontWeight="700" fontFamily="var(--mono)">
+      <path d="M430 108 V232 H390" fill="none" stroke={t('ok', 'accent')} strokeWidth="5" markerEnd="url(#arr-teal)" />
+      <text x={442} y={172} fill={t('ok', 'accent')} fontSize="18" fontWeight="700">
+        ส่งกลับ
+      </text>
+
+      <rect x={8} y={150} width={372} height={164} rx={16} fill={CODE_BG} />
+      <rect x={8} y={150} width={372} height={40} rx={14} fill={CODE_HEADER} />
+      <text x={26} y={177} fill={CODE_MINT} fontSize="18" fontWeight="700" fontFamily="var(--mono)">
         Serial Monitor · 9600
       </text>
-      <text x={244} y={82} fill={CODE_AMBER} fontSize="22" fontWeight="700" fontFamily="var(--mono)">
+      <text x={28} y={224} fill={CODE_AMBER} fontSize="22" fontWeight="700" fontFamily="var(--mono)">
         TON  &lt;── ชื่อเรา
       </text>
-      <text x={244} y={114} fill={CODE_TEXT} fontSize="20" fontWeight="600" fontFamily="var(--mono)">
+      <text x={28} y={260} fill={CODE_TEXT} fontSize="20" fontWeight="600" fontFamily="var(--mono)">
         READY
       </text>
-      <text x={244} y={144} fill={CODE_DIM} fontSize="20" fontWeight="600" fontFamily="var(--mono)">
+      <text x={28} y={294} fill={CODE_DIM} fontSize="20" fontWeight="600" fontFamily="var(--mono)">
         READY ... (ทุก 1 วิ)
       </text>
     </Box>
   );
 }
 
-// 3. lab1: Doorbell 3-step visual flow
+// 3. lab1: what the LCD shows after each press
 export function DoorbellFlowVisual() {
   const steps = [
-    ['กด D2', 'RING', 'กริ่งดังปกติ', 'ok'],
-    ['กด D3', 'QUIET', 'เงียบ · นับคนกด', 'warn'],
-    ['กด D3 อีกที', 'missed:3', 'สรุปยอดที่พลาด', 'ok'],
+    ['กด D2', 'กริ่งดังปกติ', '>> DING-DONG! <<', 'ok'],
+    ['กด D3', 'เข้าโหมดเงียบ', 'DND  Missed:0', 'warn'],
+    ['กด D2 สามครั้ง', 'เงียบ แต่ยังนับ', 'DND  Missed:3', 'warn'],
+    ['กด D3 อีกที', 'สรุปยอดที่พลาด', 'Missed: 3 call', 'ok'],
   ];
   return (
-    <Box label="จังหวะการทำงานของกริ่ง 3 ขั้น: RING, QUIET และ missed:3" h={170}>
-      {steps.map(([btn, out, desc, tone], i) => {
-        const x = 6 + i * 174;
+    <Box label="จอ LCD ตามการกด: กด D2 ขึ้น DING-DONG!, กด D3 เข้า DND, กด D2 สามครั้งนับ Missed:3, กด D3 อีกทีสรุป Missed: 3 call" h={390}>
+      {steps.map(([btn, desc, line, tone], i) => {
+        const y = 4 + i * 98;
         return (
           <g key={btn}>
-            <rect x={x} y={12} width={158} height={144} rx={16} fill={t(tone, 'container')} stroke={OUTLINE} strokeWidth="1" />
-            <text x={x + 79} y={44} textAnchor="middle" fill={t(tone, 'on')} fontSize="16" fontWeight="700">
+            <text x={4} y={y + 36} fill={t(tone, 'accent')} fontSize="23" fontWeight="700">
               {btn}
             </text>
-            <rect x={x + 18} y={58} width={122} height={42} rx={12} fill={CODE_BG} />
-            <text x={x + 79} y={86} textAnchor="middle" fill={CODE_MINT} fontSize="19" fontWeight="700" fontFamily="var(--mono)">
-              {out}
-            </text>
-            <text x={x + 79} y={132} textAnchor="middle" fill={t(tone, 'on')} fontSize="15" fontWeight="600">
+            <text x={4} y={y + 68} fill={ON_VARIANT} fontSize="20" fontWeight="600">
               {desc}
             </text>
-            {i < 2 && <path d={`M${x + 162} 78 l6 6 l-6 6`} fill="none" stroke={ON_VARIANT} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />}
+            <rect x={216} y={y} width={300} height={86} rx={12} fill={t(tone, 'container')} stroke={OUTLINE} strokeWidth="1" />
+            {['ROOM #01', line].map((text, row) => (
+              <text key={row} x={240} y={y + 35 + row * 33} fill={t(tone, 'on')} fontSize="22" fontWeight="700" fontFamily="var(--mono)" style={{ whiteSpace: 'pre' }}>
+                {text}
+              </text>
+            ))}
           </g>
         );
       })}
