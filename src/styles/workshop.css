@@ -1269,12 +1269,6 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
   }
 }
-.teaching#digital :is(.pu-label, .pu-rail-text, .pu-pin-text, .pu-cap-text, .pu-gnd-text) {
-  font-size: 15.5px;
-}
-.teaching#digital :is(.pu-read-label, .pu-code-text, .pu-code-res) {
-  font-size: 14.5px;
-}
 #digital .pullup-side {
   display: grid;
   gap: 2.4cqw;
@@ -1289,7 +1283,7 @@
   white-space: pre-line;
 }
 #digital .pullup-stage[data-pressed='true'] #pu-state-title {
-  color: var(--md-primary);
+  color: var(--md-on-surface-variant);
 }
 #digital .pu-button {
   appearance: none;
@@ -1308,32 +1302,40 @@
 #digital .pu-button:active {
   background: color-mix(in srgb, var(--md-on-primary-container) 12%, var(--md-primary-container));
 }
+/* Red = joined to 5V, dark = joined to GND: the wire at D2 and the reading change side together. */
+#digital .pullup-stage { --pu-side: var(--md-error); --pu-on-side: var(--md-on-error); }
+#digital .pullup-stage[data-pressed='true'] { --pu-side: var(--md-on-surface-variant); --pu-on-side: var(--md-surface); }
+#digital #pullup-sim text { font-family: var(--plain); font-size: 17px; font-weight: 600; }
+#digital #pullup-sim :is(.pu-rail-text, .pu-gnd-text, .pu-read-label, .pu-read-value) { font-family: var(--mono); font-weight: 700; }
+#digital #pullup-sim .pu-sw-text { font-size: 19px; font-weight: 700; }
+#digital #pullup-sim .pu-read-value { font-size: 34px; }
+@media screen and (min-width: 681px), print {
+  #digital #pullup-sim svg { height: 36.5cqw; max-height: none; }
+}
 #digital .pu-tile { fill: var(--md-surface-container); }
 #digital .pu-chip { fill: var(--md-surface-container-lowest); }
 #digital .pu-label { fill: var(--md-on-surface-variant); }
+#digital :is(.pu-pin-text, .pu-sw-text) { fill: var(--md-on-surface); }
+#digital :is(.pu-5v, .pu-0v, .pu-level, .pu-resistor, .pu-stem, .pu-bar) { fill: none; stroke-width: 6; stroke-linejoin: round; }
+#digital .pu-5v { stroke: var(--md-error); }
+#digital .pu-0v { stroke: var(--md-on-surface-variant); }
+#digital .pu-level { stroke: var(--pu-side); }
+#digital .pu-resistor { stroke: var(--md-outline); stroke-width: 4; }
 #digital .pu-rail { fill: var(--md-error); }
 #digital .pu-rail-text { fill: var(--md-on-error); }
-#digital .pu-resistor { stroke: var(--md-on-surface-variant); }
-#digital .pu-pin { fill: var(--md-on-surface); }
-#digital .pu-pin-text { fill: var(--md-on-surface); }
-#digital .pu-wire { stroke: var(--md-outline); }
-#digital .pu-node { fill: var(--md-on-surface); }
-#digital .pu-read { fill: var(--md-inverse-surface); stroke: var(--md-error); stroke-width: 3; }
-#digital .pu-read-label { fill: var(--md-inverse-on-surface); }
-#digital .pu-read-value { fill: var(--md-error-container); }
-#digital .pullup-stage[data-pressed='true'] .pu-read { stroke: var(--md-inverse-primary); }
-#digital .pullup-stage[data-pressed='true'] .pu-read-value { fill: var(--md-inverse-primary); }
-#digital .pu-arm { stroke: var(--md-on-surface); }
-#digital .pu-cap { fill: var(--md-surface-container-lowest); }
-#digital .pu-cap-text { fill: var(--md-on-surface); }
-#digital .pullup-stage[data-pressed='true'] .pu-cap { fill: var(--md-primary-container); }
-#digital .pullup-stage[data-pressed='true'] .pu-cap-text { fill: var(--md-on-primary-container); }
 #digital .pu-gnd { fill: var(--md-on-surface-variant); }
 #digital .pu-gnd-text { fill: var(--md-surface); }
-#digital .pu-code { fill: var(--md-surface-container-lowest); }
-#digital .pu-code-text { fill: var(--md-on-surface); }
-#digital .pu-code-res { fill: var(--md-on-surface-variant); }
-#digital .pullup-stage[data-pressed='true'] .pu-code-res { fill: var(--md-primary); }
+#digital .pu-node { fill: var(--pu-side); }
+#digital :is(.pu-pin, .pu-contact) { fill: var(--md-on-surface); }
+#digital .pu-read { fill: var(--pu-side); }
+#digital :is(.pu-read-label, .pu-read-value) { fill: var(--pu-on-side); }
+#digital :is(.pu-stem, .pu-bar) { stroke: var(--md-on-surface); stroke-linecap: round; }
+#digital .pu-cap { fill: #fbbf24; stroke: var(--md-on-surface); stroke-width: 3; }
+#digital .pullup-stage[data-pressed='true'] .pu-plunger { transform: translateX(28px); }
+@media (prefers-reduced-motion: no-preference) {
+  #digital .pu-plunger { transition: transform var(--md-dur-short) var(--md-ease-standard); }
+  #digital :is(.pu-level, .pu-node, .pu-read) { transition: fill var(--md-dur-short) var(--md-ease-standard), stroke var(--md-dur-short) var(--md-ease-standard); }
+}
 
 /* Slide 20 (#arduino-ide-steps): IDE toolbar mock + three numbered step cards. */
 #arduino-ide-steps .body {

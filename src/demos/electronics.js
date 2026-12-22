@@ -165,20 +165,14 @@ if (puBtn) {
   let pressed = false;
   function drawButton(value) {
     pressed = value;
-    document.getElementById('pu-flow-high').style.display = pressed ? 'none' : '';
-    document.getElementById('pu-flow-low').style.display = pressed ? '' : 'none';
-    const arm = document.getElementById('pu-switch-arm');
-    arm.setAttribute('x2', pressed ? '150' : '122');
-    arm.setAttribute('y2', pressed ? '216' : '208');
-    document.getElementById('pu-sw-label').textContent = pressed ? 'กดลง!' : 'ปล่อย';
-    document.getElementById('pu-d2-text').textContent = pressed ? 'LOW (0V)' : 'HIGH (5V)';
-    document.getElementById('pu-d2-sub').textContent = pressed ? '= ปุ่มถูกกดอยู่!' : '= ยังไม่ได้กดปุ่ม';
-    document.getElementById('pu-code-res').textContent = pressed ? '→ true' : '→ false';
+    document.getElementById('pu-d2-text').textContent = pressed ? 'LOW (0)' : 'HIGH (1)';
+    document.getElementById('pu-sw-label').textContent = pressed ? 'กดปุ่ม' : 'ปล่อยปุ่ม';
+    document.getElementById('pu-sw-sub').textContent = pressed ? 'D2 ต่อถึง GND แล้ว' : 'ทางลง GND ขาดอยู่';
     document.getElementById('pu-state-title').textContent = pressed
-      ? 'ตอนนี้:\nกดปุ่มลง → อ่านได้ LOW!'
+      ? 'ตอนนี้:\nกดปุ่ม → อ่านได้ LOW'
       : 'ตอนนี้:\nปล่อยปุ่ม → อ่านได้ HIGH';
     puBtn.closest('.pullup-stage').dataset.pressed = String(pressed);
-    puBtn.textContent = pressed ? 'ปล่อยปุ่ม (ดึงกลับไป HIGH)' : 'ลองกดปุ่มลง (ดึงขา D2 ลง GND)';
+    puBtn.textContent = pressed ? 'ปล่อยปุ่ม' : 'ลองกดปุ่ม';
   }
   const slide = puBtn.closest('.autoplay');
   if (slide) followSlide(slide, 4500, (i) => drawButton(i % 2 === 1));
