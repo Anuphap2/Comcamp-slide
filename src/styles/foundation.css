@@ -207,7 +207,13 @@ body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
         .wu-port > section,
         .wu-help,
         .credit-list > li,
-        .credit-note
+        .credit-note,
+        /* Extra lessons in the full deck (?all=1). */
+        .lesson-split > :not(:has(h1), .sequence),
+        .lesson-split > :has(h1) > :not(.intro-cues),
+        .hub-walk > *,
+        .lesson-stage > .grid-2-wide > *,
+        .sequence > li
       ):not(.hub-quiz > .card h1) {
       animation: page-enter 360ms cubic-bezier(0.16, 1, 0.3, 1) var(--enter-delay, 60ms) backwards;
     }
@@ -229,13 +235,17 @@ body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
         .lesson-stage > .lesson-hint, .lesson-end, .slide-legend,
         .cover-credit, .credit-note) { --enter-delay: 240ms; }
 
+    & :where(.lesson-split, .hub-walk, .lesson-stage > .grid-2-wide, .sequence) > :where(:nth-child(2)) { --enter-delay: 120ms; }
+    & :where(.sequence) > :where(:nth-child(3)) { --enter-delay: 180ms; }
+    & :where(.sequence) > :where(:nth-child(n + 4)) { --enter-delay: 240ms; }
+
     /* Slide 1: the mark leads, then the words. The hero picture keeps its own place. */
     &#welcome :where(h1) { --enter-delay: 60ms; }
     &#welcome :where(.intro-explain > p) { --enter-delay: 120ms; }
     &#welcome :where(.intro-explain > .cover-topic) { --enter-delay: 180ms; }
   }
   /* Slide 4: the zone callouts land on the photo as it settles, from oversize. */
-  .scene-on.foundation#meet-board .uno-call {
+  .scene-on.foundation#meet-board[data-entering] .uno-call {
     transform-box: fill-box;
     transform-origin: center;
     animation: call-land 320ms cubic-bezier(0.16, 1, 0.3, 1) calc(300ms + var(--i) * 50ms) backwards;

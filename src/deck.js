@@ -9,6 +9,7 @@ import { createAudienceTracker } from './live/audience.js';
 
 const progressBar = document.getElementById('deck-progress-bar');
 const state = { index: 0, lastSlideChange: Date.now() };
+let enteringTimer = 0;
 const audience = createAudienceTracker({ slides, state, showSlide });
 const { scriptDrawer, toggleScriptDrawer, openPresenterPopup, refreshPresenter } = createPresenter({
   state,
@@ -41,6 +42,12 @@ function showSlide(target, updateAddress = true) {
     slide.classList.remove('scene-on');
     void slide.offsetWidth;
     slide.classList.add('scene-on');
+    // For entrances inside parts that remount on the same slide (2D/3D on slide 4): CSS
+    // drops them once the slide has arrived, so switching back does not replay them.
+    clearTimeout(enteringTimer);
+    delete active.dataset.entering;
+    slide.dataset.entering = '';
+    enteringTimer = setTimeout(() => delete slide.dataset.entering, 1000);
   }
   slide.dispatchEvent(new Event('slideenter'));
   window.scrollTo(0, 0);
