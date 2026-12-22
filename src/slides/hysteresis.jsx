@@ -184,13 +184,13 @@ export default function Hysteresis() {
                 <text x="196" y="200" {...plotLabel} fill="var(--md-on-tertiary-container)">
                   280 ติด
                 </text>
-                <text x="300" y="90" {...plotLabel} fill="var(--md-on-tertiary-container)">
+                <text x="300" y="86" {...plotLabel} fill="var(--md-on-tertiary-container)">
                   340
                 </text>
                 <text x="404" y="40" {...plotLabel} fill="var(--md-on-surface-variant)">
                   420 ดับ
                 </text>
-                <text x="508" y="138" {...plotLabel} fill="var(--md-on-surface-variant)">
+                <text x="508" y="86" {...plotLabel} fill="var(--md-on-surface-variant)">
                   340
                 </text>
               </g>
