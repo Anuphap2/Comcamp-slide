@@ -149,10 +149,9 @@ body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
   white-space: nowrap;
 }
 
-/* Page-enter choreography (pages 2–6). The slide frame and folio cut hard; only the
-   content travels. Next page arrives from the right, previous from the left: one short
-   decelerating move (most travel in the first ~100 ms, long tail, no bounce), then the
-   items of a group follow 60 ms apart in reading order. Reset by .scene-on in deck.js. */
+/* Page enter. The header line, folio, progress bar and HUD cut hard; only content travels:
+   from the right going forward, from the left going back, one decelerating move with no
+   bounce. Reset by .scene-on in deck.js. */
 @keyframes page-enter {
   from {
     opacity: 0;
@@ -171,9 +170,82 @@ body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
 .slide[data-enter='back'] {
   --enter-dx: -2.4cqw;
 }
-/* Polished slides 2–30 opt in by id. */
+/* Main deck. Each visible block is one unit (a container or its items, never both), and
+   sets its turn in --enter-delay: heading 0, then reading order 60 ms apart, capped at
+   240 ms, so every slide is settled by 600 ms. Fill is `backwards` only: a finished entrance
+   leaves no transform, stacking context or containing block behind. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  .scene-on:is(#night-before, #two-builds, #meet-board, #kit-basics, #kit-sensors, #uno-power,
+  .scene-on:is(.foundation, .teaching) {
+    & :is(
+        h1,
+        .intro-cues > li,
+        .intro-explain > :not(.intro-cues),
+        .intro-stage:not(.welcome-slide *) > figure,
+        .cover-mark,
+        .cover-credit,
+        .hub-quiz > .card,
+        .hub-quiz > div:not(.card) > *,
+        .lesson-stage > .lesson-hint,
+        .lesson-end,
+        .lesson-stage > .grid-2 > figure,
+        .static-step,
+        .roadmap-card,
+        .slide-legend,
+        .room-demo,
+        .pullup-stage > *,
+        .ide-mock,
+        .ide-steps > li,
+        .ide-note,
+        .al-side > *,
+        .al-diagram,
+        .dht-tile,
+        .hy-stage > *,
+        .pwm-controls > :not(.intro-cues),
+        .pwm-wave,
+        .wu-pitch > li,
+        .wu-shark > div,
+        .wu-port > section,
+        .wu-help,
+        .credit-list > li,
+        .credit-note
+      ):not(.hub-quiz > .card h1) {
+      animation: page-enter 360ms cubic-bezier(0.16, 1, 0.3, 1) var(--enter-delay, 60ms) backwards;
+    }
+
+    /* Turns. All of equal weight, so the later line wins. */
+    & :where(h1, .cover-mark, .hub-quiz > .card) { --enter-delay: 0ms; }
+    & :where(.intro-cues > li, .static-step, .roadmap-card, .hub-quiz > div > *, .pullup-side,
+        .al-side > .al-cue, .dht-tile, .hy-side, .ide-mock, .wu-pitch > li, .wu-shark > div,
+        .wu-port > section, .credit-list > li, .room-demo, .wu-help) { --enter-delay: 60ms; }
+    & :where(.intro-stage > figure, .lesson-stage > .grid-2 > figure, #pullup-sim, .al-panel,
+        .al-diagram, .hy-plot, .pwm-mood, .pwm-wave, .ide-steps > li:nth-child(1)) { --enter-delay: 120ms; }
+    & :where(.intro-cues > li, .static-step, .roadmap-card, .hub-quiz > div > *, .wu-pitch > li,
+        .wu-shark > div, .wu-port > section, .credit-list > li, .dht-tile):where(:nth-child(2)) { --enter-delay: 120ms; }
+    & :where(.intro-cues > li, .static-step, .roadmap-card, .hub-quiz > div > *, .wu-pitch > li,
+        .credit-list > li):where(:nth-child(3)),
+    & :where(.ide-steps > li:nth-child(2), .pwm-code) { --enter-delay: 180ms; }
+    & :where(.intro-cues > li, .static-step, .hub-quiz > div > *, .credit-list > li):where(:nth-child(n + 4)),
+    & :where(.ide-steps > li:nth-child(n + 3), .ide-note, .intro-explain > :not(.intro-cues),
+        .lesson-stage > .lesson-hint, .lesson-end, .slide-legend,
+        .cover-credit, .credit-note) { --enter-delay: 240ms; }
+
+    /* Slide 1: the mark leads, then the words. The hero picture keeps its own place. */
+    &#welcome :where(h1) { --enter-delay: 60ms; }
+    &#welcome :where(.intro-explain > p) { --enter-delay: 120ms; }
+    &#welcome :where(.intro-explain > .cover-topic) { --enter-delay: 180ms; }
+  }
+  /* Slide 4: the zone callouts land on the photo as it settles, from oversize. */
+  .scene-on.foundation#meet-board .uno-call {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: call-land 320ms cubic-bezier(0.16, 1, 0.3, 1) calc(300ms + var(--i) * 50ms) backwards;
+  }
+}
+
+/* The older decks (?classic=1, ?queue=1, ?guide) reuse some of these ids and keep the
+   entrance they had. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .scene-on:where(:not(.foundation, .teaching)):is(#night-before, #two-builds, #meet-board, #kit-basics, #kit-sensors, #uno-power,
       #led-parts, #circuit-path, #circuit-closed, #breadboard, #power-rails, #sense-button,
       #first-path, #code-basics, #tinkercad-demo, #bell-hook, #button-map, #digital,
       #arduino-ide-steps, #first-boot, #button-peek, #i2c-spi, #bell-wires, #lab1, #bell-code,
@@ -188,9 +260,8 @@ body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
     & :is(.choice-item, .roadmap-card, .intro-cues li, .sequence > li):nth-child(n + 4) { animation-delay: 250ms; }
     & :is(figure, .slide-legend, .lesson-hint, pre) { animation-delay: 120ms; }
   }
-  .scene-on#two-builds .slide-legend { animation-delay: 260ms; }
-  /* Page 4: the zone callouts land on the photo after it settles, from oversize. */
-  .scene-on#meet-board .uno-call {
+  .scene-on:where(:not(.foundation, .teaching))#two-builds .slide-legend { animation-delay: 260ms; }
+  .scene-on:where(:not(.foundation, .teaching))#meet-board .uno-call {
     transform-box: fill-box;
     transform-origin: center;
     animation: call-land 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
