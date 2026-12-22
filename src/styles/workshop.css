@@ -1262,14 +1262,14 @@
 }
 @media screen and (min-width: 681px), print {
   .teaching#digital .pullup-stage {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.62fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
   }
 }
-.teaching#digital :is(.pu-label, .pu-rail-text, .pu-pin-text, .pu-read-label, .pu-cap-text, .pu-gnd-text) {
+.teaching#digital :is(.pu-label, .pu-rail-text, .pu-pin-text, .pu-cap-text, .pu-gnd-text) {
   font-size: 15.5px;
 }
-.teaching#digital :is(.pu-code-text, .pu-code-res) {
-  font-size: 15.5px;
+.teaching#digital :is(.pu-read-label, .pu-code-text, .pu-code-res) {
+  font-size: 14.5px;
 }
 #digital .pullup-side {
   display: grid;
