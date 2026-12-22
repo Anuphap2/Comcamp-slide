@@ -1656,6 +1656,17 @@
 .cue-stage figure pre.lab-code {
   font-size: 1.85cqw;
 }
+/* These cues carry their own line breaks. */
+:is(#rfid-lab, #timer-code, #curtain-lab, #security-lab, #day-one) .cue-stage .intro-cues li {
+  white-space: pre-line;
+}
+@media screen and (min-width: 681px), print {
+  /* The longest sketch line must stay on one row. */
+  #timer-code .cue-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  #timer-code .cue-stage figure pre { font-size: 1.7cqw; }
+  #hysteresis .step-pills { gap: 0.5cqw; }
+  #hysteresis .step-pill { padding-inline: 0.8cqw; }
+}
 
 /* Slide 33 (#analog-light): live LDR reading beside the divider circuit. */
 :is(#analog-light, #dht-signal) :is(.al-cue, .dht-cue) {

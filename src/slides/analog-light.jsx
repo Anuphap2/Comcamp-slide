@@ -77,10 +77,10 @@ export default function AnalogLight() {
                   strokeLinecap="round"
                   markerEnd="url(#arr-amber)"
                 />
-                <text className="al-note" x="54" y="34" fontSize="14" fontWeight="700" textAnchor="middle">
-                  แสง
-                </text>
               </g>
+              <text className="al-note" x="54" y="34" fontSize="17" fontWeight="700" textAnchor="middle">
+                แสง
+              </text>
               {/*  5V Top  */}
               <rect x="148" y="18" width="84" height="32" rx="16" fill="#dc2626" />
               <text
@@ -113,7 +113,7 @@ export default function AnalogLight() {
               <circle className="al-node" cx="190" cy="156" r="7" />
               {/*  A0 Pin Box  */}
               <rect className="al-pin" x="316" y="125" width="132" height="62" rx="14" />
-              <text className="al-pin-label" x="382" y="147" fontSize="14" textAnchor="middle">
+              <text className="al-pin-label" x="382" y="147" fontSize="17" textAnchor="middle">
                 ขา A0
               </text>
               <text
