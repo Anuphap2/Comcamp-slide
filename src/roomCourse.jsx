@@ -1013,7 +1013,7 @@ export const roomCourse = {
       codeFile: 'SmartHome_Starter.ino',
       cues: [
         'เปิด SmartHome_Starter.ino บนคอม แก้ ROOM_NAME',
-        'เลือก NodeMCU 1.0 ตั้ง\u00a0USE_LAB_WIFI=1 แล้วอัปโหลด',
+        'เลือก NodeMCU 1.0\nตั้ง USE_LAB_WIFI=1 แล้วอัปโหลด',
         'ต่อท้าย IP ด้วย /api/status ดู JSON แล้วลอง /api/control?mode=1',
       ],
       numbered: true,
@@ -1099,9 +1099,9 @@ export const roomCourse = {
       view: <OfflineTimerVisual />,
       codeFile: 'SmartRoom.ino',
       cues: [
-        'กด "ลอง\u00a020\u00a0วินาที" บนเว็บบอร์ด เริ่มรอบ Focus',
+        'กด "ลอง 20 วินาที" บนเว็บบอร์ด เริ่มรอบ Focus',
         'ปิด Wi-Fi มือถือ ดูไฟบนโต๊ะจนครบ 20 วินาที',
-        'ต่อกลับ ดูบันทึกเหตุการณ์ แล้วเริ่มรอบใหม่ ลองกด\u00a0D7 กลางรอบ',
+        'ต่อกลับ ดูบันทึกเหตุการณ์ แล้วเริ่มรอบใหม่ ลองกด D7 กลางรอบ',
       ],
       numbered: true,
       warn: true,
@@ -1232,8 +1232,8 @@ export const roomCourse = {
       cues: [
         'แก้ FW_VER เป็น "v2" แล้วกด Sketch → Export Compiled Binary',
         'เครื่องที่มีไฟล์ .bin ต่อ Wi-Fi ห้องเรา แล้วเปิด http://192.168.4.1/update',
-        'ล็อกอิน เลือกไฟล์ .bin ช่อง\u00a0Firmware แล้วกด Update',
-        'รอรีบูต อ่านรหัสใหม่ใน Serial ต่อ\u00a0Wi-Fi อีกรอบ แล้วเช็กว่าขึ้น v2',
+        'ล็อกอิน เลือกไฟล์ .bin\nช่อง Firmware แล้วกด Update',
+        'รอรีบูต อ่านรหัสใหม่ใน Serial\nต่อ Wi-Fi อีกรอบ แล้วเช็กว่าขึ้น v2',
       ],
       numbered: true,
     },

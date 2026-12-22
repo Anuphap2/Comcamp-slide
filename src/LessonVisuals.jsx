@@ -373,15 +373,15 @@ export function DayOneWrapVisual() {
 // 12. room-connect: what Serial prints decides which Wi-Fi to join and which address to open
 export function EspConnectVisual() {
   const paths = [
-    ['ต่อ Wi-Fi กลางติด (STA)', 'Connected! Open: http://…', 'ต่อ Wi-Fi SmartHome_25', 'แล้วเปิด IP ที่ขึ้น', 'ok'],
-    ['ต่อไม่ติด (AP)', 'AP SSID: …  PASS: …', 'ต่อ Wi-Fi ห้องเรา', 'แล้วเปิด 192.168.4.1', 'info'],
+    ['ต่อ Wi-Fi กลางติด (STA)', 'Connected! Open: http://…', 'ต่อ Wi-Fi SmartHome_25', ' · รหัส LAB_PASS', 'แล้วเปิด IP ที่ขึ้น', 'ok'],
+    ['ต่อไม่ติด (AP)', 'AP SSID: …  PASS: …', 'ต่อ Wi-Fi ห้องเรา', ' · รหัส PASS', 'แล้วเปิด 192.168.4.1', 'info'],
   ];
   return (
     <Box label="อ่าน Serial 115200: ถ้าขึ้น Connected ให้ต่อ Wi-Fi SmartHome_25 แล้วเปิด IP ที่ขึ้น ถ้าขึ้น AP SSID ให้ต่อ Wi-Fi ห้องเรา แล้วเปิด 192.168.4.1" h={404}>
       <text x={260} y={28} textAnchor="middle" fill={ON} fontSize="22" fontWeight="700">
         กด RST แล้วดู Serial 115200
       </text>
-      {paths.map(([name, line, join, open, tone], i) => {
+      {paths.map(([name, line, join, pass, open, tone], i) => {
         const y = 46 + i * 182;
         return (
           <g key={name}>
@@ -389,12 +389,12 @@ export function EspConnectVisual() {
             <text x={28} y={y + 34} fill={t(tone, 'on')} fontSize="19" fontWeight="700">
               {name}
             </text>
-            <rect x={22} y={y + 48} width={476} height={44} rx={12} fill={CODE_BG} />
-            <text x={40} y={y + 77} fill={CODE_MINT} fontSize="19" fontWeight="700" fontFamily="var(--mono)" xmlSpace="preserve">
+            <text x={28} y={y + 76} fill={t(tone, 'on')} fontSize="20" fontWeight="700" fontFamily="var(--mono)" xmlSpace="preserve">
               {line}
             </text>
             <text x={28} y={y + 124} fill={t(tone, 'on')} fontSize="23" fontWeight="700">
               {join}
+              <tspan fontSize="19" fontWeight="600" xmlSpace="preserve">{pass}</tspan>
             </text>
             <text x={28} y={y + 154} fill={t(tone, 'on')} fontSize="23" fontWeight="700">
               {open}
@@ -591,8 +591,7 @@ export function OtaEditVisual() {
         <text x={28} y={93} fill={t('info', 'on')} fontSize="21" fontWeight="600">
           ชื่อ
         </text>
-        <rect x={110} y={64} width={384} height={42} rx={12} fill={CODE_BG} />
-        <text x={128} y={93} fill={CODE_MINT} fontSize="22" fontWeight="700" fontFamily="var(--mono)">
+        <text x={110} y={93} fill={t('info', 'on')} fontSize="22" fontWeight="700" fontFamily="var(--mono)">
           admin
         </text>
         <text x={28} y={145} fill={t('info', 'on')} fontSize="21" fontWeight="600">

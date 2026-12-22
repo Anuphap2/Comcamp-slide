@@ -112,7 +112,7 @@ export default {
       'หา TODO ใน handleStatus() และ evaluateRule() แล้วอ่านว่าโค้ดตรงนั้นทำอะไร',
     ],
     pairs: [
-      ['Connected!', 'ต่อ Wi-Fi SmartHome_25 แล้วเปิด IP ที่ขึ้น'],
+      ['Connected!', 'ต่อ Wi-Fi SmartHome_25 (รหัสดูที่ LAB_PASS ในโค้ด) แล้วเปิด IP ที่ขึ้น'],
       ['AP SSID', 'ต่อ Wi-Fi ห้องเรา แล้วเปิด http://192.168.4.1'],
     ],
   },

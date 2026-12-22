@@ -1966,6 +1966,7 @@
   #team-test .cue-stage { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
   #team-test .cue-stage h1 { font-size: 3.25cqw; }
   #ota-bonus .cue-stage h1 { font-size: 3.25cqw; }
+  :is(#room-connect, #ota-bonus) .cue-stage .intro-cues li { white-space: pre-line; }
   .teaching#rule-predict .hub-quiz .choice-item { min-height: 6.4cqw; }
 }
 
