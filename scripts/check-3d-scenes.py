@@ -78,7 +78,7 @@ def samples(path):
             yield a.lerp(b, i / n)
 
 
-def geometry(paths, objects):
+def geometry(paths, objects, esp=False):
     # Include other plugs, and check even inside the 1.6-unit end allowance.
     vs, faces, owners = [], [], []
     tubes = {k + ' wire' for k in paths}
@@ -95,7 +95,7 @@ def geometry(paths, objects):
     failures = []
     for key, points in clouds.items():
         for p in points:
-            if -1.5 <= p.x <= 2.6 and -1.9 <= p.y <= 1.9:
+            if not esp and -1.5 <= p.x <= 2.6 and -1.9 <= p.y <= 1.9:
                 failures.append(f'{key} above chip at {p}')
                 break
             # Half a sampling interval of extra clearance covers the gaps between samples.
@@ -114,10 +114,10 @@ def geometry(paths, objects):
                 continue
             gap, i = min((tree.find(p)[2], i) for i, p in enumerate(pts))
             minimum = min(minimum, gap)
-            if gap < 0.16 + 0.01:  # include both half-interval errors
+            if gap < (0.13 if esp else 0.17):  # include both half-interval errors
                 failures.append(f'{key}/{other} gap {gap:.4f} at {pts[i]}')
     print(f'Peak wire surface {peak:.4f}, minimum sampled wire separation {minimum:.4f}')
-    assert peak <= 2.8 and not failures, failures
+    assert (esp or peak <= 2.8) and not failures, failures
 
 
 def check_board(table, objects):
@@ -168,8 +168,145 @@ def check_board(table, objects):
     print(f'{len(used)} distinct breadboard contacts, {len(nets)} breadboard nets')
 
 
+# Original generated keys, independent of the data being checked.
+BASELINE = {
+    'uno-bell': 'BTN1_A BTN1_B BTN2_A BTN2_B BZ_N BZ_P LCD_GND LCD_SCL LCD_SDA LCD_VCC LEDG_A LEDG_K LEDR_A LEDR_K LINK_GND RN_BTN1 RN_BTN2 RN_BZ RN_LCD RN_LEDG RN_LEDR',
+    'uno-rfid': 'BTN1_A BTN1_B BZ_N BZ_P LEDG_A LEDG_K LEDR_A LEDR_K LINK_5V LINK_GND RC_33 RC_GND RC_MISO RC_MOSI RC_RST RC_SCK RC_SDA RN_BZ RN_LEDG RN_LEDR RN_RC RN_SV RP_SV SV_GND SV_SIG SV_VCC',
+    'uno-curtain': 'BTN1_A BTN1_B BTN2_A BTN2_B BZ_N BZ_P DHT_G DHT_S DHT_V LDR_A LDR_J LEDG_A LEDG_K LEDR_A LEDR_K LINK_5V LINK_GND R10_B RN_BTN2 RN_BZ RN_DHT RN_LEDG RN_LEDR RN_R10 RN_SV RP_DHT RP_LDR RP_SV SV_GND SV_SIG SV_VCC',
+    'uno-security': 'BTN2_A BTN2_B BZ_N BZ_P LEDG_A LEDG_K LEDR_A LEDR_K LINK_5V LINK_GND RN_BTN2 RN_BZ RN_LEDG RN_LEDR RN_SENS RP_SENS SENS_G SENS_S SENS_V',
+    'esp-room': '3V3 A0 BB_RN BB_RP D1 D2 D5 D6 DHT_G DHT_S DHT_V GND J_C16 LDR_C12 RGB_B RGB_G RGB_K RGB_R RN_DHT RN_R RN_RGB RP_DHT RP_LDR R_C20',
+}
+
+
+def check_lab(model):
+    esp = model == 'esp-room'
+    file = ROOT / 'images' / '3d' / (model + '.glb')
+    assert file.stat().st_size <= 1100000
+    scene = pins('scenePins.js', repr(model))
+    assert set(BASELINE[model].split()) <= scene.keys()
+    raw = file.read_bytes()
+    doc = json.loads(raw[20:20 + struct.unpack_from('<I', raw, 12)[0]])
+    assert all('KHR_draco_mesh_compression' in p['extensions'] for m in doc['meshes'] for p in m['primitives'])
+    assert doc['images'] and all(i['mimeType'] == 'image/webp' for i in doc['images'])
+    table = {**pins('pins3d.js', 'esp' if esp else 'uno'), **scene}
+    js = """import { wiring } from './src/companion/content/wiring.js';
+    console.log(JSON.stringify(Object.values(wiring).filter(v => v.model === process.argv[1])
+      .flatMap(v => v.steps.map(s => [s.end, s.pin3 ?? s.pin, s.kind]))));"""
+    links = {}
+    static = set()
+    for end, pin, kind in json.loads(subprocess.check_output(['node','--input-type=module','-e',js,model],cwd=ROOT)):
+        assert not pin or pin in table, pin
+        if end:
+            assert end in scene, end
+            links[end] = pin
+            if kind == 'check':
+                static.add(end)
+    if 'BTN1_A' in static:
+        links['BTN1_B'] = 'GND2'
+        static.add('BTN1_B')
+    if 'LINK_GND' in static:
+        links.update(LINK_5V='5V', LEDR_K='RN_LEDR', LEDG_K='RN_LEDG', BZ_N='RN_BZ')
+        if 'SV_SIG' in static:
+            links.update(SV_GND='RN_SV', SV_VCC='RP_SV')
+        if 'BTN2_A' in static:
+            static.add('BTN2_B')
+            links['BTN2_B'] = 'RN_BTN2'
+        static.update(k for k in links if k.startswith(('LED','BZ','SV','LINK')))
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=str(file),merge_vertices=True)
+    objects = {o.name:o for o in bpy.data.objects if o not in before}
+    paths, used = {}, []
+    for key, dest in links.items():
+        material = ('Jumper ' if key in static else 'Wire ') + key
+        wire = objects[key + ' wire']
+        assert wire.active_material.name == material, material
+        paths[key] = tube(wire)
+        for side, pin in zip('AB', [dest,key] if esp and dest in ('3V3','GND','D1','D2','D5','D6','A0') else [key,dest]):
+            plug = objects[key+' '+side+' plug']
+            assert plug.active_material.name == material + ' plug'
+            axis = plug.matrix_world.to_3x3().col[2].normalized()
+            female = pin.startswith(('DHT_', 'SENS_', 'RC_')) or axis.z < -.99
+            seat = plug.matrix_world.translation - axis * (.1 if female else .7)
+            expected = table[pin].copy()
+            if axis.z < -.99:
+                expected.z = .4253
+            assert (seat - expected).length < .05, (pin, seat, expected)
+            assert all((seat-p).length > .1 for p in used), pin
+            used.append(seat)
+    assert set(scene) == set(links) | (set(links.values()) & scene.keys()), set(scene)-set(links)-set(links.values())
+    if esp:
+        feet = [o for o in objects.values() if o.name.startswith('Foam foot')]
+        assert len(feet) == 2
+        for foot in feet:
+            vs = vertices(foot)
+            assert abs(min(p.z for p in vs) + .8747) < .001
+            assert abs(max(p.z for p in vs) - 1.30) < .001
+            assert all(2.1 < abs(p.x) < 2.9 for p in vs)
+    # Reserve both legs of each passive component on its terminal strips.
+    # A row group is common only within a column. Switch pairs bridge the gap.
+    if esp:
+        holes = dict(LDR_C12='c12', J_C16='c16', R_C20='c20', RGB_R='d30',
+                     RGB_K='d29', RGB_G='d28', RGB_B='d27')
+        parts = 'a12 a16 b16 b20 a27 a28 a29 a30'.split()
+        expected = dict(LDR_C12='RP_LDR', J_C16='A0', R_C20='RN_R', RGB_R='D1',
+                        RGB_K='RN_RGB', RGB_G='D2', RGB_B='D5', BB_RP='3V3', BB_RN='GND')
+        cx, cy = 0, -5.65
+    else:
+        holes = {**HOLES, 'LDR_A':'j1', 'LDR_J':'j3', 'R10_B':'j6'}
+        parts = 'g27 g30 h19 h18 i19 i15 h7 h8 i7 i11'.split()
+        expected = dict(BELL, LDR_A='RP_LDR', LDR_J='A0', R10_B='RN_R10', LINK_5V='5V',
+                        RC_33='3V3', RC_RST='D9', RC_SDA='D10', RC_MOSI='D11', RC_MISO='D12',
+                        RC_SCK='D13', SV_SIG='D6', SENS_S='A1')
+        if 'LDR_A' in links:
+            parts.extend('f1 f3 g3 g6'.split())
+        if 'BTN1_A' in links:
+            expected.update(BTN1_B='GND2', LINK_GND='GND')
+        cx, cy = .6, 6.6
+    bridge = set()
+    for key, col in [('BTN1_A',12), ('BTN2_A',20)]:
+        if key in links:
+            bridge.update((col, col+2))
+            parts.extend(f'{r}{c}' for r in 'ef' for c in (col, col+2))
+    rows = dict(zip('abcdefghij',[1.397,1.143,.889,.635,.381,-.381,-.635,-.889,-1.143,-1.397]))
+    nets = defaultdict(set)
+    for key, hole in holes.items():
+        if key not in links:
+            continue
+        p = table[key]
+        c = int(hole[1:])
+        assert abs(p.x-cx-(15.5-c)*.254)<.05 and abs(p.y-cy-rows[hole[0]])<.05, key
+        assert hole not in parts
+        parts.append(hole)
+        nets[c, c in bridge or hole[0] <= 'e'].add(links[key])
+    # Check the actual exported feet against the occupied grid, independently of hotspots.
+    grid = {hole:Vector((cx + (15.5-int(hole[1:]))*.254, cy + rows[hole[0]]))
+            for hole in parts if hole not in holes.values()}
+    leads = [o for o in objects.values() if o.name.startswith(
+        ('Switch leg', 'Buzzer lead', 'Resistor lead', 'LED lead', 'LDR lead'))]
+    for leg in leads:
+        vs = vertices(leg)
+        low = min(v.z for v in vs)
+        tips = [v.xy for v in vs if v.z < low+.005]
+        pos = sum(tips, Vector((0,0))) / len(tips)
+        match = min(grid, key=lambda k:(pos-grid[k]).length)
+        assert (grid.pop(match)-pos).length < .05, (leg.name, pos, match)
+    assert not grid, grid
+    assert all(len(pins)==1 for pins in nets.values())
+    for key, dest in links.items():
+        assert dest == expected.get(key, dest), key
+    for key, p in scene.items():
+        if key.startswith(('RN_', 'RP_', 'LINK_', 'BB_')):
+            positive = key.startswith('RP_') or key in ('LINK_5V','BB_RP')
+            dy = (2.286 if positive else 2.032) if esp else (-2.032 if positive else -2.286)
+            assert abs(p.y-cy-dy)<.05 and min(abs(p.x-cx-j*.254) for j in range(-14,15)
+                                                if abs(j) not in (3,9))<.05, key
+    print(model,len(scene),'pins',len(paths),'wires',file.stat().st_size,'bytes')
+    geometry(paths, objects, esp)
+
+
 def check(model):
-    assert model == 'uno-bell', model
+    if model != 'uno-bell':
+        return check_lab(model)
     source = ROOT / 'images' / '3d' / (model + '.glb')
     raw = source.read_bytes()
     assert len(raw) <= 1_100_000
@@ -222,10 +359,18 @@ def check(model):
 
 if not bpy.app.background:
     raise RuntimeError('Use background Blender with --factory-startup')
-for name in (sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else ['uno-bell']):
+failed = []
+for name in (sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else ['uno-bell','uno-rfid','uno-curtain','uno-security','esp-room']):
+    bpy.ops.wm.read_homefile(use_empty=True)
     try:
         check(name)
     except Exception:
         print('FAIL', name)
-        raise
+        import traceback
+        failed.append(name)
+        traceback.print_exc()
+        continue
     print('PASS', name)
+
+if failed:
+    raise RuntimeError(f'Failed scenes: {failed}')

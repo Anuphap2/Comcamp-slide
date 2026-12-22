@@ -238,7 +238,7 @@ export const wiring = {
     intro: 'หยิบโมดูล 1 ตัว: Flame, Sound หรือ Water Level',
     steps: [
       usbOff,
-      railsCheck,
+      { ...railsCheck, pin3: 'GND2' },
       { text: 'เซนเซอร์: VCC (+) → ราง +', from: 'เซนเซอร์ VCC', to: 'ราง +', color: 'red', pin: 'RP', end: 'SENS_V', pin3: 'RP_SENS' },
       { text: 'เซนเซอร์: GND (−) → ราง −', from: 'เซนเซอร์ GND', to: 'ราง −', color: 'black', pin: 'RN', end: 'SENS_G', pin3: 'RN_SENS' },
       {

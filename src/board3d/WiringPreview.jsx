@@ -35,7 +35,7 @@ export function WiringPreview({ steps, index, done, finished, onBack, onNext, ..
       <BoardStepper onBack={index ? onBack : null} onNext={onNext} final={index === steps.length - 1} finished={finished}>
         {`${step.from} ${step.kind ? '·' : '→'} ${step.to}`}
       </BoardStepper>
-      <Board3D {...viewer} overview={viewer.board === 'uno-bell' ? WIRING_ORBIT : undefined} pins={pins} focus={pins.map((p) => p.key)} wires={wires} />
+      <Board3D {...viewer} overview={viewer.board.includes('-') ? WIRING_ORBIT : undefined} pins={pins} focus={pins.map((p) => p.key)} wires={wires} />
     </>
   );
 }

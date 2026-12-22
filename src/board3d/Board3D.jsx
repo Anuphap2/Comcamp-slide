@@ -81,12 +81,13 @@ function fitWiring(el, board, keys, theta, phi, fov) {
   const { right, up, back, dot, tx, ty } = projection(el, theta, phi, fov);
   const pins = pins3d[board];
   const points = [];
+  const topLimit = board === 'uno-bell' ? 0.64 : 0.58;
   function include(p, left = 0, above = 0, below = 0, rightPad = left) {
     points.push({
       x: dot(p, right), y: dot(p, up), z: dot(p, back),
       left: tx * (0.92 - 2 * left / W),
       right: tx * (0.92 - 2 * rightPad / W),
-      top: ty * (0.64 - 2 * above / H),
+      top: ty * (topLimit - 2 * above / H),
       bottom: ty * (0.88 - 2 * below / H),
     });
   }
@@ -99,25 +100,45 @@ function fitWiring(el, board, keys, theta, phi, fov) {
       const card = el.querySelector(`[slot="hotspot-${key}"] .b3d-card`);
       const lower = card.style.flexDirection === 'column-reverse';
       const sideways = card.style.flexDirection.startsWith('row');
-      const extent = card.offsetHeight + 12;
+      // Before model-viewer assigns a new slot its card can measure zero.
+      const em = Math.max(11, W * 0.019);
+      const extent = Math.max(card.offsetHeight, (sideways ? 2 : 4) * em) + 12;
       if (sideways) {
         const onLeft = card.style.flexDirection === 'row';
-        const width = card.offsetWidth + 4;
+        const width = (card.offsetWidth || 11 * em) + 4;
         include(p, onLeft ? width : 8, extent / 2, extent / 2, onLeft ? 8 : width);
-      } else include(p, card.offsetWidth / 2 + 5, lower ? 8 : extent, lower ? extent : 8);
+      } else include(p, (card.offsetWidth || 9 * em) / 2 + 5, lower ? 8 : extent, lower ? extent : 8);
       // A unit around the hole, plus the connector and its first bend.
       const x = dot(p, right);
       const y = dot(p, up);
       const z = dot(p, back);
       for (const sign of [-1, 1]) {
-        points.push({ x: x + sign, y: y + sign, z, left: tx * 0.92, right: tx * 0.92, top: ty * 0.64, bottom: ty * 0.88 });
+        points.push({ x: x + sign, y: y + sign, z, left: tx * 0.92, right: tx * 0.92, top: ty * topLimit, bottom: ty * 0.88 });
       }
-      if (!key.startsWith('LCD_')) include([p[0], 2.8, p[2]]);
+      if (board !== 'esp-room' && !key.startsWith('LCD_')) include([p[0], 2.8, p[2]]);
     }
     // The A2 lead and the LCD leads turn outside the segment between the pins.
     if (keys.includes('LEDR_A')) box([3.75], [0.25, 1.65], [-3.5, 4.0]);
     if (keys.some((k) => /^LCD_(VCC|SDA|SCL)$/.test(k))) {
       box([pins[keys[0]][0], 4.4], [0.25, 2.8], [3.91]);
+    }
+  } else if (board !== 'uno-bell') {
+    const d = el.getDimensions();
+    const c = el.getBoundingBoxCenter();
+    const ends = (k) => [c[k] - d[k] / 2, c[k] + d[k] / 2];
+    const [left, rightEdge] = ends('x');
+    const [low, high] = ends('y');
+    const [far, near] = ends('z');
+    if (board === 'esp-room') {
+      box([-3.1, 3], [low, 1.85], [far, 1.6]);
+      box([left, 4.2], [low, 1.5], [2.9, near]);
+      box([5.1, rightEdge], [low, .1], [2.6, 6.2]);
+    } else {
+      box([-3.8, 4.8], [low, 2.3], [far, -3.8]);
+      box([left, 3.5], [low, 1.3], [-2.7, 2.7]);
+      box([4.7, rightEdge], [low, 1.1], [-5.3, 2]);
+      box([left, -1.3], [low, high], [4.3, near]);
+      box([0, 5.2], [low, 2.7], [3.8]);
     }
   } else {
     // Bound the three separate assemblies. Empty corners of the combined
@@ -207,7 +228,7 @@ export function Board3D({
   label,
   touchAction = 'pan-y',
 }) {
-  const wiring = board === 'uno-bell' && wires != null;
+  const wiring = wires != null && board.includes('-');
   const ref = useRef(null);
 
   const radius = useRef(null);
@@ -289,7 +310,8 @@ export function Board3D({
       // Use the unzoomed vertical FoV, including model-viewer's portrait adjustment.
       const aspect = el.clientWidth / el.clientHeight;
       const tangent = Math.tan(Math.PI / 12) * Math.max(1, el.getIdealAspect() / aspect);
-      fitWiring(el, board, focusKeys, theta, phi, Math.atan(tangent) * 360 / Math.PI);
+      const feed = focusKeys.some((k) => k === 'BB_RP' || k === 'BB_RN');
+      fitWiring(el, board, focusKeys, feed ? -55 : theta, feed ? 42 : phi, Math.atan(tangent) * 360 / Math.PI);
       if (!focusKeys.length || reducedMotion()) el.jumpCameraToGoal();
       return;
     }
