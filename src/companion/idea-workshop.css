@@ -7,7 +7,7 @@
 }
 .idea-modes button, .idea-workshop .idea-copy {
   cursor: pointer;
-  min-height: 46px;
+  min-height: 48px;
   background: transparent;
   color: inherit;
   font: inherit;
@@ -34,7 +34,7 @@
   width: 100%;
   margin-top: 4px;
   padding: 10px 12px;
-  min-height: 46px;
+  min-height: 48px;
   background: var(--md-sys-color-surface-container-lowest);
   color: var(--ink);
   border: none;
@@ -42,6 +42,9 @@
   font: inherit;
   font-weight: 450;
 }
-.idea-fields input::placeholder { color: var(--soft); }
+.idea-fields :is(input, textarea)::placeholder { color: var(--soft); }
+.prompt-workshop textarea { resize: vertical; line-height: 1.5; }
+.idea-workshop .lesson-tip + .lesson-tip { margin-top: -8px; }
 .idea-copy { display: flex; justify-content: center; align-items: center; gap: 8px; }
 .idea-workshop .idea-copy:disabled { background: var(--panel); color: var(--soft); cursor: default; }
+.idea-workshop .idea-light button { min-height: max(48px, 11cqw); }
