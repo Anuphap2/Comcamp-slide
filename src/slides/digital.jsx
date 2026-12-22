@@ -19,27 +19,43 @@ export default function Digital() {
               aria-label="ในชิป Uno มีตัวต้านทานดึงขา D2 ขึ้นหา 5V ปล่อยปุ่มอ่านได้ HIGH พอกดปุ่ม ขา D2 ต่อถึง GND อ่านได้ LOW"
             >
               <rect className="pu-tile" width="540" height="410" rx="22" />
-              <rect className="pu-chip" x="16" y="16" width="508" height="236" rx="16" />
+              <clipPath id="pu-read-clip"><rect x="296" y="120" width="208" height="104" rx="16" /></clipPath>
+              <clipPath id="pu-value-clip"><rect x="296" y="160" width="208" height="60" /></clipPath>
+              <rect className="pu-chip" x="16" y="16" width="508" height="240" rx="16" />
               <text className="pu-label" x="504" y="46" textAnchor="end">ในชิป Uno</text>
-              {/* One wire from 5V to GND. .pu-level is the part joined to D2: it takes the colour of the side D2 is on. */}
-              <path className="pu-5v" d="M150 64V84" />
-              <path className="pu-resistor" d="M150 82V88L136 94L164 105L136 116L164 127L150 133V140" />
-              <path className="pu-level" d="M150 138V296M150 184H296" />
+              <text className="pu-label" x="182" y="98">ตัวต้านทาน</text>
+              <text className="pu-label" x="182" y="121">ดึงขึ้นหา 5V</text>
+              {/* .pu-hot is the wire while 5V holds D2; .pu-cold is drawn over it from the GND side. */}
+              <path className="pu-hot" d="M150 296V190" />
+              <path className="pu-cold pu-cold-up" pathLength="1" d="M150 296V190" />
               <path className="pu-0v" d="M150 342V366" />
+              {/* D2 and its reading hang from the pull-up: GND pulls them down, the resistor springs them back. */}
+              <g className="pu-d2">
+                <path className="pu-hot" d="M150 206V134M150 172H298" />
+                <path className="pu-cold pu-cold-top" pathLength="1" d="M150 206V134" />
+                <path className="pu-cold pu-cold-side" pathLength="1" d="M150 172H298" />
+                <circle className="pu-node" cx="150" cy="172" r="7" />
+                <g clipPath="url(#pu-read-clip)">
+                  <rect className="pu-read" x="296" y="120" width="208" height="104" />
+                  <path className="pu-cold pu-cold-read" pathLength="1" d="M296 172H504" />
+                </g>
+                <text className="pu-read-label" x="400" y="152" textAnchor="middle">digitalRead(2)</text>
+                <g clipPath="url(#pu-value-clip)">
+                  <text className="pu-read-value pu-high" x="400" y="197" textAnchor="middle">HIGH (1)</text>
+                  <text className="pu-read-value pu-low" x="400" y="197" textAnchor="middle">LOW (0)</text>
+                </g>
+              </g>
+              <path className="pu-5v" d="M150 64V78" />
+              <path className="pu-resistor" d="M150 76V82L136 89L164 101L136 113L164 125L150 131V137" />
               <rect className="pu-rail" x="106" y="32" width="88" height="34" rx="10" />
               <text className="pu-rail-text" x="150" y="55.5" textAnchor="middle">5V</text>
-              <text className="pu-label" x="182" y="105">ตัวต้านทาน</text>
-              <text className="pu-label" x="182" y="128">ดึงขึ้นหา 5V</text>
-              <circle className="pu-node" cx="150" cy="184" r="7" />
-              <rect className="pu-read" x="296" y="128" width="208" height="104" rx="16" />
-              <text className="pu-read-label" x="400" y="160" textAnchor="middle">digitalRead(2)</text>
-              <text id="pu-d2-text" className="pu-read-value" x="400" y="205" textAnchor="middle">HIGH (1)</text>
-              <rect className="pu-pin" x="137" y="239" width="26" height="26" rx="5" />
-              <text className="pu-pin-text" x="122" y="240" textAnchor="end">ขา D2</text>
+              <rect className="pu-pin" x="137" y="243" width="26" height="26" rx="5" />
+              <text className="pu-pin-text" x="122" y="245" textAnchor="end">ขา D2</text>
               {/* Push button: the bar joins the two contacts when the cap moves in. */}
               <circle className="pu-contact" cx="150" cy="296" r="6.5" />
               <circle className="pu-contact" cx="150" cy="342" r="6.5" />
-              <g className="pu-plunger">
+              <g className="pu-plunger" id="pu-plunger">
+                <rect x="44" y="284" width="96" height="70" fill="transparent" />
                 <path className="pu-stem" d="M84 319H122" />
                 <path className="pu-bar" d="M122 294V344" />
                 <rect className="pu-cap" x="56" y="297" width="30" height="44" rx="9" />

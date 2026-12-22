@@ -1282,7 +1282,7 @@
   color: var(--md-error);
   white-space: pre-line;
 }
-#digital .pullup-stage[data-pressed='true'] #pu-state-title {
+#digital #pu-state-title[data-low='true'] {
   color: var(--md-on-surface-variant);
 }
 #digital .pu-button {
@@ -1302,9 +1302,7 @@
 #digital .pu-button:active {
   background: color-mix(in srgb, var(--md-on-primary-container) 12%, var(--md-primary-container));
 }
-/* Red = joined to 5V, dark = joined to GND: the wire at D2 and the reading change side together. */
-#digital .pullup-stage { --pu-side: var(--md-error); --pu-on-side: var(--md-on-error); }
-#digital .pullup-stage[data-pressed='true'] { --pu-side: var(--md-on-surface-variant); --pu-on-side: var(--md-surface); }
+/* Red = joined to 5V, dark = joined to GND. Each toggle is one chain: button, wire, D2, reading. */
 #digital #pullup-sim text { font-family: var(--plain); font-size: 17px; font-weight: 600; }
 #digital #pullup-sim :is(.pu-rail-text, .pu-gnd-text, .pu-read-label, .pu-read-value) { font-family: var(--mono); font-weight: 700; }
 #digital #pullup-sim .pu-sw-text { font-size: 19px; font-weight: 700; }
@@ -1316,25 +1314,67 @@
 #digital .pu-chip { fill: var(--md-surface-container-lowest); }
 #digital .pu-label { fill: var(--md-on-surface-variant); }
 #digital :is(.pu-pin-text, .pu-sw-text) { fill: var(--md-on-surface); }
-#digital :is(.pu-5v, .pu-0v, .pu-level, .pu-resistor, .pu-stem, .pu-bar) { fill: none; stroke-width: 6; stroke-linejoin: round; }
-#digital .pu-5v { stroke: var(--md-error); }
-#digital .pu-0v { stroke: var(--md-on-surface-variant); }
-#digital .pu-level { stroke: var(--pu-side); }
-#digital .pu-resistor { stroke: var(--md-outline); stroke-width: 4; }
+#digital :is(.pu-5v, .pu-0v, .pu-hot, .pu-cold, .pu-resistor, .pu-stem, .pu-bar) { fill: none; stroke-width: 6; stroke-linejoin: round; }
+#digital :is(.pu-5v, .pu-hot) { stroke: var(--md-error); }
+#digital :is(.pu-0v, .pu-cold) { stroke: var(--md-on-surface-variant); }
+#digital .pu-cold { stroke-width: 6.6; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+#digital .pu-cold-read { stroke-width: 106; }
+#digital :is(.pu-cold-side, .pu-cold-read) { stroke-dashoffset: calc((1 - var(--pu-n, 0)) * 1px); }
+#digital .pu-resistor { stroke: var(--md-outline); stroke-width: 4; transform-box: view-box; transform-origin: 150px 76px; }
 #digital .pu-rail { fill: var(--md-error); }
 #digital .pu-rail-text { fill: var(--md-on-error); }
 #digital .pu-gnd { fill: var(--md-on-surface-variant); }
 #digital .pu-gnd-text { fill: var(--md-surface); }
-#digital .pu-node { fill: var(--pu-side); }
+#digital .pu-node { fill: var(--md-error); }
 #digital :is(.pu-pin, .pu-contact) { fill: var(--md-on-surface); }
-#digital .pu-read { fill: var(--pu-side); }
-#digital :is(.pu-read-label, .pu-read-value) { fill: var(--pu-on-side); }
+#digital .pu-read { fill: var(--md-error); }
+#digital :is(.pu-read-label, .pu-read-value) { fill: var(--md-on-error); }
+#digital .pu-low { transform: translateY(-64px); }
 #digital :is(.pu-stem, .pu-bar) { stroke: var(--md-on-surface); stroke-linecap: round; }
-#digital .pu-cap { fill: #fbbf24; stroke: var(--md-on-surface); stroke-width: 3; }
-#digital .pullup-stage[data-pressed='true'] .pu-plunger { transform: translateX(28px); }
+#digital .pu-cap { fill: #fbbf24; stroke: var(--md-on-surface); stroke-width: 3; transform-box: fill-box; transform-origin: 100% 50%; }
+#digital .pu-plunger { cursor: pointer; }
+.autoplay#digital .pu-plunger { cursor: auto; }
+#digital [data-pressed='true'] {
+  & :is(.pu-cold-up, .pu-cold-top) { stroke-dashoffset: 0; }
+  & .pu-node { fill: var(--md-on-surface-variant); }
+  /* Once covered, the red below goes dark too, or it shows as a thin edge. */
+  & .pu-hot { stroke: var(--md-on-surface-variant); }
+  & .pu-read { fill: var(--md-on-surface-variant); }
+  & .pu-d2 { transform: translateY(20px); }
+  & .pu-resistor { transform: scaleY(1.328); }
+  & .pu-high { transform: translateY(64px); }
+  & .pu-low { transform: none; }
+  & .pu-plunger { transform: translateX(28px); }
+}
 @media (prefers-reduced-motion: no-preference) {
-  #digital .pu-plunger { transition: transform var(--md-dur-short) var(--md-ease-standard); }
-  #digital :is(.pu-level, .pu-node, .pu-read) { transition: fill var(--md-dur-short) var(--md-ease-standard), stroke var(--md-dur-short) var(--md-ease-standard); }
+  /* Release: the cap lets go, 5V runs back down and the pull-up springs D2 home (the only overshoot). */
+  #digital .pullup-stage {
+    --pu-land: cubic-bezier(0.16, 1, 0.3, 1);
+    --pu-spring: cubic-bezier(0.3, 1.7, 0.5, 1);
+    & .pu-plunger { transition: transform 160ms var(--pu-land); }
+    & .pu-cold-top { transition: stroke-dashoffset 80ms 40ms linear; }
+    & .pu-node { transition: fill 60ms 100ms linear; }
+    & :is(.pu-cold-up, .pu-cold-side) { transition: stroke-dashoffset 120ms 110ms linear; }
+    & .pu-cold-read { transition: stroke-dashoffset 260ms 220ms var(--pu-land); }
+    & :is(.pu-high, .pu-low) { transition: transform 320ms 220ms var(--pu-land); }
+    & :is(.pu-d2, .pu-resistor) { transition: transform 460ms 60ms var(--pu-spring); }
+  }
+  /* Press: the cap hits first, then GND climbs to D2, pulls it down and reaches the reading. */
+  #digital .pullup-stage[data-pressed='true'] {
+    & .pu-plunger { transition: transform 90ms cubic-bezier(0.5, 0, 1, 1); }
+    & :is(.pu-hot, .pu-read) { transition: stroke 1ms 620ms, fill 1ms 620ms; }
+    & .pu-cap { animation: pu-squash 220ms 80ms var(--pu-land); }
+    & .pu-cold-up { transition: stroke-dashoffset 150ms 90ms linear; }
+    & .pu-node { transition: fill 60ms 230ms linear; }
+    & .pu-cold-top { transition: stroke-dashoffset 80ms 240ms linear; }
+    & .pu-cold-side { transition: stroke-dashoffset 110ms 240ms linear; }
+    & .pu-cold-read { transition: stroke-dashoffset 260ms 340ms var(--pu-land); }
+    & :is(.pu-high, .pu-low) { transition: transform 320ms 340ms var(--pu-land); }
+    & :is(.pu-d2, .pu-resistor) { transition: transform 360ms 240ms var(--pu-land); }
+  }
+}
+@keyframes pu-squash {
+  30% { transform: scaleX(0.72); }
 }
 
 /* Slide 20 (#arduino-ide-steps): IDE toolbar mock + three numbered step cards. */

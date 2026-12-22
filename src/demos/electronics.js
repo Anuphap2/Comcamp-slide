@@ -162,19 +162,31 @@ if (bbExp && bbStatus) {
 // Pull-Up Switch (Rubber-band analogy, NO misleading LED)
 const puBtn = document.getElementById('pu-toggle-btn');
 if (puBtn) {
-  let pressed = false;
+  let pressed = false,
+    turns = 0,
+    titleTimer;
+  const stage = puBtn.closest('.pullup-stage');
+  const title = document.getElementById('pu-state-title');
   function drawButton(value) {
+    if (value === pressed) return;
     pressed = value;
-    document.getElementById('pu-d2-text').textContent = pressed ? 'LOW (0)' : 'HIGH (1)';
+    // --pu-n only counts up, so the colour always runs from the node into the reading, both ways.
+    stage.style.setProperty('--pu-n', ++turns);
+    stage.dataset.pressed = String(pressed);
     document.getElementById('pu-sw-label').textContent = pressed ? 'กดปุ่ม' : 'ปล่อยปุ่ม';
     document.getElementById('pu-sw-sub').textContent = pressed ? 'D2 ต่อถึง GND แล้ว' : 'ทางลง GND ขาดอยู่';
-    document.getElementById('pu-state-title').textContent = pressed
-      ? 'ตอนนี้:\nกดปุ่ม → อ่านได้ LOW'
-      : 'ตอนนี้:\nปล่อยปุ่ม → อ่านได้ HIGH';
-    puBtn.closest('.pullup-stage').dataset.pressed = String(pressed);
     puBtn.textContent = pressed ? 'ปล่อยปุ่ม' : 'ลองกดปุ่ม';
+    // The sentence changes when the reading does, not before it.
+    clearTimeout(titleTimer);
+    titleTimer = setTimeout(() => {
+      title.textContent = pressed ? 'ตอนนี้:\nกดปุ่ม → อ่านได้ LOW' : 'ตอนนี้:\nปล่อยปุ่ม → อ่านได้ HIGH';
+      title.dataset.low = String(pressed);
+    }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : pressed ? 340 : 200);
   }
   const slide = puBtn.closest('.autoplay');
   if (slide) followSlide(slide, 4500, (i) => drawButton(i % 2 === 1));
-  else puBtn.addEventListener('click', () => drawButton(!pressed));
+  else
+    for (const el of [puBtn, document.getElementById('pu-plunger')]) {
+      el.addEventListener('click', () => drawButton(!pressed));
+    }
 }
