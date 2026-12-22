@@ -104,8 +104,8 @@ export default {
   'timer-code': {
     type: 'concept',
     prompt: 'ปลดล็อกตอน 2000 ms ตอนนี้ 5000 ms ประตูล็อกกลับหรือยัง?',
-    pairs: [['AUTO_LOCK_MS', '3500 ms']],
-    code: 'doorOpenedAt = millis();\n\n// ใน loop() เช็กทุกรอบ\nunsigned long now = millis();\nif (doorOpen &&\n    now - doorOpenedAt >= AUTO_LOCK_MS)\n  lockDoor();',
+    pairs: [['ค่าที่ตั้งไว้', 'AUTO_LOCK_MS = 3500']],
+    code: '// ตอนปลดล็อก จดเวลาเริ่ม\ndoorOpenedAt = millis();\n\n// ใน loop() เช็กทุกรอบ\nunsigned long now = millis();\nif (doorOpen &&\n    now - doorOpenedAt >= AUTO_LOCK_MS)\n  lockDoor();',
     steps: [
       'เอา now - doorOpenedAt ไปเทียบกับ AUTO_LOCK_MS',
       'ลองคิดว่าระหว่าง delay(10000) บอร์ดจะพลาดอะไร',

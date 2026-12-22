@@ -29,7 +29,7 @@ export default {
     type: 'lab',
     prompt: 'ลองบังแล้วปล่อย LDR ดูว่าม่านเปิด–ปิดตามเกณฑ์ไหม',
     steps: [
-      'อัปโหลด SmartCurtain.ino บนคอม เปิด Serial Monitor 9600 เช็ก L / T / H / CURTAIN',
+      'อัปโหลด SmartCurtain.ino บนคอม เปิด Serial Monitor 9600 ดูค่า L, T, H และ CURTAIN',
       'บัง LDR แล้วปล่อย ดูม่านหมุน จากนั้นกด D3 สลับ AUTO กับ MANUAL',
       'จูน LIGHT_CLOSE กับ LIGHT_OPEN อัปโหลดใหม่ แล้วลองในโหมด AUTO อีกรอบ',
     ],
@@ -53,7 +53,7 @@ export default {
   },
   'day-one': {
     type: 'concept',
-    prompt: 'บอร์ดเก็บได้ทีละ 1 sketch ตอนนี้ยังเป็นแล็บล่าสุดอยู่',
+    prompt: 'บอร์ดเก็บได้ทีละ 1 sketch ตอนนี้บนบอร์ดคือแล็บล่าสุด',
     steps: [
       'ปิด Serial Monitor เสียบ USB ไว้ แล้วลองแล็บล่าสุดว่ายังทำงานเองไหม',
       'เล่าให้เพื่อนฟังว่าอีก 3 แล็บทำอะไรได้',

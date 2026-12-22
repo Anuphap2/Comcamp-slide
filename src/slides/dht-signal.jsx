@@ -18,11 +18,12 @@ export default function DhtSignal() {
               <span className="dht-pin">ขา A0</span>
             </div>
             <svg
-              viewBox="0 0 420 110"
+              viewBox="0 0 420 160"
               role="img"
               aria-label="ตัวรับแสง LDR ส่งแรงดันต่อเนื่องเข้าขา A0 ได้เลขดิบ 0 ถึง 1023"
             >
-              <rect className="dht-pane" x="0" y="0" width="420" height="110" rx="22" />
+              <rect className="dht-pane" x="0" y="0" width="420" height="160" rx="22" />
+              <g transform="translate(64 80) scale(1.55) translate(-56 -55)">
               <circle cx="56" cy="55" r="27" fill="#fde68a" stroke="#b45309" strokeWidth="2.4" />
               <path
                 d="M44 44 l24 5 -20 6 20 6 -20 6 20 4"
@@ -31,16 +32,17 @@ export default function DhtSignal() {
                 strokeWidth="2.4"
                 strokeLinecap="round"
               />
+              </g>
               <path
                 className="dht-wave"
-                d="M100 62 C140 22, 180 22, 218 56 C254 86, 294 34, 328 48"
+                d="M122 88 C158 36, 194 36, 228 82 C260 124, 296 58, 328 74"
                 fill="none"
                 strokeWidth="4"
                 strokeLinecap="round"
                 markerEnd="url(#arr-amber)"
               />
-              <rect className="dht-chip" x="342" y="36" width="64" height="38" rx="12" />
-              <text className="dht-chip-text" x="374" y="61" fontFamily="var(--mono)" fontSize="16" fontWeight="700" textAnchor="middle">
+              <rect className="dht-chip" x="342" y="57" width="64" height="46" rx="14" />
+              <text className="dht-chip-text" x="374" y="87" fontFamily="var(--mono)" fontSize="19" fontWeight="700" textAnchor="middle">
                 A0
               </text>
             </svg>
@@ -55,11 +57,12 @@ export default function DhtSignal() {
               <span className="dht-pin">ขา D4</span>
             </div>
             <svg
-              viewBox="0 0 420 110"
+              viewBox="0 0 420 160"
               role="img"
               aria-label="เซนเซอร์ DHT11 กล่องสีฟ้าส่งข้อมูลดิจิทัลพร้อมหน่วยเข้าขา D4"
             >
-              <rect className="dht-pane" x="0" y="0" width="420" height="110" rx="22" />
+              <rect className="dht-pane" x="0" y="0" width="420" height="160" rx="22" />
+              <g transform="translate(57 80) scale(1.45) translate(-51 -52)">
               <rect x="24" y="20" width="54" height="64" rx="8" fill="#0284c7" stroke="#0369a1" strokeWidth="2" />
               <g fill="#bae6fd" opacity=".7">
                 <rect x="32" y="30" width="14" height="8" rx="1" />
@@ -69,13 +72,14 @@ export default function DhtSignal() {
                 <rect x="32" y="60" width="14" height="8" rx="1" />
                 <rect x="54" y="60" width="14" height="8" rx="1" />
               </g>
-              <path d="M88 52 H328" className="flow-wire" markerEnd="url(#arr-teal)" />
-              <rect className="dht-packet" x="108" y="30" width="196" height="42" rx="21" />
-              <text className="dht-packet-text" x="206" y="57" fontFamily="var(--mono)" fontSize="15" fontWeight="700" textAnchor="middle">
+              </g>
+              <path d="M106 80 H328" className="flow-wire" markerEnd="url(#arr-teal)" />
+              <rect className="dht-packet" x="134" y="55" width="172" height="50" rx="25" />
+              <text className="dht-packet-text" x="220" y="86" fontFamily="var(--mono)" fontSize="17" fontWeight="700" textAnchor="middle">
                 "29.0°C | 61%"
               </text>
-              <rect className="dht-chip" x="342" y="36" width="64" height="38" rx="12" />
-              <text className="dht-chip-text" x="374" y="61" fontFamily="var(--mono)" fontSize="16" fontWeight="700" textAnchor="middle">
+              <rect className="dht-chip" x="342" y="57" width="64" height="46" rx="14" />
+              <text className="dht-chip-text" x="374" y="87" fontFamily="var(--mono)" fontSize="19" fontWeight="700" textAnchor="middle">
                 D4
               </text>
             </svg>

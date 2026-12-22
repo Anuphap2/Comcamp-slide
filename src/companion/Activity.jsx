@@ -77,7 +77,6 @@ function Light() {
   return <div className="light-demo">
     <output>A0 = {level} · {(5 * level / 1023).toFixed(2)} V</output>
     <input type="range" aria-label="จำลองความสว่าง" min="240" max="810" value={level} onChange={e => change(e.target.valueAsNumber)} />
-    <span>มือบัง</span><span>ใต้โคมไฟ</span>
     <div role="group" aria-label="ค่าแสงตัวอย่าง">
       {lightPresets.map(([name, value]) => <button type="button" key={value} aria-pressed={level === value} onClick={() => change(value)}>{name} <b>{value}</b></button>)}
     </div>
