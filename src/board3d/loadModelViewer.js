@@ -11,6 +11,12 @@ function scriptUrl() {
 
 export function loadModelViewer() {
   if (customElements.get('model-viewer')) return Promise.resolve();
+  // Each <model-viewer> reads this global when it is created. The default decoder is on
+  // www.gstatic.com; ours ships with the site so 3D works without internet.
+  self.ModelViewerElement = {
+    ...self.ModelViewerElement,
+    dracoDecoderLocation: new URL('draco/', document.baseURI).href,
+  };
   pending ??= new Promise((resolve, reject) => {
     const s = document.createElement('script');
     s.src = scriptUrl();

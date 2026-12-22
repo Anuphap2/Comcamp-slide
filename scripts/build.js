@@ -25,6 +25,11 @@ const v = Date.now().toString(36);
 
 await mkdir('build', { recursive: true });
 await cp('images', 'build/images', { recursive: true });
+// Decoder for the compressed 3D boards (see src/board3d/loadModelViewer.js).
+await mkdir('build/draco', { recursive: true });
+for (const file of ['draco_decoder.js', 'draco_decoder.wasm', 'draco_wasm_wrapper.js']) {
+  await cp('node_modules/three/examples/jsm/libs/draco/gltf/' + file, 'build/draco/' + file);
+}
 await writeFile(
   'build/index.html',
   `<!doctype html>
