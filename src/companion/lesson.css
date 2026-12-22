@@ -194,7 +194,7 @@
   flex: 1 0 48px;
   border: 0;
   min-height: 48px;
-  padding: 6px;
+  padding: 6px 2px;
   border-radius: var(--md-shape-lg);
   font-weight: 650;
   font-size: .9375rem;
@@ -219,6 +219,8 @@
   --md-tertiary: #ea580c;
 }
 .cmp-bb svg { display: block; width: 100%; height: auto; }
+/* A tap must not leave a ring on top of the lit strip; keyboard focus keeps its own. */
+.cmp-bb .bb-hit:focus:not(:focus-visible) { outline: none; }
 .cmp-bb .bb-note {
   margin-top: 10px;
   font-size: .9375rem;
