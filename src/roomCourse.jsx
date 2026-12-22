@@ -38,7 +38,7 @@ import {
   RulePredictData,
   QcBadgesVisual,
 } from './LessonVisuals.jsx';
-import { StageBars, SkillTiles, HelpCards } from './WrapUp.jsx';
+import { PitchClock, SharkRound, PortfolioEvidence, HelpTable } from './WrapUp.jsx';
 const wifi = 'SmartRoom.ino',
   team = 'RoomProject.ino';
 const lesson = (act, time, title, steps, check, notes, extra = {}) => ({
@@ -323,9 +323,9 @@ export const roomCourse = {
     'ก่อนปิดค่าย',
     '3 วันนี้ได้อะไรติดตัว เอาไปใส่พอร์ต TCAS ได้เลย!',
     null,
-    'เก็บไฟล์ .ino + ภาพวงจร + คลิป Demo 30 วิ + ใบ QC 3 ตรา',
+    '',
     'ให้น้องถ่ายรูปคู่ผลงานและเก็บรวมโฟลเดอร์ไฟล์โค้ดกับคลิปไว้ก่อนเก็บอุปกรณ์',
-    { view: <SkillTiles />, tone: 'cue' },
+    { view: <PortfolioEvidence />, tone: 'cue' },
   ),
   'bell-wires': lesson(
     'LAB 1 · Tinkercad (LCD 1602 I2C)',
@@ -1389,18 +1389,7 @@ export const roomCourse = {
     null,
     '16:10 ซ้อมจับเวลา 2 นาทีเป๊ะ · เตรียมคลิปสำรอง 30 วิเปิดรอไว้',
     'ให้ทุกคนในทีมมีส่วนพูดหรือสาธิต เผื่อกรรมการถามเจาะคนละส่วนบนเวที',
-    {
-      view: (
-        <StageBars
-          stages={[
-            ['30 วิ', 'เปิดปัญหาลูกค้า', 30, 'high'],
-            ['60 วิ', 'โชว์ของจริงสด ๆ', 60, 'ok'],
-            ['30 วิ', 'ขาย &|เตรียมรับคำถาม', 30, 'high'],
-          ]}
-        />
-      ),
-      tone: 'cue',
-    },
+    { view: <PitchClock />, tone: 'cue' },
   ),
   'room-show': lesson(
     'วันที่สาม · ComCamp Shark Tank',
@@ -1409,28 +1398,16 @@ export const roomCourse = {
     null,
     '4 รางวัล: Best Seller · Best Pitch & Deal · Zero-Defect Warranty · Most Creative',
     'เปิดไฟล์ SharkTank_Kit.html สั่งพิมพ์แบงก์ 1,000฿, ใบ QC 3 ตรา และใบคำถามกรรมการก่อนเริ่มงาน',
-    {
-      view: (
-        <StageBars
-          stages={[
-            ['2 นาที', 'ขายของสด', 120, 'ok'],
-            ['1.5 นาที', 'กรรมการซักจริง', 90, 'high'],
-            ['30 วิ', 'ปิดดีลสด!', 30, 'warn'],
-          ]}
-          rules={['≤ 4,000฿ / ทีม', 'ซื้ออย่างน้อย 3 ทีม']}
-        />
-      ),
-      tone: 'cue',
-    },
+    { view: <SharkRound />, tone: 'cue' },
   ),
   'room-help': lesson(
     'ภาคอ้างอิง · น้องและ TA',
     'เปิดผ่าน G',
     'ติดที่ไหน ย้อนตรวจทีละจุด',
     null,
-    'ถ้าอุปกรณ์ร้อนผิดปกติ ให้หยุดและเรียกพี่ทันที · ถ้าติดเกิน 5 นาที ให้ลองสถานีสำรอง',
+    'ถ้าอุปกรณ์ร้อนผิดปกติ ให้หยุดและเรียกพี่ทันที · ถ้าติดเกิน 5 นาที ให้สลับชุดสำรอง',
     'จำแนกปัญหาจาก Serial ก่อน ถ้าค่าเปลี่ยนแต่เว็บค้างให้ดูเครือข่าย ถ้าแสงไม่เปลี่ยนให้ถอด USB และตรวจที่วงจร ห้ามทดลองเพิ่มแรงดัน',
-    { view: <HelpCards />, tone: 'caution' },
+    { view: <HelpTable />, tone: 'caution' },
   ),
   plan: lesson(
     'ภาคอ้างอิง · ตารางสอน',

@@ -161,25 +161,46 @@
   #arduino-ide-steps .ide-steps p { font-size: 4.4cqw; }
   #arduino-ide-steps .ide-note { font-size: 4cqw; padding: 3cqw 4cqw; border-radius: 4cqw; }
   .bell-signal { padding: 3cqw 4cqw; border-radius: 5cqw; margin-bottom: 3cqw; }
-  .wu-stages { gap: 4cqw; }
-  .wu-bars { flex-direction: column; gap: 2.4cqw; }
-  .wu-bar { flex: none; min-width: 0; grid-template-columns: 26cqw minmax(0, 1fr); align-items: center; gap: 3cqw; padding: 4cqw 5cqw; border-radius: 5cqw; }
-  .wu-bar b { font-size: 7.4cqw; gap: 1.6cqw; }
-  .wu-bar b small { font-size: 4.2cqw; }
-  .wu-bar span { font-size: 4.6cqw; }
-  .wu-chips { gap: 2cqw; }
-  .wu-chips li { padding: 2cqw 4cqw; font-size: 4.2cqw; }
-  .wu-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4cqw; }
-  .wu-skills > li { padding: 4cqw; border-radius: 5cqw; gap: 2.4cqw; }
-  .wu-skills h2 { font-size: 4.6cqw; }
-  .wu-skills ul { gap: 1.4cqw; }
-  .wu-skills ul li { padding: 1.2cqw 2.4cqw; font-size: 3.2cqw; }
-  .wu-help { grid-template-columns: minmax(0, 1fr); gap: 2.4cqw; }
-  .wu-help > li { padding: 4.4cqw 5cqw; border-radius: 5cqw; gap: 2.6cqw; }
-  .wu-help h2 { font-size: 5.4cqw; }
-  .wu-help ul { gap: 2cqw; }
-  .wu-help ul li { padding-left: 4.6cqw; font-size: 4.2cqw; }
-  .wu-help ul li::before { width: 1.8cqw; height: 1.8cqw; }
+  .wu-pitch { gap: 2.4cqw; }
+  .wu-pitch li { flex: none; grid-template-columns: minmax(0, 1fr); gap: 1cqw; }
+  .wu-clock { flex-direction: row; font-size: 4.2cqw; }
+  .wu-beat { grid-template-columns: 24cqw minmax(0, 1fr); gap: 2cqw; padding: 4cqw; border-radius: 5cqw; }
+  .wu-beat b { font-size: 8cqw; gap: 1.4cqw; }
+  .wu-beat b small { font-size: 4.2cqw; }
+  .wu-beat strong { font-size: 4.8cqw; }
+  .wu-beat p > span { font-size: 4cqw; }
+  .wu-shark { grid-template-rows: auto auto; gap: 6cqw; }
+  .wu-money { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: auto; gap: 2cqw; }
+  .wu-notes { grid-template-columns: subgrid; gap: 2cqw; }
+  .wu-notes li { padding-block: 3cqw; gap: 1.4cqw; border-radius: 2.6cqw; }
+  .wu-notes b { font-size: 4.2cqw; }
+  .wu-notes span { font-size: 6cqw; }
+  .wu-money p, .wu-money p.wu-max { grid-column: 1 / -1; font-size: 4.4cqw; }
+  .wu-money p.wu-max { border-top: 0; padding-top: 0; }
+  .wu-round { gap: 2cqw; }
+  .wu-round h2 { font-size: 4.2cqw; }
+  .wu-round ol { flex-direction: column; gap: 1.6cqw; }
+  .wu-round li { flex: none; display: flex; align-items: baseline; gap: 3cqw; padding: 3cqw 4cqw; border-radius: 4cqw; }
+  .wu-round li b { font-size: 5cqw; }
+  .wu-round li > span { font-size: 4.2cqw; }
+  .wu-port { grid-template-columns: minmax(0, 1fr); gap: 6cqw; }
+  .wu-port section:first-child { order: 1; }
+  .wu-port h2 { font-size: 5cqw; }
+  .wu-skills div { padding-block: 2cqw; }
+  .wu-skills dt { font-size: 4.4cqw; }
+  .wu-skills dd { font-size: 4.2cqw; }
+  .wu-proof { gap: 2cqw; }
+  .wu-proof li { padding: 4cqw; border-radius: 5cqw; }
+  .wu-proof b { font-size: 5.6cqw; }
+  .wu-proof li > span { font-size: 4.2cqw; }
+  .wu-help, .wu-help tbody, .wu-help tr, .wu-help tbody th, .wu-help tbody td { display: block; }
+  .wu-help thead { display: none; }
+  .wu-help tr { margin-bottom: 2.4cqw; padding: 4.4cqw 5cqw; border-radius: 5cqw; background: var(--md-surface-container-high); }
+  .wu-help tbody th, .wu-help tbody td, .wu-help tbody td:last-child { padding: 0; border-radius: 0; background: none; }
+  .wu-help tbody th { font-size: 5.4cqw; }
+  .wu-help tbody td { margin-top: 2cqw; font-size: 4.6cqw; }
+  .wu-help tbody td:last-child { font-size: 4.2cqw; }
+  .wu-help ul { gap: 1.6cqw; }
   .credit-list { gap: 2.4cqw; }
   .credit-list li { grid-template-columns: minmax(0, 1fr); padding: 3.4cqw 4.4cqw; border-radius: 4.6cqw; gap: 1cqw; }
   .credit-list strong { font-size: 4.6cqw; }
