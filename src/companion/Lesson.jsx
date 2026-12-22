@@ -26,7 +26,7 @@ function Tasks({ steps, done = [], setDone }) {
         <span style={{ transform: `scaleX(${done.length / steps.length})` }} />
       </div>
     </div>}
-    {steps.map((step, i) => <label key={step}>
+    {steps.map((step, i) => <label key={i}>
       <input type="checkbox" checked={done.includes(i)} onChange={e => setDone(e.target.checked ? [...done, i] : done.filter(n => n !== i))} />
       <span>{thaiKeep(step)}</span>
     </label>)}
@@ -43,7 +43,7 @@ function Choices({ choices, answer, onAnswer, result }) {
     : 'เราเลือกข้อ ' + (answer + 1) + ' · คำตอบที่ถูกคือข้อ ' + result;
   return <fieldset className="lesson-choices" disabled={closed}>
     <legend aria-live="polite">{message}</legend>
-    {choices.map((choice, i) => <label key={choice} className={result === i + 1 ? 'correct' : ''}>
+    {choices.map((choice, i) => <label key={i} className={result === i + 1 ? 'correct' : ''}>
       <input type="radio" name="guess" checked={i === answer} onChange={() => onAnswer(i)} />
       <b>{i + 1}</b><span>{thaiKeep(choice)}</span><Icon name="check" />
     </label>)}
@@ -62,8 +62,8 @@ export function Lesson({ id, item, answer, onAnswer, result }) {
     <p className="lesson-prompt">{thaiKeep(prompt)}</p>
     {warning && <p className="wp-warn"><Icon name="warning" /><span>{thaiKeep(warning)}</span></p>}
     <Activity id={id} />
-    {pairs && <dl className="lesson-data">{pairs.map(([name, text]) =>
-      <div key={name}><dt>{thaiKeep(name)}</dt><dd>{thaiKeep(text)}</dd></div>
+    {pairs && <dl className="lesson-data">{pairs.map(([name, text], i) =>
+      <div key={i}><dt>{thaiKeep(name)}</dt><dd>{thaiKeep(text)}</dd></div>
     )}</dl>}
     {code && <Snippet code={code} marks={marks} />}
     {choices && <Choices choices={choices} answer={answer} onAnswer={onAnswer} result={result} />}

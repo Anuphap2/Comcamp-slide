@@ -27,6 +27,40 @@ function getClientId() {
   }
 }
 
+const answersKey = (sid) => 'companion.answers.' + sid;
+
+// Saved picks are checked against today's content, so an old or broken entry cannot crash a page.
+function cleanAnswer(id, value) {
+  const { choices, steps } = content[id] ?? {};
+  if (choices) return Number.isInteger(value) && value >= 0 && value < choices.length ? value : undefined;
+  const ticks = id === 'transfer' ? value?.done : value;
+  if (!steps || !Array.isArray(ticks)) return undefined;
+  const done = [...new Set(ticks)].filter((i) => Number.isInteger(i) && i >= 0 && i < steps.length);
+  return id === 'transfer' ? { done } : done;
+}
+
+function readAnswers(sid) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(answersKey(sid))) ?? {};
+    return Object.fromEntries(
+      Object.entries(saved)
+        .map(([id, value]) => [id, cleanAnswer(id, value)])
+        .filter(([, value]) => value !== undefined),
+    );
+  } catch {
+    return {};
+  }
+}
+
+function saveAnswers(sid, answers) {
+  try {
+    // The idea draft is left out: that page tells students it stays in this tab only.
+    localStorage.setItem(answersKey(sid), JSON.stringify(answers, (key, value) => (key === 'draft' ? undefined : value)));
+  } catch {
+    // Storage can be blocked or full; picks still work until the page is reloaded.
+  }
+}
+
 function usePresenceReporter({ base, sid, cid, index, enabled }) {
   const latestRef = useRef(null);
   latestRef.current = { base, sid, cid, index, enabled };
@@ -258,6 +292,24 @@ function NoticeScreen({ icon, title, message }) {
   );
 }
 
+const LONG_WAIT_MS = 20000;
+
+function Waiting({ connected }) {
+  const [long, setLong] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setLong(true), LONG_WAIT_MS);
+    return () => clearTimeout(timer);
+  }, []);
+  return (
+    <section className="cmp-waiting" role="status">
+      <WaitingBot />
+      <h2>{connected ? 'รอวิทยากรเริ่มสไลด์' : 'กำลังเข้าห้อง'}</h2>
+      <p>เปิดหน้านี้ไว้ได้เลย สไลด์จะเปลี่ยนตามวิทยากร</p>
+      {long && <p>ถ้ารอนาน ลองสแกน QR ใหม่</p>}
+    </section>
+  );
+}
+
 function WaitingBot() {
   return (
     <svg className="cmp-bot" viewBox="0 0 200 170" aria-hidden="true">
@@ -433,7 +485,8 @@ function Companion({ sid }) {
 
   const pageNumber = hasLive && total > 0 ? effectiveIndex + 1 : null;
   const reader = useRef(null);
-  const [answers, setAnswers] = useState({});
+  const [answers, setAnswers] = useState(() => readAnswers(sid));
+  useEffect(() => saveAnswers(sid, answers), [sid, answers]);
   const lastPage = useRef(effectiveIndex);
   useLayoutEffect(() => {
     const distance = effectiveIndex - lastPage.current;
@@ -476,11 +529,7 @@ function Companion({ sid }) {
         <div className="cmp-page" key={slideId}>
           <h1 className="cmp-title" aria-live="polite">{hasLive ? thaiKeep(title) : 'ComCamp #25'}</h1>
           {!hasLive ? (
-            <section className="cmp-waiting" role="status">
-              <WaitingBot />
-              <h2>{connection === 'connected' ? 'รอวิทยากรเริ่มสไลด์' : 'กำลังเข้าห้อง'}</h2>
-              <p>เปิดหน้านี้ไว้ได้เลย สไลด์จะเปลี่ยนตามวิทยากร</p>
-            </section>
+            <Waiting connected={connection === 'connected'} />
           ) : item?.type === 'wiring' ? (
             <WiringPlayer item={item} />
           ) : item ? (
