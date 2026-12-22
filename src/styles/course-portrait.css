@@ -193,6 +193,15 @@
   #rule-predict .predict-data dl { gap: 2.2cqw; }
   #rule-predict .predict-data dl > div { grid-template-columns: 17cqw minmax(0, 1fr) minmax(0, 1fr); gap: 2.4cqw; }
   #rule-predict .predict-data dt { padding: 0.6cqw 3cqw; }
+  #ai-prompting .ai-prompt { gap: 2.4cqw; }
+  #ai-prompting .ai-prompt ul { gap: 1.8cqw; }
+  #ai-prompting .ai-prompt figcaption, #ai-prompting .ai-prompt b { font-size: 4.2cqw; }
+  #ai-prompting .ai-prompt li { font-size: 4cqw; gap: 1cqw; padding: 3.6cqw 4.4cqw; border-radius: 4.6cqw; }
+  #room-project .code-trigger kbd { font-size: .82em; }
+  #room-project .zone-roof { height: 12cqw; }
+  #room-project .zone-house ul { gap: 1.8cqw; }
+  #room-project .zone-house li { font-size: 4cqw; gap: 1cqw; padding: 3.6cqw 1.4cqw; border-radius: 4.6cqw; }
+  #room-project .zone-house strong { font-size: 4.4cqw; }
   #team-test .qc-list { gap: 2.4cqw; }
   #team-test .qc-badge { gap: 3.6cqw; padding: 3.6cqw 4.4cqw; border-radius: 4.6cqw; }
   #team-test .qc-badge b { width: 9.6cqw; height: 9.6cqw; font-size: 5cqw; }

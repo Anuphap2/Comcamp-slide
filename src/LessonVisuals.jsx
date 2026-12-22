@@ -605,18 +605,20 @@ export function OtaEditVisual() {
 // 17c. team-test: the three QC stamps as tonal checklist rows.
 export function QcBadgesVisual() {
   const badges = [
-    ['1', 'ตรา 1 · ปลอดภัย', 'สายไฟเรียบร้อย ไม่มีลัดวงจร (RC522=3.3V · ESP8266=3V3)', 'warn'],
-    ['2', 'ตรา 2 · ใช้งานจริง', 'สมอง Uno (กลไก) + สมอง ESP8266 (เว็บมือถือ/กฎ) ทำงานครบ', 'info'],
-    ['3', 'ตรา 3 · ทนมือลูกค้า', 'ทดสอบ 2 เคสผ่านสด (ปกติ + แกล้ง/ปิด Wi-Fi) + ถ่ายคลิปสำรอง 30 วิ', 'ok'],
+    ['1', 'ปลอดภัย', ['สายเรียบร้อย ไม่ลัดวงจร', 'RC522 = 3.3V · ESP8266 = 3V3'], 'warn'],
+    ['2', 'ใช้งานจริง', ['Uno: กลไกทำงาน', 'ESP8266: เว็บมือถือกับกฎทำงาน'], 'info'],
+    ['3', 'ทนมือลูกค้า', ['ลองสด 2 เคส: ปกติ + แกล้ง/ปิด Wi-Fi', 'ถ่ายคลิปสำรอง 30 วิ'], 'ok'],
   ];
   return (
     <ol className="qc-list lesson-visual" role="list" aria-label="ตรวจ QC 3 ตรา">
-      {badges.map(([n, title, text, tone]) => (
+      {badges.map(([n, title, lines, tone]) => (
         <li key={n} className={'qc-badge tone-' + tone}>
           <b>{n}</b>
           <div>
             <strong>{thaiKeep(title)}</strong>
-            <span>{thaiKeep(text)}</span>
+            {lines.map((line) => (
+              <span key={line}>{thaiKeep(line)}</span>
+            ))}
           </div>
         </li>
       ))}
@@ -697,21 +699,25 @@ export function RfidAuthFlowVisual() {
 // 21. Multi-Zone Smart Home Group Hackathon Visual
 export function SmartHomeZonesVisual() {
   const zones = [
-    ['ประตูหน้าบ้าน', 'RFID + Keypad + Servo', 8, 12, 'info'],
-    ['ห้องนั่งเล่น', 'ESP8266 + IF-THEN', 266, 12, 'ok'],
-    ['ห้องครัว / นิรภัย', 'Flame + Water + Alarm', 8, 98, 'danger'],
-    ['ห้องนอน / อ่านหนังสือ', 'Sound + LDR + ม่าน', 266, 98, 'warn'],
+    ['ประตูหน้าบ้าน', ['RFID', 'Keypad', 'Servo'], 'info'],
+    ['ห้องนั่งเล่น', ['ESP8266', 'IF-THEN'], 'ok'],
+    ['ครัว / นิรภัย', ['Flame', 'Water', 'Alarm'], 'danger'],
+    ['นอน / อ่านหนังสือ', ['Sound', 'LDR', 'ม่าน'], 'warn'],
   ];
   return (
-    <Box label="4 โซน Smart Home Hackathon: ประตูหน้าบ้าน, ห้องนั่งเล่น, ห้องครัวและนิรภัย, ห้องนอนและอ่านหนังสือ" h={184}>
-      {zones.map(([title, sub, x, y, tone]) => (
-        <g key={title}>
-          <rect x={x} y={y} width={244} height={74} rx={16} fill={t(tone, 'container')} stroke={OUTLINE} strokeWidth="1" />
-          <text x={x + 122} y={y + 32} textAnchor="middle" fill={t(tone, 'on')} fontSize="17" fontWeight="700">{title}</text>
-          <text x={x + 122} y={y + 56} textAnchor="middle" fill={t(tone, 'on')} fontSize="13.5" fontWeight="600" fontFamily="var(--mono)">{sub}</text>
-        </g>
-      ))}
-    </Box>
+    <div className="lesson-visual zone-house" role="group" aria-label="ไอเดียแยกตาม 4 โซนในบ้าน">
+      <div className="zone-roof" aria-hidden="true" />
+      <ul role="list">
+        {zones.map(([title, parts, tone]) => (
+          <li key={title} style={{ background: t(tone, 'container'), color: t(tone, 'on') }}>
+            <strong>{thaiKeep(title)}</strong>
+            {parts.map((part) => (
+              <span key={part}>{part}</span>
+            ))}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -902,28 +908,26 @@ export function ServoDetachVisual() {
   );
 }
 
-// 27. AI-Assisted Hardware Prompting 4-part formula
+// 27. AI-Assisted Hardware Prompting: one real prompt with its parts named.
 export function AiPromptVisual() {
   const parts = [
-    ['1 · Hardware & Pins', 'ESP8266 · DHT11=D6 · A0=LDR', 'info'],
-    ['2 · Voltage Safety', 'USB เดียว · 3.3V / 5V', 'danger'],
-    ['3 · Logic Rule', 'ไม่ใช้ delay() · มี Hysteresis', 'ok'],
-    ['4 · Verify 2 Cases', 'เทสปกติ + เคสแกล้ง/ออฟไลน์', 'warn'],
+    ['บอร์ดและขา', ['ช่วยแก้โค้ด NodeMCU ESP8266', 'DHT11=D6, LDR=A0, RGB=D1/D2/D5'], 'info'],
+    ['อยากให้ทำ', ['ร้อนเกิน 30 °C ให้ไฟแดงกะพริบ'], 'ok'],
+    ['ข้อจำกัด', ['USB เส้นเดียว ใช้ 3V3 เท่านั้น', 'ห้ามใช้ delay() นาน และใส่ Hysteresis'], 'warn'],
   ];
   return (
-    <Box label="สูตร Prompt 4 ส่วนสำหรับงานฮาร์ดแวร์: ระบุบอร์ดและขา, ระบุแรงดันไฟปลอดภัย, ระบุเงื่อนไขไม่ใช้ delay และมี Hysteresis, และตรวจสอบจริง 2 เคส" h={184}>
-      {parts.map(([t0, s, tone], i) => {
-        const x = i % 2 === 0 ? 8 : 266;
-        const y = i < 2 ? 12 : 98;
-        return (
-          <g key={t0}>
-            <rect x={x} y={y} width={246} height={74} rx={12} fill={t(tone, 'container')} stroke={OUTLINE} strokeWidth="1" />
-            <text x={x + 123} y={y + 30} textAnchor="middle" fill={t(tone, 'on')} fontSize="15.5" fontWeight="700">{t0}</text>
-            <text x={x + 123} y={y + 56} textAnchor="middle" fill={t(tone, 'on')} fontSize="13.5" fontWeight="600" fontFamily="var(--mono)">{s}</text>
-          </g>
-        );
-      })}
-    </Box>
+    <figure className="lesson-visual ai-prompt" aria-label="ตัวอย่าง prompt สำหรับงานฮาร์ดแวร์">
+      <figcaption>ตัวอย่าง prompt</figcaption>
+      <ul role="list">
+        {parts.map(([name, lines, tone]) => (
+          <li key={name} style={{ background: t(tone, 'container'), color: t(tone, 'on') }}>
+            <b>{thaiKeep(name)}</b>
+            {lines.map((line) => (
+              <span key={line}>{thaiKeep(line)}</span>
+            ))}
+          </li>
+        ))}
+      </ul>
+    </figure>
   );
 }
-
