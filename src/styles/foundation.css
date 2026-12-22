@@ -129,9 +129,6 @@ body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
 .foundation .canvas {
   background: var(--md-surface);
 }
-.foundation:where(#sense-button, #tinkercad-demo, #code-basics) h1 {
-  font-size: 3.78cqw;
-}
 .foundation:where(#sense-button, #meet-board, #first-path, #tinkercad-demo) .intro-explain {
   font-size: 2.17cqw;
 }
@@ -382,6 +379,11 @@ body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
   border-radius: 0.25em;
   padding: 0 0.12em;
 }
+:is(.foundation, .teaching) .code-mark,
+:is(.foundation, .teaching) .code-mark [class] {
+  color: #fff;
+  font-weight: 700;
+}
 .bb-note {
   margin-top: 1cqw;
   text-align: center;
@@ -464,6 +466,19 @@ body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
   margin-bottom: 0.5cqw;
   font: 600 1.4cqw/1.3 var(--plain);
   color: var(--md-primary-container);
+}
+
+/* One running-header size, and headings never closer than 1.2cqw to it. The padding is equal on
+   both sides so slides with room stay centred; `safe` lets full slides grow downwards only. */
+@media screen and (min-width: 681px), print {
+  :is(.foundation, .teaching) :is(.intro-label, .act-pill) {
+    font-size: 1.5cqw;
+    line-height: 1.43;
+  }
+  :is(.foundation, .teaching):not(.welcome-slide) .intro-stage {
+    padding-block: 1.2cqw;
+    align-content: safe center;
+  }
 }
 
 /* Phones: tiles and cues stack; keep the diagrams inside the column. */

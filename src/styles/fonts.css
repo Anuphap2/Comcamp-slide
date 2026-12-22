@@ -52,6 +52,9 @@
 }
 @font-face {
   font-family: 'JetBrains Mono';
+  /* Show ==, >=, -> and // as typed. Set on the font, not on elements: the font shorthand resets
+     it there, and Thai in code comments needs these features to stack tone marks. */
+  font-feature-settings: 'calt' 0;
   font-weight: 100 800;
   font-display: swap;
   src: url('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');

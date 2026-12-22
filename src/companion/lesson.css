@@ -3,7 +3,6 @@
   --ink: var(--md-sys-color-on-surface);
   --accent: var(--md-sys-color-primary);
   --soft: var(--md-sys-color-on-surface-variant);
-  --highlight: rgb(255 225 0 / 50%);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 18px;
@@ -164,7 +163,7 @@
 .lesson-code .keyword { color: #98cbff; }
 .lesson-code .comment { color: #bbcbb2; }
 .lesson-code .value { color: #ffc784; }
-.lesson-code mark { background: var(--highlight); color: #080c08; font-weight: bold; border-radius: 3px; }
+.lesson-code mark { background: rgb(251 192 45 / .4); color: #fff; font-weight: 700; border-radius: 3px; padding: 0 2px; }
 .camp-uno { display: block; width: 100%; border-radius: var(--md-shape-xl); background: white; }
 .finder { display: grid; gap: 10px; }
 .finder-head, .switch-control { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
@@ -330,4 +329,3 @@
   .mixer input[type=range] { height: 44px; }
 }
 .mixer .lesson-code { margin-top: 6px; padding: 10px 14px; }
-.mixer .lesson-code mark { color: white; background: #ffe10040; padding: 0 2px; }

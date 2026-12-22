@@ -249,7 +249,7 @@
 }
 .lesson-split h1,
 .teaching .hub-quiz h1 {
-  font-size: 3.4cqw;
+  font-size: 3.25cqw;
   line-height: 1.22;
 }
 .teaching#timer .lesson-split h1 {
@@ -1055,7 +1055,6 @@
   gap: 2.1cqw 4.4cqw;
 }
 .cue-stage h1 {
-  font-size: 3.9cqw;
   margin-bottom: 0.4cqw;
 }
 .cue-stage .intro-explain {
@@ -1965,7 +1964,7 @@
   #room-project .cue-stage { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
   #room-project .cue-stage .intro-explain { font-size: 1.85cqw; }
   #team-test .cue-stage { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
-  #team-test .cue-stage h1 { font-size: 3.4cqw; }
+  #team-test .cue-stage h1 { font-size: 3.25cqw; }
   #ota-bonus .cue-stage h1 { font-size: 3.25cqw; }
   .teaching#rule-predict .hub-quiz .choice-item { min-height: 6.4cqw; }
 }
@@ -1976,7 +1975,7 @@
   }
   #map-math .cue-stage h1,
   #room-connect .cue-stage h1 {
-    font-size: 3.4cqw;
+    font-size: 3.25cqw;
   }
   #room-connect .cue-stage {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -1993,7 +1992,7 @@
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   }
   :is(#rfid-lab, #curtain-lab, #security-lab) .cue-stage h1 {
-    font-size: 3.5cqw;
+    font-size: 3.25cqw;
   }
 }
 #analog-light .al-stage {
@@ -2009,6 +2008,6 @@
 }
 @media screen and (min-width: 681px), print {
   #day-one .cue-stage h1 {
-    font-size: 3.3cqw;
+    font-size: 3.25cqw;
   }
 }

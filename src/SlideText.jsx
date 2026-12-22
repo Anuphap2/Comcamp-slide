@@ -30,7 +30,7 @@ export function AgendaLines({ children }) {
 const syntax = /(\/\/[^\n]*|"(?:\\.|[^"\\])*"|\b(?:const|char|void|int|bool|float|if|else|return|case|break|true|false)\b|\b[A-Za-z_]\w*(?=\()|\b(?:\d+(?:\.\d+)?|[A-Z][A-Z_0-9]+)\b)/g;
 
 // `marks`: literal snippets (first occurrence each) the slide's cues point at; they get a
-// yellow highlight (.code-mark) and keep their syntax colours.
+// yellow highlight (.code-mark) with one light text colour.
 export function Syntax({ children, marks }) {
   if (typeof children !== 'string') return children;
   if (marks?.length) {
