@@ -175,7 +175,8 @@
   .wu-notes li { padding-block: 3cqw; gap: 1.4cqw; border-radius: 2.6cqw; }
   .wu-notes b { font-size: 4.2cqw; }
   .wu-notes span { font-size: 6cqw; }
-  .wu-money p, .wu-money p.wu-max { grid-column: 1 / -1; font-size: 4.4cqw; border-top-width: 1cqw; }
+  .wu-money p, .wu-money p.wu-max { grid-column: 1 / -1; font-size: 4.4cqw; }
+  .wu-money p.wu-max { border-top-width: 1cqw; }
   .wu-round { gap: 2cqw; }
   .wu-round h2 { font-size: 4.2cqw; }
   .wu-round ol { flex-direction: column; gap: 1.6cqw; }

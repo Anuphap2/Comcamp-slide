@@ -4,7 +4,7 @@ import './styles/wrapup.css';
 
 const keep = (text) => <KeepTerms>{thaiKeep(text)}</KeepTerms>;
 // Values and words that must never break across lines.
-const solid = /(ราง \+\/−|R 10 kΩ|http:\/\/192\.168\.4\.1|รหัสล่าสุด|\(ไม่ใช้ https\))/;
+const solid = /(ราง \+\/−|R 10 kΩ|http:\/\/192\.168\.4\.1 \(ไม่ใช้ https\)|รหัสล่าสุด)/;
 const keepSolid = (text) =>
   text.split(solid).map((part, i) =>
     i % 2 ? (
@@ -68,7 +68,7 @@ export function SharkRound() {
           ))}
         </ul>
         <p className="wu-max">{keep('ทีมเดียวได้ไม่เกิน 4,000฿')}</p>
-        <p>{keep('ต้องซื้ออย่างน้อย 3 ทีม')}</p>
+        <p>{keep('ทั้ง 10,000฿ ต้องแบ่งซื้ออย่างน้อย 3 ทีม')}</p>
       </div>
       <div className="wu-round">
         <h2>{keep('ทีมละ 4 นาที')}</h2>

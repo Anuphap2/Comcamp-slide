@@ -9,8 +9,17 @@
     min-height: 0;
     margin-block: 1cqw 0;
   }
+  #room-pitch .lesson-stage > .wu-pitch,
+  #room-show .lesson-stage > .wu-shark,
   #portfolio-takeaways .lesson-stage > .wu-port {
     margin-block-end: 1cqw;
+  }
+  /* The 30-second rows are short: detail sits beside the question, not under it. */
+  #room-pitch .wu-beat:not(.wu-hero) p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 2.4cqw;
   }
 }
 
@@ -87,12 +96,12 @@
 .wu-shark {
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
-  gap: 2.4cqw;
+  gap: 1.4cqw;
 }
 .wu-money {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) auto auto;
   gap: 1cqw 0.8cqw;
 }
 .wu-notes {
@@ -104,7 +113,7 @@
   display: grid;
   place-content: center;
   justify-items: center;
-  gap: 1cqw;
+  gap: 0.9cqw;
   border-radius: 1.4cqw;
   background: var(--md-surface-container-high);
   color: var(--md-on-surface);
@@ -120,10 +129,8 @@
   color: var(--md-on-secondary-container);
 }
 .wu-money p {
-  grid-column: 5 / -1;
+  grid-column: 1 / -1;
   margin: 0;
-  padding-top: 0.6cqw;
-  border-top: 0.4cqw solid var(--md-outline-variant);
   font-size: 2.5cqw;
   font-weight: 700;
   line-height: 1.4;
@@ -132,7 +139,8 @@
 }
 .wu-money p.wu-max {
   grid-column: 1 / 5;
-  border-color: var(--md-primary);
+  padding-top: 0.6cqw;
+  border-top: 0.4cqw solid var(--md-primary);
   color: var(--md-primary);
 }
 .wu-round {
@@ -264,7 +272,7 @@
 }
 .wu-help tbody th,
 .wu-help tbody td {
-  padding: 1cqw 2cqw;
+  padding: 0.6cqw 2cqw;
   vertical-align: middle;
   text-align: left;
   background: var(--md-surface-container-high);
@@ -281,7 +289,7 @@
 }
 .wu-help tbody td:last-child {
   border-radius: 0 2.2cqw 2.2cqw 0;
-  font-size: 1.7cqw;
+  font-size: 1.85cqw;
   font-weight: 500;
 }
 .wu-help ul {
