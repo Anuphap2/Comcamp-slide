@@ -399,7 +399,7 @@ export function Board3D({
           if (!p) return null;
           const [x, y, z] = wiring ? p : toViewer(board, p);
           const below = wiring && focusKeys.length === 2 && p[2] > table[focusKeys.find((k) => k !== key)][2];
-          const sideways = wiring && /^(BTN[12]_B|BZ_[PN]|LED[GR]_[AK])$/.test(key);
+          const sideways = wiring && /^(BTN[12]_B|BZ_[PN]|LED[GR]_[AK]|LDR_A)$/.test(key);
           const toLeft = key.startsWith('LEDG') || key === 'BTN2_B';
           const cardStyle = sideways
             ? { flexDirection: toLeft ? 'row' : 'row-reverse',

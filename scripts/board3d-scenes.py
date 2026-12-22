@@ -209,9 +209,23 @@ def separate(W):
         loft(W, key, [Vector(pts[i]) for i in keep], material)
 
 
+def low_feed(key, a, b):
+    """Old supply wires in LAB 3: along the foot of the breadboard, clear of the LDR and DHT11 plugs."""
+    lane, front, h, low = {'LINK_GND': (3.91, -3.48, .82, 1.00), 'LINK_5V': (4.14, -3.72, .55, .72),
+                           'SV_VCC': (4.56, None, .15, .44), 'SV_GND': (4.78, None, .15, .44)}[key]
+    y = 3.48 if key == 'SV_GND' else 3.74
+    rail, pin = (b, a) if key.startswith('SV_') else (a, b)
+    path = [(rail.x, rail.y, 2.42), (rail.x, y, 2.42), (rail.x, y, low), (lane, y, low), (lane, 2.6, h)]
+    if front is None:
+        return [*path, (lane, pin.y, pin.z)][::-1]
+    return [*path, (lane, front, h), (pin.x, front, h), (pin.x, front, 2.7), (pin.x, pin.y, 2.7)]
+
+
 def channel(key, a, b):
     x, y, z = a
     u, v, w = b
+    if key in ('LINK_GND', 'LINK_5V') and x < 3 or key in ('SV_VCC', 'SV_GND') and u < 3:
+        return low_feed(key, a, b)
     if key == 'BTN1_B':
         return [(x,y,2.42),(u,3.75,2.70),(u,v,2.7)]
     if key in ('LINK_5V', 'LINK_GND', 'LDR_J', 'SENS_S', 'RC_33'):
@@ -269,15 +283,15 @@ class Uno:
             jumper(self.W, key, end, male(hole), color, static=static, **k)
         self.W.pin(pin, hole)
 
-    def link(self, volt=True, static=False):
-        gnd = self.rail('B-', 3.9 if volt and 'BTN1_A' in self.W.pins else -0.67)
+    def link(self, volt=True, static=False, at=(3.9, 4.16)):
+        gnd = self.rail('B-', at[0] if volt and 'BTN1_A' in self.W.pins else -0.67)
         if volt and "BTN1_A" in self.W.pins:
             jumper(self.W, 'LINK_GND', male(gnd), male(uno_hole('GND')), 'black', static=static)
         else:
             route(self.W, 'LINK_GND', male(gnd), male(uno_hole('GND2')), 'black', arch, static)
         self.W.pin('LINK_GND', gnd)
         if volt:
-            v5 = self.rail('B+', 4.16)
+            v5 = self.rail('B+', at[1])
             jumper(self.W, 'LINK_5V', male(v5), male(uno_hole('5V')), 'red', static=static)
             self.W.pin('LINK_5V', v5)
 
@@ -323,13 +337,13 @@ class Uno:
             W.pin(f'{key}_A', a)
             W.pin(f'{key}_K', k)
 
-    def servo(self, static=False):
+    def servo(self, static=False, at=(3.4, 3.65)):
         W = self.W
         sv = place(self.P['servo']((0, 0, 0), 'Servo'), (-3.0, -5.0, self.floor), (0, 0, PI))
         out = Vector((1, 0, 0))
         jumper(W, 'SV_SIG', (pt(sv, 'SIG'), out, 'male'), male(uno_hole('D6')), 'orange', static=static)
-        self.to_rail('SV_VCC', (pt(sv, 'VCC'), out, 'male'), 'B+', 3.4, 'red', 'RP_SV', static=static)
-        self.to_rail('SV_GND', (pt(sv, 'GND'), out, 'male'), 'B-', 3.65, 'black', 'RN_SV', static=static)
+        self.to_rail('SV_VCC', (pt(sv, 'VCC'), out, 'male'), 'B+', at[0], 'red', 'RP_SV', static=static)
+        self.to_rail('SV_GND', (pt(sv, 'GND'), out, 'male'), 'B-', at[1], 'black', 'RN_SV', static=static)
         for key in ('SIG', 'VCC', 'GND'):
             W.pin(f'SV_{key}', pt(sv, key))
 
@@ -390,13 +404,14 @@ def curtain():
     s.W.runs = []
     W, bb, P = s.W, s.bb, s.P
     s.button('BTN1', 12, 'D2', static=True, gnd_hole='GND2')
-    s.link(static=True)
+    # Earlier labs' feeds stay left, so the new LDR and DHT11 plugs stand apart on the right.
+    s.link(static=True, at=(2.63, 2.38))
     s.signals(static=True)
-    s.servo(static=True)
+    s.servo(static=True, at=(1.87, 2.12))
     place(P['ldr']((0, 0, 0), 'LDR', lead=8.0, pitch=2 * 2.54), bb.seat(2, 'F', 0.5), (0, 0, PI))
     place(P['resistor']((0, 0, 0), 'R10K', 'resistor_bands.png', span=3 * 2.54, drop=3.0), bb.seat(4.5, 'G', 0.0), (0, 0, PI))
     a, j, r = bb.hole(1, 'J'), bb.hole(3, 'J'), bb.hole(6, 'J')
-    s.to_rail('LDR_A', male(a), 'B+', a.x, 'red', 'RP_LDR', k=0.5)
+    s.to_rail('LDR_A', male(a), 'B+', 3.65, 'red', 'RP_LDR', k=0.5)
     jumper(W, 'LDR_J', male(j), male(uno_hole('A0')), 'teal')
     s.to_rail('R10_B', male(r), 'B-', r.x, 'black', 'RN_R10', k=0.45)
     for key, hole in (('LDR_A', a), ('LDR_J', j), ('R10_B', r)):
@@ -404,8 +419,8 @@ def curtain():
     s.button('BTN2', 20, 'D3')
     dht = place(P['dht11']((0, 0, 0), 'DHT11'), (8.5, 4.2, s.floor), (0, 0, PI))
     left = Vector((-1, 0, 0))
-    s.to_rail('DHT_V', (pt(dht, 'V'), left, 'female'), 'B+', 3.9, 'red', 'RP_DHT')
-    s.to_rail('DHT_G', (pt(dht, 'G'), left, 'female'), 'B-', 4.2, 'black', 'RN_DHT')
+    s.to_rail('DHT_V', (pt(dht, 'V'), left, 'female'), 'B+', 4.16, 'red', 'RP_DHT')
+    s.to_rail('DHT_G', (pt(dht, 'G'), left, 'female'), 'B-', 3.9, 'black', 'RN_DHT')
     jumper(W, 'DHT_S', (pt(dht, 'S'), left, 'female'), male(uno_hole('D4')), 'blue')
     for key in 'VGS':
         W.pin(f'DHT_{key}', pt(dht, key))
