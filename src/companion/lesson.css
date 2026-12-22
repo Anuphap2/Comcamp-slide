@@ -25,6 +25,7 @@
 }
 .lesson-data dt { flex: 1 0 6em; font-weight: 700; color: var(--accent); }
 .lesson-data dd { flex: 2 1 10em; margin: 0; white-space: pre-line; }
+.lesson-data--stack > div > * { flex-basis: 100%; }
 .lesson-data > div:first-child, .lesson-choices label:first-of-type { border-start-start-radius: var(--md-shape-xl); border-start-end-radius: var(--md-shape-xl); }
 .lesson-data > div:last-child, .lesson-choices label:last-child { border-end-start-radius: var(--md-shape-xl); border-end-end-radius: var(--md-shape-xl); }
 .lesson-list { display: grid; gap: 3px; }
@@ -98,6 +99,44 @@
   transform: translateY(-1px) rotate(45deg);
 }
 .lesson-list input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.lesson-list label strong { display: block; color: var(--accent); }
+.lesson-symptoms { display: grid; gap: 3px; }
+.lesson-symptoms details { background: var(--panel); border-radius: 5px; }
+.lesson-symptoms details:first-child { border-start-start-radius: var(--md-shape-xl); border-start-end-radius: var(--md-shape-xl); }
+.lesson-symptoms details:last-child { border-end-start-radius: var(--md-shape-xl); border-end-end-radius: var(--md-shape-xl); }
+.lesson-symptoms summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 16px;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+  border-radius: inherit;
+  touch-action: manipulation;
+}
+.lesson-symptoms summary::-webkit-details-marker { display: none; }
+.lesson-symptoms summary:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.lesson-symptoms summary .md-icon { color: var(--accent); }
+.lesson-symptoms [open] summary .md-icon { transform: rotate(90deg); }
+.lesson-symptoms p { padding: 0 16px 14px; }
+.lesson-symptoms strong { display: block; font-size: .9375rem; color: var(--accent); }
+.pitch { display: grid; gap: 10px; }
+.pitch-clock { display: grid; gap: 4px; padding: 16px; border-radius: var(--md-shape-xl); background: var(--panel); text-align: center; }
+.pitch-clock [role=timer] strong { font-size: 3.5rem; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--accent); }
+.pitch-clock .lesson-track { margin-top: 6px; }
+.pitch-announce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pitch-controls { display: flex; gap: 8px; }
+.pitch-controls .wp-btn { flex: 1; }
+.pitch-parts { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; }
+.pitch-parts li { display: flex; align-items: baseline; gap: 16px; padding: 10px 16px; border-radius: 5px; background: var(--panel); }
+.pitch-parts li:first-child { border-start-start-radius: var(--md-shape-xl); border-start-end-radius: var(--md-shape-xl); }
+.pitch-parts li:last-child { border-end-start-radius: var(--md-shape-xl); border-end-end-radius: var(--md-shape-xl); }
+.pitch-parts b { flex: 0 0 3.5em; color: var(--accent); font-variant-numeric: tabular-nums; }
+.pitch-parts [aria-current] { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+.pitch-parts [aria-current] b { color: inherit; }
 @media (prefers-reduced-motion: no-preference) {
   .lesson-track span { transition: transform 260ms var(--md-spring-fast-effects); }
   .lesson-list input {

@@ -1,7 +1,7 @@
 import { thaiKeep } from '../thaiWrap.js';
 import { Icon } from './icons.jsx';
-import { Activity } from './Activity.jsx';
-import { IdeaWorkshop } from './IdeaWorkshop.jsx';
+import { Activity, PitchTimer } from './Activity.jsx';
+import { IdeaWorkshop, PromptWorkshop } from './IdeaWorkshop.jsx';
 import './lesson.css';
 
 // Keep source text intact, including whitespace, when students copy a snippet.
@@ -28,7 +28,9 @@ function Tasks({ steps, done = [], setDone }) {
     </div>}
     {steps.map((step, i) => <label key={i}>
       <input type="checkbox" checked={done.includes(i)} onChange={e => setDone(e.target.checked ? [...done, i] : done.filter(n => n !== i))} />
-      <span>{thaiKeep(step)}</span>
+      {Array.isArray(step)
+        ? <span><strong>{thaiKeep(step[0])}</strong>{thaiKeep(step[1])}</span>
+        : <span>{thaiKeep(step)}</span>}
     </label>)}
   </div>;
 }
@@ -50,19 +52,39 @@ function Choices({ choices, answer, onAnswer, result }) {
   </fieldset>;
 }
 
+function Symptoms({ symptoms }) {
+  return <div className="lesson-symptoms">{symptoms.map(([name, first, rest]) =>
+    <details key={name}>
+      <summary>{thaiKeep(name)}<Icon name="chevronRight" /></summary>
+      <p><strong>เช็กก่อน</strong>{thaiKeep(first)}</p>
+      <p><strong>ยังไม่หาย</strong>{thaiKeep(rest)}</p>
+    </details>
+  )}</div>;
+}
+
 export function Lesson({ id, item, answer, onAnswer, result }) {
-  const { prompt, warning, pairs, choices, steps, code, marks, tip } = item;
+  const { prompt, warning, pairs, stack, choices, steps, parts, symptoms, code, marks, tip } = item;
+  const intro = <>
+    <p className="lesson-prompt">{thaiKeep(prompt)}</p>
+    {warning && <p className="wp-warn"><Icon name="warning" /><span>{thaiKeep(warning)}</span></p>}
+  </>;
   if (id === 'transfer') {
     return <IdeaWorkshop draft={answer?.draft} onDraft={draft => onAnswer({ ...answer, draft })}>
       <Tasks steps={steps} done={answer?.done} setDone={done => onAnswer({ ...answer, done })} />
-      <p className="lesson-tip">{tip}</p>
+      {tip.map(line => <p key={line} className="lesson-tip">{thaiKeep(line)}</p>)}
     </IdeaWorkshop>;
   }
+  if (id === 'ai-prompting') {
+    return <PromptWorkshop intro={intro} draft={answer?.draft} onDraft={draft => onAnswer({ ...answer, draft })}>
+      <Tasks steps={steps} done={answer?.done} setDone={done => onAnswer({ ...answer, done })} />
+    </PromptWorkshop>;
+  }
   return <article className="lesson">
-    <p className="lesson-prompt">{thaiKeep(prompt)}</p>
-    {warning && <p className="wp-warn"><Icon name="warning" /><span>{thaiKeep(warning)}</span></p>}
+    {intro}
     <Activity id={id} />
-    {pairs && <dl className="lesson-data">{pairs.map(([name, text], i) =>
+    {parts && <PitchTimer parts={parts} saved={answer} onSave={onAnswer} />}
+    {symptoms && <Symptoms symptoms={symptoms} />}
+    {pairs && <dl className={stack ? 'lesson-data lesson-data--stack' : 'lesson-data'}>{pairs.map(([name, text], i) =>
       <div key={i}><dt>{thaiKeep(name)}</dt><dd>{thaiKeep(text)}</dd></div>
     )}</dl>}
     {code && <Snippet code={code} marks={marks} />}

@@ -31,12 +31,19 @@ const answersKey = (sid) => 'companion.answers.' + sid;
 
 // Saved picks are checked against today's content, so an old or broken entry cannot crash a page.
 function cleanAnswer(id, value) {
-  const { choices, steps } = content[id] ?? {};
+  const { choices, steps, parts } = content[id] ?? {};
   if (choices) return Number.isInteger(value) && value >= 0 && value < choices.length ? value : undefined;
-  const ticks = id === 'transfer' ? value?.done : value;
+  if (parts) {
+    const { startedAt, spent } = value ?? {};
+    const valid = Number.isFinite(spent) && spent >= 0 && (startedAt === null || Number.isFinite(startedAt));
+    return valid ? { startedAt, spent } : undefined;
+  }
+  // These two pages also hold typed text, so their ticks sit under `done`.
+  const drafting = id === 'transfer' || id === 'ai-prompting';
+  const ticks = drafting ? value?.done : value;
   if (!steps || !Array.isArray(ticks)) return undefined;
   const done = [...new Set(ticks)].filter((i) => Number.isInteger(i) && i >= 0 && i < steps.length);
-  return id === 'transfer' ? { done } : done;
+  return drafting ? { done } : done;
 }
 
 function readAnswers(sid) {
