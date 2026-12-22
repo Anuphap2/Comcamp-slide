@@ -4,7 +4,7 @@ import './styles/wrapup.css';
 
 const keep = (text) => <KeepTerms>{thaiKeep(text)}</KeepTerms>;
 // Values and words that must never break across lines.
-const solid = /(ราง \+\/−|R 10 kΩ|http:\/\/192\.168\.4\.1 \(ไม่ใช้ https\)|รหัสล่าสุด)/;
+const solid = /(ราง \+\/−|R 10 kΩ|http:\/\/192\.168\.4\.1 \(ไม่ใช้ https\)|รหัสล่าสุด|กระดาษจิ๋ว|“มอก\. ComCamp”)/;
 const keepSolid = (text) =>
   text.split(solid).map((part, i) =>
     i % 2 ? (
@@ -119,7 +119,7 @@ export function PortfolioEvidence() {
           {proofs.map(([name, detail]) => (
             <li key={name}>
               <b>{thaiKeep(name)}</b>
-              <span>{keep(detail)}</span>
+              <span>{keepSolid(detail)}</span>
             </li>
           ))}
         </ol>
