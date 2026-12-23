@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import './board3d.css';
+import { Glass } from './Glass.jsx';
 import { loadModelViewer } from './loadModelViewer.js';
 import { pins3d } from './pins3d.js';
 import resetSvg from '@material-symbols/svg-500/rounded/restart_alt.svg';
@@ -17,19 +18,6 @@ const FALLBACK = 'เปิดโมเดล 3 มิติไม่ได้�
 const resetIcon = resetSvg
   .replace(/\s(width|height)="[^"]*"/g, '')
   .replace('<svg', '<svg aria-hidden="true" focusable="false"');
-// Displacement map for the glass reset button: red = x offset, green = y offset,
-// 50% at the centre, so the backdrop is magnified like a lens, strongest at the rim.
-const LENS_MAP =
-  'data:image/svg+xml,' +
-  encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><defs>' +
-      '<linearGradient id="x"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#f00"/></linearGradient>' +
-      '<linearGradient id="y" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#0f0"/></linearGradient>' +
-      '<radialGradient id="c"><stop offset=".45" stop-color="#808000"/><stop offset="1" stop-color="#808000" stop-opacity="0"/></radialGradient>' +
-      '</defs><rect width="100" height="100" fill="url(#x)"/>' +
-      '<rect width="100" height="100" fill="url(#y)" style="mix-blend-mode:screen"/>' +
-      '<rect width="100" height="100" fill="url(#c)"/></svg>',
-  );
 
 // Single place that maps a pins3d position to model-viewer model space.
 // pins3d is already glTF Y-up in the GLB's own units (verified against the
@@ -429,8 +417,7 @@ export function Board3D({
           );
         })}
       </model-viewer>
-      <button
-        type="button"
+      <Glass
         className={`b3d-reset${moved ? ' is-shown' : ''}`}
         aria-label="กลับมุมมองเริ่มต้น"
         title="กลับมุมมองเริ่มต้น"
@@ -441,14 +428,9 @@ export function Board3D({
           // Hand keyboard focus back to the page so slide arrows keep working.
           if (e.detail) e.currentTarget.blur();
         }}
-        dangerouslySetInnerHTML={{ __html: resetIcon }}
-      />
-      <svg className="b3d-lens-defs" aria-hidden="true" focusable="false">
-        <filter id="b3d-lens" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
-          <feImage href={LENS_MAP} x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map" />
-          <feDisplacementMap in="SourceGraphic" in2="map" scale="18" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </svg>
+      >
+        <span className="b3d-reset-icon" dangerouslySetInnerHTML={{ __html: resetIcon }} />
+      </Glass>
       {state === 'loading' && (
         <div className="b3d-loading" role="status">
           <span className="b3d-spin" aria-hidden="true" />

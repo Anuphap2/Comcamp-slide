@@ -41,46 +41,22 @@
 }
 
 /* Reset view: appears only after the user orbits/zooms. */
-.b3d-reset {
+.b3d-reset.b3d-glass {
   position: absolute;
   right: max(8px, 1.6cqw);
   bottom: max(8px, 1.6cqw);
   width: max(48px, 6.4cqw);
   opacity: 0;
   visibility: hidden;
-  transition:
-    opacity 160ms ease-out,
-    visibility 0s linear 160ms;
-}
-.b3d-reset,
-.b3d-stepper button {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  padding: 0;
-  border: 1px solid rgb(255 255 255 / 0.4);
-  border-radius: 50%;
-  /* Clear lens with highlights at the rim. */
-  background:
-    radial-gradient(ellipse 68% 32% at 32% 3%, rgb(255 255 255 / 0.48), transparent),
-    radial-gradient(ellipse 58% 20% at 68% 100%, rgb(204 242 255 / 0.38), transparent),
-    rgb(255 255 255 / 0.08);
-  -webkit-backdrop-filter: blur(5px) saturate(1.4);
-  backdrop-filter: blur(5px) saturate(1.4);
-  backdrop-filter: url(#b3d-lens) blur(3px) saturate(1.4);
-  color: white;
-  box-shadow:
-    inset 0 1px 1px rgb(255 255 255 / 0.85),
-    inset 0 -1px 2px rgb(212 240 255 / 0.52),
-    inset 0 0 6px rgb(255 255 255 / 0.22),
-    0 1px 3px rgb(0 10 24 / 0.28),
-    0 5px 14px rgb(0 10 24 / 0.2);
-  cursor: pointer;
+  transition-delay: 0s, 0s, 0s, 160ms;
 }
 .b3d-reset.is-shown {
   opacity: 1;
   visibility: visible;
   transition-delay: 0s;
+}
+.b3d-reset-icon {
+  display: contents;
 }
 /* !important: deck rule `.teaching .lesson-stage figure.card svg { height: 28cqw }` also matches this icon. */
 .b3d-reset svg {
@@ -89,42 +65,6 @@
   height: auto !important;
   aspect-ratio: 1;
   fill: currentColor;
-}
-.b3d-reset svg,
-.b3d-stepper button::before {
-  filter: drop-shadow(0 0 1px rgb(0 10 24 / 0.95)) drop-shadow(0 1px 2px rgb(0 10 24 / 0.6));
-}
-@media (hover: hover) {
-  .b3d-reset:hover,
-  .b3d-stepper button:hover {
-    border-color: rgb(255 255 255 / 0.85);
-    background-color: rgb(186 226 255 / 0.16);
-  }
-}
-.b3d-reset:active,
-.b3d-stepper button:active {
-  background-color: rgb(255 255 255 / 0.28);
-}
-@media (prefers-reduced-motion: reduce) {
-  .b3d-reset { transition: none; }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .b3d .b3d-reset,
-  .b3d-stepper button {
-    background: #263442;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
-.b3d-lens-defs {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-}
-.b3d-reset:focus-visible {
-  outline: 2px solid var(--md-primary);
-  outline-offset: 2px;
 }
 
 .b3d-loading,
