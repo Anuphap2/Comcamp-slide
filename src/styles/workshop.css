@@ -2022,7 +2022,15 @@
 #hysteresis .hy-dot.is-seen.is-on { fill: var(--md-tertiary); }
 #hysteresis #hyst-jitter-dot { fill: var(--md-outline); stroke: var(--md-surface-container-lowest); stroke-width: 3; }
 #hysteresis #hyst-jitter-dot.is-on { fill: var(--md-tertiary); }
+/* From the marker down to the LED strip: this reading, this light. */
+#hysteresis #hyst-beam { fill: var(--md-outline); }
+#hysteresis #hyst-same { fill: none; stroke: var(--md-primary); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 7; clip-path: inset(-4px 100% -4px 0); }
+#hysteresis #hyst-same.is-shown { clip-path: inset(-4px -4px -4px -4px); }
 #hysteresis #hyst-active-ring { fill: none; stroke: var(--md-primary); stroke-width: 3.2; }
+@keyframes hy-part { from { transform: var(--from); } }
+@keyframes hy-open { from { clip-path: inset(50% 0); } }
+@keyframes hy-rise { from { opacity: 0; transform: translateY(1.2cqw); } }
+@keyframes hy-strike { from { box-shadow: 0 0 0 0.62em color-mix(in srgb, var(--md-tertiary) 10%, transparent); } }
 /* LED on/off over time: the number of blocks is the number of flickers. */
 #hysteresis .hy-strip-track { fill: var(--md-surface-container); }
 #hysteresis .hy-lit rect { fill: var(--md-tertiary); }
@@ -2035,12 +2043,23 @@
 #hysteresis .hyst-led { min-width: 7.3em; padding-inline: 0.8em; }
 #hysteresis .hyst-led.on .dot { box-shadow: 0 0 0 0.24em color-mix(in srgb, var(--md-tertiary) 32%, transparent); }
 @media (prefers-reduced-motion: no-preference) {
-  #hysteresis #hyst-jitter-dot { transition: cx 280ms cubic-bezier(0.3, 0, 0.2, 1), cy 280ms cubic-bezier(0.3, 0, 0.2, 1); }
-  #hysteresis #hyst-active-ring,
-  #hysteresis #hyst-seen-line,
-  #hysteresis #hyst-seen-strip { transition: cx 420ms, cy 420ms, width 420ms, clip-path 420ms; transition-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
-  #hysteresis .hy-dot { transition: fill 160ms 260ms, stroke 160ms 260ms; }
-  #hysteresis .hy-rules li { transition: box-shadow 200ms; }
+  #hysteresis .hy-rules li { transition: box-shadow 160ms; }
+  /* A light switches at once; only its halo settles. */
+  #hysteresis .hyst-led { transition: none; }
+  #hysteresis .hyst-led.on .dot { animation: hy-strike 320ms cubic-bezier(0.16, 1, 0.3, 1); }
+  #hysteresis #hyst-same.is-shown { transition: clip-path 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+  /* 1 -> 2 limits: the single 300 line parts in two and the "keep" zone opens between them,
+     on the plot and in the rules at the same time. Going back, the line returns to its place. */
+  #hysteresis .has-switched :is(.hy-split-high, .hy-split-low, .hy-band, .hy-one-limit) {
+    animation: hy-part 560ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  #hysteresis .hy-split-high { --from: translateY(34px); }
+  #hysteresis .hy-split-low { --from: translateY(-42px); }
+  #hysteresis .hy-one-limit { --from: translateY(42px); }
+  #hysteresis .hy-band { --from: scaleY(0); transform-box: view-box; transform-origin: 0 126px; }
+  #hysteresis .has-switched .hy-band-label { animation: hy-open 300ms cubic-bezier(0.16, 1, 0.3, 1) 260ms backwards; }
+  #hysteresis .has-switched #hyst-rule-1 { animation: hy-open 560ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  #hysteresis .has-switched .hy-ask { animation: hy-rise 420ms cubic-bezier(0.16, 1, 0.3, 1) 140ms backwards; }
 }
 #hysteresis .hy-side {
   display: grid;

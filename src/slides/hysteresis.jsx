@@ -9,6 +9,11 @@ const SHAKY = [
   [422, 70, 306],
   [488, 134, 298],
 ];
+// Where the shaky trace crosses the 300 line (y = 118): the light switches exactly there.
+const FLIPS = SHAKY.slice(1).map(([x, y], i) => {
+  const [x0, y0] = SHAKY[i];
+  return Math.round(x0 + ((x - x0) * (118 - y0)) / (y - y0));
+});
 const STEADY = [
   [92, 38, 470],
   [196, 175, 280],
@@ -89,17 +94,20 @@ export default function Hysteresis() {
               <rect className="hy-tile" x="0" y="-8" width="560" height="270" rx="22" />
               {/*  MODE 1: one threshold, readings straddle 300 (8 units per count)  */}
               <g id="hyst-single-plot">
-                <line className="hy-limit hy-limit-low" x1="56" y1="118" x2="540" y2="118" />
-                <text className="hy-pt hy-limit-low" x="48" y="124" textAnchor="end">
-                  300
-                </text>
+                <g className="hy-one-limit">
+                  <line className="hy-limit hy-limit-low" x1="56" y1="118" x2="540" y2="118" />
+                  <text className="hy-pt hy-limit-low" x="48" y="124" textAnchor="end">
+                    300
+                  </text>
+                </g>
                 <path className="hy-trace hy-trace-shaky" d={'M' + SHAKY.map(([x, y]) => `${x} ${y}`).join(' L')} />
                 {SHAKY.map(([x, y, value]) => (
                   <text key={x} className="hy-pt" x={x} y={value < 300 ? y + 31 : y - 18} textAnchor="middle">
                     {value}
                   </text>
                 ))}
-                <LedStrip marks={[125, 191, 257, 323, 389, 455]} on />
+                <LedStrip marks={FLIPS} on />
+                <rect id="hyst-beam" x="91" y="118" width="2" height="98" />
                 <circle id="hyst-jitter-dot" className="is-on" cx="92" cy="150" r="10" />
               </g>
               {/*  MODE 2: two thresholds; trace and strip are revealed up to the chosen reading  */}
@@ -108,16 +116,22 @@ export default function Hysteresis() {
                 <text className="hy-pt hy-band-label" x="66" y="151">
                   301–399
                 </text>
-                <line className="hy-limit hy-limit-high" x1="56" y1="84" x2="540" y2="84" />
-                <text className="hy-pt hy-limit-high" x="48" y="90" textAnchor="end">
-                  400
-                </text>
-                <line className="hy-limit hy-limit-low" x1="56" y1="160" x2="540" y2="160" />
-                <text className="hy-pt hy-limit-low" x="48" y="166" textAnchor="end">
-                  300
-                </text>
+                <g className="hy-split-high">
+                  <line className="hy-limit hy-limit-high" x1="56" y1="84" x2="540" y2="84" />
+                  <text className="hy-pt hy-limit-high" x="48" y="90" textAnchor="end">
+                    400
+                  </text>
+                </g>
+                <g className="hy-split-low">
+                  <line className="hy-limit hy-limit-low" x1="56" y1="160" x2="540" y2="160" />
+                  <text className="hy-pt hy-limit-low" x="48" y="166" textAnchor="end">
+                    300
+                  </text>
+                </g>
                 <path className="hy-trace hy-trace-ahead" d={STEADY_PATH} />
                 <path className="hy-trace" d={STEADY_PATH} clipPath="url(#hyst-clip-line)" />
+                {/*  Same reading, different light: joins the two 340s once both are shown  */}
+                <path id="hyst-same" d="M322 130 H486" />
                 {STEADY.map(([x, y, value], i) => (
                   <g key={x}>
                     <circle id={`hyst-pt-${i}`} className="hy-dot" cx={x} cy={y} r="8" />

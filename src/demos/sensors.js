@@ -91,105 +91,207 @@ document
 // Hysteresis Live Lab (Synced Left Graph + Right Panel!)
 const hystSim = document.getElementById('hyst-sim');
 if (hystSim) {
+  const $ = (id) => document.getElementById(id);
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  // Same points as slides/hysteresis.jsx.
+  const shaky = [[92, 150], [158, 78], [224, 142], [290, 86], [356, 158], [422, 70], [488, 134]];
+  const steady = [[92, 38], [196, 175], [300, 130], [404, 69], [508, 130]];
   let hystMode = 'single',
-    jitterIdx = 0,
-    jitterDir = 1;
-  const jitterPts = [
-    { x: 92, y: 150, v: 296 },
-    { x: 158, y: 78, v: 305 },
-    { x: 224, y: 142, v: 297 },
-    { x: 290, y: 86, v: 304 },
-    { x: 356, y: 158, v: 295 },
-    { x: 422, y: 70, v: 306 },
-    { x: 488, y: 134, v: 298 },
-  ];
-  const dualSteps = [
-    { x: 92, y: 38, on: false, rule: 2 },
-    { x: 196, y: 175, on: true, rule: 0 },
-    { x: 300, y: 130, on: true, rule: 1 },
-    { x: 404, y: 69, on: false, rule: 2 },
-    { x: 508, y: 130, on: false, rule: 1 },
-  ];
-  const led = document.getElementById('hyst-led'),
-    ledTxt = document.getElementById('hyst-led-txt');
-  const setLed = (on) => {
-    led.classList.toggle('on', on);
-    ledTxt.textContent = on ? 'LED ติด!' : 'LED ดับ';
+    dualX = steady[0][0],
+    stopTravel = () => {},
+    restart,
+    settled;
+
+  const yAt = (points, x) => {
+    const i = Math.max(1, points.findIndex((p) => p[0] >= x));
+    const [[x0, y0], [x1, y1]] = [points[i - 1], points[i]];
+    return y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
   };
-  const selectDualStep = (i) => {
-    const s = dualSteps[i];
+  const led = $('hyst-led'),
+    ledTxt = $('hyst-led-txt');
+  const setLed = (on) => {
+    const text = on ? 'LED ติด!' : 'LED ดับ';
+    if (ledTxt.textContent === text) return;
+    led.classList.toggle('on', on);
+    ledTxt.textContent = text;
+  };
+
+  // Move along the trace from x0 to x1. The movement is WAAPI, so the DOM (and the presenter's copy
+  // of it) changes only when `onX` finds something to switch: a limit crossed or a reading passed.
+  function travel({ points, x0, x1, parts, duration, delay = 0, easing = 'linear', onX, onEnd }) {
+    stopTravel();
+    if (still.matches || x0 === x1) {
+      onX(x1);
+      onEnd?.();
+      return;
+    }
+    const inner = points.map((p) => p[0]).filter((x) => x > Math.min(x0, x1) && x < Math.max(x0, x1));
+    const stops = [x0, ...(x1 < x0 ? inner.reverse() : inner), x1];
+    const timing = { duration, delay, easing, fill: 'backwards' };
+    const anims = parts.map(([el, frame]) =>
+      el.animate(stops.map((x) => ({ ...frame(x, yAt(points, x)), offset: (x - x0) / (x1 - x0) })), timing),
+    );
+    let raf;
+    const follow = () => {
+      const p = anims[0].effect.getComputedTiming().progress;
+      if (p !== null) onX(x0 + (x1 - x0) * p);
+      raf = requestAnimationFrame(follow);
+    };
+    onX(x0);
+    follow();
+    stopTravel = () => {
+      cancelAnimationFrame(raf);
+      anims.forEach((a) => a.cancel());
+      stopTravel = () => {};
+    };
+    anims[0].onfinish = () => {
+      stopTravel();
+      onX(x1);
+      onEnd?.();
+    };
+  }
+
+  // One limit: sweep the shaky trace; the light flips each time the marker crosses 300 (y = 118).
+  const jitter = $('hyst-jitter-dot'),
+    beam = $('hyst-beam');
+  const showSingle = (x) => {
+    const on = yAt(shaky, x) > 118;
+    if (jitter.classList.contains('is-on') !== on) jitter.classList.toggle('is-on', on);
+    setLed(on);
+    // Base position for the presenter's copy, which does not run the animation.
+    const [px, py] = shaky.findLast((p) => p[0] <= x + 0.01) ?? shaky[0];
+    if (Number(jitter.getAttribute('cx')) !== px) {
+      jitter.setAttribute('cx', px);
+      jitter.setAttribute('cy', py);
+    }
+  };
+  const sweep = () => {
+    clearTimeout(restart);
+    travel({
+      points: shaky,
+      x0: 92,
+      x1: 488,
+      duration: 3300,
+      parts: [
+        [jitter, (x, y) => ({ cx: `${x}px`, cy: `${y}px` })],
+        [beam, (x, y) => ({ x: `${x - 1}px`, y: `${y}px`, height: `${216 - y}px` })],
+      ],
+      onX: showSingle,
+      onEnd: () => (restart = setTimeout(() => hystMode === 'single' && sweep(), 700)),
+    });
+  };
+
+  // Two limits: on below 300 (y = 160), off above 400 (y = 84), unchanged in between.
+  const ring = $('hyst-active-ring'),
+    seenLine = $('hyst-seen-line'),
+    seenStrip = $('hyst-seen-strip');
+  const [onAt, offAt] = [184.6, 378.4];
+  // The strip runs a little past the resting point, so its label is readable.
+  const strip = (x) => ({ clipPath: `inset(0 ${x >= 508 ? 0 : 514 - x}px 0 0)` });
+  const showDual = (x) => {
+    const y = yAt(steady, x);
+    const lit = (at) => at >= onAt && at < offAt;
+    steady.forEach(([px], i) => {
+      const dot = $(`hyst-pt-${i}`),
+        seen = px <= x + 0.01;
+      if (dot.classList.contains('is-seen') === seen) return;
+      dot.classList.toggle('is-seen', seen);
+      dot.classList.toggle('is-on', seen && lit(px));
+    });
+    const rule = y >= 160 ? 0 : y <= 84 ? 2 : 1;
+    [0, 1, 2].forEach((n) => {
+      const li = $(`hyst-rule-${n}`);
+      if (li.classList.contains('is-match') !== (n === rule)) li.classList.toggle('is-match', n === rule);
+    });
+    if (hystMode === 'dual') setLed(lit(x));
+  };
+  const selectDualStep = (i, delay = 0) => {
+    const x0 = dualX,
+      [x1, y1] = steady[i];
+    dualX = x1;
     document
       .querySelectorAll('#hyst-stepper .step-pill')
       .forEach((p, idx) => p.classList.toggle('active', idx === i));
-    document.getElementById('hyst-active-ring').setAttribute('cx', s.x);
-    document.getElementById('hyst-active-ring').setAttribute('cy', s.y);
-    // Trace, dots and LED strip stop at the chosen reading, so the next answer is not given away.
-    document.getElementById('hyst-seen-line').setAttribute('width', s.x);
-    document.getElementById('hyst-seen-strip').style.clipPath = `inset(0 ${i === 4 ? 0 : 514 - s.x}px 0 0)`;
-    dualSteps.forEach((p, idx) => {
-      const dot = document.getElementById(`hyst-pt-${idx}`);
-      dot.classList.toggle('is-seen', idx <= i);
-      dot.classList.toggle('is-on', idx <= i && p.on);
+    $('hyst-same').classList.remove('is-shown');
+    ring.setAttribute('cx', x1);
+    ring.setAttribute('cy', y1);
+    seenLine.setAttribute('width', x1);
+    seenStrip.style.clipPath = strip(x1).clipPath;
+    travel({
+      points: steady,
+      x0,
+      x1,
+      delay,
+      duration: 380 + 1.6 * Math.abs(x1 - x0),
+      easing: 'cubic-bezier(0.35, 0, 0.15, 1)',
+      parts: [
+        [ring, (x, y) => ({ cx: `${x}px`, cy: `${y}px` })],
+        [seenLine, (x) => ({ width: `${x}px` })],
+        // Moving forward, the strip must not show a switch before the marker reaches it.
+        [seenStrip, (x) => strip(x1 > x0 ? Math.max(x0, x - 26) : x)],
+      ],
+      onX: showDual,
+      onEnd: () => {
+        if (!still.matches && x1 > x0)
+          seenStrip.animate([strip(Math.max(x0, x1 - 26)), strip(x1)], { duration: 200, easing: 'ease-out' });
+        $('hyst-same').classList.toggle('is-shown', i === 4);
+      },
     });
-    [0, 1, 2].forEach((n) => document.getElementById(`hyst-rule-${n}`).classList.toggle('is-match', n === s.rule));
-    if (hystMode === 'dual') setLed(s.on);
   };
+
   const setMode = (mode) => {
+    if (mode === hystMode) return;
     hystMode = mode;
+    stopTravel();
+    clearTimeout(restart);
     hystSim
       .querySelectorAll('[data-hyst-mode]')
       .forEach((b) => b.classList.toggle('active', b.dataset.hystMode === mode));
     const isDual = mode === 'dual';
-    document.getElementById('hyst-dual-plot').style.display = isDual ? '' : 'none';
-    document.getElementById('hyst-single-plot').style.display = isDual ? 'none' : '';
-    document.getElementById('hyst-right-single').style.display = isDual ? 'none' : 'grid';
-    document.getElementById('hyst-right-dual').style.display = isDual ? 'grid' : 'none';
-    if (isDual) selectDualStep(2);
-    else setLed(jitterPts[jitterIdx].v < 300);
+    $('hyst-dual-plot').style.display = isDual ? '' : 'none';
+    $('hyst-single-plot').style.display = isDual ? 'none' : '';
+    $('hyst-right-single').style.display = isDual ? 'none' : 'grid';
+    $('hyst-right-dual').style.display = isDual ? 'grid' : 'none';
+    // The split plays once; the class goes again so later copies in the presenter do not replay it.
+    const stage = hystSim.closest('.hy-stage');
+    stage.classList.add('has-switched');
+    clearTimeout(settled);
+    settled = setTimeout(() => stage.classList.remove('has-switched'), 700);
+    if (isDual) {
+      dualX = steady[0][0];
+      selectDualStep(2, 420); // the limits part first, then the reading runs
+    } else sweep();
   };
   hystSim
     .querySelectorAll('[data-hyst-mode]')
     .forEach((b) => b.addEventListener('click', () => setMode(b.dataset.hystMode)));
-  document.getElementById('hyst-goto-dual')?.addEventListener('click', () => setMode('dual'));
-  document.querySelectorAll('#hyst-stepper .step-pill').forEach((p) =>
-    p.addEventListener('click', () => {
-      setMode('dual');
-      selectDualStep(Number(p.dataset.hstep));
-    }),
-  );
+  $('hyst-goto-dual')?.addEventListener('click', () => setMode('dual'));
+  document
+    .querySelectorAll('#hyst-stepper .step-pill')
+    .forEach((p) =>
+      p.addEventListener('click', () => {
+        setMode('dual');
+        selectDualStep(Number(p.dataset.hstep));
+      }),
+    );
   const slide = hystSim.closest('.slide');
   if (slide.matches('.autoplay')) {
-    document.getElementById('hyst-stepper').inert = true;
+    $('hyst-stepper').inert = true;
     followSlide(slide, 4500, (i) => {
-      const phase = i % (dualSteps.length + 2);
-      if (!phase) {
-        jitterIdx = 0;
-        setMode('single');
-      }
+      const phase = i % (steady.length + 2);
+      if (!phase) setMode('single');
       if (phase === 2) setMode('dual');
       if (phase >= 2) selectDualStep(phase - 2);
     });
   }
-  let timer;
-  function tick() {
-    if (hystMode !== 'single') return;
-    // Back and forth, so the marker never jumps across the plot.
-    if (!jitterPts[jitterIdx + jitterDir]) jitterDir = -jitterDir;
-    jitterIdx += jitterDir;
-    const pt = jitterPts[jitterIdx],
-      dot = document.getElementById('hyst-jitter-dot');
-    dot.setAttribute('cx', pt.x);
-    dot.setAttribute('cy', pt.y);
-    const on = pt.v < 300;
-    dot.classList.toggle('is-on', on);
-    setLed(on);
-  }
-  // Badge must match the highlighted point from the first frame (296 < 300 = on).
-  if (hystMode === 'single') setLed(jitterPts[jitterIdx].v < 300);
+  // Badge must match the marker from the first frame (296 < 300 = on).
+  showSingle(92);
   slide.addEventListener('slideenter', () => {
-    clearInterval(timer);
-    if (hystMode === 'single') setLed(jitterPts[jitterIdx].v < 300);
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(tick, 540);
+    if (hystMode === 'single') sweep();
   });
-  slide.addEventListener('slideleave', () => clearInterval(timer));
+  slide.addEventListener('slideleave', () => {
+    clearTimeout(restart);
+    stopTravel();
+    if (hystMode === 'dual') showDual(dualX); // left mid-move: settle on the chosen reading
+  });
 }
