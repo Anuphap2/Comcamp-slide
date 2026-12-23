@@ -33,7 +33,9 @@ function LedStrip({ marks, on = false, seen = false }) {
       </text>
       <g clipPath="url(#hyst-clip-strip)">
         <rect className="hy-strip-track" x="56" y="216" width="484" height="30" />
-        <g id={seen ? 'hyst-seen-strip' : undefined}>
+        {/*  A clip-path rect, not CSS clip-path: Chrome draws an animated CSS inset at the wrong
+            length on screens with display scaling.  */}
+        <g clipPath={seen ? 'url(#hyst-clip-bar)' : undefined}>
           {edges.slice(0, -1).map((x, i) => {
             const lit = (i % 2 === 0) === on;
             return (
@@ -86,6 +88,9 @@ export default function Hysteresis() {
               <defs>
                 <clipPath id="hyst-clip-line">
                   <rect id="hyst-seen-line" x="0" y="0" width="300" height="262" />
+                </clipPath>
+                <clipPath id="hyst-clip-bar">
+                  <rect id="hyst-seen-bar" x="0" y="216" width="300" height="30" />
                 </clipPath>
                 <clipPath id="hyst-clip-strip">
                   <rect x="56" y="216" width="484" height="30" rx="10" />

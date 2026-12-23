@@ -2040,7 +2040,6 @@
 #hysteresis .hy-lit text { fill: var(--md-on-tertiary); }
 #hysteresis .hy-dark text { fill: var(--md-on-surface); }
 #hysteresis .hy-strip text.is-cut { visibility: hidden; }
-#hysteresis #hyst-seen-strip { clip-path: inset(0 240px 0 0); }
 /* The lamp itself. Same width on and off, so nothing moves while it flickers. */
 #hysteresis .hyst-led { min-width: 7.3em; padding-inline: 0.8em; }
 #hysteresis .hyst-led.on .dot { box-shadow: 0 0 0 0.24em color-mix(in srgb, var(--md-tertiary) 32%, transparent); }

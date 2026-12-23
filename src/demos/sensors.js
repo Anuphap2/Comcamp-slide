@@ -185,7 +185,7 @@ if (hystSim) {
   // Two limits: on below 300 (y = 160), off above 400 (y = 84), unchanged in between.
   const ring = $('hyst-active-ring'),
     seenLine = $('hyst-seen-line'),
-    seenStrip = $('hyst-seen-strip');
+    seenBar = $('hyst-seen-bar');
   const [onAt, offAt] = [184.6, 378.4];
   // The LED strip ends level with the marker, so it changes colour exactly when the lamp does.
   // Only on the way to the last reading does it run on, to fill the bar.
@@ -194,7 +194,6 @@ if (hystSim) {
     const el = $(`hyst-seen-label-${n}`);
     return [el, Number(el.getAttribute('x')) + 22]; // where the word ends
   });
-  const strip = (x) => ({ clipPath: `inset(0 ${540 - yAt(stripEnd, x)}px 0 0)` });
   const showDual = (x) => {
     const y = yAt(steady, x);
     const lit = (at) => at >= onAt && at < offAt;
@@ -227,7 +226,7 @@ if (hystSim) {
     ring.setAttribute('cx', x1);
     ring.setAttribute('cy', y1);
     seenLine.setAttribute('width', x1);
-    seenStrip.style.clipPath = strip(x1).clipPath;
+    seenBar.setAttribute('width', yAt(stripEnd, x1));
     travel({
       points: steady,
       x0,
@@ -238,7 +237,7 @@ if (hystSim) {
       parts: [
         [ring, (x, y) => ({ cx: `${x}px`, cy: `${y}px` })],
         [seenLine, (x) => ({ width: `${x}px` })],
-        [seenStrip, strip],
+        [seenBar, (x) => ({ width: `${yAt(stripEnd, x)}px` })],
       ],
       onX: showDual,
       onEnd: () => $('hyst-same').classList.toggle('is-shown', i === 4),
