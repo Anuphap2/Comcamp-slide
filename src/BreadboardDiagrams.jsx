@@ -633,9 +633,9 @@ export function SmartDisplayBoard() {
 // Upgraded Smart Home LAB 2: RC522 RFID (3.3V!) + 9G Servo (D6) + LCD
 export function RfidDoorBoard() {
   const steps = [
-    ['RC522 RFID', list('VCC → 3.3V ห้ามลงราง + · GND → ราง − · RST → D9 · SDA → D10 · MOSI → D11 · MISO → D12 · SCK → D13')],
+    ['RC522 RFID', list('VCC → 3.3V ห้ามลงราง + · GND → ราง − · RST → D9 · SDA (SS) → D10 · MOSI → D11 · MISO → D12 · SCK → D13')],
     ['9G Servo', list('สายส้ม → D6 · สายแดง → ราง + (5V) · สายน้ำตาล → ราง − · ห้ามบิดแกน')],
-    ['ปุ่ม D2 ใช้ตัวเดิม แล้วต่อเพิ่ม', list('LED เขียว → D5 · LED แดง → A2 · LED ต้องผ่าน R 220Ω · Buzzer → D8 · ขา − → ราง −')],
+    ['ต่อปุ่ม D2 กับ GND แล้วเพิ่มไฟและเสียง', list('LED เขียว → D5 · LED แดง → A2 · LED ต้องผ่าน R 220Ω · Buzzer → D8 · ขา − → ราง −')],
   ];
   return (
     <StepLayout

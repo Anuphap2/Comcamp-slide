@@ -83,13 +83,13 @@ export function FirstBootVisual() {
     </g>
   );
   return (
-    <Box label="คอมอัปโหลดโค้ดลง Uno แล้ว Uno ส่งข้อความกลับมาที่ Serial Monitor 9600 บนคอม" h={322}>
-      {tile(8, 'คอม', 'Arduino IDE')}
-      {tile(322, 'Uno R3', 'เสียบสาย USB')}
+    <Box label="Tinkercad รันโค้ดบน Uno จำลองแล้วส่งข้อความกลับมาที่ Serial Monitor" h={322}>
+      {tile(8, 'Tinkercad', 'Code → Text')}
+      {tile(322, 'Uno R3', 'วงจรจำลอง')}
 
       <path d="M206 56 H312" stroke={t('ok', 'accent')} strokeWidth="5" markerEnd="url(#arr-teal)" />
       <text x={260} y={42} textAnchor="middle" fill={t('ok', 'accent')} fontSize="18" fontWeight="700">
-        Upload
+        Start
       </text>
 
       <path d="M430 108 V232 H390" fill="none" stroke={t('ok', 'accent')} strokeWidth="5" markerEnd="url(#arr-teal)" />
@@ -691,7 +691,7 @@ export function SmartHomeRoadmapVisual() {
   const cols = [
     ['วันที่ 1 · Uno จริง', 'ต่อจริงทีละชิ้น', 'จอ · มอเตอร์ · เซนเซอร์', 'ok', 'board'],
     ['วันที่ 2 เช้า · Wi-Fi', 'เชื่อมขึ้นมือถือ', 'API · กฎอัตโนมัติ · OTA', 'info', 'wifi'],
-    ['วันที่ 2 บ่าย–3', 'ภารกิจลับ!', 'รวมทีมสร้าง & ขึ้นเวที', 'warn', 'flag'],
+    ['วันที่ 2 บ่าย–3', 'ภารกิจลับ!', 'เริ่มแบ่งทีมสร้างงานและขึ้นเวที', 'warn', 'flag'],
   ];
   return (
     <ol className="roadmap" role="list" aria-label="แผนการเดินทาง 3 วัน">
@@ -780,34 +780,18 @@ export function SecurityFlowVisual() {
   );
 }
 
-// 25. I2C vs SPI quick visual for high schoolers
-export function I2cSpiVisual() {
-  const cards = [
-    ['I2C', 'จอ LCD 1602', 'ok', [['5V'], ['GND'], ['SDA', 'A4'], ['SCL', 'A5']], 'Address 0x27 / 0x3F'],
-    ['SPI', 'RC522 RFID', 'info', [['3.3V', '', true], ['GND'], ['RST', 'D9'], ['SDA', 'D10'], ['MOSI', 'D11'], ['MISO', 'D12'], ['SCK', 'D13']], ''],
-  ];
+export function LcdVisual() {
   return (
-    <div className="pin-compare lesson-visual">
-      {cards.map(([bus, part, tone, pins, note]) => (
-        <section key={bus} className={'pin-card tone-' + tone} aria-label={`${bus} ${part} ใช้ ${pins.length} เส้น`}>
-          <header>
-            <h3>
-              {bus} <span>{part}</span>
-            </h3>
-            <b>{pins.length} เส้น</b>
-          </header>
-          <ul role="list">
-            {pins.map(([name, pin, warn]) => (
-              <li key={name} className={warn ? 'warn' : ''}>
-                {name}
-                {pin && <span>{pin}</span>}
-              </li>
-            ))}
-          </ul>
-          {note && <p>{note}</p>}
-        </section>
-      ))}
-    </div>
+    <section className="pin-card tone-ok lesson-visual" aria-label="จอ LCD จำลองใน Tinkercad">
+      <header><h3>LCD 16×2 <span>I2C · PCF8574</span></h3><b>4 เส้น</b></header>
+      <ul role="list">
+        <li>VCC <span>5V</span></li>
+        <li>GND <span>GND</span></li>
+        <li>SDA · ข้อมูล <span>A4</span></li>
+        <li>SCL · จังหวะ <span>A5</span></li>
+      </ul>
+      <p>LCD_ADDR = 0x20</p>
+    </section>
   );
 }
 

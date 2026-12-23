@@ -1,4 +1,5 @@
 import { codeModal, openCodeModal, closeCodeModal, escapeHtml } from './code.js';
+import teachingPace from './teachingPace.js';
 import { slides } from './lessons.js';
 import PRESENTER_CSS from './styles/presenter.css' with { type: 'text' };
 
@@ -29,7 +30,13 @@ export function createPresenter({ state, showSlide, handleKeys, toggleMap, audie
     );
   }
 
-  function formatScriptHtml(raw) {
+  function formatScriptHtml(slide) {
+    const pace = slide.dataset.paced && teachingPace[slide.id];
+    let raw = slide.dataset.notes;
+    // Keep the original timings in alternate decks. The main deck has one schedule.
+    if (pace && raw) {
+      raw = raw.replace(/^(\[(?:คิวหน้าห้อง|คิวคลิก)\] *)?\[?\d{2}[.:]\d{2}–\d{2}[.:]\d{2}\]? *(?:· *)?/gm, '$1');
+    }
     const clean = (raw || 'ยังไม่มีบทพูดสำหรับหน้านี้').trim();
     const lines = clean.split('\n');
     const cues = [],
@@ -65,7 +72,11 @@ export function createPresenter({ state, showSlide, handleKeys, toggleMap, audie
       );
       return s.replace(/\n/g, '<br>');
     };
-    let htmlOut = '';
+    let htmlOut = pace
+      ? '<div class="script-cue-box"><strong>' + escapeHtml(pace.label) +
+        '</strong>' + (pace.duration ? ' · <b data-pace-clock></b>' : '') +
+        '<br>' + escapeHtml(pace.cue) + '</div>'
+      : '';
     if (cues.length) {
       htmlOut += `<div class="script-cue-box">${cues.map(fmtInline).join('<br>')}</div>`;
     }
@@ -73,9 +84,19 @@ export function createPresenter({ state, showSlide, handleKeys, toggleMap, audie
     return htmlOut;
   }
 
+  function tickPace(root, now) {
+    const clock = root?.querySelector('[data-pace-clock]');
+    if (!clock) return;
+    const duration = teachingPace[slides[state.index].id]?.duration;
+    if (!duration) return;
+    const remaining = duration * 60000 - (now - state.lastSlideChange);
+    clock.textContent = (remaining < 0 ? 'เกิน ' : 'เหลือ ') + elapsed(Math.abs(remaining));
+  }
+
   function tickDrawerClock() {
     if (!drawerOpenedAt || scriptDrawer.hidden) return;
     const now = new Date();
+    tickPace(scriptBody, now);
     if (scriptWallClock) scriptWallClock.textContent = formatWallClock(now) + ' น.';
     scriptAllClock.textContent = 'รวม ' + elapsed(now.getTime() - drawerOpenedAt);
     scriptSlideClock.textContent = 'หน้านี้ ' + elapsed(now.getTime() - state.lastSlideChange);
@@ -87,7 +108,7 @@ export function createPresenter({ state, showSlide, handleKeys, toggleMap, audie
     const h1El = sl.querySelector('h1');
     const h1 = (h1El?.getAttribute('aria-label') || h1El?.textContent || sl.id).replace(/\s+/g, ' ').trim();
     scriptTitle.textContent = `บทพูดวิทยากร · หน้า ${state.index + 1} / ${slides.length} · ${h1}`;
-    scriptBody.innerHTML = formatScriptHtml(sl.dataset.notes || '');
+    scriptBody.innerHTML = formatScriptHtml(sl);
     scriptBody.scrollTop = 0;
     tickDrawerClock();
   }
@@ -154,6 +175,7 @@ export function createPresenter({ state, showSlide, handleKeys, toggleMap, audie
     }
     const now = new Date(),
       doc = presenter.popup.document;
+    tickPace(doc.getElementById('p-notes'), now);
     const wallEl = doc.getElementById('p-wall-time');
     if (wallEl) wallEl.textContent = formatWallClock(now);
     doc.getElementById('p-all-time').textContent = elapsed(now.getTime() - presenter.openedAt);
@@ -275,7 +297,8 @@ export function createPresenter({ state, showSlide, handleKeys, toggleMap, audie
     const actEl = doc.getElementById('p-act');
     if (actEl) actEl.textContent = curSlide.dataset.act || '';
     const notesEl = doc.getElementById('p-notes');
-    notesEl.innerHTML = formatScriptHtml(curSlide.dataset.notes || '');
+    notesEl.innerHTML = formatScriptHtml(curSlide);
+    tickPace(notesEl, Date.now());
     notesEl.scrollTop = 0;
     const nextTitleEl = doc.getElementById('p-next-title');
     if (nextTitleEl) {

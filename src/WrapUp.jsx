@@ -16,70 +16,35 @@ const keepSolid = (text) =>
     ),
   );
 
-// Slide 61: the two-minute pitch as a clock running downward; row height = share of the time.
-const beats = [
-  ['0:00', 30, 'ปัญหาลูกค้าคืออะไร?'],
-  ['0:30', 60, 'โชว์ของจริงสด ๆ', 'Uno + เว็บมือถือ ESP8266'],
-  ['1:30', 30, 'ทำไมต้องซื้อของทีมเรา?', 'เตรียมตอบเรื่อง Wi-Fi ล่ม และกดรัว'],
-];
-
 export function PitchClock() {
-  return (
-    <ol className="wu-pitch" role="list">
-      {beats.map(([start, seconds, title, detail], i) => (
-        <li key={start} style={{ flexGrow: seconds }}>
-          <span className="wu-clock">
-            <time>{start}</time>
-            {i === beats.length - 1 && <time>2:00</time>}
-          </span>
-          <div className={seconds > 30 ? 'wu-beat wu-hero' : 'wu-beat'}>
-            <b>
-              {seconds}
-              <small>วิ</small>
-            </b>
-            <p>
-              <strong>{keep(title)}</strong>
-              {detail && <span>{keep(detail)}</span>}
-            </p>
-          </div>
-        </li>
-      ))}
-    </ol>
-  );
+  return <div style={{flex:1, display:'grid', placeItems:'center', color:'var(--md-primary)', fontSize:'7cqw', fontWeight:700}}>
+    ทีมละ 5–10 นาที
+  </div>;
 }
-
-// Slide 62: one judge's ten notes (four = the most one team can get), then the round per team.
-const round = [
-  ['2 นาที', 'ขายของสด', 120],
-  ['1.5 นาที', 'กรรมการซักจริง', 90],
-  ['30 วิ', 'ปิดดีลสด!', 30],
-];
 
 export function SharkRound() {
   return (
     <div className="wu-shark">
-      <div className="wu-money">
-        <ul className="wu-notes" role="list" aria-label="แบงก์จำลอง 1,000฿ 10 ใบ ของกรรมการ 1 คน">
-          {Array.from({ length: 10 }, (_, i) => (
-            <li key={i} className={i < 4 ? 'wu-max' : undefined}>
-              <b>1,000</b>
-              <span>฿</span>
-            </li>
-          ))}
-        </ul>
-        <p className="wu-max">{keep('ทีมเดียวได้ไม่เกิน 4,000฿')}</p>
-        <p>{keep('กรรมการแต่ละคนต้องซื้ออย่างน้อย 3 ทีม')}</p>
+      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'2cqw',fontSize:'1.48cqw'}}>
+        <div style={{display:"grid",alignContent:"space-evenly"}}>
+          <strong>Business · คุณค่าต่อผู้ใช้</strong>
+          <div><b style={{color:"var(--md-primary)"}}>B1</b>　ระบุกลุ่มผู้ใช้เป้าหมาย</div>
+          <div><b style={{color:"var(--md-primary)"}}>B2</b>　ยกเหตุการณ์ที่ผู้ใช้เจอปัญหา</div>
+          <div><b style={{color:"var(--md-primary)"}}>B3</b>　บอกวิธีที่ผู้ใช้แก้ปัญหาอยู่เดิม</div>
+          <div><b style={{color:"var(--md-primary)"}}>B4</b>　สาธิตขั้นตอนที่ลดลงหรือผลที่ดีขึ้น</div>
+          <div><b style={{color:"var(--md-primary)"}}>B5</b>　บอกวิธีเข้าถึงผู้ใช้กลุ่มแรก</div>
+        </div>
+        <div style={{display:"grid",alignContent:"space-evenly"}}>
+          <strong>Computer Science · การทำงานของระบบ</strong>
+          <div><b style={{color:"var(--md-primary)"}}>C1</b>　ชี้ข้อมูลที่ระบบรับจากอุปกรณ์</div>
+          <div><b style={{color:"var(--md-primary)"}}>C2</b>　อธิบายเงื่อนไขตรงกับโค้ด</div>
+          <div><b style={{color:"var(--md-primary)"}}>C3</b>　สาธิต Uno ได้ผลตามที่คาด</div>
+          <div><b style={{color:"var(--md-primary)"}}>C4</b>　แสดงเว็บ ESP ตรงกับสถานะจริง</div>
+          <div><b style={{color:"var(--md-primary)"}}>C5</b>　ทายผลแล้วทดสอบกรณีผิดปกติได้ตรงกัน</div>
+        </div>
       </div>
       <div className="wu-round">
-        <h2>{keep('ทีมละ 4 นาที')}</h2>
-        <ol role="list">
-          {round.map(([time, label, seconds]) => (
-            <li key={label} style={{ flexGrow: seconds }}>
-              <b>{thaiKeep(time)}</b>
-              <span>{keep(label)}</span>
-            </li>
-          ))}
-        </ol>
+        <h2>{keep('แต่ละทีมเลือกลำดับการนำเสนอและแบ่งเวลาได้เอง')}</h2>
       </div>
     </div>
   );
@@ -90,7 +55,7 @@ const skills = [
   ['Embedded C++', 'millis() · State · Debounce'],
   ['Hardware Bus', 'I2C · SPI · PWM · 3.3V/5V'],
   ['IoT & Cloud', 'JSON API · IF-THEN · OTA'],
-  ['Product Pitch', 'QC Test · Demo · Shark Tank'],
+  ['Product Pitch', 'QC Test · Demo · Project Demo'],
 ];
 const proofs = [
   ['ไฟล์ .ino', 'ที่ตัวเองแก้หรือต่อยอดจริง'],

@@ -1,4 +1,4 @@
-/* Slides 61–65: pitch clock, Shark Tank money, portfolio, help table, photo credits.
+/* Slides 61–65: pitch clock, judging rubric, portfolio, help table, photo credits.
    Flat tonal tiles; the presenter says the rest. */
 @media screen and (min-width: 681px), print {
   #room-pitch .lesson-stage > .wu-pitch,
@@ -24,7 +24,6 @@
 }
 
 .wu-pitch,
-.wu-notes,
 .wu-round ol,
 .wu-proof {
   list-style: none;
@@ -97,51 +96,6 @@
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
   gap: 1.4cqw;
-}
-.wu-money {
-  display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
-  grid-template-rows: minmax(0, 1fr) auto auto;
-  gap: 1cqw 0.8cqw;
-}
-.wu-notes {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: subgrid;
-}
-.wu-notes li {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 0.9cqw;
-  border-radius: 1.4cqw;
-  background: var(--md-surface-container-high);
-  color: var(--md-on-surface);
-}
-.wu-notes b {
-  font: 700 2.3cqw/1 var(--mono);
-}
-.wu-notes span {
-  font: 700 4cqw/1 var(--plain);
-}
-.wu-notes li.wu-max {
-  background: var(--md-secondary-container);
-  color: var(--md-on-secondary-container);
-}
-.wu-money p {
-  grid-column: 1 / -1;
-  margin: 0;
-  font-size: 2.5cqw;
-  font-weight: 700;
-  line-height: 1.4;
-  text-align: center;
-  color: var(--md-on-surface);
-}
-.wu-money p.wu-max {
-  grid-column: 1 / 5;
-  padding-top: 0.6cqw;
-  border-top: 0.4cqw solid var(--md-primary);
-  color: var(--md-primary);
 }
 .wu-round {
   display: grid;

@@ -180,14 +180,22 @@ void loop() {
   unsigned long now = millis();
 
   // ปุ่ม D7 วนโหมด 0 -> 1 -> 2 -> 3
-  static bool prev = HIGH;
+  // รับการเปลี่ยนสถานะเมื่อสัญญาณนิ่ง 30 ms โดยไม่หยุดเว็บ
+  static bool lastRead = HIGH, stable = HIGH;
+  static unsigned long changedAt = 0;
   bool key = digitalRead(KEY);
-  if (key == LOW && prev == HIGH) {
-    mode = (mode + 1) % 4;
-    Serial.println("D7 -> mode " + String(mode));
-    applyOutputs();
+  if (key != lastRead) {
+    changedAt = now;
+    lastRead = key;
   }
-  prev = key;
+  if (key != stable && now - changedAt >= 30) {
+    stable = key;
+    if (stable == LOW) {
+      mode = (mode + 1) % 4;
+      Serial.println("D7 -> mode " + String(mode));
+      applyOutputs();
+    }
+  }
 
   if (now - lastLight >= 150) {
     lastLight = now;

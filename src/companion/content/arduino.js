@@ -1,10 +1,10 @@
 export default {
   'button-map': {
     type: 'concept',
-    prompt: 'ต่อปุ่มกริ่งตัวแรกบน breadboard ด้วยสายสองเส้น',
-    steps: ['วางปุ่มคร่อมร่องกลางให้ขาอยู่แถว 12 กับ 14', 'เช็กรูทั้งสองฝั่งก่อนเสียบ USB'],
+    prompt: 'ต่อปุ่มจำลองในวงจรเดิม',
+    steps: ['วางปุ่มคร่อมร่องกลางให้ขาอยู่แถว 12 กับ 14', 'เช็กรูทั้งสองฝั่งก่อนเริ่มจำลอง'],
     pairs: [['D2', 'รู a12'], ['GND', 'รู j14']],
-    warning: 'ยังไม่เสียบสาย USB ระหว่างต่อปุ่ม',
+    warning: 'หยุดจำลองก่อนแก้สาย',
   },
   digital: {
     type: 'concept',
@@ -13,57 +13,42 @@ export default {
   },
   'arduino-ide-steps': {
     type: 'concept',
-    prompt: 'ลองเลือกพอร์ตให้ตรงกับ Uno ที่เพิ่งเสียบ',
-    steps: [
-      'บนคอม เลือก Arduino Uno กับพอร์ต COM ที่เพิ่มมาหลังเสียบ USB',
-      'กด Upload แล้วรอให้ขึ้น Done uploading',
-      'เปิด Serial Monitor แล้วตั้งเป็น 9600 baud',
-    ],
-    tip: 'ถ้า IDE ถามว่าจะสร้างโฟลเดอร์ให้ไฟล์ .ino ไหม ให้กดตกลง',
+    prompt: 'สร้างวงจรใหม่ใน Tinkercad Circuits',
+    steps: ['เข้าลิงก์ห้องเรียนแล้วสร้างวงจรใหม่', 'ตั้งชื่อวงจรด้วยชื่อเล่นและเลขที่ วาง Uno R3, Breadboard Small และ Pushbutton'],
   },
   'first-boot': {
     type: 'lab',
-    prompt: 'ให้ Serial Monitor ขึ้นชื่อเล่นของเรา',
-    steps: [
-      'บนคอม เปิด FirstBoot.ino แล้วอัปโหลดลง Arduino Uno ผ่านพอร์ต COM',
-      'เปิด Serial Monitor ที่ 9600 baud แล้วดูว่าขึ้น READY หรือยัง',
-      'แก้ MY_NAME เป็นชื่อเล่นภาษาอังกฤษ อัปโหลดใหม่แล้วเช็กชื่อ',
-    ],
+    prompt: 'เปิด Code → Text ตั้ง D2 เป็นขารับก่อน',
+    code: 'void setup() {\n  Serial.begin(9600);\n  pinMode(2, INPUT_PULLUP);\n}\nvoid loop() {\n}',
+    steps: ['พิมพ์ setup และเว้น loop ไว้', 'เช็กวงเล็บและเครื่องหมาย ; ยังไม่ต้องเริ่มจำลอง'],
   },
   'button-peek': {
     type: 'lab',
     prompt: 'เทียบเลขบน Serial Monitor ตอนปล่อยปุ่มกับตอนกดค้าง',
     steps: [
-      'บนคอม เปิด ButtonPeek.ino แล้วอัปโหลดลง Uno',
+      'เติมสามบรรทัดใน loop แล้วกด Start Simulation',
       'เปิด Serial Monitor ที่ 9600 baud แล้วจดเลขตอนปล่อยปุ่ม',
       'กดปุ่ม D2 ค้าง 2 วิ แล้วเทียบกับเลขที่จดไว้',
     ],
     code: 'void loop() {\n  int btn = digitalRead(2);\n  Serial.println(btn);\n  delay(150);\n}',
-    warning: 'ถ้าเลข 0 ค้างทั้งที่ไม่ได้กด ให้ถอด USB แล้วเช็กรู a12 กับ j14',
+    warning: 'ถ้าเลข 0 ค้างทั้งที่ไม่ได้กด ให้หยุดจำลองแล้วเช็กรู a12 กับ j14',
   },
   'i2c-spi': {
     type: 'concept',
-    prompt: 'ไม่นับไฟกับ GND จอ LCD กับ RC522 ใช้ขาของ Uno ตัวละกี่ขา?',
-    pairs: [
-      ['LCD 1602 · I2C (4 เส้น)', '5V, GND, SDA\u00a0→\u00a0A4, SCL\u00a0→\u00a0A5'],
-      ['Address จอ', '0x27 / 0x3F'],
-      ['RC522 · SPI (7 เส้น)', '3.3V, GND, RST\u00a0→\u00a0D9, SDA\u00a0→\u00a0D10'],
-      ['SPI ที่เหลือ', 'MOSI\u00a0→\u00a0D11, MISO\u00a0→\u00a0D12, SCK\u00a0→\u00a0D13'],
-    ],
-    warning: 'RC522 ใช้ไฟ 3.3V เท่านั้น ห้ามต่อ 5V',
-    tip: 'ลองทายต่อ: ถ้าพ่วงจอ I2C อีกจอ ต้องใช้ขาเพิ่มไหม?',
+    prompt: 'หยุดจำลอง เก็บ D2 ไว้ ต่อ GND ของ Uno เข้ารางลบ แล้วเพิ่มจอ LCD 16×2 (I2C)',
+    pairs: [['ไฟเลี้ยง', 'VCC → 5V และ GND → GND'], ['ข้อมูล', 'SDA → A4'], ['จังหวะ', 'SCL → A5'], ['Type', 'PCF8574'], ['Address', '0x20 ตรงกับ LCD_ADDR']],
   },
   lab1: {
     type: 'lab',
     prompt: 'ลองกดกริ่งใน Tinkercad ทั้งโหมดปกติและโหมด DND',
     steps: [
       'บนคอม วางโค้ด SmartDisplay.ino ลง Tinkercad แล้วตั้ง Type ของจอเป็น PCF8574',
-      'ในโค้ด แก้ LCD_ADDR เป็น 0x20 (จอจริงใช้ 0x27) และ ROOM_LABEL เป็นชื่อห้อง',
+      'ในโค้ด แก้ LCD_ADDR เป็น 0x20 และ ROOM_LABEL เป็นชื่อห้อง',
       'กด Start Simulation แล้วกด D2 ดูว่าขึ้น DING-DONG! ไหม',
-      'กด D3 เข้า DND แล้วลองกด D2 อีกครั้ง',
+      'แตะ D3 เข้า DND กดแล้วปล่อย D2 สามครั้ง ต้องเห็น Missed เพิ่มเป็น 3',
       'กด D3 อีกที แล้วเช็กยอด Missed บนจอ',
     ],
-    tip: 'ลองเพิ่มทีละข้อ: กด D3 ค้าง 2 วิให้รีเซ็ตยอด, เล่นเสียง 3 โน้ต, ให้ไฟแดงกะพริบเมื่อ missed >= 3',
+    tip: 'ลองกด D2 ค้าง เทียบกับกดแล้วปล่อยสองครั้ง ห่างกันเกิน 1 วินาที',
   },
   'bell-code': {
     type: 'concept',
@@ -74,14 +59,10 @@ export default {
   },
   'bell-state': {
     type: 'concept',
-    prompt: 'อยากให้กริ่งดังนานขึ้น ต้องแก้ RING_HZ หรือ 150?',
-    steps: [
-      'บนคอม หา RING_HZ กับ chirp(RING_HZ, 150) ใน SmartDisplay.ino',
-      'ลองแก้ทีละค่า เริ่ม Simulation ใหม่ แล้วกด D2 เทียบเสียง',
-      'กด D3 เข้า DND แล้วออกทันที ดูว่า Missed เปลี่ยนไหม',
-    ],
-    code: 'const int RING_HZ = 880;\n\n// กด D3\nquiet = !quiet;\n\n// กด D2\nif (quiet) {\n  missed++;\n} else {\n  chirp(RING_HZ, 150);\n}',
-    tip: 'ในไฟล์จริง quiet ชื่อ dndMode และ missed ชื่อ missedCount',
+    prompt: 'ทำไมกริ่งเงียบแต่ยอด Missed ยังเพิ่ม?',
+    steps: ['ให้คนที่ไม่ได้พิมพ์ชี้คำสั่งนับยอด', 'เก็บภาพผลทดสอบของตัวเอง หยุดจำลองและตรวจว่าวงจรบันทึกแล้ว'],
+    code: 'const int RING_HZ = 880;\n\n// กด D3\ndndMode = !dndMode;\n\n// กด D2\nif (dndMode) {\n  missedCount++;\n} else {\n  chirp(RING_HZ, 150);\n}',
+    tip: '! กลับค่าจริงกับเท็จ ส่วน ++ เพิ่มตัวนับทีละ 1 ตัวอย่างนี้ย่อเฉพาะเหตุการณ์กดปุ่ม',
   },
   'servo-pwm': {
     type: 'concept',
@@ -92,21 +73,21 @@ export default {
   'rfid-hook': {
     type: 'concept',
     prompt: 'ถ้ามีคนเอาบัตรที่ไม่อยู่ในรายการมาแตะซ้ำ ๆ ประตูควรรับมือยังไง?',
-    pairs: [['RC522', 'อ่าน UID จากบัตร'], ['UID ตรงในรายการ', 'สั่ง Servo ที่ D6 หมุนกลอน']],
+    pairs: [['RC522', 'อ่าน UID จากบัตรผ่าน SPI'], ['SPI', 'SDA (SS) → D10 · MOSI → D11 · MISO → D12 · SCK → D13'], ['UID ตรงในรายการ', 'สั่ง Servo ที่ D6 หมุนกลอน']],
     warning: 'RC522 ใช้ไฟ 3.3V เท่านั้น',
   },
   'rfid-lab': {
     type: 'lab',
-    prompt: 'ลองให้บัตรขาวกับพวงกุญแจของเราปลดล็อกได้ทั้งคู่',
+    prompt: 'ใส่รหัสบัตรขาวในรายการ แล้วเทียบกับพวงกุญแจที่ยังไม่ได้อนุญาต',
     steps: [
-      'อัปโหลด SmartDoorRFID.ino บนคอม เปิด Serial Monitor 9600 แล้วแตะบัตรขาวกับพวงกุญแจ จด UID',
-      'แทน UID ตัวอย่างใน ALLOW_UIDS[] แล้วอัปโหลดใหม่',
+      'ให้ TA ตรวจสายก่อนเสียบ USB เปิด SmartDoorRFID.ino ใน Arduino IDE เลือก Uno กับพอร์ตแล้วกด Upload เปิด Serial Monitor 9600 แล้วแตะบัตรขาวกับพวงกุญแจ จด UID',
+      'แทน UID แรกใน ALLOW_UIDS[] ด้วยรหัสบัตรขาว แล้วอัปโหลดใหม่',
       'แตะทีละใบแล้วดูว่า Servo หมุนเปิดที่ 90° ไหม',
-      'ยืมบัตรคู่อื่นมาแตะ 3 ครั้ง แล้วจับเวลา LOCKOUT 10 วิ',
+      'แตะพวงกุญแจของตัวเองที่ยังไม่ลงทะเบียน 3 ครั้ง แล้วจับเวลา LOCKOUT 10 วิ',
     ],
     code: 'const char* ALLOW_UIDS[] = {\n  "AA:BB:CC:DD", // บัตรขาว\n  "11:22:33:44"  // พวงกุญแจ\n};',
     marks: ['"AA:BB:CC:DD"', '"11:22:33:44"'],
-    tip: 'ถ้าเทสผ่านแล้ว ลองเพิ่ม Master Card สำหรับ Party Mode',
+    tip: 'เพิ่ม UID ที่สองแล้วทดสอบว่าพวงกุญแจเปิดได้ด้วย',
     endWarning: 'พักเที่ยงถอดแค่ USB ไม่ต้องรื้อวงจร',
   },
   'timer-code': {
@@ -117,7 +98,7 @@ export default {
     steps: [
       'เอา now - doorOpenedAt ไปเทียบกับ AUTO_LOCK_MS',
       'ลองคิดว่าระหว่าง delay(10000) บอร์ดจะพลาดอะไร',
-      'ยืมบัตรคู่อื่นแตะจนเข้า LOCKOUT แล้วกด D2 ภายใน 10 วิ เกิดอะไรขึ้น? จะแก้ยังไง',
+      'แตะพวงกุญแจที่ยังไม่ลงทะเบียนจนเข้า LOCKOUT แล้วกด D2 ภายใน 10 วิ เกิดอะไรขึ้น? จะแก้ยังไง',
     ],
   },
 };

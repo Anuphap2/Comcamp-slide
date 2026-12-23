@@ -5,6 +5,7 @@ import { roomCourse } from './roomCourse.jsx';
 import { foundation, Foundation } from './Foundation.jsx';
 import { QueueLesson } from './QueueLab.jsx';
 import { Workshop, Cover } from './Workshop.jsx';
+import teachingPace from './teachingPace.js';
 import { speakerScripts } from './speakerScripts.js';
 export const classic = new URLSearchParams(location.search).has('classic');
 const course = new URLSearchParams(location.search).has('queue') ? queueCourse : roomCourse;
@@ -26,8 +27,8 @@ const labSlides = new Set([
 const smartHomeOrder = [
   'welcome', 'night-before', 'two-builds',
   ...Object.keys(foundation),
-  'bell-hook', 'button-map', 'digital', 'arduino-ide-steps', 'first-boot', 'button-peek',
-  'i2c-spi', 'bell-wires', 'lab1', 'bell-code', 'bell-state',
+  'bell-hook', 'arduino-ide-steps', 'button-map', 'digital', 'first-boot', 'button-peek',
+  'bell-code', 'i2c-spi', 'bell-wires', 'lab1', 'bell-state',
   'servo-pwm', 'rfid-hook', 'rfid-wires', 'rfid-lab', 'timer-code',
   'analog-light', 'dht-signal', 'curtain-wires', 'hysteresis', 'curtain-lab',
   'security-wires', 'security-lab', 'day-one', 'uno-web',
@@ -115,6 +116,7 @@ function Slide({ id, number }) {
       aria-labelledby={'heading-' + id}
       data-act={meta.act}
       data-code-file={meta.codeFile}
+      data-paced={useFoundation && !expanded && teachingPace[id] ? "true" : undefined}
       data-notes={
         speakerScripts[id] ||
         (teaching && lesson.time

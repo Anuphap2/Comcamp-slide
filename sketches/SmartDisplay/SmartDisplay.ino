@@ -7,7 +7,7 @@
 
 // === ส่วนที่ลองแก้ได้ (Safe Edit Zone) ===
 const char* ROOM_LABEL = "ROOM #01";       // เปลี่ยนชื่อห้องของคู่เรา (ไม่เกิน 16 ตัวอักษร)
-const uint8_t LCD_ADDR = 0x27;             // Tinkercad (PCF8574) มักใช้ 0x20 · บอร์ดจริง 0x27 หรือ 0x3F
+const uint8_t LCD_ADDR = 0x20;             // Tinkercad (PCF8574) มักใช้ 0x20 · บอร์ดจริง 0x27 หรือ 0x3F
 const bool BUZZER_PASSIVE = true;          // true = Buzzer พาสซีฟ, false = Buzzer แอกทีฟ
 const int RING_HZ = 880;                   // ความถี่เสียงกริ่ง (Hz)
 const unsigned long COOLDOWN_MS = 1000UL;  // กันกดกริ่งรัว (มิลลิวินาที)

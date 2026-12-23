@@ -13,10 +13,9 @@ import {
   RfidAuthFlowVisual,
   SmartHomeZonesVisual,
   SecurityFlowVisual,
-  I2cSpiVisual,
+  LcdVisual,
   ServoDetachVisual,
   AiPromptVisual,
-  FirstBootVisual,
   DoorbellFlowVisual,
   ButtonMapVisual,
   RfidTapVisual,
@@ -60,7 +59,7 @@ const labCode = (code, marks) => (
 const scene = (act, time, title, check, notes) =>
   lesson(act, time, title, null, check, notes, { view: demo });
 const day = 'วันแรก · เริ่มจากศูนย์',
-  bell = 'LAB 1 · Smart Doorbell',
+  bell = 'LAB 1 · Tinkercad',
   knob = 'LAB 2 · Smart Desk Lamp',
   desk = 'LAB 3 · Smart Focus Station',
   ir = 'LAB 4 · Universal Remote',
@@ -110,7 +109,7 @@ export const roomCourse = {
     '3 วันนี้เราจะเดินทางไปไหนกัน?',
     null,
     '',
-    'อย่าเพิ่งเฉลยคำตอบหรือ Shark Tank เก็บไว้เฉลยตอนจบวันแรก (หน้า day-one)!',
+    'อย่าเพิ่งเฉลยคำตอบหรือ Project Demo เก็บไว้เฉลยตอนจบวันแรก (หน้า day-one)!',
     {
       view: (
         <div className="roadmap-stage">
@@ -206,10 +205,10 @@ export const roomCourse = {
   ),
   'bell-hook': lesson(
     bell,
-    '10.00–10.04',
+    '10.05–10.09',
     'กดกริ่งค้าง 3 วินาที ควรนับกี่ครั้ง?',
     null,
-    'เลือกคำตอบบนมือถือ',
+    'โหวตบนมือถือ แล้วดูตัวอย่างกริ่งสำเร็จ',
     'ใช้นิ้วแตะโต๊ะค้างให้เห็นความต่างระหว่างกำลังกดกับเพิ่งกด คำตอบคือข้อ 2 (นับเฉพาะจังหวะเปลี่ยนจากปล่อยเป็นกด = edge detection)',
     {
       view: (
@@ -227,48 +226,40 @@ export const roomCourse = {
   ),
   'button-map': lesson(
     bell,
-    '10.04–10.10',
+    '10.14–10.21',
     'ปุ่มกริ่งตัวแรก\nใช้สายแค่สองเส้น\nต่อที่ไหนบ้าง?',
     null,
-    'ยังไม่เสียบสาย USB',
-    'คลิกทีละขั้น ให้คนต่อเสียบปุ่มบนแผงจริงและคนตรวจเช็กรู a12 / j14 กับขา 2 และ GND บน Uno ก่อนเสียบ USB หน้าถัดไป',
+    'หยุด Simulation ก่อนแก้สาย',
+    'ใช้วงจรของตัวเอง ต่อปุ่มในจอเท่านั้น',
     {
       view: <ButtonMapVisual />,
-      cues: ['วางปุ่มคร่อมร่องกลาง', 'สายสัญญาณ: ขา 2 → a12', 'สายกลับ: GND → j14'],
+      cues: ['ใช้วงจรที่ตั้งชื่อไว้เมื่อกี้', 'วางปุ่มคร่อมร่องกลางที่แถว 12 กับ 14', 'ต่อ D2 → a12 และ GND → j14'],
       numbered: true,
       warn: true,
     },
   ),
-  digital: { notes: '**10.10–10.13** กดปุ่มบนจอแล้วเทียบสองสถานะ ปล่อยอ่าน HIGH (1) กดอ่าน LOW (0) เพราะใช้ INPUT_PULLUP จากนั้นเตรียมเปิด Arduino IDE ส่งโค้ดจริง' },
-  'arduino-ide-steps': {
-    notes:
-      '**10.13–10.17** ตอนนี้ต่อปุ่มแรกเสร็จแล้ว ถึงเวลาเปิด Arduino IDE! เสียบสาย USB เข้า Uno ดูพอร์ต COM ที่เพิ่มขึ้นมา ถ้าไม่ขึ้นให้พี่ตรวจสายหรือไดรเวอร์ก่อนกดอัปโหลดหน้าถัดไป',
-  },
+  digital: { notes: 'ลองกดปุ่มจำลองแล้วเทียบ HIGH กับ LOW' },
+  'arduino-ide-steps': lesson(
+    bell, '10.09–10.14', 'สร้างวงจรกริ่งคนละ 1 วงจร', null, '',
+    'ให้ทุกคนตั้งชื่อวงจรแล้ววางอุปกรณ์ก่อนเริ่มต่อ',
+    { view: <pre style={{fontSize:'1.75cqw',lineHeight:1.8}}>{'Tinkercad Circuits\n  → Create new Circuit\n\nArduino Uno R3\nBreadboard Small\nPushbutton'}</pre>, cues: ['เข้าห้องเรียนจากลิงก์ที่พี่แจก', 'สร้างวงจรใหม่ ตั้งชื่อด้วยชื่อเล่นและเลขที่', 'วาง Uno แผงเสียบ และปุ่ม 1 ตัว ยังไม่ต้องเริ่มจำลอง'], numbered: true },
+  ),
   'first-boot': lesson(
-    bell,
-    '10.17–10.22',
-    'ส่งโค้ดแรก\nให้ Uno ทักทายชื่อเรา',
-    null,
-    '',
-    '',
+    bell, '10.24–10.28', 'ตั้งให้ D2 รับค่าจากปุ่ม', null, '',
+    'เริ่มจากโครงโปรแกรมอ่านปุ่ม',
     {
-      view: <FirstBootVisual />,
-      codeFile: 'FirstBoot.ino',
-      cues: [
-        'กด C โหลด FirstBoot.ino เปิดใน Arduino IDE',
-        'เลือก Arduino Uno + พอร์ต COM แล้วกด Upload',
-        'เปิด Serial 9600 แก้ MY_NAME เป็นชื่อเล่นอังกฤษ แล้วอัปโหลดอีกครั้ง',
-      ],
+      view: <pre marks={['Serial.begin(9600)', 'INPUT_PULLUP']}>{'void setup() {\n  Serial.begin(9600);\n  pinMode(2, INPUT_PULLUP);\n}\n\nvoid loop() {\n  // อ่านปุ่มตรงนี้\n}'}</pre>,
+      cues: ['เปิด Code เลือก Text แล้วแทนที่โค้ดเดิม', 'Serial.begin เปิดช่องส่งข้อความ', 'pinMode ตั้ง D2 ให้ปล่อยแล้วอ่านได้ 1 เว้น loop ไว้เติมหน้าถัดไป'],
       numbered: true,
     },
   ),
   'button-peek': lesson(
     bell,
-    '10.13–10.20',
-    'มินิแล็บ 6 บรรทัด\nดูค่าปุ่มจริงวิ่งบนหน้าจอ',
+    '10.28–10.34',
+    'เติม loop แล้วอ่านค่าปุ่ม',
     null,
-    'ไม่ได้กดปุ่มแต่เลข 0 ค้าง?\nถอด USB แล้วเช็กแถว a12 กับ j14',
-    'ขั้นกลางที่สำคัญมากก่อนเข้า Doorbell: ให้น้องอัปโหลด ButtonPeek.ino ลง Uno จริง เห็นกับตาว่าปล่อย=1 กดค้าง=0 วิ่งรัว! น้องจะเข้าใจเหตุผลของ INPUT_PULLUP และ edge detection ทันที',
+    'ไม่ได้กดปุ่มแต่เลข 0 ค้าง?\nหยุดจำลองแล้วเช็ก a12 กับ j14',
+    'ขั้นกลางที่สำคัญมากก่อนเข้า Doorbell: ให้ลอง ButtonPeek.ino ใน Tinkercad เห็นกับตาว่าปล่อย=1 กดค้าง=0 วิ่งรัว! น้องจะเข้าใจเหตุผลของ INPUT_PULLUP และ edge detection ทันที',
     {
       view: (
         <pre marks={['9600', 'digitalRead(2)']}>
@@ -278,32 +269,31 @@ export const roomCourse = {
         </pre>
       ),
       codeFile: 'ButtonPeek.ino',
-      cues: ['กด C โหลด ButtonPeek.ino อัปโหลดลง Uno', 'เปิด Serial Monitor 9600 แล้วกดปุ่ม D2 ค้างไว้ 2 วินาที'],
+      cues: ['เติม 3 บรรทัดใน loop แล้วกด Start Simulation', 'เปิด Serial Monitor 9600 แล้วกดปุ่ม D2 ค้างไว้ 2 วินาที'],
       numbered: true,
       warn: true,
     },
   ),
   'i2c-spi': lesson(
-    'ปูพื้นฐานโปรโตคอล · ม.ปลาย',
-    '10.16–10.20',
-    'ทำไม LCD ใช้แค่ 4 เส้น\nแต่ RFID ใช้ตั้ง 7 เส้น?',
-    null,
-    'RC522 ใช้ไฟ 3.3V เท่านั้น',
-    'เทียบง่าย ๆ: I2C เหมือนคุยผ่านแชตกลุ่ม (เรียกชื่อ/Address) ส่วน SPI เหมือนต่อสายตรงความเร็วสูง',
-    { view: <I2cSpiVisual />, cues: [], warn: true },
+    'LAB 1 · Tinkercad',
+    '10.36–10.41',
+    'ให้จอ LCD แสดงจำนวนครั้งที่กดกริ่ง',
+    null, '',
+    'ใช้จอจำลองใน Tinkercad',
+    { view: <LcdVisual />, cues: ['เลือก LCD 16×2 (I2C) ในวงจรจำลอง', 'ตั้ง Type เป็น PCF8574 และ Address เป็น 0x20', 'ต่อรางลบกับ GND แล้วต่อจอตามผัง 4 เส้น'] },
   ),
   'servo-pwm': lesson(
     'LAB 2 · Smart Door Lock (RFID)',
-    '10.55–11.00',
-    'สั่ง 9G Servo หมุนมุมเป๊ะ\nแล้วทำไมต้อง detach()?',
+    '11.00–11.04',
+    'ถ้าเปลี่ยนเสียงกริ่ง\nเป็นกลอนที่ขยับได้ล่ะ?',
     null,
     'ห้ามใช้มือฝืนหรือจับแกน Servo ค้าง',
     'ชี้ให้เห็นความแตกต่างระหว่าง PWM หรี่ไฟ (RGB) กับ PWM สั่งมุม (Servo)',
-    { view: <ServoDetachVisual />, codeFile: 'SmartDoorRFID.ino', cues: [], warn: true },
+    { view: <ServoDetachVisual />, codeFile: 'SmartDoorRFID.ino', cues: ['Servo คือมอเตอร์ที่สั่งมุมได้ ใช้หมุนกลอนประตู','attach เริ่มส่งสัญญาณ · write เลือกมุม · detach หยุดส่ง'], warn: true },
   ),
   'ai-prompting': lesson(
     'Smart Home Hackathon · AI Engineering',
-    '13.25–13.32',
+    '13.30–13.35',
     'ใช้ AI ยังไงให้เป็นวิศวกร\n(ไม่โดนกรรมการจับโป๊ะ!)',
     null,
     '',
@@ -329,17 +319,17 @@ export const roomCourse = {
   ),
   'bell-wires': lesson(
     'LAB 1 · Tinkercad (LCD 1602 I2C)',
-    '10.20–10.30',
-    'ต่อจอ LCD 1602 I2C บน Tinkercad (ไม่ต้องบัดกรี!)',
+    '10.41–10.51',
+    'เพิ่มปุ่มโหมดเงียบ เสียงกริ่ง และไฟสถานะ',
     null,
-    'เข้า Tinkercad Class ผ่านลิงก์ที่พี่แปะไว้',
+    'เก็บ D2 และจอไว้ ต่อเพิ่มทีละส่วนตามพี่',
     'เนื่องจากจอ I2C ชุดจริงยังไม่บัดกรี จึงทำ LAB 1 บน Tinkercad ก่อน แล้วลงบอร์ดจริงตั้งแต่ LAB 2 (RFID ที่บัดกรีเตรียมไว้แล้ว) · ใน Tinkercad ตั้ง Type จอเป็น PCF8574 และ Address 0x20',
     { view: <SmartDisplayBoard />, tone: 'cue' },
   ),
   lab1: lesson(
     'LAB 1 · Tinkercad (LCD 1602 I2C)',
-    '10.30–10.50',
-    'จำลองจอ LCD + โหมด DND\nบน Tinkercad',
+    '10.51–10.57',
+    'กดกริ่งตอนห้ามรบกวน\nจอจะบอกอะไร?',
     null,
     '',
     'ถ้าเน็ตมอช้า ให้วิทยากรเปิด Tinkercad บนจอใหญ่แล้วชวนทั้งห้องช่วยกันแก้โค้ดสด',
@@ -347,16 +337,16 @@ export const roomCourse = {
       view: <DoorbellFlowVisual />,
       codeFile: 'SmartDisplay.ino',
       cues: [
-        'คัดลอก SmartDisplay.ino ลง Tinkercad\nจอ Type = PCF8574\nตั้ง LCD_ADDR = 0x20 (จอจริง 0x27)',
-        'แก้ ROOM_LABEL เป็นชื่อห้อง\nกด Start Simulation แล้วลองกด D2 / D3',
-        'Challenge Lv.1–3: กด D3 ค้าง 2 วิรีเซ็ตตัวนับ · เสียงเมโลดี้ 3 โน้ต · ไฟแดงกะพริบเมื่อ missed >= 3',
+        'คัดลอก SmartDisplay.ino ลง Tinkercad\nจอ Type = PCF8574\nตรวจ LCD_ADDR = 0x20',
+        'ตั้ง ROOM_LABEL แล้วกด Start Simulation กด D2 เรียกกริ่ง',
+        'กด D3 เข้าโหมดเงียบ กดแล้วปล่อย D2 สามครั้ง ดูยอด Missed',
       ],
       numbered: true,
     },
   ),
   'rfid-hook': lesson(
     'LAB 2 · Smart Door Lock (RFID)',
-    '11.00–11.08',
+    '11.04–11.08',
     'แตะบัตรปลดล็อกประตู\nถ้าบัตรมั่วล่ะ?',
     null,
     'RC522 ใช้ไฟ 3.3V เท่านั้น',
@@ -364,14 +354,14 @@ export const roomCourse = {
     {
       view: <RfidTapVisual />,
       codeFile: 'SmartDoorRFID.ino',
-      cues: ['ถ้ามีคนเอาบัตรแปลกมาสุ่มแตะเรื่อย ๆ ประตูควรป้องกันยังไงดี?'],
+      cues: ['RFID อ่านรหัสบัตร (UID) โดยไม่ต้องเสียบ ถ้ารหัสอยู่ในรายการจึงสั่ง Servo เปิดกลอน', 'RC522 คุยกับ Uno ผ่าน SPI ขา SDA บนตัวอ่านนี้ทำหน้าที่เลือกอุปกรณ์ (SS)'],
       warn: true,
     },
   ),
   'rfid-wires': lesson(
     'LAB 2 · Smart Door Lock (RFID)',
-    '11.08–11.24',
-    'ต่อ RC522 (3.3V!) และ 9G Servo บน Uno จริง',
+    '11.08–11.32',
+    'เริ่มบน Uno จริง · ต่อ RC522 ผ่าน SPI และ Servo',
     null,
     'ถอด USB ก่อน! VCC ของ RC522 เข้าขา 3.3V เท่านั้น',
     'ไลบรารีที่ต้องมี: MFRC522 (by GithubCommunity) + Servo (built-in) · โค้ดตั้ง USE_LCD = 0 ไว้แล้ว ดูสถานะบน Serial + LED D5/A2 + Buzzer D8 ได้ทันที',
@@ -379,7 +369,7 @@ export const roomCourse = {
   ),
   'rfid-lab': lesson(
     'LAB 2 · Smart Door Lock (RFID)',
-    '11.24–12.00',
+    '11.32–11.51',
     'ปลดล็อกประตูด้วยบัตรตัวเอง',
     null,
     'พักเที่ยง: ถอดแค่สาย USB · อุปกรณ์อื่นปล่อยไว้',
@@ -396,9 +386,9 @@ export const roomCourse = {
       ),
       codeFile: 'SmartDoorRFID.ino',
       cues: [
-        'อัปโหลดก่อน เปิด Serial 9600\nแตะบัตรขาว + พวงกุญแจ จด UID',
-        'ใส่ UID ใน ALLOW_UIDS[]\nอัปโหลดซ้ำ แล้วลองแตะ',
-        'Lv.2–3: แตะบัตรผิด 3 ครั้ง\nเพิ่ม Master Card (Party Mode)',
+        'ให้ TA ตรวจสายก่อนเสียบ USB เปิด Arduino IDE เลือก Uno และพอร์ต แล้วกด Upload',
+        'เปิด Serial Monitor 9600 แตะบัตร ใส่ UID ใน ALLOW_UIDS แล้วอัปโหลดใหม่',
+        'เทียบบัตรที่อนุญาตกับบัตรนอกบัญชี แล้วจับเวลาว่ากลอนล็อกกลับเมื่อไร',
       ],
       numbered: true,
       warn: true,
@@ -406,17 +396,17 @@ export const roomCourse = {
   ),
   'curtain-wires': lesson(
     'LAB 3 · Smart Climate & Auto-Curtain',
-    '13.15–13.30',
+    '13.22–13.50',
     'เพิ่ม DHT11 (D4) และ LDR+10kΩ (A0) ทำม่านอัตโนมัติ',
     null,
     'ถอด USB ก่อน! R 10 kΩ คือแถบสีน้ำตาล-ดำ-ส้ม',
-    'ใช้ LCD A4/A5, Servo D6 และปุ่ม D2/D3 ต่อจาก LAB 1–2 ได้ทันที ดึงเฉพาะโมดูล RC522 ออกได้เพื่อไม่ให้สายรก',
+    'ใช้ Servo D6 ต่อจากประตู จอ LAB 1 เป็นจอจำลอง ใช้ Serial แทนจอจริง',
     { view: <SmartCurtainBoard />, tone: 'caution' },
   ),
   'curtain-lab': lesson(
     'LAB 3 · Smart Climate & Auto-Curtain',
-    '13.30–14.30',
-    'อ่านค่าอากาศสด +\nHysteresis คุมม่านไม่กระตุก',
+    '13.55–15.00',
+    'เปลี่ยนจากไฟเป็นม่าน\nใช้สองเกณฑ์เหมือนเดิม',
     null,
     '',
     '',
@@ -432,14 +422,14 @@ export const roomCourse = {
       cues: [
         'อัปโหลด SmartCurtain.ino\nเปิด Serial 9600 ดู L / T / H / CURTAIN',
         'บัง LDR ดูม่านหมุนปิด–เปิด\nกด D3 สลับ AUTO ↔ MANUAL',
-        'Lv.1–3: จูนเกณฑ์ม่าน · เตือนเสียงตอนร้อน\nร้อนจัด + แดดแรง = ปิดม่าน',
+        'ลอง 350 → 400 กับ 470 → 400 ตอนไปถึง 400 ม่านอยู่ท่าเดียวกันไหม?',
       ],
       numbered: true,
     },
   ),
   'security-wires': lesson(
     'LAB 4 · Smart Security Sensor Lab',
-    '14.45–15.00',
+    '15.15–15.35',
     'เลือกเซนเซอร์กันภัยเอง 1 จาก 3 ต่อเข้าขา A1!',
     null,
     'ถอด USB ก่อน! เสียบทีละ 1 โมดูล · ขาสัญญาณ AO หรือ S เข้า A1',
@@ -448,7 +438,7 @@ export const roomCourse = {
   ),
   'security-lab': lesson(
     'LAB 4 · Smart Security Sensor Lab',
-    '15.00–15.45',
+    '15.35–16.30',
     'วัดค่าจริง ตั้งเกณฑ์เตือนภัย',
     null,
     'Flame Sensor: เจอเปลวไฟ ค่าจะลดลง',
@@ -465,16 +455,16 @@ export const roomCourse = {
       ),
       codeFile: 'SmartSecurity.ino',
       cues: [
-        'ตั้ง SENSOR_MODE ให้ตรงกับโมดูล\nแล้วอัปโหลด',
-        'Serial Plotter: ดูค่าปกติกับตอนเกิดเหตุ\nแก้ SENSOR_LIMIT แล้วอัปโหลดใหม่',
-        'Lv.2–3: ลอง REQUIRED_HITS = 1 กับ 5\nSound: ปรบมือ 2 ครั้งเปิดไฟ',
+        'เลือก SENSOR_MODE แล้วอัปโหลด เปิด Serial Plotter ที่ 9600 เพื่อดูกราฟ',
+        'วัดตอนปกติกับตอนทดสอบ ตั้ง SENSOR_LIMIT ไว้ระหว่างสองค่าแล้วอัปโหลด',
+        'REQUIRED_HITS คือจำนวนครั้งติดกันที่เข้าเกณฑ์ ลอง 1 กับ 5 แล้วกด D3 รับทราบ',
       ],
       numbered: true,
     },
   ),
   'bell-code': lesson(
     'LAB 1 · Tinkercad (LCD 1602 I2C)',
-    '10.42–10.46',
+    '10.34–10.36',
     'กดค้างแล้วทำไม\nถึงนับแค่ครั้งเดียว?',
     null,
     '',
@@ -489,10 +479,12 @@ export const roomCourse = {
       ),
       codeFile: 'SmartDisplay.ino',
       cues: [
+        'lastBell จำค่ารอบก่อน เริ่มที่ HIGH',
+        '&& ต้องจริงทั้งคู่ คือรอบก่อนปล่อยและรอบนี้กด',
         {
           node: (
             <SignalChips
-              label="ถ้าบอร์ดอ่านได้ลำดับนี้ เรากดกี่ครั้ง?"
+              label="กดใหม่กี่ครั้ง?"
               values={['HIGH', 'LOW', 'LOW', 'HIGH', 'LOW']}
             />
           ),
@@ -502,21 +494,21 @@ export const roomCourse = {
   ),
   'bell-state': lesson(
     'LAB 1 · Tinkercad (LCD 1602 I2C)',
-    '10.46–10.50',
+    '10.57–11.00',
     'จะให้กริ่งเงียบ\nแต่ยังนับคนกดได้ยังไง?',
     null,
     '',
     'ชี้ว่าบรรทัดแรกอยู่ในเหตุการณ์กด D3 และ if ถัดมาอยู่ในเหตุการณ์กด D2 อย่าวางทั้งบล็อกแทน loop',
     {
       view: (
-        <pre marks={['missed++', 'RING_HZ', '150']}>
-          {'const int RING_HZ = 880;\n\n// กด D3\nquiet = !quiet;\n\n// กด D2\nif (quiet) {\n  missed++;\n} else {\n  chirp(RING_HZ, 150);\n}'}
+        <pre marks={['missedCount++', 'RING_HZ', '150']}>
+          {'const int RING_HZ = 880;\n\n// กด D3\ndndMode = !dndMode;\n\n// กด D2\nif (dndMode) {\n  missedCount++;\n} else {\n  chirp(RING_HZ, 150);\n}'}
         </pre>
       ),
       codeFile: 'SmartDisplay.ino',
       cues: [
-        'เข้าโหมดเงียบแล้วกด D3 ออกเลย\nmissed จะเปลี่ยนไหม?',
-        'อยากให้เสียงยาวขึ้น\nต้องแก้ RING_HZ หรือ 150?',
+        '! พลิกค่าจริงกับเท็จ ส่วน ++ เพิ่มยอดทีละ 1',
+        'ตรวจยอด Missed แล้วหยุดจำลองและบันทึกวงจร',
       ],
     },
   ),
@@ -600,20 +592,20 @@ export const roomCourse = {
     '09.00–09.04',
     'เซนเซอร์ให้เลขถึง 1023\nแต่ไฟ RGB รับได้แค่ 255',
     null,
-    'ถ้า A0 อ่านได้ครึ่งทาง (knob ≈ 512) ค่า level จะได้ประมาณเท่าไร?',
-    'ชี้ว่านี่คือสูตรแปลงช่วงตัวเลขที่ใช้ซ้ำใน LAB 3 ตอนบ่าย (แปลง 0–1023 เป็นเวลา 5–25 วินาที)',
+    'ตัวอย่างนี้ย่อช่วงตรง ๆ ถ้าแสงอยู่กลางช่วงที่ 512 จะได้เท่าไร?',
+    'เทียบสูตรตัวอย่างกับ SmartRoom ซึ่งกลับช่วงเป็น 255 ถึง 35',
     {
       view: (
         <>
           {labCode(
-            'int knob = analogRead(A0);\nint level = map(knob, 0, 1023, 0, 255);\nanalogWrite(D1, level);',
+            'int light = analogRead(A0);\nint level = map(light, 0, 1023, 0, 255);\nanalogWrite(D1, level);',
             ['1023', '255'],
           )}
           <MapScaleVisual />
         </>
       ),
       codeFile: 'SmartRoom.ino',
-      cues: ['ดูเลขที่ไฮไลต์ในบรรทัด map'],
+      cues: ['map แปลงช่วงค่าแสง 0–1023 เป็นระดับสี 0–255'],
     },
   ),
   calibrate: lesson(
@@ -764,7 +756,7 @@ export const roomCourse = {
   ),
   'timer-code': lesson(
     'LAB 2 · แนวคิดสำคัญ (ไม่บล็อก loop)',
-    '11.50–11.58',
+    '11.51–12.00',
     'ทำไมล็อกประตู/กดปุ่ม\nพร้อมกันได้โดยไม่ค้าง?',
     null,
     '',
@@ -779,8 +771,8 @@ export const roomCourse = {
       ),
       codeFile: 'SmartDoorRFID.ino',
       cues: [
-        'AUTO_LOCK_MS = 3500\nคือรอกี่วินาที?',
-        'ปลดล็อกตอน 2000\nตอนนี้ 5000 ล็อกกลับหรือยัง?',
+        'millis() นับมิลลิวินาทีตั้งแต่เปิดบอร์ด ลบเวลาเริ่มเพื่อหาเวลาที่ผ่านไป',
+        'เริ่ม 2000 ตอนนี้ 5000 ครบ 3500 ms หรือยัง?',
         'ถ้าใช้ delay(10000) แทน\nจะพลาดอะไร?',
       ],
       numbered: true,
@@ -927,7 +919,7 @@ export const roomCourse = {
   ),
   'day-one': lesson(
     'เฉลยภาพใหญ่! · จบวันแรก',
-    '15.45–16.00 · Big Reveal',
+    '16.30–16.50 · Big Reveal',
     'ลองถอยมามองโต๊ะตัวเอง...\nทั้งหมดนี้คือ Smart Home!',
     null,
     'เซฟไฟล์ทั้ง 4 แล็บเก็บไว้ใช้พรุ่งนี้',
@@ -942,7 +934,7 @@ export const roomCourse = {
     'เสริม · 10 นาที',
     'Uno R3 ไม่มี Wi-Fi แต่เล่นกับหน้าเว็บสดได้ผ่าน USB!',
     null,
-    'ปิด Serial Monitor ใน Arduino IDE ก่อนกดเชื่อมต่อ',
+    'ใช้โหมดจำลองก่อน · เชื่อม USB เฉพาะชุดที่เตรียม FocusHub.ino และปิด Serial Monitor แล้ว',
     'ส่วนเสริมสำหรับกลุ่มที่ทำ LAB 3–4 เสร็จไว หรือวิทยากรโชว์หน้าห้อง: ใช้ Web Serial API คุยกับ FocusHub.ino เดิมที่ 9600 แบบ 2 ทาง (รับค่าแสง/อากาศสด และกดปุ่มบนเว็บส่ง T/B สั่ง Uno จริงได้ทันที!) ถ้าเวลาไม่พอข้ามหน้านี้ได้เลย',
     { view: <UnoWebBonus />, codeFile: 'FocusHub.ino', tone: 'caution' },
   ),
@@ -989,7 +981,7 @@ export const roomCourse = {
   ),
   'room-wiring': lesson(
     wifiLab,
-    '09.00–09.19',
+    '09.04–09.16',
     'ต่อแสง อากาศ และไฟ ตามชื่อขาบน NodeMCU (3V3 เท่านั้น)',
     null,
     'ถอด USB ก่อนต่อสายทุกครั้ง',
@@ -998,7 +990,7 @@ export const roomCourse = {
   ),
   'room-button': lesson(
     wifiLab,
-    '09.19–09.24',
+    '09.16–09.20',
     'เพิ่มปุ่มเปลี่ยนโหมดที่ขา D7',
     null,
     'ห้ามเสียบซ้อนแถวกับ LDR · ให้ TA ตรวจก่อนเสียบ USB',
@@ -1008,17 +1000,17 @@ export const roomCourse = {
   'room-connect': lesson(
     wifiLab,
     '09.24–09.37',
-    'Dual-Mode Wi-Fi (STA → AP) + สร้าง JSON API ของตัวเอง!',
+    'มือถือจะหาบอร์ดเจอได้อย่างไร?',
     null,
-    'อ่าน TODO ใน handleStatus() และ evaluateRule()',
+    'STA คือเข้าวง Wi-Fi ห้องเรียน ถ้าเข้าไม่ได้ AP จะเปิดวงให้มือถือต่อเอง',
     '',
     {
       view: <EspConnectVisual />,
       codeFile: 'SmartHome_Starter.ino',
       cues: [
-        'เปิด SmartHome_Starter.ino บนคอม แก้ ROOM_NAME',
+        'เปิด SmartHome_Starter.ino ตั้ง ROOM_NAME ตามเลขของตัวเอง',
         'เลือก NodeMCU 1.0\nตั้ง USE_LAB_WIFI=1 แล้วอัปโหลด',
-        'ต่อท้าย IP ด้วย /api/status ดู JSON แล้วลอง /api/control?mode=1',
+        'เปิด Serial 115200 กด RST ต่อ Wi-Fi ตามจอ เปิด IP แล้วเติม /api/status',
       ],
       numbered: true,
     },
@@ -1026,7 +1018,7 @@ export const roomCourse = {
   network: lesson(
     wifiLab,
     '09.37–09.45',
-    'มือถือขึ้น "ไม่มีเน็ต"\nแต่ทำไมเปิดเว็บได้?',
+    'จากข้อมูลดิบสู่เว็บควบคุม\nเปลี่ยนเป็น SmartRoom.ino',
     null,
     'เอามือบัง LDR แล้วดูกราฟบนมือถือ',
     '',
@@ -1034,7 +1026,7 @@ export const roomCourse = {
       view: <LocalWifiVisual />,
       codeFile: wifi,
       cues: [
-        'บนคอม: เปิด SmartRoom.ino แก้ ROOM_NAME ตั้ง USE_LAB_WIFI 0 แล้วอัปโหลด',
+        'บนคอม: เปิด SmartRoom.ino ใช้ ROOM_NAME เดิม ตั้ง USE_LAB_WIFI 0 แล้วอัปโหลด',
         'เปิด Serial 115200 กด RST แล้วจดรหัสใหม่',
         'มือถือต่อ Wi-Fi ชื่อห้องเรา ถ้าเตือนว่าไม่มีเน็ต กด “เชื่อมต่อต่อไป”',
         'เปิดแท็บใหม่ พิมพ์ http://192.168.4.1',
@@ -1079,21 +1071,21 @@ export const roomCourse = {
   ),
   'room-api': lesson(
     phone,
-    '10.00–10.06',
-    'มือถือรู้ได้ยังไงว่าเพื่อนกด D7?',
+    '09.20–09.24',
+    'มือถือรู้ได้ยังไงว่าเรากด D7?',
     null,
     'ค่าไหนมาจากเซนเซอร์ ค่าไหนมาจากโปรแกรม?',
-    'ตัวอย่างแสดงเนื้อหาย่อ ไม่ต้องพิมพ์ POST เข้าช่องที่อยู่ left คือวินาทีที่ยังเหลือในรอบที่เริ่มผ่านปุ่มจับเวลา',
+    'ตัวอย่างแสดงเนื้อหาย่อ ไม่ต้องพิมพ์ POST เข้าช่องที่อยู่ ruleOn บอกว่าเปิดกฎไว้หรือไม่',
     {
       view: (
-        <pre marks={['GET /status', 'POST /control']}>
-          {'GET /status\n\n{\n  "mode": 1,\n  "light": 625,\n  "temp": 28,\n  "left": 12\n}\n\nPOST /control\nmode=0'}
+        <pre marks={['GET /api/status', 'POST /api/control']}>
+          {'GET /api/status\n\n{\n  "mode": 1,\n  "light": 625,\n  "temp": 28,\n  "ruleOn": false\n}\n\nPOST /api/control\nmode=0'}
         </pre>
       ),
       cues: [
-        'หา GET กับ POST บนจอ อันไหนถาม อันไหนสั่ง?',
-        'อ่าน JSON ใน { } แล้วเดาว่าแต่ละค่าคืออะไร',
-        'ทายว่าถ้าเพื่อนกด D7 ค่าไหนจะเปลี่ยน',
+        'API คือช่องทางคุยกับบอร์ด ใช้ GET ถามสถานะ และ POST ส่งคำสั่ง',
+        'JSON จับคู่ชื่อกับค่า เช่น light คือค่าแสง',
+        'ทายว่าถ้าเรากด D7 ค่าไหนจะเปลี่ยน',
       ],
       numbered: true,
     },
@@ -1109,7 +1101,7 @@ export const roomCourse = {
       view: <OfflineTimerVisual />,
       codeFile: 'SmartRoom.ino',
       cues: [
-        'กด "ลอง 20 วินาที" บนเว็บบอร์ด เริ่มรอบ Focus',
+        'เหมือนกลอนที่ล็อกเอง บอร์ดจับเวลาได้ ลองกด “ลอง 20 วินาที”',
         'ปิด Wi-Fi มือถือ ดูไฟบนโต๊ะจนครบ 20 วินาที',
         'ต่อกลับ ดูบันทึกเหตุการณ์ แล้วเริ่มรอบใหม่ ลองกด D7 กลางรอบ',
       ],
@@ -1168,8 +1160,8 @@ export const roomCourse = {
       codeFile: wifi,
       cues: [
         'เปิด http://192.168.4.1 บนมือถือ เลื่อนหา “กฎอัตโนมัติ IF-THEN”',
-        'เลือกเซนเซอร์ ตั้งเกณฑ์และสีไฟ แล้วติ๊ก “เปิดใช้”',
-        'กด “บันทึกกฎ” แล้วปิด Wi-Fi มือถือ ลองบัง LDR ถ้าใช้กฎแสง',
+        'IF คือเงื่อนไข เช่น แสงต่ำกว่าเกณฑ์ THEN คือผล เช่น เปิดไฟสีแดง',
+        'ติ๊ก “เปิดใช้” และบันทึกกฎ ปิด Wi-Fi มือถือแล้วลองบัง LDR',
       ],
       numbered: true,
     },
@@ -1249,16 +1241,16 @@ export const roomCourse = {
     },
   ),
   transfer: lesson(
-    'Smart Home Hackathon · 50 คน (10 ทีม)',
+    'Smart Home Hackathon · 44–50 คน (9–10 ทีม)',
     '13.15–13.30',
-    'จองไอเดีย\nบน Idea Wall',
+    'แบ่งทีมละ 4–5 คน\nแล้วจองไอเดีย',
     null,
     '',
-    'ใช้หลัก First-Come First-Claim บนกระดาน Idea Wall เพื่อให้ทั้ง 10 ทีมมีไอเดียของตัวเอง 100% โดยไม่ซ้ำกัน',
+    'ใช้หลัก First-Come First-Claim บนกระดาน Idea Wall เพื่อให้ทุกทีมมีไอเดียของตัวเอง 100% โดยไม่ซ้ำกัน',
     {
       view: <IdeaWallVisual />,
       cues: [
-        'ใครเจอปัญหาอะไรที่บ้าน?\nให้ Uno กับ ESP8266 ช่วยคนละอย่าง',
+        'เลือกผู้ใช้หนึ่งกลุ่ม เขาทำอย่างไรอยู่ตอนนี้? ให้แต่ละบอร์ดช่วยลดคนละขั้นตอน',
         'เขียนลงกระดานให้ครบใน 10 นาที\nชื่อสินค้า · แก้ปัญหาใคร · ทำงานยังไง',
         'ทีมที่เขียนก่อนจองก่อน\nถ้าซ้ำทั้งปัญหาและวิธีแก้ ให้เปลี่ยนผู้ใช้หรือกลไก',
         'ให้พี่ TA เช็กใน 2 นาทีว่าของครบ ทำทันไหม',
@@ -1291,18 +1283,18 @@ export const roomCourse = {
   ),
   'room-project': lesson(
     'Smart Home Hackathon · 1 บ้าน 2 สมอง',
-    '13.30–13.45',
-    'แบ่ง 5 คนทำพร้อมกัน\nพี่ TA เช็กสโคป 2 นาที!',
+    '13.35–13.45',
+    'เลือกงานที่ทำทัน\nแล้วแบ่งหน้าที่ 4–5 คน',
     null,
     'ห้ามต่อสายไฟ Uno กับ ESP8266 เข้าด้วยกัน',
-    'ให้ทีมมาเซ็นใบ TA Scope Check ในไฟล์ SharkTank_Kit.html ก่อนลงมือ เพื่อยืนยันของครบและเสร็จทัน 15:10',
+    'ให้ทีมมาเซ็นใบ TA Scope Check ในไฟล์ SharkTank_Kit.html ก่อนลงมือ เพื่อยืนยันของครบและเสร็จทัน 15:40',
     {
       view: <SmartHomeZonesVisual />,
-      codeFile: 'SmartHome_KeypadBonus.ino',
+      codeFile: 'SmartRoom.ino',
       cues: [
-        '2 คน · Squad Uno:\nกลไกที่ขยับหรือแสดงผลได้ + โมเดลกระดาษจิ๋ว',
-        '2 คน · Squad ESP8266:\nRebrand หน้าเว็บ SmartRoom.ino + กฎ IF-THEN',
-        '1 คน · Product & QA:\nคุมโจทย์ลูกค้า เช็ก QC 3 ตรา นำ Pitch',
+        '2 คน · เลือกไฟล์ Uno จาก LAB 2–4 ที่ทำงานได้แล้ว ปรับกลไกให้เข้ากับโจทย์',
+        '2 คน · ปรับเว็บ SmartRoom.ino และกฎให้ช่วยผู้ใช้คนเดียวกัน',
+        'คนที่ 5 หรือผลัดกัน · เทียบวิธีเดิมกับผลงานใหม่ วางแผนทดสอบและหาผู้ใช้กลุ่มแรก',
       ],
       warn: true,
     },
@@ -1374,29 +1366,29 @@ export const roomCourse = {
   ),
   'team-test': lesson(
     'Smart Home Hackathon · Feature Freeze',
-    '15.10–15.40',
-    '15:10 หยุดเพิ่มฟีเจอร์\nตรวจ QC 3 ตราก่อนเปิดขาย!',
+    '15.40–16.15',
+    '15:40 หยุดเพิ่มงาน\nตรวจคุณภาพ (QC) 3 ด่าน',
     null,
-    'ห้ามรื้อสายหลัง 15:10 ถ้าของยังไม่นิ่ง ให้ย้อนกลับไปใช้เวอร์ชันล่าสุดที่รันได้จริง',
-    'ใช้ใบตรวจ QC 3 ตราประทับใน SharkTank_Kit.html เพื่อรับรองสินค้าก่อนขึ้นเวที Shark Tank วันที่ 3',
+    'ห้ามรื้อสายหลัง 15:40 ถ้าของยังไม่นิ่ง ให้ย้อนกลับไปใช้เวอร์ชันล่าสุดที่รันได้จริง',
+    'ใช้ใบตรวจ QC 3 ตราประทับใน SharkTank_Kit.html เพื่อรับรองสินค้าก่อนขึ้นเวที Project Demo วันที่ 3',
     { view: <QcBadgesVisual />, cues: [], warn: true },
   ),
   'room-pitch': lesson(
-    'เฉลยภารกิจลับ! · เตรียมขึ้นเวที',
-    '15.40–16.30',
-    'เตรียม Sales Pitch 2 นาทีให้กรรมการควักเงินซื้อ!',
+    'วันที่ 3',
+    '',
+    'เวลานำเสนอและตอบคำถาม',
     null,
-    '16:10 ซ้อมจับเวลา 2 นาทีเป๊ะ · เตรียมคลิปสำรอง 30 วิเปิดรอไว้',
-    'ให้ทุกคนในทีมมีส่วนพูดหรือสาธิต เผื่อกรรมการถามเจาะคนละส่วนบนเวที',
+    '',
+    'แต่ละทีมจัดสรรเวลาเอง',
     { view: <PitchClock />, tone: 'cue' },
   ),
   'room-show': lesson(
-    'วันที่สาม · ComCamp Shark Tank',
-    'ช่วงเช้า (45 นาที)',
-    'เสนอขายจริง! กรรมการถือเงินจำลองคนละ 10,000฿',
+    'วันที่ 3 · เกณฑ์การตัดสิน',
+    'ทีมละ 5–10 นาที รวมถามตอบ',
+    'Business 5 คะแนน + Computer Science 5 คะแนน',
     null,
-    '4 รางวัล: Best Seller · Best Pitch & Deal · Zero-Defect Warranty · Most Creative',
-    'เปิดไฟล์ SharkTank_Kit.html สั่งพิมพ์แบงก์ 1,000฿, ใบ QC 3 ตรา และใบคำถามกรรมการก่อนเริ่มงาน',
+    'ทำได้ข้อละ 1 คะแนน ผิดหรือไม่ได้แสดงให้ 0 · ใช้คะแนนเฉลี่ยจากกรรมการทุกคน',
+    'พิมพ์ใบคะแนนจาก SharkTank_Kit.html ให้กรรมการคนละชุด',
     { view: <SharkRound />, tone: 'cue' },
   ),
   'room-help': lesson(

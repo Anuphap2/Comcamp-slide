@@ -99,7 +99,7 @@ export const wiring = {
     board: 'uno',
     model: 'uno-bell',
     title: 'ต่อจอ LCD 1602 I2C + ปุ่ม + Buzzer + LED (Tinkercad)',
-    intro: 'วาง Uno, breadboard และจอ LCD I2C ใน Tinkercad แล้วต่อทีละเส้น',
+    intro: 'เช็กสายเดิมของจอและ D2 แล้วต่อเพิ่มตามพี่ 3 รอบ คือ D3, Piezo และไฟสถานะ',
     steps: [
       { kind: 'safety', text: 'หยุด Simulation ก่อนต่อสาย', from: 'Simulation', to: 'หยุดก่อน' },
       { ...gndRail(), pin3: 'GND2' },
@@ -132,10 +132,10 @@ export const wiring = {
     board: 'uno',
     model: 'uno-rfid',
     title: 'ต่อ RC522 (3.3V!) และ Servo 9G บน Uno จริง',
-    intro: 'กลับมาที่ Uno จริง รอบนี้ไม่ต้องต่อจอ LCD',
+    intro: 'เริ่มต่อ Uno จริงจากแผงเปล่า ใช้ SPI กับ RC522 ไม่ต้องต่อจอ LCD',
     steps: [
       usbOff,
-      oldPart('ปุ่ม D2 ', 'D2', 'BTN1_A', 'a12 → D2 และ j14 → GND', 'blue'),
+      { text: 'วางปุ่มคร่อมร่องกลาง ต่อ a12 → D2 และ j14 → GND', from: 'ปุ่ม', to: 'D2 และ GND', pin: 'D2', end: 'BTN1_A', color: 'blue' },
       {
         text: 'RC522: VCC → 3.3V',
         from: 'RC522 VCC',

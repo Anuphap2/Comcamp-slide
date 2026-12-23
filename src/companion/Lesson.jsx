@@ -90,7 +90,7 @@ export function Lesson({ id, item, answer, onAnswer, result }) {
     {code && <Snippet code={code} marks={marks} />}
     {choices && <Choices choices={choices} answer={answer} onAnswer={onAnswer} result={result} />}
     {steps && <Tasks steps={steps} done={answer} setDone={onAnswer} />}
-    {item.parts && <PitchTimer parts={item.parts} saved={answer} onSave={onAnswer} />}
+    {item.pitchTimer && <PitchTimer saved={answer} onSave={onAnswer} />}
     {item.symptoms && <Symptoms symptoms={item.symptoms} />}
     {tip && <p className="lesson-tip">{thaiKeep(tip)}</p>}
     {endWarning && <p className="wp-warn"><Icon name="warning" /><span>{thaiKeep(endWarning)}</span></p>}

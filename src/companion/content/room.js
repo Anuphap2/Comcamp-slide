@@ -21,7 +21,7 @@ export default {
     ],
     steps: [
       'ทายก่อน: ค่าชุดนี้ทำให้ไฟเปิด–ปิดสลับกันกี่ครั้ง',
-      'คิดวิธีให้ไฟนิ่ง แล้วบอกเพื่อนข้าง ๆ',
+      'คิดวิธีให้ไฟนิ่ง แล้วจดคำตอบไว้',
       'พอจอเปลี่ยนกติกา ทายว่า 340 ทั้งสองครั้ง ไฟเหมือนกันไหม',
     ],
   },
@@ -35,14 +35,14 @@ export default {
     ],
     code: 'const int LIGHT_CLOSE = 360;\nconst int LIGHT_OPEN = 460;\n\nif (lightVal < LIGHT_CLOSE)\n  setCurtain(true);\nelse if (lightVal > LIGHT_OPEN)\n  setCurtain(false);',
     marks: ['360', '460'],
-    tip: 'ถ้าจูนเสร็จแล้ว ลองเพิ่มเสียงเตือนตอนร้อน หรือสั่งปิดม่านเมื่อทั้งร้อนจัดและแดดแรง',
+    tip: 'ลองเทียบ 350 → 400 กับ 470 → 400 ตอนจบม่านอยู่ท่าเดียวกันไหม?',
   },
   'security-lab': {
     type: 'lab',
-    prompt: 'ใช้ค่าที่วัดได้ตั้งเกณฑ์เตือนให้ตรงกับเซนเซอร์ของทีม',
+    prompt: 'ใช้ค่าที่วัดได้ตั้งเกณฑ์เตือนให้ตรงกับเซนเซอร์ของตัวเอง',
     steps: [
       'เปิด SmartSecurity.ino บนคอม ตั้ง SENSOR_MODE: 1\u00a0=\u00a0Flame, 2\u00a0=\u00a0Sound, 3\u00a0=\u00a0Water แล้วอัปโหลด',
-      'เปิด Serial Plotter เทียบค่าปกติกับค่าตอนเกิดเหตุ ปรับ SENSOR_LIMIT แล้วอัปโหลดใหม่',
+      'เปิด Serial Plotter ที่ 9600 ดูกราฟเทียบค่าปกติกับค่าตอนเกิดเหตุ ปรับ SENSOR_LIMIT แล้วอัปโหลดใหม่',
       'ตั้ง REQUIRED_HITS เป็น 1 กับ 5 (อัปโหลดใหม่ทุกครั้ง) เตือนง่ายต่างกันไหม',
       'ลองให้สถานะเตือนค้าง แล้วกด D3 ปิดเสียงและรีเซ็ต',
     ],
@@ -56,7 +56,7 @@ export default {
     prompt: 'บอร์ดเก็บได้ทีละ 1 sketch ตอนนี้บนบอร์ดคือแล็บล่าสุด',
     steps: [
       'ปิด Serial Monitor เสียบ USB ไว้ แล้วลองแล็บล่าสุดว่ายังทำงานเองไหม',
-      'เล่าให้เพื่อนฟังว่าอีก 3 แล็บทำอะไรได้',
+      'ลองสรุปเองว่าอีก 3 แล็บทำอะไรได้',
       'เซฟไฟล์ทั้ง 4 แล็บบนคอมไว้ใช้พรุ่งนี้',
     ],
   },
@@ -79,9 +79,9 @@ export default {
   },
   'map-math': {
     type: 'concept',
-    prompt: 'ถ้า A0 อ่านได้ครึ่งทาง (knob ≈ 512) ค่า level จะได้ประมาณเท่าไร?',
+    prompt: 'ถ้า A0 อ่านได้ครึ่งทาง (light ≈ 512) ค่า level จะได้ประมาณเท่าไร?',
     pairs: [['ค่าดิบจาก A0', '0–1023'], ['PWM ที่ขา D1', '0–255']],
-    code: 'int knob = analogRead(A0);\nint level = map(knob, 0, 1023, 0, 255);\nanalogWrite(D1, level);',
+    code: 'int light = analogRead(A0);\nint level = map(light, 0, 1023, 0, 255);\nanalogWrite(D1, level);',
     choices: ['ประมาณ 64', 'ประมาณ 127', 'ประมาณ 255', 'ประมาณ 512'],
   },
   'room-button': {
@@ -92,10 +92,10 @@ export default {
   },
   'room-api': {
     type: 'concept',
-    prompt: 'อ่าน JSON ที่บอร์ดตอบกลับมา แล้วทายว่าค่าคู่ไหนมาจากเซนเซอร์?',
-    code: 'GET /status\n\n{ "mode": 1, "light": 625,\n  "temp": 28, "left": 12 }\n\nPOST /control\nmode=0',
-    choices: ['mode กับ left', 'light กับ temp', 'temp กับ left'],
-    tip: 'ทายต่อกับเพื่อนข้าง ๆ: ถ้ากดปุ่ม D7 ค่าไหนใน JSON จะเปลี่ยน?',
+    prompt: 'GET ถามสถานะ POST ส่งคำสั่ง ลองอ่านคู่ชื่อกับค่าใน JSON คู่ไหนมาจากเซนเซอร์?',
+    code: 'GET /api/status\n\n{ "mode": 1, "light": 625,\n  "temp": 28, "ruleOn": false }\n\nPOST /api/control\nmode=0',
+    choices: ['mode กับ ruleOn', 'light กับ temp', 'temp กับ ruleOn'],
+    tip: 'ตัวอย่างนี้ใช้ SmartHome_Starter ลองกด D7 แล้วดูว่า mode เปลี่ยนไหม',
   },
   'room-connect': {
     type: 'lab',

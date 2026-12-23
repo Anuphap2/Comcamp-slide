@@ -31,6 +31,7 @@ function showSlide(target, updateAddress = true) {
   const replay = next !== state.index || active.hidden || !active.classList.contains('scene-on');
   const back = next < state.index;
   if (replay) {
+    active.querySelectorAll('video').forEach(video => video.pause());
     active.hidden = true;
     active.classList.remove('scene-on');
   }
@@ -77,8 +78,8 @@ const mapJumpForm = document.getElementById('map-jump-form');
 const mapJumpInput = document.getElementById('map-jump-input');
 
 const MAP_GROUPS = [
-  ['เปิดค่าย & พื้นฐาน', ['welcome', 'night-before', 'two-builds', 'meet-board', 'kit-basics', 'kit-sensors', 'uno-power', 'led-parts', 'circuit-path', 'circuit-closed', 'breadboard', 'power-rails', 'sense-button', 'first-path', 'code-basics', 'tinkercad-demo']],
-  ['วันแรก · LAB 1 (ปุ่ม + LCD)', ['bell-hook', 'button-map', 'digital', 'arduino-ide-steps', 'first-boot', 'button-peek', 'i2c-spi', 'bell-wires', 'lab1', 'bell-code', 'bell-state']],
+  ['เปิดค่าย & พื้นฐาน', ['welcome', 'night-before', 'two-builds', 'meet-board', 'kit-basics', 'kit-sensors', 'uno-power', 'led-parts', 'circuit-path', 'circuit-closed', 'ground-clip', 'breadboard', 'power-rails', 'sense-button', 'first-path', 'code-basics', 'button-clip', 'tinkercad-demo']],
+  ['วันแรก · LAB 1 (ปุ่ม + LCD)', ['bell-hook', 'arduino-ide-steps', 'button-map', 'digital', 'first-boot', 'button-peek', 'bell-code', 'i2c-spi', 'bell-wires', 'lab1', 'bell-state']],
   ['วันแรก · LAB 2 (RFID + Servo)', ['servo-pwm', 'rfid-hook', 'rfid-wires', 'rfid-lab', 'timer-code']],
   ['วันแรก · LAB 3 (อากาศ & ม่าน)', ['analog-light', 'dht-signal', 'curtain-wires', 'hysteresis', 'curtain-lab']],
   ['วันแรก · LAB 4 & สรุป', ['security-wires', 'security-lab', 'day-one', 'uno-web']],
@@ -237,7 +238,7 @@ function handleKeys(event) {
   const target = event.target;
   if (target?.matches?.('input[type="range"]')) {
     if (/^(Arrow|Home$|End$)/.test(key)) return;
-  } else if (['INPUT', 'TEXTAREA', 'SELECT'].includes(target?.tagName)) return;
+  } else if (['INPUT', 'TEXTAREA', 'SELECT', 'VIDEO'].includes(target?.tagName)) return;
   if ((key.toLowerCase() === 'q' || key === 'ๆ' || code === 'KeyQ') && !event.repeat) {
     audience.close();
     qrOverlay.toggle();
