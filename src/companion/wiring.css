@@ -96,7 +96,10 @@ body:has(.wp-sheet) .cmp-app { visibility: hidden; }
 }
 .wp-sheet .b3d-sheet-body > .b3d { background: var(--md-sys-color-surface-container-lowest); }
 .wp-sheet .b3d-stepper { --ball: 48px; }
-.wp-sheet .b3d-stepper button { font-size: 20px; }
+@media (prefers-color-scheme: dark) {
+  /* Same values as .b3d-dark in glass.css. */
+  .wp-sheet .b3d-glass { --fill: 64%; --shine: 0.45; }
+}
 
 .wp-sheet-step {
   /* Keep model-viewer from snapping its camera when the step copy changes length. */
