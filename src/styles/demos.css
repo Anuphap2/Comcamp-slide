@@ -321,12 +321,6 @@
 .hyst-led.on .dot {
   background: var(--md-tertiary);
 }
-#hyst-band-lbl {
-  paint-order: stroke fill;
-  stroke: #f8fafc;
-  stroke-width: 5px;
-  stroke-linejoin: round;
-}
 .step-pills {
   display: flex;
   flex-wrap: wrap;

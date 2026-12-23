@@ -1,5 +1,50 @@
 export const meta = { act: 'บทที่ 4 · แก้ไฟกะพริบรัว (2 เกณฑ์)' };
-const plotLabel = { className: 'hy-pt', fontFamily: 'var(--mono)', fontSize: 17, fontWeight: 700, textAnchor: 'middle' };
+// [x, y, reading]. sensors.js moves the marker over the same points.
+const SHAKY = [
+  [92, 150, 296],
+  [158, 78, 305],
+  [224, 142, 297],
+  [290, 86, 304],
+  [356, 158, 295],
+  [422, 70, 306],
+  [488, 134, 298],
+];
+const STEADY = [
+  [92, 38, 470],
+  [196, 175, 280],
+  [300, 130, 340],
+  [404, 69, 420],
+  [508, 130, 340],
+];
+const STEADY_PATH = 'M' + STEADY.map(([x, y]) => `${x} ${y}`).join(' L');
+
+// LED state over time, under the plot: `marks` are the x positions where the light switches.
+function LedStrip({ marks, on = false, seen = false }) {
+  const edges = [56, ...marks, 540];
+  return (
+    <g className="hy-strip">
+      <text className="hy-pt" x="48" y="237" textAnchor="end">
+        LED
+      </text>
+      <g clipPath="url(#hyst-clip-strip)">
+        <rect className="hy-strip-track" x="56" y="216" width="484" height="30" />
+        <g id={seen ? 'hyst-seen-strip' : undefined}>
+          {edges.slice(0, -1).map((x, i) => {
+            const lit = (i % 2 === 0) === on;
+            return (
+              <g key={x} className={lit ? 'hy-lit' : 'hy-dark'}>
+                <rect x={x} y="216" width={edges[i + 1] - x} height="30" />
+                <text x={x + 12} y="237">
+                  {lit ? 'ติด' : 'ดับ'}
+                </text>
+              </g>
+            );
+          })}
+        </g>
+      </g>
+    </g>
+  );
+}
 export default function Hysteresis() {
   return (
     <>
@@ -29,174 +74,64 @@ export default function Hysteresis() {
               </div>
             </div>
             <svg
-              viewBox="0 0 560 232"
+              viewBox="0 -8 560 270"
               role="img"
-              aria-label="กราฟเปรียบเทียบเกณฑ์เดียวที่ไฟกะพริบรัวกับสองเกณฑ์ที่นิ่งสนิท"
+              aria-label="กราฟค่าแสงกับแถบสถานะ LED: เกณฑ์เดียวไฟสลับ 6 ครั้ง สองเกณฑ์ไฟสลับ 2 ครั้ง"
             >
-              <rect className="hy-tile" x="0" y="0" width="560" height="232" rx="22" />
-              {/*  Dual-mode neutral zone band (hidden in single mode)  */}
-              <rect
-                id="hyst-band"
-                x="56"
-                y="70"
-                width="484"
-                height="72"
-                fill="var(--md-secondary-container)"
-                opacity=".75"
-                style={{ display: 'none' }}
-              />
-              <text
-                id="hyst-band-lbl"
-                x="66"
-                y="132"
-                fill="var(--md-on-secondary-container)"
-                fontFamily="var(--mono)"
-                fontSize="17"
-                fontWeight="700"
-                textAnchor="start"
-                style={{ display: 'none' }}
-              >
-                301–399
-              </text>
-              <line
-                id="hyst-line-400"
-                x1="56"
-                y1="70"
-                x2="540"
-                y2="70"
-                stroke="var(--md-primary)"
-                strokeWidth="2.4"
-                strokeDasharray="6 4"
-                style={{ display: 'none' }}
-              />
-              <text
-                id="hyst-lbl-400"
-                x="48"
-                y="75"
-                fill="var(--md-primary)"
-                fontFamily="var(--mono)"
-                fontSize="17"
-                fontWeight="700"
-                textAnchor="end"
-                style={{ display: 'none' }}
-              >
-                400
-              </text>
-              {/*  Threshold 300 line  */}
-              <line
-                x1="56"
-                y1="142"
-                x2="540"
-                y2="142"
-                stroke="var(--md-tertiary)"
-                strokeWidth="2.4"
-                strokeDasharray="6 4"
-              />
-              <text
-                x="48"
-                y="147"
-                fill="var(--md-on-tertiary-container)"
-                fontFamily="var(--mono)"
-                fontSize="17"
-                fontWeight="700"
-                textAnchor="end"
-              >
-                300
-              </text>
-              {/*  MODE 1: Single threshold, readings straddle 300  */}
+              <defs>
+                <clipPath id="hyst-clip-line">
+                  <rect id="hyst-seen-line" x="0" y="0" width="300" height="262" />
+                </clipPath>
+                <clipPath id="hyst-clip-strip">
+                  <rect x="56" y="216" width="484" height="30" rx="10" />
+                </clipPath>
+              </defs>
+              <rect className="hy-tile" x="0" y="-8" width="560" height="270" rx="22" />
+              {/*  MODE 1: one threshold, readings straddle 300 (8 units per count)  */}
               <g id="hyst-single-plot">
-                <path
-                  d="M92 168 L158 112 L224 166 L290 114 L356 170 L422 110 L488 166"
-                  fill="none"
-                  stroke="var(--md-error)"
-                  strokeWidth="3.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                {[
-                  [92, 198, '296 ติด', true],
-                  [158, 94, '305 ดับ', false],
-                  [224, 198, '297 ติด', true],
-                  [290, 94, '304 ดับ', false],
-                  [356, 200, '295 ติด', true],
-                  [422, 92, '306 ดับ', false],
-                  [488, 198, '298 ติด', true],
-                ].map(([x, y, text, on]) => (
-                  <text
-                    key={x}
-                    x={x}
-                    y={y}
-                    {...plotLabel}
-                    fill={on ? 'var(--md-on-tertiary-container)' : 'var(--md-on-surface-variant)'}
-                  >
-                    {text}
+                <line className="hy-limit hy-limit-low" x1="56" y1="118" x2="540" y2="118" />
+                <text className="hy-pt hy-limit-low" x="48" y="124" textAnchor="end">
+                  300
+                </text>
+                <path className="hy-trace hy-trace-shaky" d={'M' + SHAKY.map(([x, y]) => `${x} ${y}`).join(' L')} />
+                {SHAKY.map(([x, y, value]) => (
+                  <text key={x} className="hy-pt" x={x} y={value < 300 ? y + 31 : y - 18} textAnchor="middle">
+                    {value}
                   </text>
                 ))}
-                <circle
-                  id="hyst-jitter-dot"
-                  cx="92"
-                  cy="168"
-                  r="10"
-                  fill="#ea580c"
-                  stroke="var(--md-surface-container-lowest)"
-                  strokeWidth="3"
-                />
+                <LedStrip marks={[125, 191, 257, 323, 389, 455]} on />
+                <circle id="hyst-jitter-dot" className="is-on" cx="92" cy="150" r="10" />
               </g>
-              {/*  MODE 2: Dual threshold (hysteresis)  */}
+              {/*  MODE 2: two thresholds; trace and strip are revealed up to the chosen reading  */}
               <g id="hyst-dual-plot" style={{ display: 'none' }}>
-                <path
-                  d="M92 34 L196 176 L300 108 L404 54 L508 108"
-                  fill="none"
-                  stroke="var(--md-on-surface)"
-                  strokeWidth="3.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                {[
-                  [92, 34, 7, 'var(--md-outline)'],
-                  [196, 176, 7, 'var(--md-tertiary)'],
-                  [300, 108, 8, 'var(--md-tertiary)'],
-                  [404, 54, 7, 'var(--md-outline)'],
-                  [508, 108, 8, 'var(--md-outline)'],
-                ].map(([cx, cy, r, fill]) => (
-                  <circle
-                    key={cx}
-                    cx={cx}
-                    cy={cy}
-                    r={r}
-                    fill={fill}
-                    stroke="var(--md-surface-container-lowest)"
-                    strokeWidth="2.5"
-                  />
+                <rect className="hy-band" x="56" y="84" width="484" height="76" />
+                <text className="hy-pt hy-band-label" x="66" y="151">
+                  301–399
+                </text>
+                <line className="hy-limit hy-limit-high" x1="56" y1="84" x2="540" y2="84" />
+                <text className="hy-pt hy-limit-high" x="48" y="90" textAnchor="end">
+                  400
+                </text>
+                <line className="hy-limit hy-limit-low" x1="56" y1="160" x2="540" y2="160" />
+                <text className="hy-pt hy-limit-low" x="48" y="166" textAnchor="end">
+                  300
+                </text>
+                <path className="hy-trace hy-trace-ahead" d={STEADY_PATH} />
+                <path className="hy-trace" d={STEADY_PATH} clipPath="url(#hyst-clip-line)" />
+                {STEADY.map(([x, y, value], i) => (
+                  <g key={x}>
+                    <circle id={`hyst-pt-${i}`} className="hy-dot" cx={x} cy={y} r="8" />
+                    <text className="hy-pt" x={x} y={value < 300 ? y + 28 : y - 22} textAnchor="middle">
+                      {value}
+                    </text>
+                  </g>
                 ))}
-                <circle
-                  id="hyst-active-ring"
-                  cx="300"
-                  cy="108"
-                  r="15"
-                  fill="none"
-                  stroke="var(--md-primary)"
-                  strokeWidth="3.2"
-                />
-                <text x="92" y="21" {...plotLabel} fill="var(--md-on-surface-variant)">
-                  470 ดับ
-                </text>
-                <text x="196" y="200" {...plotLabel} fill="var(--md-on-tertiary-container)">
-                  280 ติด
-                </text>
-                <text x="300" y="86" {...plotLabel} fill="var(--md-on-tertiary-container)">
-                  340
-                </text>
-                <text x="404" y="40" {...plotLabel} fill="var(--md-on-surface-variant)">
-                  420 ดับ
-                </text>
-                <text x="508" y="86" {...plotLabel} fill="var(--md-on-surface-variant)">
-                  340
-                </text>
+                <circle id="hyst-active-ring" cx="300" cy="130" r="15" />
+                <LedStrip marks={[185, 378]} seen />
               </g>
             </svg>
           </div>
-          {/*  RIGHT PANEL: swaps between the single-threshold rule and the dual-threshold rule + stepper  */}
+          {/*  SIDE PANEL: swaps between the single-threshold rule and the dual-threshold rule + stepper  */}
           <div className="hy-side">
             <div id="hyst-right-single" className="hy-panel">
               <ul className="hy-rules">
@@ -215,15 +150,15 @@ export default function Hysteresis() {
             </div>
             <div id="hyst-right-dual" className="hy-panel" style={{ display: 'none' }}>
               <ul className="hy-rules">
-                <li>
+                <li id="hyst-rule-0">
                   <code>≤ 300</code>
                   <span>เปิดไฟ</span>
                 </li>
-                <li>
+                <li id="hyst-rule-1">
                   <code>301 – 399</code>
                   <span>คงสถานะเดิม</span>
                 </li>
-                <li>
+                <li id="hyst-rule-2">
                   <code>≥ 400</code>
                   <span>ปิดไฟ</span>
                 </li>

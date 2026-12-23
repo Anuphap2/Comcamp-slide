@@ -92,22 +92,23 @@ document
 const hystSim = document.getElementById('hyst-sim');
 if (hystSim) {
   let hystMode = 'single',
-    jitterIdx = 0;
+    jitterIdx = 0,
+    jitterDir = 1;
   const jitterPts = [
-    { x: 92, y: 168, v: 296 },
-    { x: 158, y: 112, v: 305 },
-    { x: 224, y: 166, v: 297 },
-    { x: 290, y: 114, v: 304 },
-    { x: 356, y: 170, v: 295 },
-    { x: 422, y: 110, v: 306 },
-    { x: 488, y: 166, v: 298 },
+    { x: 92, y: 150, v: 296 },
+    { x: 158, y: 78, v: 305 },
+    { x: 224, y: 142, v: 297 },
+    { x: 290, y: 86, v: 304 },
+    { x: 356, y: 158, v: 295 },
+    { x: 422, y: 70, v: 306 },
+    { x: 488, y: 134, v: 298 },
   ];
   const dualSteps = [
-    { x: 92, y: 34, on: false },
-    { x: 196, y: 176, on: true },
-    { x: 300, y: 108, on: true },
-    { x: 404, y: 54, on: false },
-    { x: 508, y: 108, on: false },
+    { x: 92, y: 38, on: false, rule: 2 },
+    { x: 196, y: 175, on: true, rule: 0 },
+    { x: 300, y: 130, on: true, rule: 1 },
+    { x: 404, y: 69, on: false, rule: 2 },
+    { x: 508, y: 130, on: false, rule: 1 },
   ];
   const led = document.getElementById('hyst-led'),
     ledTxt = document.getElementById('hyst-led-txt');
@@ -122,6 +123,15 @@ if (hystSim) {
       .forEach((p, idx) => p.classList.toggle('active', idx === i));
     document.getElementById('hyst-active-ring').setAttribute('cx', s.x);
     document.getElementById('hyst-active-ring').setAttribute('cy', s.y);
+    // Trace, dots and LED strip stop at the chosen reading, so the next answer is not given away.
+    document.getElementById('hyst-seen-line').setAttribute('width', s.x);
+    document.getElementById('hyst-seen-strip').style.clipPath = `inset(0 ${i === 4 ? 0 : 514 - s.x}px 0 0)`;
+    dualSteps.forEach((p, idx) => {
+      const dot = document.getElementById(`hyst-pt-${idx}`);
+      dot.classList.toggle('is-seen', idx <= i);
+      dot.classList.toggle('is-on', idx <= i && p.on);
+    });
+    [0, 1, 2].forEach((n) => document.getElementById(`hyst-rule-${n}`).classList.toggle('is-match', n === s.rule));
     if (hystMode === 'dual') setLed(s.on);
   };
   const setMode = (mode) => {
@@ -130,9 +140,7 @@ if (hystSim) {
       .querySelectorAll('[data-hyst-mode]')
       .forEach((b) => b.classList.toggle('active', b.dataset.hystMode === mode));
     const isDual = mode === 'dual';
-    ['hyst-band', 'hyst-band-lbl', 'hyst-line-400', 'hyst-lbl-400', 'hyst-dual-plot'].forEach(
-      (id) => (document.getElementById(id).style.display = isDual ? '' : 'none'),
-    );
+    document.getElementById('hyst-dual-plot').style.display = isDual ? '' : 'none';
     document.getElementById('hyst-single-plot').style.display = isDual ? 'none' : '';
     document.getElementById('hyst-right-single').style.display = isDual ? 'none' : 'grid';
     document.getElementById('hyst-right-dual').style.display = isDual ? 'grid' : 'none';
@@ -165,13 +173,15 @@ if (hystSim) {
   let timer;
   function tick() {
     if (hystMode !== 'single') return;
-    jitterIdx = (jitterIdx + 1) % jitterPts.length;
+    // Back and forth, so the marker never jumps across the plot.
+    if (!jitterPts[jitterIdx + jitterDir]) jitterDir = -jitterDir;
+    jitterIdx += jitterDir;
     const pt = jitterPts[jitterIdx],
       dot = document.getElementById('hyst-jitter-dot');
     dot.setAttribute('cx', pt.x);
     dot.setAttribute('cy', pt.y);
     const on = pt.v < 300;
-    dot.setAttribute('fill', on ? '#ea580c' : '#64748b');
+    dot.classList.toggle('is-on', on);
     setLed(on);
   }
   // Badge must match the highlighted point from the first frame (296 < 300 = on).
