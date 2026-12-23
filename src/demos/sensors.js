@@ -103,7 +103,8 @@ if (hystSim) {
     settled;
 
   const yAt = (points, x) => {
-    const i = Math.max(1, points.findIndex((p) => p[0] >= x));
+    const found = points.findIndex((p) => p[0] >= x);
+    const i = found < 0 ? points.length - 1 : Math.max(1, found);
     const [[x0, y0], [x1, y1]] = [points[i - 1], points[i]];
     return y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
   };
@@ -186,8 +187,14 @@ if (hystSim) {
     seenLine = $('hyst-seen-line'),
     seenStrip = $('hyst-seen-strip');
   const [onAt, offAt] = [184.6, 378.4];
-  // The strip runs a little past the resting point, so its label is readable.
-  const strip = (x) => ({ clipPath: `inset(0 ${x >= 508 ? 0 : 514 - x}px 0 0)` });
+  // The LED strip ends level with the marker, so it changes colour exactly when the lamp does.
+  // Only on the way to the last reading does it run on, to fill the bar.
+  const stripEnd = [[92, 92], [404, 404], [508, 540]];
+  const labels = [0, 1, 2].map((n) => {
+    const el = $(`hyst-seen-label-${n}`);
+    return [el, Number(el.getAttribute('x')) + 22]; // where the word ends
+  });
+  const strip = (x) => ({ clipPath: `inset(0 ${540 - yAt(stripEnd, x)}px 0 0)` });
   const showDual = (x) => {
     const y = yAt(steady, x);
     const lit = (at) => at >= onAt && at < offAt;
@@ -198,6 +205,9 @@ if (hystSim) {
       dot.classList.toggle('is-seen', seen);
       dot.classList.toggle('is-on', seen && lit(px));
     });
+    // A word shows only once the strip has room for all of it.
+    const end = yAt(stripEnd, x);
+    labels.forEach(([el, needs]) => el.classList.toggle('is-cut', end < needs));
     const rule = y >= 160 ? 0 : y <= 84 ? 2 : 1;
     [0, 1, 2].forEach((n) => {
       const li = $(`hyst-rule-${n}`);
@@ -205,8 +215,9 @@ if (hystSim) {
     });
     if (hystMode === 'dual') setLed(lit(x));
   };
-  const selectDualStep = (i, delay = 0) => {
-    const x0 = dualX,
+  // `from` is where the marker is now, so a click in mid-move carries on from there.
+  const selectDualStep = (i, delay = 0, from = parseFloat(getComputedStyle(ring).cx)) => {
+    const x0 = from,
       [x1, y1] = steady[i];
     dualX = x1;
     document
@@ -227,15 +238,10 @@ if (hystSim) {
       parts: [
         [ring, (x, y) => ({ cx: `${x}px`, cy: `${y}px` })],
         [seenLine, (x) => ({ width: `${x}px` })],
-        // Moving forward, the strip must not show a switch before the marker reaches it.
-        [seenStrip, (x) => strip(x1 > x0 ? Math.max(x0, x - 26) : x)],
+        [seenStrip, strip],
       ],
       onX: showDual,
-      onEnd: () => {
-        if (!still.matches && x1 > x0)
-          seenStrip.animate([strip(Math.max(x0, x1 - 26)), strip(x1)], { duration: 200, easing: 'ease-out' });
-        $('hyst-same').classList.toggle('is-shown', i === 4);
-      },
+      onEnd: () => $('hyst-same').classList.toggle('is-shown', i === 4),
     });
   };
 
@@ -257,10 +263,9 @@ if (hystSim) {
     stage.classList.add('has-switched');
     clearTimeout(settled);
     settled = setTimeout(() => stage.classList.remove('has-switched'), 700);
-    if (isDual) {
-      dualX = steady[0][0];
-      selectDualStep(2, 420); // the limits part first, then the reading runs
-    } else sweep();
+    // The limits part first, then the reading runs from the start.
+    if (isDual) selectDualStep(2, 420, steady[0][0]);
+    else sweep();
   };
   hystSim
     .querySelectorAll('[data-hyst-mode]')

@@ -39,7 +39,7 @@ function LedStrip({ marks, on = false, seen = false }) {
             return (
               <g key={x} className={lit ? 'hy-lit' : 'hy-dark'}>
                 <rect x={x} y="216" width={edges[i + 1] - x} height="30" />
-                <text x={x + 12} y="237">
+                <text id={seen ? `hyst-seen-label-${i}` : undefined} x={x + (seen ? 4 : 12)} y="237">
                   {lit ? 'ติด' : 'ดับ'}
                 </text>
               </g>

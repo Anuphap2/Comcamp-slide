@@ -2034,11 +2034,13 @@
 /* LED on/off over time: the number of blocks is the number of flickers. */
 #hysteresis .hy-strip-track { fill: var(--md-surface-container); }
 #hysteresis .hy-lit rect { fill: var(--md-tertiary); }
-#hysteresis .hy-dark rect { fill: var(--md-surface-container-highest); }
+/* Clearly a state of its own, not the empty track. */
+#hysteresis .hy-dark rect { fill: var(--md-outline-variant); }
 #hysteresis .hy-strip g > text { font: 700 16px var(--plain); }
 #hysteresis .hy-lit text { fill: var(--md-on-tertiary); }
 #hysteresis .hy-dark text { fill: var(--md-on-surface); }
-#hysteresis #hyst-seen-strip { clip-path: inset(0 214px 0 0); }
+#hysteresis .hy-strip text.is-cut { visibility: hidden; }
+#hysteresis #hyst-seen-strip { clip-path: inset(0 240px 0 0); }
 /* The lamp itself. Same width on and off, so nothing moves while it flickers. */
 #hysteresis .hyst-led { min-width: 7.3em; padding-inline: 0.8em; }
 #hysteresis .hyst-led.on .dot { box-shadow: 0 0 0 0.24em color-mix(in srgb, var(--md-tertiary) 32%, transparent); }
