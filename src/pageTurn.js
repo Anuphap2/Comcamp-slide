@@ -110,7 +110,8 @@ function carry(slide, keys) {
         css += `::view-transition-group(keep-${key}) { --turn-by: ${turn}deg; --turn-size: ${pose.size / was.size} }`;
       }
       boxes.push(boxFor(thing, `keep-${key}`, kind.join(' '), 8 * pose.size));
-      css += `${selector} { visibility: hidden }`;
+      // Not visibility: a shape that eases every property would leave late and come back late.
+      css += `${selector} { clip-path: inset(100%) !important }`;
     } else {
       css += `${selector} { view-transition-name: keep-${key} !important; view-transition-class: kept }`;
     }

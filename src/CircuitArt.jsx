@@ -175,11 +175,13 @@ function armTip(x, y, dx, dy, reach, shut) {
   return `${tipX.toFixed(2)} ${(y - length * Math.sin(angle)).toFixed(2)}`;
 }
 // `shut` moves the arm and `lit` dims the lamp. `under` lies below the wires, `marks` on top of
-// them, and `caption` takes the place of the words at the bottom.
+// them, and `caption` takes the place of the words at the bottom. `lift` lets the arm move by itself
+// when the page turns (pageTurn.js); on the way it covers `marks`.
 export function Circuit({
   closed,
   shut = closed ? 1 : 0,
   lit = closed,
+  lift = true,
   under,
   marks = closed && flow.map((d) => <path key={d} className="flow" d={d} />),
   caption = (
@@ -212,13 +214,13 @@ export function Circuit({
       </g>
       <path className="wire wire-gnd" d="M417 201V297H336 M208 297H143" />
       <path
-        data-keep="arm"
+        data-keep={lift ? 'arm' : undefined}
         data-lift=""
         className={closed ? 'wire wire-on' : 'wire wire-gnd'}
         transform={`translate(336 297) rotate(${(arm.angle * 180) / Math.PI})`}
         d={`M0 0H${-arm.length}`}
       />
-      <g data-keep="contacts" data-lift="">
+      <g data-keep={lift ? 'contacts' : undefined} data-lift="">
         {[208, 336].map((x) => (
           <circle key={x} className="node" cx={x} cy="297" r="10" />
         ))}
@@ -263,6 +265,7 @@ export function Strip({ compact = false }) {
   const pitch = compact ? 74 : 50;
   const band = compact ? 56 : 46;
   const mid = (j) => 52 + pitch / 2 + j * pitch;
+  const holeX = (i) => 72 + i * 40 + (i >= 5 ? 36 : 0);
   return (
     <>
     <svg
@@ -273,9 +276,9 @@ export function Strip({ compact = false }) {
       // Touch fires pointerleave right after the tap: keep the tapped strip lit there.
       onPointerLeave={(e) => e.pointerType !== 'touch' && setOn(null)}
     >
-      <rect className="bb-body" x="10" y="46" width="520" height={16 + 5 * pitch} rx="28" />
-      <rect className="bb-gap" x="258" y="46" width="24" height={16 + 5 * pitch} />
-      {!compact && <rect className="bb-link" x="51" y="154" width="202" height="46" rx="23" />}
+      <rect data-keep="board-body" className="bb-body" x="10" y="46" width="520" height={16 + 5 * pitch} rx="28" />
+      <rect data-keep="board-gap" className="bb-gap" x="258" y="46" width="24" height={16 + 5 * pitch} />
+      {!compact && <rect data-keep="board-row" className="bb-link" x="51" y="154" width="202" height="46" rx="23" />}
       {on && (
         <rect
           key={`${on.row}-${on.right}`}
@@ -287,31 +290,30 @@ export function Strip({ compact = false }) {
           rx={band / 2}
         />
       )}
-      {Array.from('abcdefghij', (s, i) => {
-        const x = 72 + i * 40 + (i >= 5 ? 36 : 0);
-        return (
-          <g key={i}>
-            <text className="bb-label" x={x} y="31" textAnchor="middle" fontSize="25" fontWeight="700">
-              {s}
-            </text>
-            {[0, 1, 2, 3, 4].map((j) => (
-                <circle
-                  key={j}
-                  className={
-                    (compact ? on && j === on.row && i >= 5 === on.right : j === 2 && i < 5)
-                      ? 'bb-hole bb-hole-on'
-                      : !compact && ((j === 2 && i === 5) || (j === 3 && i === 0))
-                        ? 'bb-hole bb-hole-probe'
-                        : 'bb-hole'
-                  }
-                  cx={x}
-                  cy={mid(j)}
-                  r={compact ? 12 : 10}
-                />
-            ))}
-          </g>
-        );
-      })}
+      {Array.from('abcdefghij', (s, i) => (
+        <text key={s} className="bb-label" x={holeX(i)} y="31" textAnchor="middle" fontSize="25" fontWeight="700">
+          {s}
+        </text>
+      ))}
+      <g data-keep="board-holes">
+        {Array.from({ length: 10 }, (_, i) =>
+          [0, 1, 2, 3, 4].map((j) => (
+            <circle
+              key={`${i}-${j}`}
+              className={
+                (compact ? on && j === on.row && i >= 5 === on.right : j === 2 && i < 5)
+                  ? 'bb-hole bb-hole-on'
+                  : !compact && ((j === 2 && i === 5) || (j === 3 && i === 0))
+                    ? 'bb-hole bb-hole-probe'
+                    : 'bb-hole'
+              }
+              cx={holeX(i)}
+              cy={mid(j)}
+              r={compact ? 12 : 10}
+            />
+          )),
+        )}
+      </g>
       {/* One target per 5-hole strip: a whole strip is easier to hit than a single hole. */}
       {[0, 1, 2, 3, 4].flatMap((j) =>
         [false, true].map((right) => (
@@ -338,7 +340,7 @@ export function Strip({ compact = false }) {
         </text>
       ))}
     </svg>
-    <figcaption className="bb-note">
+    <figcaption data-keep="board-note" className="bb-note">
       {compact ? 'แตะรูไหนก็ได้ รูที่ต่อถึงกันจะสว่าง' : 'รูในแถบเดียวกันต่อถึงกัน ชี้หรือแตะรูอื่นดูได้'}
     </figcaption>
     </>
@@ -357,6 +359,22 @@ export function Rails({ compact = false }) {
   const columns = compact ? RAIL_X.slice(0, 7) : RAIL_X;
   const lit = (i, j) =>
     on && (on[0] < 2 ? i === on[0] : j === on[1] && i >= 2 && i < 7 === on[0] < 7);
+  // The five rows Strip shows, and the rest of the board: a separate group each, for the page turn.
+  const holes = (inStrip) =>
+    Array.from({ length: rows }, (_, j) =>
+      columns.map(
+        (x, i) =>
+          (i >= 2 && j < 5) === inStrip && (
+            <circle
+              key={`${i}-${j}`}
+              className={(compact ? lit(i, j) : i < 2 || (j === 2 && i < 7)) ? 'bb-hole bb-hole-on' : 'bb-hole'}
+              cx={x}
+              cy={36 + pitch / 2 + j * pitch}
+              r={7}
+            />
+          ),
+      ),
+    );
   return (
     <>
     <Picture
@@ -368,8 +386,16 @@ export function Rails({ compact = false }) {
     >
       {/* Shifted down 26 so the + / − signs sit above their rails. */}
       <g transform="translate(0 26)">
-      <rect className="bb-body" x="70" y="20" width={compact ? 264 : 452} height={length + 40} rx="24" />
-      {!compact && <rect className="bb-gap" x="329" y="20" width="22" height="296" />}
+      <rect
+        data-keep="board-body"
+        className="bb-body"
+        x="70"
+        y="20"
+        width={compact ? 264 : 452}
+        height={length + 40}
+        rx="24"
+      />
+      {!compact && <rect data-keep="board-gap" className="bb-gap" x="329" y="20" width="22" height="296" />}
       <path className="rail-pos-line" strokeWidth={6} d={`M82 40V${40 + length}`} />
       <path stroke="#174878" strokeWidth={6} d={`M152 40V${40 + length}`} />
       <text className="mark-pos" x="103" y="10" fontSize="34">
@@ -392,7 +418,9 @@ export function Rails({ compact = false }) {
           />
         ) : null,
       )}
-      {!compact && <rect className="bb-link" x="176" y="102" width="148" height="28" rx="14" />}
+      {!compact && (
+        <rect data-keep="board-row" className="bb-link" x="176" y="102" width="148" height="28" rx="14" />
+      )}
       {on && !compact && on[0] < 2 && (
         <rect key={`rail-${on[0]}`} className="bb-hover" x={RAIL_X[on[0]] - 11} y={38} width={22} height={258} rx={11} />
       )}
@@ -407,19 +435,8 @@ export function Rails({ compact = false }) {
           rx={(pitch - 4) / 2}
         />
       )}
-      {Array.from({ length: rows }, (_, j) => (
-        <g key={j}>
-          {columns.map((x, i) => (
-            <circle
-              key={x}
-              className={(compact ? lit(i, j) : i < 2 || (j === 2 && i < 7)) ? 'bb-hole bb-hole-on' : 'bb-hole'}
-              cx={x}
-              cy={36 + pitch / 2 + j * pitch}
-              r={7}
-            />
-          ))}
-        </g>
-      ))}
+      <g data-keep="board-holes">{holes(true)}</g>
+      {holes(false)}
       {/* Targets cover a whole rail or a whole 5-hole row half. */}
       {[
         [0, 0, compact ? 70 : 89, 36, compact ? 47 : 28, length + 8, 'รางบวก'],
@@ -456,7 +473,7 @@ export function Rails({ compact = false }) {
       )}
       </g>
     </Picture>
-    <figcaption className="bb-note">
+    <figcaption data-keep="board-note" className="bb-note">
       {compact ? 'แตะรางหรือแถวไหนก็ได้ รูที่ต่อถึงกันจะสว่าง' : 'รูในแถบเดียวกันต่อถึงกัน ชี้หรือแตะรูอื่นดูได้'}
     </figcaption>
     </>

@@ -354,6 +354,78 @@
 
 /* pages 11-15 */
 
+/* 10 to 11: the switch opens and the light goes out at once. The circuit rises and uncovers the player. */
+:root[data-turn='step'][data-from='circuit-closed'][data-to='ground-clip'] {
+  &::view-transition-group(*.kept) {
+    --turn-time: 400ms;
+    --turn-ease: var(--turn-travel);
+  }
+  &::view-transition-old(keep-circuit),
+  &::view-transition-new(keep-circuit) {
+    animation-delay: 80ms;
+    animation-duration: 120ms;
+  }
+  &::view-transition-new(page-picture) {
+    animation: turn-show 130ms linear 60ms both;
+  }
+}
+/* 11 to 10: the switch closes, touches, and only then the light comes on. */
+:root[data-turn='step'][data-from='ground-clip'][data-to='circuit-closed'] {
+  &::view-transition-group(*.kept) {
+    --turn-time: 300ms;
+    --turn-ease: cubic-bezier(0.5, 0, 0.75, 0.8);
+    --turn-wait: 40ms;
+  }
+  &::view-transition-old(keep-circuit),
+  &::view-transition-new(keep-circuit) {
+    animation-delay: 330ms;
+    animation-duration: 140ms;
+  }
+}
+
+/* 12 to 13: the same holes draw together, the board grows around them, and the two rails run down its side.
+   13 to 12: the rails go, and the five rows come close again. */
+:root[data-turn='step']:is(
+  [data-from='breadboard'][data-to='power-rails'],
+  [data-from='power-rails'][data-to='breadboard']
+) {
+  /* The lifted board stays under what is drawn on it, also while the browser takes its pictures. */
+  & .canvas {
+    position: relative;
+    z-index: 1;
+  }
+  &::view-transition-group(*.kept) {
+    --turn-time: 440ms;
+    --turn-ease: var(--turn-travel);
+    z-index: -1;
+  }
+  /* Rows and columns shrink by different amounts. Both pictures fill the box, less the rim pageTurn.js
+     puts around a part (8 units of the drawing), so hole lies on hole. */
+  &::view-transition-old(*.part),
+  &::view-transition-new(*.part) {
+    height: 100%;
+  }
+  @supports (object-view-box: inset(0)) {
+    &::view-transition-old(*.part),
+    &::view-transition-new(*.part) {
+      --rim: calc(var(--turn-width) * 0.00663);
+      box-sizing: border-box;
+      padding: var(--rim);
+      object-view-box: inset(var(--rim));
+    }
+  }
+  &::view-transition-old(page-out) {
+    animation: turn-hide 150ms linear both;
+  }
+  &::view-transition-new(page-picture) {
+    animation: turn-show 140ms linear 340ms both;
+  }
+  &[data-way='next']::view-transition-new(page-picture) {
+    animation: turn-breadboard-down 260ms linear 300ms both;
+  }
+}
+@keyframes turn-breadboard-down { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+
 
 /* pages 16-20 */
 

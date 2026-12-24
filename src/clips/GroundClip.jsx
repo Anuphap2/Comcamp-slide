@@ -162,7 +162,18 @@ function GroundFrame({ t, left, still }) {
     />
   );
 
-  return <Circuit closed={closed} shut={shut} lit={lit} under={under} marks={marks} caption={caption} />;
+  // While the switch is shut, slide 10 has the arm in the same place and the current runs over it.
+  return (
+    <Circuit
+      closed={closed}
+      shut={shut}
+      lit={lit}
+      lift={!closed}
+      under={under}
+      marks={marks}
+      caption={caption}
+    />
+  );
 }
 
 export const GroundClip = () => (
