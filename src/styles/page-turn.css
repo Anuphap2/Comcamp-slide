@@ -359,6 +359,72 @@
 
 /* pages 26-30 */
 
+/* 26 and 27: the LCD goes to its place in the wiring map, then its four wires run to the board. */
+:root[data-turn='step']:is([data-from='i2c-spi'][data-to='bell-wires'], [data-from='bell-wires'][data-to='i2c-spi']) {
+  /* The image pair is the LCD itself: green, as large as the card on 26 and as the inside of its box on 27. The
+     card fills it; the drawing from the map is wider, with the wires on the left cut off until the box is there. */
+  --lcd-round: calc(var(--turn-width) * 0.022);
+  --lcd-small: translate(-1.66%, 5.49%) scale(0.5371);
+  --lcd-cut: inset(0 0 47.8% round var(--lcd-round));
+  --lcd-alone: inset(7% 1.38% 8.9% 44.3% round calc(var(--turn-width) * 0.0155));
+  &::view-transition-group(keep-lcd) {
+    --turn-time: 440ms;
+    --turn-ease: var(--turn-travel);
+  }
+  &::view-transition-image-pair(keep-lcd) {
+    inset: 0 0 auto;
+    aspect-ratio: 2.99;
+    border-radius: var(--lcd-round);
+    background: var(--md-secondary-container);
+    transform-origin: 100% 0;
+  }
+}
+:root[data-turn='step'][data-from='i2c-spi'][data-to='bell-wires'] {
+  &::view-transition-image-pair(keep-lcd) { animation: turn-i2c-spi-shrink var(--turn-time) var(--turn-ease) both; }
+  &::view-transition-old(keep-lcd) {
+    clip-path: inset(0 round var(--lcd-round));
+    animation:
+      turn-hide 60ms linear 170ms both,
+      turn-i2c-spi-cut 280ms var(--turn-ease) both;
+  }
+  &::view-transition-new(keep-lcd) {
+    inset: -10.21% -3.09% auto auto;
+    width: 186.19%;
+    clip-path: inset(0);
+    animation:
+      turn-show 60ms linear 225ms both,
+      turn-i2c-spi-wires 200ms var(--turn-travel) 440ms both;
+  }
+  &::view-transition-new(page-picture) { animation: turn-show 140ms linear 280ms both; }
+}
+:root[data-turn='step'][data-from='bell-wires'][data-to='i2c-spi'] {
+  &::view-transition-group(keep-lcd) {
+    --turn-time: 400ms;
+    --turn-wait: 60ms;
+  }
+  &::view-transition-image-pair(keep-lcd) { animation: turn-bell-wires-grow var(--turn-time) var(--turn-ease) var(--turn-wait) both; }
+  &::view-transition-old(keep-lcd) {
+    inset: -10.21% -3.09% auto auto;
+    width: 186.19%;
+    clip-path: inset(0);
+    animation:
+      turn-hide 60ms linear 110ms both,
+      turn-bell-wires-in 120ms linear both;
+  }
+  &::view-transition-new(keep-lcd) {
+    clip-path: inset(0 round var(--lcd-round));
+    animation:
+      turn-show 60ms linear 165ms both,
+      turn-bell-wires-uncut 300ms var(--turn-ease) 160ms both;
+  }
+}
+@keyframes turn-i2c-spi-shrink { to { transform: var(--lcd-small); } }
+@keyframes turn-i2c-spi-cut { to { clip-path: var(--lcd-cut); } }
+@keyframes turn-i2c-spi-wires { from { clip-path: var(--lcd-alone); } }
+@keyframes turn-bell-wires-grow { from { transform: var(--lcd-small); } }
+@keyframes turn-bell-wires-uncut { from { clip-path: var(--lcd-cut); } }
+@keyframes turn-bell-wires-in { to { clip-path: var(--lcd-alone); } }
+
 
 /* pages 31-35 */
 

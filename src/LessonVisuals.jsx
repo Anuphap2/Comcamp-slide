@@ -787,7 +787,7 @@ export function SecurityFlowVisual() {
 
 export function LcdVisual() {
   return (
-    <section className="pin-card tone-ok lesson-visual" aria-label="จอ LCD จำลองใน Tinkercad">
+    <section className="pin-card tone-ok lesson-visual" data-keep="lcd" aria-label="จอ LCD จำลองใน Tinkercad">
       <header><h3>LCD 16×2 <span>I2C · PCF8574</span></h3><b>4 เส้น</b></header>
       <ul role="list">
         <li>VCC <span>5V</span></li>

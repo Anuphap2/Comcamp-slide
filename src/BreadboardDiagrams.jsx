@@ -191,8 +191,8 @@ function WireMap({ board, parts, pitch, gap = 10, h, plusFrom = 0, foot = 26, si
           <text x={RAIL_X[sign]} y={bottom + foot - 6} textAnchor="middle" fill={RAIL_INK[sign]}>{`ราง ${sign}`}</text>
         </g>
       ))}
-      {boxes.map(({ name, top, height, rows: own, art }) => (
-        <g key={name}>
+      {boxes.map(({ name, top, height, rows: own, art, keepWired }) => (
+        <g key={name} data-keep={keepWired}>
           <rect x={272} y={top} width={284} height={height} rx={10} fill="var(--md-surface-container-lowest)" stroke="var(--md-outline-variant)" strokeWidth="1.5" />
           {own.map(({ row: [pin, leg, color, rail], y: cy }) => (
             <g key={cy} fill="none">
@@ -620,7 +620,7 @@ export function SmartDisplayBoard() {
         pitch={24}
         gap={6}
         parts={[
-          { name: 'จอ LCD', rows: [['GND', 'GND', SLATE, '−'], ['5V', 'VCC', RED], ['A4', 'SDA', TEAL_DARK], ['A5', 'SCL', TEAL_DARK]] },
+          { name: 'จอ LCD', keepWired: 'lcd', rows: [['GND', 'GND', SLATE, '−'], ['5V', 'VCC', RED], ['A4', 'SDA', TEAL_DARK], ['A5', 'SCL', TEAL_DARK]] },
           button('ปุ่มกริ่ง', 'D2'),
           button('ปุ่ม DND', 'D3'),
           ...signalParts,
