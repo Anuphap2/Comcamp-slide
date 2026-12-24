@@ -61,7 +61,6 @@ export default {
     type: 'concept',
     prompt: 'ทำไมกริ่งเงียบแต่ยอด Missed ยังเพิ่ม?',
     steps: ['ให้คนที่ไม่ได้พิมพ์ชี้คำสั่งนับยอด', 'เก็บภาพผลทดสอบของตัวเอง หยุดจำลองและตรวจว่าวงจรบันทึกแล้ว'],
-    code: 'const int RING_HZ = 880;\n\n// กด D3\ndndMode = !dndMode;\n\n// กด D2\nif (dndMode) {\n  missedCount++;\n} else {\n  chirp(RING_HZ, 150);\n}',
     tip: '! กลับค่าจริงกับเท็จ ส่วน ++ เพิ่มตัวนับทีละ 1 ตัวอย่างนี้ย่อเฉพาะเหตุการณ์กดปุ่ม',
   },
   'servo-pwm': {
@@ -73,7 +72,7 @@ export default {
   'rfid-hook': {
     type: 'concept',
     prompt: 'ถ้ามีคนเอาบัตรที่ไม่อยู่ในรายการมาแตะซ้ำ ๆ ประตูควรรับมือยังไง?',
-    pairs: [['RC522', 'อ่าน UID จากบัตรผ่าน SPI'], ['SPI', 'SDA (SS) → D10 · MOSI → D11 · MISO → D12 · SCK → D13'], ['UID ตรงในรายการ', 'สั่ง Servo ที่ D6 หมุนกลอน']],
+    pairs: [['RC522', 'อ่าน UID จากบัตรผ่าน SPI'], ['SPI', 'SDA (SS) → D10 · MOSI → D11 · MISO → D12 · SCK → D13']],
     warning: 'RC522 ใช้ไฟ 3.3V เท่านั้น',
   },
   'rfid-lab': {
@@ -93,8 +92,6 @@ export default {
   'timer-code': {
     type: 'concept',
     prompt: 'ปลดล็อกตอน 2000 ms ตอนนี้ 5000 ms ประตูล็อกกลับหรือยัง?',
-    pairs: [['ค่าที่ตั้งไว้', 'AUTO_LOCK_MS = 3500']],
-    code: '// ตอนปลดล็อก จดเวลาเริ่ม\ndoorOpenedAt = millis();\n\n// ใน loop() เช็กทุกรอบ\nunsigned long now = millis();\nif (doorOpen &&\n    now - doorOpenedAt >= AUTO_LOCK_MS)\n  lockDoor();',
     steps: [
       'เอา now - doorOpenedAt ไปเทียบกับ AUTO_LOCK_MS',
       'ลองคิดว่าระหว่าง delay(10000) บอร์ดจะพลาดอะไร',
