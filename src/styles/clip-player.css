@@ -133,10 +133,37 @@
 }
 
 /* Slide 11: GroundClip. */
-.clip-dot {
+.clip-trail {
+  fill: none;
+  stroke-width: 24;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.clip-trail-ask {
+  stroke: var(--md-tertiary);
+}
+.clip-trail-done {
+  stroke: var(--md-primary);
+}
+.clip-tick {
+  fill: var(--md-primary);
+}
+.clip-tick-check {
+  fill: none;
+  stroke: var(--md-on-primary);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.clip-arrow {
   fill: var(--md-error);
   stroke: var(--md-surface-container-lowest);
   stroke-width: 3;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.clip-glow {
+  stop-color: var(--md-tertiary);
 }
 
 /* Slide 17: ButtonClip. Orange is the part of the code that was changed. */
@@ -160,4 +187,40 @@
 .clip-new-text {
   fill: var(--md-on-tertiary);
   font-family: var(--mono);
+}
+.clip-caret {
+  fill: var(--md-inverse-on-surface);
+}
+.clip-finger {
+  fill: var(--md-tertiary-container);
+  stroke: var(--md-on-tertiary-container);
+  stroke-opacity: 0.45;
+  stroke-width: 2.5;
+}
+.clip-nail {
+  fill: var(--md-surface-container-lowest);
+  opacity: 0.6;
+}
+.clip-badge-ring {
+  fill: none;
+  stroke: var(--md-surface-container);
+  stroke-width: 11;
+}
+.clip-eq {
+  fill: var(--md-primary);
+}
+.clip-ne {
+  fill: var(--md-error);
+}
+.clip-eq-bar,
+.clip-ne-bar {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.clip-eq-bar {
+  stroke: var(--md-on-primary);
+}
+.clip-ne-bar {
+  stroke: var(--md-on-error);
 }

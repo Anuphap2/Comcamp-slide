@@ -3,8 +3,8 @@
 
 // The deck's own cubic-bezier(0.16, 1, 0.3, 1), for things that arrive or change state.
 export const out = (x) => (x === 1 ? 1 : 1 - 2 ** (-10 * x));
-// Travelling from one place on the picture to another.
-export const inOut = (x) => (x < 0.5 ? 8 * x ** 4 : 1 - 8 * (1 - x) ** 4);
+// Travelling along the picture, even enough for a class to follow.
+export const inOut = (x) => x * x * (3 - 2 * x);
 // A switch arm being pushed gathers speed until it hits the contact.
 export const push = (x) => x * x;
 // A switch arm let go flies past its rest position and settles.

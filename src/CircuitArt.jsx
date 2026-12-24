@@ -1,7 +1,7 @@
 // Drawings shared by the slides (Foundation.jsx) and the phone companion. Keep deck text out of this
 // file: phones download all of it.
 import './styles/circuit-art.css';
-import { useState } from 'react';
+import { memo, useState } from 'react';
 
 const navy = '#132a43',
   green = '#00685e';
@@ -23,16 +23,17 @@ export function Picture({ label, children, h = 390, pad = 0, box, className, onP
     </svg>
   );
 }
+// The parts inside a playing clip are memoised: only what moved is drawn again each frame.
 // tone: hot = 5V, gnd = GND, sig = signal pin. Colours live in circuit-art.css.
-export function Tag({ x, y, text, tone = 'hot', w = 136 }) {
+export const Tag = memo(function Tag({ x, y, text, tone = 'hot', w = 136 }) {
   return (
     <g className={`tag tag-${tone}`} transform={`translate(${x} ${y})`}>
       <rect x={-w / 2} y={-24} rx={24} width={w} height={48} />
       <text y={10}>{text}</text>
     </g>
   );
-}
-export function Resistor() {
+});
+export const Resistor = memo(function Resistor() {
   return (
     <g strokeLinecap="round">
       <path stroke="#6b7786" strokeWidth="7" d="M-90 0H90" />
@@ -42,9 +43,9 @@ export function Resistor() {
       ))}
     </g>
   );
-}
+});
 // `lit` is true or false, or a brightness between 0 and 1 while a clip fades the lamp.
-export function Lamp({ lit = false }) {
+export const Lamp = memo(function Lamp({ lit = false }) {
   const power = Number(lit);
   return (
     <g>
@@ -73,7 +74,7 @@ export function Lamp({ lit = false }) {
       />
     </g>
   );
-}
+});
 
 // Loose parts without a frame of their own: place each inside a <g transform> in a Picture.
 export const JumperWire = () => (
