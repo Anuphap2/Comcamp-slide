@@ -8,14 +8,18 @@ Material Design 3 Expressive. The phone explains the slide on the projector (wir
 
 M3 `SchemeFidelity` from ComCamp green `#22d31e` (material-color-utilities). The seed stays as `primary-container` in both schemes. The theme follows `prefers-color-scheme`. Tokens are `--md-sys-color-*` in `src/companion/companion.css`. Use tokens only; no raw hex in components.
 
+Surfaces are neutral, not tinted with the seed: the deck's light grey page with white cards, and near-black with lighter cards in the dark and on lab pages. A card is always lighter than the page. Green is for what can be pressed, where the student is, and what is live or right. It never tints a page, a card or a ticked row; a ticked row softens its text instead.
+
 | Role | Light | Dark | Used for |
 |---|---|---|---|
 | primary | `#006e02` | `#4bf03e` | filled buttons, FAB, progress, checked boxes |
 | primary-container | `#22d31e` | `#22d31e` | live chip, waiting robot's cookie, notice icon |
 | secondary-container | `#9cf587` | `#016302` | tonal buttons, current checklist row, progress track |
 | error-container | `#ffdad6` | `#93000a` | safety warnings (3.3 V, unplug USB) |
-| surface | `#f2fde9` | `#0d160b` | page, `theme-color` |
-| inverse-surface | `#2a3326` | `#dbe6d3` | pin labels on the board photo |
+| surface | `#f4f4f6` | `#121316` | page, `theme-color` |
+| surface-container | `#ffffff` | `#1f2024` | cards |
+| surface-container-high | `#eceef2` | `#2a2b30` | buttons, text fields and tracks inside a card |
+| inverse-surface | `#2e3036` | `#e3e4e9` | pin labels on the board photo |
 
 All text/container pairs measure at least 4.5:1.
 
@@ -44,7 +48,7 @@ A page change follows the lesson. The old page slips 40px aside and is gone with
 
 ## Components
 
-- **App bar**: "หน้า n จาก N" and a status chip (connecting, connected, live, rewinding, reconnecting). The bar switches to the `surface-container` tone on scroll.
+- **App bar**: "หน้า n จาก N" and a status chip (connecting, connected, live, rewinding, reconnecting).
 - **Slide title** (`Title.jsx`): the deck's own title at the top of the page, never cut short. A line ends only where a clause ends, so leave a space between the clauses of a deck title. A clause longer than the line still breaks inside.
 - **Lesson progress (signature)** (`LessonProgress.jsx`): a wavy linear indicator, 4px thick, round at every end, with 4px between neighbours.
   - Following the presenter, the line is a wave. When the lesson moves it runs on for about 2 s and then rests. Nothing on the bar loops, because phones stay on this page all day.

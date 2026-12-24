@@ -57,8 +57,8 @@ await writeFile(
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-    <meta name="theme-color" content="#f2fde9" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0d160b" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f4f4f6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
     <title>ComCamp #25 · มือถือ</title>
     <link rel="stylesheet" href="./companion.css?v=${v}">
     <script defer src="./companion.js?v=${v}"></script>

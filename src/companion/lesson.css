@@ -79,9 +79,7 @@
 .lesson-list--parts label:nth-of-type(2) { border-start-end-radius: 22px; }
 .lesson-list--parts label:nth-of-type(3) { border-end-start-radius: 22px; }
 .lesson-list--parts label:last-child { border-end-start-radius: 5px; }
-.lesson-list label:has(:checked) {
-  background: color-mix(in srgb, var(--accent) 10%, var(--panel));
-}
+.lesson-list label:has(:checked) { color: var(--soft); }
 .lesson-list input {
   appearance: none;
   display: grid;
@@ -189,8 +187,8 @@
 .lesson-code {
   margin: 0;
   border-radius: var(--md-shape-lg-up);
-  background: #202421;
-  color: #f4f7f3;
+  background: #2a2c31;
+  color: #f4f4f6;
   padding: 16px 12px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -201,9 +199,9 @@
 }
 .lesson-code code { font-family: ui-monospace, Consolas, monospace; }
 .lesson-code .keyword { color: #98cbff; }
-.lesson-code .comment { color: #bbcbb2; }
+.lesson-code .comment { color: #b9bdc9; }
 .lesson-code .value { color: #ffc784; }
-.lesson-code mark { background: rgb(251 192 45 / .4); color: #fff; font-weight: 700; border-radius: 3px; padding: 0 2px; }
+.lesson-code mark { background: rgb(251 192 45 / .34); color: #fff; font-weight: 700; border-radius: 3px; padding: 0 2px; }
 .camp-uno { display: block; width: 100%; border-radius: var(--md-shape-xl); background: white; }
 .finder { display: grid; gap: 10px; }
 .finder-head, .switch-control { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
@@ -214,7 +212,7 @@
 .finder-target {
   position: absolute;
   width: 5%; aspect-ratio: 1; translate: -50% -50%;
-  outline: 2px solid #141b12;
+  outline: 2px solid #121316;
   border: 3px solid #ffe556;
   border-radius: 50%;
   transition: left 300ms var(--md-spring-fast-effects), top 300ms var(--md-spring-fast-effects);

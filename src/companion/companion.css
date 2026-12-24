@@ -1,5 +1,6 @@
 /* Phone companion · Material Design 3 Expressive
-   Colour: M3 SchemeFidelity from ComCamp green #22d31e (material-color-utilities). */
+   Colour: M3 SchemeFidelity from ComCamp green #22d31e (material-color-utilities).
+   Surfaces are the exception: neutral greys, as on the deck. A card is lighter than the page in both schemes. */
 
 @font-face {
   font-family: 'Roboto Flex';
@@ -36,18 +37,18 @@
   --md-sys-color-on-error: #ffffff;
   --md-sys-color-error-container: #ffdad6;
   --md-sys-color-on-error-container: #93000a;
-  --md-sys-color-surface: #f2fde9;
-  --md-sys-color-on-surface: #151e12;
-  --md-sys-color-on-surface-variant: #3d4b37;
+  --md-sys-color-surface: #f4f4f6;
+  --md-sys-color-on-surface: #121316;
+  --md-sys-color-on-surface-variant: #44474e;
   --md-sys-color-surface-container-lowest: #ffffff;
-  --md-sys-color-surface-container-low: #ecf7e4;
-  --md-sys-color-surface-container: #e7f1de;
-  --md-sys-color-surface-container-high: #e1ecd8;
-  --md-sys-color-surface-container-highest: #dbe6d3;
-  --md-sys-color-outline: #6c7b66;
-  --md-sys-color-outline-variant: #bbcbb2;
-  --md-sys-color-inverse-surface: #2a3326;
-  --md-sys-color-inverse-on-surface: #eaf4e1;
+  --md-sys-color-surface-container-low: #ffffff;
+  --md-sys-color-surface-container: #ffffff;
+  --md-sys-color-surface-container-high: #eceef2;
+  --md-sys-color-surface-container-highest: #e2e5ea;
+  --md-sys-color-outline: #74777f;
+  --md-sys-color-outline-variant: #c4c6cf;
+  --md-sys-color-inverse-surface: #2e3036;
+  --md-sys-color-inverse-on-surface: #f0f0f7;
   --md-sys-color-inverse-primary: #3ce432;
   --md-sys-color-shadow: #000000;
 
@@ -94,18 +95,18 @@
     --md-sys-color-on-error: #690005;
     --md-sys-color-error-container: #93000a;
     --md-sys-color-on-error-container: #ffdad6;
-    --md-sys-color-surface: #0d160b;
-    --md-sys-color-on-surface: #dbe6d3;
-    --md-sys-color-on-surface-variant: #bbcbb2;
-    --md-sys-color-surface-container-lowest: #081006;
-    --md-sys-color-surface-container-low: #151e12;
-    --md-sys-color-surface-container: #192216;
-    --md-sys-color-surface-container-high: #232c20;
-    --md-sys-color-surface-container-highest: #2e372a;
-    --md-sys-color-outline: #86957e;
-    --md-sys-color-outline-variant: #3d4b37;
-    --md-sys-color-inverse-surface: #dbe6d3;
-    --md-sys-color-inverse-on-surface: #2a3326;
+    --md-sys-color-surface: #121316;
+    --md-sys-color-on-surface: #e4e4e9;
+    --md-sys-color-on-surface-variant: #c5c6cd;
+    --md-sys-color-surface-container-lowest: #0d0e11;
+    --md-sys-color-surface-container-low: #1a1b1f;
+    --md-sys-color-surface-container: #1f2024;
+    --md-sys-color-surface-container-high: #2a2b30;
+    --md-sys-color-surface-container-highest: #35363b;
+    --md-sys-color-outline: #8f9099;
+    --md-sys-color-outline-variant: #45474e;
+    --md-sys-color-inverse-surface: #e3e4e9;
+    --md-sys-color-inverse-on-surface: #2e3036;
     --md-sys-color-inverse-primary: #006e02;
   }
 }
@@ -300,11 +301,11 @@ strong {
 }
 
 .cmp-app[data-mode='lab'] {
-  --md-sys-color-surface: #121513;
-  --md-sys-color-on-surface: #f4f8f1;
-  --md-sys-color-on-surface-variant: #c3cec0;
-  --md-sys-color-surface-container: #232924;
-  --md-sys-color-surface-container-high: #303831;
+  --md-sys-color-surface: #121316;
+  --md-sys-color-on-surface: #f5f5f7;
+  --md-sys-color-on-surface-variant: #c6c8ce;
+  --md-sys-color-surface-container: #24262a;
+  --md-sys-color-surface-container-high: #31343a;
   --md-sys-color-primary: #80ed70;
   --md-sys-color-on-primary: #092e09;
   --md-sys-color-secondary-container: #234b24;
