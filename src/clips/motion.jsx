@@ -1,5 +1,5 @@
 // Shared by the clips on slides 11 and 17. Every frame is worked out from the time alone,
-// so the slider can stop anywhere and the loop has no seam.
+// so the clip can stop anywhere and the loop has no seam.
 
 // The deck's own cubic-bezier(0.16, 1, 0.3, 1), for things that arrive or change state.
 export const out = (x) => (x === 1 ? 1 : 1 - 2 ** (-10 * x));
@@ -18,12 +18,14 @@ export const mover = (t, still) => (from, length, curve = out) =>
 // The question both clips wait at: the ring drains (`left` 1 to 0) while the class thinks.
 // With `ask` at 0 it is only a ring, for pointing.
 export function Question({ x, y, left = 1, ask = 1, show = 1 }) {
+  // A full ring is not dashed: the ends of a dash leave a hairline where they meet.
+  const dash = left < 1 ? `${left} 1` : undefined;
   return (
     <g transform={`translate(${x} ${y}) scale(${0.85 + 0.15 * show})`} opacity={show}>
       <circle className="clip-halo" r="22" />
       <circle className="clip-disc" r="22" opacity={ask} />
       <circle className="clip-ring-track" r="22" />
-      <circle className="clip-ring" r="22" pathLength="1" strokeDasharray={`${left} 1`} transform="rotate(-90)" />
+      <circle className="clip-ring" r="22" pathLength="1" strokeDasharray={dash} transform="rotate(-90)" />
       <text className="clip-q" y="11" fontSize="31" fontWeight="700" opacity={ask}>?</text>
     </g>
   );

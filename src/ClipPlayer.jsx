@@ -70,7 +70,8 @@ export function ClipPlayer({ label, children }) {
     };
   }, []);
 
-  const waited = wait + Math.min(Math.max(t - ASK, 0), ANSWER - ASK);
+  // `wait` only counts while the clock stands at 7. Past it, the thinking time has been used up.
+  const waited = t > ASK ? THINK + t - ASK : wait;
   const left = 1 - Math.min(waited / (THINK + ANSWER - ASK), 1);
 
   return (
