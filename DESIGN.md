@@ -50,6 +50,12 @@ Spring curves approximate M3 Expressive: `--md-spring-fast-spatial` (overshoot, 
   - Stage: the board photo zooms 1.55× toward the pin, with the pan clamped to the photo edges. The wire draws on, and the pin pings.
   - Step card: "ขั้น n จาก N", a flat progress bar, the step text, an error-container warning, and a button group (tonal back + filled "เสร็จแล้ว · ขั้นต่อไป", which ticks the current step and advances).
   - Checklist: M3 list rows with checkboxes. The current row uses secondary-container.
+- **Activity (hands-on page)**: what a student operates on a page. Code in `src/companion/activities/`, one file per part of the camp; `Activity.jsx` maps slide ids to them.
+  - One `.act` panel, no cards inside it. The control and whatever reacts to it fit on one 360×640 screen, because nobody can scroll while holding a button.
+  - Space is reserved, so nothing moves while a student uses it. The line under the picture (`.act-say`) always keeps two rows.
+  - Shared controls in `kit.jsx`: `HoldButton` (pressed only while held), `Segmented`, `PartCard` (a real part on a light card in both themes), `ButtonWiring`.
+  - Code that is running lights up and shows its values through `Snippet`'s `live` and `notes`. The values are never copied with the code.
+  - Part drawings come from `src/CircuitArt.jsx`, which the deck uses too. Wrap them in `.cmp-bb`.
 - **Fallback**: a card with a desktop icon ("ดูหน้านี้บนจอใหญ่ได้เลย"). The title is not repeated, since it is already in the app bar.
 
 ## Icons
