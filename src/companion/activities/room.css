@@ -1,0 +1,102 @@
+/* Thresholds */
+/* The line and the picker that replaces it take the same space. */
+.th-mode { display: grid; align-items: center; min-height: 3.2em; color: var(--soft); }
+.th-lamp { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: 14px; }
+.th-lamp strong, .th-lamp span { display: block; }
+.th-lamp strong { font-size: 1.25rem; line-height: 1.4; }
+.th-lamp span { font-variant-numeric: tabular-nums; }
+.th-chart { display: block; width: 100%; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.th-chart text { fill: var(--ink); }
+.th-zone { fill: var(--md-sys-color-surface-container-high); }
+.th-zone[data-on=true] { fill: color-mix(in srgb, var(--accent) 22%, var(--panel)); }
+.th-limit { fill: none; stroke: var(--accent); stroke-width: 2; }
+.th-trace { fill: none; stroke: var(--soft); stroke-width: 2; stroke-linejoin: round; }
+/* Filled in the lamp's own colour while it is lit, hollow while it is off. */
+.th-dot { fill: var(--panel); stroke: var(--ink); stroke-width: 2.5; transform-box: fill-box; transform-origin: center; }
+.th-dot[data-on=true] { fill: #ff4d0b; }
+.th-reading[data-read=false] text { fill: var(--soft); font-weight: 500; }
+.th-value { font-weight: 700; }
+.th .th-next { flex: 1; }
+
+/* SecuritySetup. The thumbs and the scale between them share one axis, 12px in from each edge. */
+.sec-measures { display: grid; }
+.sec-measure > span { display: flex; justify-content: space-between; line-height: 1.5; font-weight: 600; }
+.sec-measure[data-event=true] { display: flex; flex-direction: column-reverse; }
+.sec-measure:not([data-set=true]) output { color: var(--soft); }
+.act.sec input[type=range] {
+  appearance: none;
+  display: block;
+  cursor: pointer;
+  background: linear-gradient(var(--md-sys-color-surface-container-high) 0 0) center / 100% 8px no-repeat;
+}
+.sec input::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border: 4px solid var(--accent);
+  border-radius: 50%;
+  background: var(--panel);
+}
+.sec input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border: 4px solid var(--accent);
+  border-radius: 50%;
+  background: var(--panel);
+}
+.sec [data-event=true] input::-webkit-slider-thumb { background: var(--accent); }
+.sec [data-event=true] input::-moz-range-thumb { background: var(--accent); }
+.sec [data-set=false] input::-webkit-slider-thumb { border-color: var(--soft); background: var(--panel); }
+.sec [data-set=false] input::-moz-range-thumb { border-color: var(--soft); background: var(--panel); }
+.sec-scale { position: relative; height: 48px; margin-inline: 12px; font-size: .875rem; line-height: 20px; font-variant-numeric: tabular-nums; }
+.sec-scale > :is(span, b) { position: absolute; left: calc(var(--at) * 100%); translate: -50% 0; }
+.sec-bar { position: absolute; inset: 22px 0 auto; height: 10px; border-radius: 5px; overflow: hidden; background: color-mix(in srgb, var(--soft) 45%, var(--panel)); }
+.sec-alarm { position: absolute; inset: 0 0 0 calc(var(--at) * 100%); background: var(--accent); }
+.sec-alarm[data-below=true] { inset: 0 calc(100% - var(--at) * 100%) 0 0; }
+.sec-mark { top: 19px; width: 16px; height: 16px; border: 3px solid var(--panel); border-radius: 50%; background: var(--panel); box-shadow: inset 0 0 0 3px var(--ink); }
+.sec-mark-event { background: var(--ink); }
+.sec-limit { top: 17px; width: 4px; height: 20px; border-radius: 2px; background: var(--ink); outline: 2px solid var(--panel); }
+.sec-scale > b { left: clamp(48px, var(--at) * 100%, 100% - 48px); top: -4px; white-space: nowrap; }
+.sec-scale i { position: absolute; bottom: -7px; left: 0; font-style: normal; color: var(--soft); }
+.sec-scale i:last-child { left: auto; right: 0; }
+.sec-code { display: grid; gap: 4px; }
+.sec-code > span { font-size: .9375rem; color: var(--soft); }
+.sec .lesson-code { padding-block: 10px; }
+
+/* RoomScenes. The stage is a dark room in both themes, so the light keeps its real colour. */
+.rs-stage { display: block; width: 100%; font-size: 15px; font-weight: 650; text-anchor: middle; }
+.rs-stage text { fill: #e6edf1; }
+.rs-room { fill: #111a21; }
+.rs-stage[data-bright=true] .rs-room { fill: #4d5e69; }
+.rs-ring { fill: none; stroke: #8fa1ac; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rs-name rect { fill: #111a21; }
+.rs-stage[data-bright=true] .rs-name rect { fill: #4d5e69; }
+.rs-stage .rs-name[data-on=true] rect { fill: #e6edf1; }
+.rs-stage .rs-name[data-on=true] text { fill: #111a21; }
+.rs-legs { fill: none; stroke: #9aa7b0; stroke-width: 3; stroke-linecap: round; }
+/* Nearly black, because the light is added on top and a paler dome would wash its colour out. */
+.rs-dome { fill: #1c262e; stroke: #8fa1ac; stroke-width: 1.5; }
+.rs-stage[data-bright=true] .rs-dome { fill: #8495a0; stroke: #c3d0d8; }
+.rs-light { fill: currentColor; mix-blend-mode: screen; }
+.rs-light[data-move=game] { color: rgb(0 30 255); animation: rs-game 2.55s linear infinite alternate; }
+.rs-light[data-move=sleep] { color: #000; animation: rs-sleep 10s linear; }
+.rs-light[data-move=morning] { color: rgb(255 170 63); animation: rs-morning 10s linear; }
+.rs-time { fill: none; stroke: #e6edf1; stroke-width: 4; stroke-linecap: round; transform-origin: 108px 0; animation: rs-time 10s linear; }
+.rs-time-track { opacity: .3; animation: none; }
+.rs-still { display: none; }
+.rs-extra { min-height: 48px; }
+.rs-extra .wp-btn { width: 100%; min-height: 48px; }
+@keyframes rs-game { to { color: rgb(255 30 0); } }
+@keyframes rs-sleep { from { color: rgb(255 85 0); } }
+@keyframes rs-morning { from { color: #000; } }
+@keyframes rs-time { from { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .th-dot { animation: th-dot 160ms var(--md-spring-fast-effects); }
+}
+@keyframes th-dot { from { transform: scale(.4); } }
+@media (prefers-reduced-motion: reduce) {
+  .rs-live, .rs-extra .wp-btn { display: none; }
+  .rs-still { display: inline; }
+}
