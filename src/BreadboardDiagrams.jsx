@@ -155,8 +155,9 @@ function HoleGrid({ x = 104, y = 44, rows = [12, 14, 16, 18, 20], cols = ['a', '
 
 // Wiring map: board pins on the left, the breadboard rails in the middle, parts on the right.
 // Every row is one wire at one height, so each can be followed on its own. A dot is a hole in a rail;
-// a wire that only crosses a rail has a gap around it. Rows: [board pin, part leg, colour, rail, keep].
-// For the page turn (pageTurn.js): `keep` names a row's pin tag, `keepWired` a part together with its wires.
+// a wire that only crosses a rail has a gap around it. Rows: [board pin, part leg, colour, rail, keepPin].
+// Names for the page turn (pageTurn.js): `keepPin` is a pin tag, `keep` the box of a part, and `keepWired`
+// the box with its wires.
 const RAIL_X = { '+': 152, '−': 218 };
 const RAIL_INK = { '+': RED, '−': INK };
 
@@ -192,10 +193,13 @@ function WireMap({ board, parts, pitch, gap = 10, h, plusFrom = 0, foot = 26, si
           <text x={RAIL_X[sign]} y={bottom + foot - 6} textAnchor="middle" fill={RAIL_INK[sign]}>{`ราง ${sign}`}</text>
         </g>
       ))}
-      {boxes.map(({ name, top, height, rows: own, art, keepWired }) => (
+      {boxes.map(({ name, top, height, rows: own, art, keep, keepWired }) => (
         <g key={name} data-keep={keepWired}>
-          <rect x={272} y={top} width={284} height={height} rx={10} fill="var(--md-surface-container-lowest)" stroke="var(--md-outline-variant)" strokeWidth="1.5" />
-          {own.map(({ row: [pin, leg, color, rail, keep], y: cy }) => (
+          <g data-keep={keep}>
+            <rect x={272} y={top} width={284} height={height} rx={10} fill="var(--md-surface-container-lowest)" stroke="var(--md-outline-variant)" strokeWidth="1.5" />
+            <text x={544} y={top + height / 2 + size * 0.36} textAnchor="end" fill={INK}>{name}</text>
+          </g>
+          {own.map(({ row: [pin, leg, color, rail, keepPin], y: cy }) => (
             <g key={cy} fill="none">
               {rail ? (
                 <>
@@ -206,14 +210,13 @@ function WireMap({ board, parts, pitch, gap = 10, h, plusFrom = 0, foot = 26, si
               ) : wire(104, 278, cy, color)}
               <text x={286} y={cy + size * 0.36} fill={color}>{leg}</text>
               {pin && (
-                <g data-keep={keep}>
+                <g data-keep={keepPin}>
                   <rect x={46} y={cy - pitch * 0.45} width={62} height={pitch * 0.9} rx={7} fill={color} stroke="white" strokeWidth="1" />
                   <text x={77} y={cy + size * 0.36} textAnchor="middle" fill="white" fontFamily="var(--mono)">{pin}</text>
                 </g>
               )}
             </g>
           ))}
-          <text x={544} y={top + height / 2 + size * 0.36} textAnchor="end" fill={INK}>{name}</text>
           {art && art(own.map((row) => row.y))}
         </g>
       ))}
@@ -655,6 +658,7 @@ export function RfidDoorBoard() {
         parts={[
           {
             name: 'RC522',
+            keep: 'rc522',
             rows: [
               ['3.3V', 'VCC', RED],
               ['D9', 'RST', PURPLE],
@@ -671,7 +675,7 @@ export function RfidDoorBoard() {
               </g>
             ),
           },
-          { name: 'Servo', rows: [['D6', 'สายส้ม', ORANGE], ['5V', 'สายแดง', RED, '+'], [null, 'สายน้ำตาล', SLATE, '−']] },
+          { name: 'Servo', keep: 'servo', rows: [['D6', 'สายส้ม', ORANGE], ['5V', 'สายแดง', RED, '+'], [null, 'สายน้ำตาล', SLATE, '−']] },
           ...signalParts,
         ]}
       />

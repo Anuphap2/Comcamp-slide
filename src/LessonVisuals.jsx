@@ -882,20 +882,22 @@ export function SignalChips({ label, values }) {
 // rfid-hook: tap -> check the list -> open the latch.
 export function RfidTapVisual() {
   const nodes = [
-    ['แตะบัตร', 'RC522', 'info'],
+    ['แตะบัตร', 'RC522', 'info', 'rc522'],
     ['ตรวจรายชื่อ', 'UID', 'neutral'],
-    ['หมุนกลอน', 'Servo D6', 'ok', 'เมื่อ UID ตรงในรายการ'],
+    ['หมุนกลอน', 'Servo D6', 'ok', 'servo', 'เมื่อ UID ตรงในรายการ'],
   ];
   return (
     <Box label="ลำดับของประตูคีย์การ์ด: แตะบัตรที่ RC522 อ่าน UID ตรวจรายชื่อ แล้วสั่ง Servo ที่ D6 หมุนกลอนเฉพาะเมื่อ UID ตรงในรายการ" h={360}>
-      {nodes.map(([head, part, tone, sub], i) => {
+      {nodes.map(([head, part, tone, keep, sub], i) => {
         const y = i * 130;
         return (
           <g key={head} fill={t(tone, 'on')}>
-            <rect x={0} y={y} width={520} height={100} rx={24} fill={t(tone, 'container')} />
-            <text x={32} y={y + (sub ? 46 : 60)} fontSize="28" fontWeight="700">{head}</text>
-            <text x={488} y={y + 60} textAnchor="end" fontSize="27" fontWeight="700" fontFamily="var(--mono)">{part}</text>
-            {sub && <text x={32} y={y + 80} fontSize="19" fontWeight="600">{sub}</text>}
+            <g data-keep={keep}>
+              <rect x={0} y={y} width={520} height={100} rx={24} fill={t(tone, 'container')} />
+              <text x={32} y={y + (sub ? 46 : 60)} fontSize="28" fontWeight="700">{head}</text>
+              <text x={488} y={y + 60} textAnchor="end" fontSize="27" fontWeight="700" fontFamily="var(--mono)">{part}</text>
+              {sub && <text x={32} y={y + 80} fontSize="19" fontWeight="600">{sub}</text>}
+            </g>
             {i < 2 && <path d={`M260 ${y + 105} v20 m-8 -8 l8 8 l8 -8`} fill="none" stroke={ON_VARIANT} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />}
           </g>
         );
@@ -908,16 +910,18 @@ export function RfidTapVisual() {
 export function ServoDetachVisual() {
   return (
     <Box label="9G Servo ที่ขา D6: 0 องศาล็อก 90 องศาเปิด หมุนได้ถึง 180 องศา แล้วสั่ง detach หลังหมุน 0.7 วินาที" h={360}>
-      <rect x={0} y={0} width={520} height={272} rx={24} fill={t('neutral', 'container-high')} />
-      <path d="M128 212 A 132 132 0 0 1 392 212" fill="none" stroke={OUTLINE} strokeWidth="18" strokeLinecap="round" />
-      <path d="M128 212 A 132 132 0 0 1 260 80" fill="none" stroke={t('ok', 'accent')} strokeWidth="18" strokeLinecap="round" />
-      <line x1={260} y1={212} x2={260} y2={102} stroke={t('warn', 'accent')} strokeWidth="10" strokeLinecap="round" />
-      <circle cx={260} cy={212} r={18} fill={ON} />
-      <g fill={ON} textAnchor="middle" fontSize="24" fontWeight="700">
-        <text x={260} y={47}>90° เปิด</text>
-        <text x={128} y={250}>0° ล็อก</text>
-        <text x={392} y={250}>180°</text>
-        <text x={260} y={256} fill={ON_VARIANT} fontSize="21">ขา D6</text>
+      <g data-keep="servo">
+        <rect x={0} y={0} width={520} height={272} rx={24} fill={t('neutral', 'container-high')} />
+        <path d="M128 212 A 132 132 0 0 1 392 212" fill="none" stroke={OUTLINE} strokeWidth="18" strokeLinecap="round" />
+        <path d="M128 212 A 132 132 0 0 1 260 80" fill="none" stroke={t('ok', 'accent')} strokeWidth="18" strokeLinecap="round" />
+        <line x1={260} y1={212} x2={260} y2={102} stroke={t('warn', 'accent')} strokeWidth="10" strokeLinecap="round" />
+        <circle cx={260} cy={212} r={18} fill={ON} />
+        <g fill={ON} textAnchor="middle" fontSize="24" fontWeight="700">
+          <text x={260} y={47}>90° เปิด</text>
+          <text x={128} y={250}>0° ล็อก</text>
+          <text x={392} y={250}>180°</text>
+          <text x={260} y={256} fill={ON_VARIANT} fontSize="21">ขา D6</text>
+        </g>
       </g>
       <rect x={0} y={284} width={520} height={76} rx={20} fill={CODE_BG} />
       <text x={28} y={332} fill={CODE_TEXT} fontSize="28" fontWeight="700" fontFamily="var(--mono)">detach();</text>

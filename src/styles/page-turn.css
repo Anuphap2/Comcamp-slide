@@ -685,6 +685,82 @@
 
 /* pages 31-35 */
 
+/* 31 with 30 and with 32: a card of the chain changes its face while it travels. The card lies below and fills the
+   box; the face of the other page is drawn off it or over it along one edge, so two texts never mix. While that face
+   is whole (up to, or from, --turn-whole) the card is not there, or its edge looks out around it. */
+:root[data-turn='step']:is([data-from='rfid-hook'], [data-to='rfid-hook']) {
+  &::view-transition-group(*.kept) { --turn-time: 440ms; }
+  &::view-transition-group(keep-rc522) { --turn-card: #dbe1ff; } /* --lv-info-container */
+  &::view-transition-group(keep-servo) { --turn-card: var(--md-secondary-container); }
+  &::view-transition-old(*.kept),
+  &::view-transition-new(*.kept) {
+    height: 100%;
+    object-fit: cover;
+  }
+}
+:root[data-turn='step'][data-from='rfid-hook']::view-transition-old(*.kept),
+:root[data-turn='step'][data-to='rfid-hook']::view-transition-new(*.kept) {
+  object-fit: contain;
+  clip-path: inset(calc(var(--turn-width) * 0.0069) round calc(var(--turn-width) * 0.0207));
+  animation:
+    turn-rfid-hook-fill var(--turn-time) both,
+    turn-hide 1ms var(--turn-whole) both;
+}
+:root[data-turn='step'][data-to='rfid-hook'] {
+  &::view-transition-old(*.kept) { z-index: 1; }
+  &::view-transition-new(*.kept) { animation-direction: reverse; }
+}
+
+/* 30 and 31: the servo of page 30 closes down to its pin and is the last link of the lock. */
+:root[data-turn='step']:is([data-from='servo-pwm'][data-to='rfid-hook'], [data-from='rfid-hook'][data-to='servo-pwm']) {
+  &::view-transition-group(keep-servo) {
+    clip-path: inset(calc(var(--turn-width) * 0.0068) round calc(var(--turn-width) * 0.02));
+  }
+  &::view-transition-old(keep-servo),
+  &::view-transition-new(keep-servo) { object-position: bottom; }
+  &::view-transition-new(page-picture) { animation: turn-show 160ms linear 240ms both; }
+}
+:root[data-turn='step'][data-from='servo-pwm'][data-to='rfid-hook'] {
+  --turn-whole: 250ms;
+  &::view-transition-old(keep-servo) { animation: turn-rfid-hook-to-left 150ms linear 250ms both; }
+}
+:root[data-turn='step'][data-from='rfid-hook'][data-to='servo-pwm'] {
+  --turn-whole: 150ms;
+  &::view-transition-new(keep-servo) { animation: turn-rfid-hook-to-left 150ms linear reverse both; }
+}
+
+/* 31 and 32: the reader and the servo go from the chain to the wiring map, then the wires run to the board. */
+:root[data-turn='step']:is([data-from='rfid-hook'][data-to='rfid-wires'], [data-from='rfid-wires'][data-to='rfid-hook'])::view-transition-group(*.kept) {
+  z-index: -1; /* under the map: its wires end on the boxes */
+  clip-path: inset(calc(var(--turn-width) * 0.005) round calc(var(--turn-width) * 0.008));
+}
+:root[data-turn='step'][data-from='rfid-hook'][data-to='rfid-wires'] {
+  --turn-whole: 270ms;
+  &::view-transition-new(*.kept) { animation: turn-rfid-hook-to-right 150ms linear 120ms reverse both; }
+  &::view-transition-new(page-picture) {
+    animation:
+      turn-show 120ms linear 300ms both,
+      turn-rfid-hook-wires 340ms var(--turn-travel) 300ms both;
+  }
+}
+:root[data-turn='step'][data-from='rfid-wires'][data-to='rfid-hook'] {
+  --turn-whole: 120ms;
+  &::view-transition-old(*.kept) { animation: turn-rfid-hook-to-right 150ms linear 120ms both; }
+  &::view-transition-new(page-picture) { animation: turn-show 160ms linear 260ms both; }
+}
+/* The colours only fill what the pictures leave open on the way: none at either end, where a card has its own edge. */
+@keyframes turn-rfid-hook-fill { 15%, to { background-color: var(--turn-card); } }
+@keyframes turn-rfid-hook-to-left { from { clip-path: inset(0); } to { clip-path: inset(0 100% 0 0); } }
+@keyframes turn-rfid-hook-to-right {
+  from { clip-path: inset(0); }
+  to { clip-path: inset(0 0 0 100%); background-color: var(--md-surface-container-lowest); }
+}
+/* Uncovers the map from the parts to the board. The line under it is whole from the start. */
+@keyframes turn-rfid-hook-wires {
+  from { clip-path: polygon(48.5% -20%, 105% -20%, 105% 105%, -5% 105%, -5% 91%, 48.5% 91%); }
+  to { clip-path: polygon(-5% -20%, 105% -20%, 105% 105%, -5% 105%, -5% 91%, -5% 91%); }
+}
+
 
 /* pages 36-40 */
 
