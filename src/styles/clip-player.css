@@ -36,6 +36,12 @@
   font: inherit;
   font-weight: 650;
   cursor: pointer;
+  transition: background-color 150ms, color 150ms;
+}
+/* Playing is the normal state, so the button steps back until the clip is stopped. */
+.clip-bar button[data-playing='true'] {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
 }
 .clip-player .clip-bar svg {
   width: .95em;
@@ -53,7 +59,7 @@
   margin: 0;
   background:
     linear-gradient(var(--md-tertiary) 0 0)
-    calc((var(--thumb) - var(--mark)) / 2 + (var(--run) + var(--mark)) * var(--guess)) center
+    calc((var(--thumb) - var(--mark)) / 2 + (var(--run) + var(--mark)) * var(--ask)) center
     / var(--mark) max(26px, 4.6cqw) no-repeat,
     linear-gradient(to right, var(--md-primary) calc(var(--at) * 100%), var(--rail) 0)
     center / var(--run) max(8px, 1.4cqw) no-repeat;
@@ -99,22 +105,41 @@
   }
 }
 
-/* Drawings played by the clips (GroundClip, ButtonClip in Foundation.jsx). */
-.clip-ring {
+/* Marks both clips use (src/clips/motion.jsx). Orange points at what to look at. */
+.clip-halo {
+  fill: none;
+  stroke: var(--md-surface-container-lowest);
+  stroke-width: 11;
+}
+.clip-disc {
+  fill: var(--md-surface-container-lowest);
+}
+.clip-ring,
+.clip-ring-track {
   fill: none;
   stroke: var(--md-tertiary);
   stroke-width: 6;
 }
-.clip-ring-halo {
-  fill: none;
-  stroke: var(--md-surface-container-lowest);
-  stroke-width: 12;
+.clip-ring-track {
+  opacity: 0.25;
 }
+.clip-q {
+  fill: var(--md-on-surface);
+}
+.clip-ripple {
+  fill: none;
+  stroke: var(--md-primary);
+  stroke-width: 5;
+}
+
+/* Slide 11: GroundClip. */
 .clip-dot {
   fill: var(--md-error);
   stroke: var(--md-surface-container-lowest);
   stroke-width: 3;
 }
+
+/* Slide 17: ButtonClip. Orange is the part of the code that was changed. */
 .clip-code {
   fill: var(--md-inverse-surface);
 }

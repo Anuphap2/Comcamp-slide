@@ -43,20 +43,22 @@ export function Resistor() {
     </g>
   );
 }
+// `lit` is true or false, or a brightness between 0 and 1 while a clip fades the lamp.
 export function Lamp({ lit = false }) {
+  const power = Number(lit);
   return (
     <g>
-      {lit && (
-        <g stroke="#c74c13" strokeWidth="5" strokeLinecap="round">
+      {power > 0 && (
+        <g stroke="#c74c13" strokeWidth="5" strokeLinecap="round" opacity={power < 1 ? power : undefined}>
           {[0, 40, -40, 80, -80].map((a) => (
-            <path key={a} transform={`rotate(${a})`} d="M0 -48V-65" />
+            <path key={a} transform={`rotate(${a})`} d={`M0 -48V${-48 - 17 * power}`} />
           ))}
         </g>
       )}
       <path d="M-13 85V0H13V60" stroke="#697687" strokeWidth="7" fill="none" />
       <path
         d="M-30 19V-6a30 30 0 0 1 60 0V19Z"
-        fill={lit ? '#ff4d0b' : '#b53325'}
+        fill={power === 1 ? '#ff4d0b' : power ? `color-mix(in srgb, #ff4d0b ${power * 100}%, #b53325)` : '#b53325'}
         stroke="#8a261e"
         strokeWidth="3"
       />
@@ -159,20 +161,28 @@ const flow = [
   'M397 285v24l-20-12Z',
   'M192 285v24l-20-12Z',
 ];
-// Switch arm from its pivot (x, y). Open tip at (dx, dy), closed tip level at `reach`;
+// Tip of a switch arm that turns on (x, y). Open tip at (dx, dy), closed tip level at `reach`;
 // `shut` runs from 0 (open) to 1 (closed).
-function armPath(x, y, dx, dy, reach, shut) {
+function armTip(x, y, dx, dy, reach, shut) {
   const angle = Math.atan2(-dy, Math.abs(dx)) * (1 - shut);
   const open = Math.hypot(dx, dy);
   const length = open + (Math.abs(reach) - open) * shut;
   const tipX = x + Math.sign(reach) * length * Math.cos(angle);
-  return `M${x} ${y}L${tipX.toFixed(2)} ${(y - length * Math.sin(angle)).toFixed(2)}`;
+  return `${tipX.toFixed(2)} ${(y - length * Math.sin(angle)).toFixed(2)}`;
 }
-// `shut` moves the arm; `marks` sits on top of the wires.
+// `shut` moves the arm and `lit` dims the lamp. `under` lies below the wires, `marks` on top of
+// them, and `caption` takes the place of the words at the bottom.
 export function Circuit({
   closed,
   shut = closed ? 1 : 0,
+  lit = closed,
+  under,
   marks = closed && flow.map((d) => <path key={d} className="flow" d={d} />),
+  caption = (
+    <text className={closed ? 'state state-on' : 'state state-off'} x="270" y="360" fontSize="30">
+      {closed ? 'กดสวิตช์ · ไฟติด' : 'ไฟดับ'}
+    </text>
+  ),
 }) {
   return (
     <Picture
@@ -181,6 +191,7 @@ export function Circuit({
       label={closed ? 'วงจรปิด มีกระแสผ่านตัวต้านทานและ LED กลับถึง GND' : 'วงจรเปิด ขาดทางกลับไป GND'}
     >
       <rect className="parts-tile" x={-18} y={-18} width={576} height={426} rx={28} />
+      {under}
       <Tag x={75} y={104} text="5V" tone="hot" />
       <Tag x={75} y={297} text="GND" tone="gnd" />
       <path className="wire wire-hot" d="M143 104H417V175" />
@@ -191,12 +202,12 @@ export function Circuit({
         330 Ω
       </text>
       <g transform="translate(477 188) rotate(90)">
-        <Lamp lit={closed} />
+        <Lamp lit={lit} />
       </g>
       <path className="wire wire-gnd" d="M417 201V297H336 M208 297H143" />
       <path
         className={closed ? 'wire wire-on' : 'wire wire-gnd'}
-        d={armPath(336, 297, -112, -55, -128, shut)}
+        d={`M336 297L${armTip(336, 297, -112, -55, -128, shut)}`}
       />
       {[208, 336].map((x) => (
         <circle key={x} className="node" cx={x} cy="297" r="10" />
@@ -208,14 +219,13 @@ export function Circuit({
       <text x="370" y="226" fontSize="32">
         −
       </text>
-      <text className={closed ? 'state state-on' : 'state state-off'} x="270" y="360" fontSize="30">
-        {closed ? 'กดสวิตช์ · ไฟติด' : 'ไฟดับ'}
-      </text>
+      {caption}
     </Picture>
   );
 }
-// The push button as a switch between D2 and GND. `shut` as in Circuit.
-export function ButtonSwitch({ shut }) {
+// The push button as a switch between D2 and GND. `shut` as in Circuit; `tip` rides on the end of the arm.
+export function ButtonSwitch({ shut, tip }) {
+  const end = armTip(208, 71, 109, -52, 124, shut);
   return (
     <>
       <Tag x={78} y={71} text="D2" tone="sig" w={112} />
@@ -223,11 +233,12 @@ export function ButtonSwitch({ shut }) {
       <path className="wire wire-gnd" d="M134 71H208 M332 71H406" />
       <path
         className={shut === 1 ? 'wire wire-on' : 'wire wire-gnd'}
-        d={armPath(208, 71, 109, -52, 124, shut)}
+        d={`M208 71L${end}`}
       />
       {[208, 332].map((x) => (
         <circle key={x} className="node" cx={x} cy={71} r={10} />
       ))}
+      {tip && <g transform={`translate(${end})`}>{tip}</g>}
     </>
   );
 }
