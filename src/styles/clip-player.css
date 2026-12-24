@@ -1,0 +1,138 @@
+.clip-player {
+  container-type: inline-size;
+  min-width: 0;
+  color: var(--md-on-surface);
+}
+.clip-picture {
+  cursor: pointer;
+  user-select: none;
+}
+.clip-player .clip-picture svg {
+  display: block;
+  width: 100%;
+}
+.clip-bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2.4cqw;
+  margin-top: 2.4cqw;
+  font-size: max(16px, 3.5cqw);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.clip-bar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  min-width: 7em;
+  min-height: max(48px, 8.8cqw);
+  padding: .3em 1em;
+  border: 0;
+  border-radius: 99px;
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.clip-player .clip-bar svg {
+  width: .95em;
+  flex: none;
+}
+.clip-player .clip-bar input {
+  --thumb: max(24px, 4.4cqw);
+  --rail: color-mix(in srgb, var(--md-on-surface-variant) 45%, var(--md-surface));
+  /* Rail, played part and the 7 s mark all follow the centre of the thumb. */
+  --run: calc(100% - var(--thumb));
+  --mark: max(5px, .9cqw);
+  appearance: none;
+  width: 100%;
+  height: max(48px, 8.8cqw);
+  margin: 0;
+  background:
+    linear-gradient(var(--md-tertiary) 0 0)
+    calc((var(--thumb) - var(--mark)) / 2 + (var(--run) + var(--mark)) * var(--guess)) center
+    / var(--mark) max(26px, 4.6cqw) no-repeat,
+    linear-gradient(to right, var(--md-primary) calc(var(--at) * 100%), var(--rail) 0)
+    center / var(--run) max(8px, 1.4cqw) no-repeat;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.clip-bar input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  border-radius: 50%;
+  background: var(--md-on-surface);
+}
+.clip-bar input::-moz-range-thumb {
+  border: 0;
+  width: var(--thumb);
+  height: var(--thumb);
+  border-radius: 50%;
+  background: var(--md-on-surface);
+}
+.clip-bar :is(button, input):focus-visible {
+  outline: 3px solid var(--md-primary);
+  outline-offset: 3px;
+}
+.clip-time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* Slider on its own row; button and time stay left, clear of the deck's floating arrows. */
+@container (max-width: 440px) {
+  .clip-bar {
+    grid-template-columns: auto 1fr;
+    gap: 4px 14px;
+    margin-top: 4px;
+  }
+  .clip-bar input {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+}
+@media print {
+  .clip-bar {
+    display: none;
+  }
+}
+
+/* Drawings played by the clips (GroundClip, ButtonClip in Foundation.jsx). */
+.clip-ring {
+  fill: none;
+  stroke: var(--md-tertiary);
+  stroke-width: 6;
+}
+.clip-ring-halo {
+  fill: none;
+  stroke: var(--md-surface-container-lowest);
+  stroke-width: 12;
+}
+.clip-dot {
+  fill: var(--md-error);
+  stroke: var(--md-surface-container-lowest);
+  stroke-width: 3;
+}
+.clip-code {
+  fill: var(--md-inverse-surface);
+}
+.clip-code-text {
+  fill: var(--md-inverse-on-surface);
+  font-family: var(--mono);
+}
+.clip-d2 {
+  fill: var(--md-primary);
+}
+.clip-d2-text {
+  fill: var(--md-on-primary);
+  font-family: var(--mono);
+}
+.clip-new {
+  fill: var(--md-tertiary);
+}
+.clip-new-text {
+  fill: var(--md-on-tertiary);
+  font-family: var(--mono);
+}

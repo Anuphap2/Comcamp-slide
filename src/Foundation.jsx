@@ -1,5 +1,6 @@
 import './styles/foundation.css';
-import { useState } from 'react';
+import { useId, useState } from 'react';
+import { ClipPlayer } from './ClipPlayer.jsx';
 import { Syntax, Visual } from './SlideText.jsx';
 import { thaiKeep, thaiTree } from './thaiWrap.js';
 import { Board3DFigure } from './board3d/SlideBoard3D.jsx';
@@ -173,7 +174,7 @@ export function Strip({ compact = false }) {
 const navy = '#132a43',
   green = '#00685e';
 // `pad` grows the viewBox evenly so a tonal tile can bleed past the drawing.
-function Picture({ label, children, h = 390, pad = 0, box, className, onPointerLeave }) {
+export function Picture({ label, children, h = 390, pad = 0, box, className, onPointerLeave }) {
   return (
     <svg
       onPointerLeave={onPointerLeave}
@@ -191,7 +192,7 @@ function Picture({ label, children, h = 390, pad = 0, box, className, onPointerL
   );
 }
 // tone: hot = 5V, gnd = GND, sig = signal pin. Colours live in foundation.css.
-function Tag({ x, y, text, tone = 'hot', w = 136 }) {
+export function Tag({ x, y, text, tone = 'hot', w = 136 }) {
   return (
     <g className={`tag tag-${tone}`} transform={`translate(${x} ${y})`}>
       <rect x={-w / 2} y={-24} rx={24} width={w} height={48} />
@@ -231,7 +232,7 @@ function Power() {
     </Picture>
   );
 }
-function Resistor() {
+export function Resistor() {
   return (
     <g strokeLinecap="round">
       <path stroke="#6b7786" strokeWidth="7" d="M-90 0H90" />
@@ -242,7 +243,7 @@ function Resistor() {
     </g>
   );
 }
-function Lamp({ lit = false }) {
+export function Lamp({ lit = false }) {
   return (
     <g>
       {lit && (
@@ -271,7 +272,7 @@ function Lamp({ lit = false }) {
     </g>
   );
 }
-function Parts({ electric = false }) {
+export function Parts({ electric = false }) {
   return electric ? (
     <Picture className="pic" label="หลอด LED ขายาวเป็นขาบวก ขาสั้นเป็นขาลบ และตัวต้านทาน 330 โอห์ม">
       {[0, 274].map((x) => (
@@ -368,7 +369,21 @@ const flow = [
   'M397 285v24l-20-12Z',
   'M192 285v24l-20-12Z',
 ];
-function Circuit({ closed }) {
+// Switch arm from its pivot (x, y). Open tip at (dx, dy), closed tip level at `reach`;
+// `shut` runs from 0 (open) to 1 (closed).
+function armPath(x, y, dx, dy, reach, shut) {
+  const angle = Math.atan2(-dy, Math.abs(dx)) * (1 - shut);
+  const open = Math.hypot(dx, dy);
+  const length = open + (Math.abs(reach) - open) * shut;
+  const tipX = x + Math.sign(reach) * length * Math.cos(angle);
+  return `M${x} ${y}L${tipX.toFixed(2)} ${(y - length * Math.sin(angle)).toFixed(2)}`;
+}
+// `shut` moves the arm; `marks` sits on top of the wires.
+function Circuit({
+  closed,
+  shut = closed ? 1 : 0,
+  marks = closed && flow.map((d) => <path key={d} className="flow" d={d} />),
+}) {
   return (
     <Picture
       className="pic"
@@ -391,12 +406,12 @@ function Circuit({ closed }) {
       <path className="wire wire-gnd" d="M417 201V297H336 M208 297H143" />
       <path
         className={closed ? 'wire wire-on' : 'wire wire-gnd'}
-        d={closed ? 'M336 297H208' : 'M336 297L224 242'}
+        d={armPath(336, 297, -112, -55, -128, shut)}
       />
       {[208, 336].map((x) => (
         <circle key={x} className="node" cx={x} cy="297" r="10" />
       ))}
-      {closed && flow.map((d) => <path key={d} className="flow" d={d} />)}
+      {marks}
       <text className="mark-pos" x="370" y="172" fontSize="32">
         +
       </text>
@@ -407,6 +422,77 @@ function Circuit({ closed }) {
         {closed ? 'กดสวิตช์ · ไฟติด' : 'ไฟดับ'}
       </text>
     </Picture>
+  );
+}
+const LOOP = [
+  [143, 104], [417, 104], [417, 175], [470, 175], [470, 201],
+  [417, 201], [417, 297], [336, 297], [208, 297], [143, 297],
+];
+function along(points, distance) {
+  for (let i = 1; i < points.length; i++) {
+    const [x, y] = points[i - 1];
+    const [toX, toY] = points[i];
+    const length = Math.hypot(toX - x, toY - y);
+    if (distance <= length || i === points.length - 1) {
+      const part = distance / length;
+      return [x + (toX - x) * part, y + (toY - y) * part];
+    }
+    distance -= length;
+  }
+}
+const pathLength = (points) =>
+  points.slice(1).reduce((sum, [x, y], i) => sum + Math.hypot(x - points[i][0], y - points[i][1]), 0);
+const TO_CONTACT = pathLength(LOOP.slice(0, 8));
+// Both ends run on under the 5V and GND tags, so dots enter and leave the loop out of sight.
+const CURRENT = [[125, 104], ...LOOP.slice(1, -1), [125, 297]];
+const DOTS = 13;
+const DOT_GAP = pathLength(CURRENT) / DOTS;
+const DOT_SPEED = 80;
+// Everything except the tags, the resistor body and the lamp body.
+const OPEN_WIRE =
+  'M-18 -18H558V408H-18Z M0 80H119a24 24 0 0 1 0 48H0Z M0 273H119a24 24 0 0 1 0 48H0Z M202 85H324V123H202Z M452 152H514V224H452Z';
+function Current({ seconds }) {
+  const clip = useId();
+  return (
+    <g clipPath={`url(#${clip})`}>
+      <clipPath id={clip}>
+        <path clipRule="evenodd" d={OPEN_WIRE} />
+      </clipPath>
+      {Array.from({ length: DOTS }, (_, i) => {
+        const [x, y] = along(CURRENT, i * DOT_GAP + ((seconds * DOT_SPEED) % DOT_GAP));
+        return <circle key={i} className="clip-dot" cx={x} cy={y} r="8.5" />;
+      })}
+    </g>
+  );
+}
+// A finger tracing the wire, not current: one ring that stops at the open contact.
+function Finger({ part }) {
+  const [x, y] = along(LOOP, TO_CONTACT * part);
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <circle className="clip-ring-halo" r="21" />
+      <circle className="clip-ring" r="21" />
+    </g>
+  );
+}
+const between = (t, from, to) => Math.min(1, Math.max(0, (t - from) / (to - from)));
+export function GroundClip() {
+  return (
+    <ClipPlayer label="หาจุดขาดในวงจร LED">
+      {({ t, still }) => {
+        const closed = t >= 8.35;
+        return (
+          <Circuit
+            closed={closed}
+            shut={closed ? 1 : still ? 0 : between(t, 8, 8.35) ** 2}
+            marks={
+              closed ? <Current seconds={still ? 0 : t - 8.35} />
+              : t >= 1 && t < 8 && <Finger part={still ? 1 : between(t, 1, 6)} />
+            }
+          />
+        );
+      }}
+    </ClipPlayer>
   );
 }
 // Same hover band as Strip: a rail hole lights its whole rail, a middle hole its 5-hole row half.
@@ -526,6 +612,22 @@ export function Rails({ compact = false }) {
     </>
   );
 }
+function ButtonSwitch({ shut }) {
+  return (
+    <>
+      <Tag x={78} y={71} text="D2" tone="sig" w={112} />
+      <Tag x={462} y={71} text="GND" tone="gnd" w={112} />
+      <path className="wire wire-gnd" d="M134 71H208 M332 71H406" />
+      <path
+        className={shut === 1 ? 'wire wire-on' : 'wire wire-gnd'}
+        d={armPath(208, 71, 109, -52, 124, shut)}
+      />
+      {[208, 332].map((x) => (
+        <circle key={x} className="node" cx={x} cy={71} r={10} />
+      ))}
+    </>
+  );
+}
 function ReadButton() {
   return (
     <Picture
@@ -537,16 +639,7 @@ function ReadButton() {
       {[0, 1].map((down, i) => (
         <g key={i} transform={`translate(0 ${i * 195})`}>
           <rect className="parts-tile" x={-6} y={-6} width={552} height={187} rx={28} />
-          <Tag x={78} y={71} text="D2" tone="sig" w={112} />
-          <Tag x={462} y={71} text="GND" tone="gnd" w={112} />
-          <path className="wire wire-gnd" d="M134 71H208 M332 71H406" />
-          <path
-            className={down ? 'wire wire-on' : 'wire wire-gnd'}
-            d={down ? 'M208 71H332' : 'M208 71L317 19'}
-          />
-          {[208, 332].map((x) => (
-            <circle key={x} className="node" cx={x} cy={71} r={10} />
-          ))}
+          <ButtonSwitch shut={down} />
           <text className={down ? 'state state-on' : undefined} x="270" y={152} fontSize="31">
             {down ? 'กดปุ่ม  →  LOW (0)' : 'ปล่อยปุ่ม  →  HIGH (1)'}
           </text>
@@ -555,7 +648,76 @@ function ReadButton() {
     </Picture>
   );
 }
-function Signals() {
+// The arm starts down a moment early and touches exactly at 4 and 12 s, when D2 turns LOW.
+function buttonArm(t, still) {
+  if ((t >= 4 && t < 8) || t >= 12) return 1;
+  if (still) return 0;
+  // 0.99: contact is already broken at 8 s sharp.
+  if (t >= 8 && t < 8.3) return 0.99 * (1 - between(t, 8, 8.3)) ** 2;
+  return (t < 8 ? between(t, 3.7, 4) : between(t, 11.7, 12)) ** 2;
+}
+function ButtonFrame({ t, still }) {
+  const shut = buttonArm(t, still);
+  const pressed = shut === 1;
+  const d2 = pressed ? 'LOW' : 'HIGH';
+  const fixed = t >= 8;
+  const expected = fixed ? 'LOW' : 'HIGH';
+  const lit = d2 === expected;
+  // Highlight around the changed word lands from slightly oversize.
+  const pop = still || !fixed ? 1 : 1.35 - 0.35 * (1 - (1 - between(t, 8, 8.35)) ** 3);
+  return (
+    <Picture
+      className="pic"
+      box="-6 -6 552 468"
+      label={`${pressed ? 'กดปุ่ม' : 'ปล่อยปุ่ม'} D2 อ่านได้ ${d2} โค้ดตรวจหา ${expected} ${lit ? 'ไฟติด' : 'ไฟดับ'}`}
+    >
+      <rect className="parts-tile" x={-6} y={-6} width={552} height={162} rx={28} />
+      <ButtonSwitch shut={shut} />
+      <text x="270" y="133" fontSize="31">
+        {pressed ? 'กดปุ่ม' : 'ปล่อยปุ่ม'}
+      </text>
+
+      <rect className="clip-code" x={-6} y={164} width={552} height={112} rx={28} />
+      <g className="clip-code-text" fontSize="29" fontWeight="500" textAnchor="start">
+        <text x="20" y="209">pinMode(2, INPUT_PULLUP);</text>
+        <text x="20" y="254" xmlSpace="preserve">{'if (digitalRead(2) == '}</text>
+        <text x={fixed ? 467 : 472.4} y="254">)</text>
+      </g>
+      <g transform={`translate(${fixed ? 430 : 437.6} 244) scale(${pop})`} fontSize="29">
+        {fixed && <rect className="clip-new" x="-34" y="-20" width="68" height="40" rx="10" />}
+        <text className={fixed ? 'clip-new-text' : 'clip-code-text'} y="10" fontWeight={fixed ? 700 : 500}>
+          {expected}
+        </text>
+      </g>
+
+      <rect className="parts-tile" x={-6} y={284} width={552} height={178} rx={28} />
+      <text x="105" y="337" fontSize="29">
+        D2 อ่านได้
+      </text>
+      <rect className="clip-d2" x="22" y="361" width="166" height="72" rx="20" />
+      <text className="clip-d2-text" x="105" y="411" fontSize="40" fontWeight="700">
+        {d2}
+      </text>
+      <text x="293" y="337" fontSize="29">
+        โค้ดตรวจหา
+      </text>
+      <rect className={fixed ? 'clip-new' : 'clip-code'} x="210" y="361" width="166" height="72" rx="20" />
+      <text className={fixed ? 'clip-new-text' : 'clip-code-text'} x="293" y="411" fontSize="40" fontWeight="700">
+        {expected}
+      </text>
+      <g transform="translate(464 346) scale(0.72)">
+        <Lamp lit={lit} />
+      </g>
+      <text x="464" y="441" fontSize="29">
+        {lit ? 'ไฟติด' : 'ไฟดับ'}
+      </text>
+    </Picture>
+  );
+}
+export function ButtonClip() {
+  return <ClipPlayer label="กดปุ่มแล้วไฟดับ ผิดตรงไหน">{(frame) => <ButtonFrame {...frame} />}</ClipPlayer>;
+}
+export function Signals() {
   return (
     <Picture label="ตัวรับแสง LDR ตัวหมุนปรับค่า 10 กิโลโอห์ม และตัววัดอุณหภูมิความชื้น DHT11">
       {[0, 184, 368].map((x) => (
@@ -736,7 +898,7 @@ export const foundation = {
       <li>ไล่จาก 5V ผ่านหลอดไปหา GND</li>
       <li>หยุดที่วินาที 7 ชี้จุดที่ขาด แล้วทายว่าจะแก้อย่างไร</li>
     </ul>,
-    <video controls playsInline preload="metadata" aria-label="หาจุดขาดในวงจร LED" style={{width:'100%',maxHeight:'100%'}} src="images/ground.mp4" />,
+    <GroundClip />,
     'หยุดก่อนวินาทีที่ 8 ไล่จาก 5V ผ่านตัวต้านทานและ LED ไป GND แล้วเล่นต่อให้เห็นสวิตช์ปิดครบวง ถอด USB ก่อนแก้สายทุกครั้ง ในรูปเราเห็นเส้นทางครบ แต่บนแผงจริงมีทางเชื่อมซ่อนอยู่ใต้รู ลองดูว่ารูไหนถึงกัน',
   ),
   breadboard: step(
@@ -815,7 +977,7 @@ export const foundation = {
       <li>ใช้ปุ่มเดิม แต่เปลี่ยนจากพิมพ์ DOWN เป็นเปิดไฟ</li>
       <li>หยุดที่วินาที 7 เทียบค่าที่ D2 อ่านได้กับค่าที่โค้ดตรวจ</li>
     </ul>,
-    <video controls playsInline preload="metadata" aria-label="กดปุ่มแล้วไฟดับ ผิดตรงไหน" style={{width:'100%',maxHeight:'100%'}} src="images/button.mp4" />,
+    <ButtonClip />,
     'หยุดก่อนวินาทีที่ 8 ให้เด็กทาย แล้วเล่นต่อเพื่อเฉลย ถ้าต้องการให้ไฟติดเฉพาะตอนกด ใช้ if (digitalRead(2) == LOW) แล้วสั่งดับใน else ลองทายผลเมื่อปล่อยอีกครั้ง',
   ),
   'tinkercad-demo': step(
