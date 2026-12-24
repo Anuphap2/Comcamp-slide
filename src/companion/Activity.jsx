@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { Board3D } from '../board3d/Board3D.jsx';
 import { Board3DSheet } from '../board3d/Board3DSheet.jsx';
 import { boards } from './boards.js';
-import { Strip, Rails } from '../Foundation.jsx';
+import { Strip, Rails } from '../CircuitArt.jsx';
 
 const pinGroups = {
   'meet-board': ['USB', 'D2', 'GND2', 'GND', 'A0'],

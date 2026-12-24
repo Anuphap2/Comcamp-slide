@@ -244,9 +244,10 @@
 }
 .pin-picker button[aria-pressed=true] { color: var(--md-sys-color-on-primary); background: var(--md-sys-color-primary); }
 .pin-picker button:active, .lesson-list label:active { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
-/* Same breadboard drawings as the deck (Strip / Rails in Foundation.jsx), on companion tokens. */
+/* Drawings shared with the deck (CircuitArt.jsx), on companion tokens. */
 .cmp-bb {
   margin: 0;
+  --md-surface-container: var(--md-sys-color-surface-container);
   --md-surface-container-high: var(--md-sys-color-surface-container-high);
   --md-outline-variant: var(--md-sys-color-outline-variant);
   --md-primary: var(--md-sys-color-primary);
