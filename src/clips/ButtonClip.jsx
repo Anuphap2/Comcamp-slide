@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import { ButtonSwitch, Lamp, Picture } from '../CircuitArt.jsx';
 import { ClipPlayer } from '../ClipPlayer.jsx';
-import { Question, Ripple, Swap, mover, out, push, spring } from './motion.jsx';
+import { Clock, Question, Ripple, Swap, mover, out, push, spring } from './motion.jsx';
 
 const linear = (x) => x;
 const clamp = (x) => Math.min(Math.max(x, 0), 1);
@@ -196,6 +196,7 @@ function ButtonFrame({ t, left, still }) {
       </g>
 
       {curtain > 0 && <g opacity={curtain}>{TILES}</g>}
+      <Clock t={t} x="22" y="30" />
     </Picture>
   );
 }

@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import { Circuit } from '../CircuitArt.jsx';
 import { ClipPlayer } from '../ClipPlayer.jsx';
-import { Question, Ripple, Swap, inOut, mover, push, spring } from './motion.jsx';
+import { Clock, Question, Ripple, Swap, inOut, mover, push, spring } from './motion.jsx';
 
 const LOOP = [
   [143, 104], [417, 104], [417, 175], [470, 175], [470, 201],
@@ -143,6 +143,7 @@ function GroundFrame({ t, left, still }) {
 
   const marks = (
     <>
+      <Clock t={t} x="8" y="24" />
       {current > 0 && <Current run={run} opacity={current} />}
       <Tick x={326} y={84} show={move(2, 0.25) - gone} />
       <Tick x={514} y={152} show={move(3.75, 0.25) - gone} />

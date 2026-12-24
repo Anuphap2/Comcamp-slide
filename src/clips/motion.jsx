@@ -31,6 +31,13 @@ export function Question({ x, y, left = 1, ask = 1, show = 1 }) {
   );
 }
 
+// The second the clip is at. The speaker scripts say where to stop by this number.
+export const Clock = ({ t, x, y }) => (
+  <text className="clip-time" x={x} y={y} textAnchor="start">
+    วินาที {Math.floor(t)}
+  </text>
+);
+
 // Words that change: the old ones leave upwards before the new ones arrive. `by` runs 0 to 1.
 export function Swap({ by, from, to, ...text }) {
   const away = by < 0.5 ? -2 * by : 2 - 2 * by;

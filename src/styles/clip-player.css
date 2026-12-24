@@ -47,6 +47,10 @@
   stroke: var(--md-primary);
   stroke-width: 5;
 }
+.clip-time {
+  fill: var(--md-on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
 
 /* Slide 11: GroundClip. */
 .clip-trail {
