@@ -11,7 +11,7 @@ M3 `SchemeFidelity` from ComCamp green `#22d31e` (material-color-utilities). The
 | Role | Light | Dark | Used for |
 |---|---|---|---|
 | primary | `#006e02` | `#4bf03e` | filled buttons, FAB, progress, checked boxes |
-| primary-container | `#22d31e` | `#22d31e` | live chip, loading indicator, notice icon |
+| primary-container | `#22d31e` | `#22d31e` | live chip, waiting robot's cookie, notice icon |
 | secondary-container | `#9cf587` | `#016302` | tonal buttons, current checklist row, progress track |
 | error-container | `#ffdad6` | `#93000a` | safety warnings (3.3 V, unplug USB) |
 | surface | `#f2fde9` | `#0d160b` | page, `theme-color` |
@@ -38,13 +38,13 @@ Corner scale: 8 (chips), 12, 16 (cards inside cards, warnings, tonal buttons), 2
 
 ## Motion
 
-Spring curves approximate M3 Expressive: `--md-spring-fast-spatial` (overshoot, for small entrances such as the FAB and step text), `--md-spring-default-spatial` (progress, board zoom), and `--md-spring-fast-effects` (colour and opacity, no overshoot). `prefers-reduced-motion` turns off the wave, the morph, the ping, and the draw-on, and makes transitions instant.
+Spring curves approximate M3 Expressive: `--md-spring-fast-spatial` (overshoot, for small entrances such as the FAB and step text), `--md-spring-default-spatial` (progress, board zoom), and `--md-spring-fast-effects` (colour and opacity, no overshoot). `prefers-reduced-motion` turns off the wave, the morph, the ping, and the draw-on, stands the waiting robot still, and makes transitions instant.
 
 ## Components
 
 - **App bar**: "หน้า n จาก N", a status chip (connecting, connected, live, rewinding, reconnecting), and the slide title, clamped to 2 lines. The bar switches to the `surface-container` tone on scroll.
 - **Lesson progress (signature)**: a wavy linear indicator. It waves while the phone follows the presenter and goes flat when rewound. A dot marks where the presenter is.
-- **Loading indicator**: a shape that morphs through 72-point polar blobs (SMIL) on a primary-container circle.
+- **Waiting robot** (`WaitingBot.jsx`, `bot.css`): the loading indicator, with a character on it. A primary-container cookie changes between four M3 shapes on the M3 loading indicator's spring. While the phone connects it never rests, and the robot looks around with a ping on its antenna. Once connected, the ping becomes a heart and the robot waves, looks or hops every 5 s. Flat tones only: no outlines, no gradients.
 - **Dock**: a floating toolbar with slide prev/next icon buttons. "Next" is disabled at the presenter's slide. An extended FAB, "กลับไปหน้าวิทยากร · n", appears only when rewound.
 - **Wiring player**:
   - Stage: the board photo zooms 1.55× toward the pin, with the pan clamped to the photo edges. The wire draws on, and the pin pings.

@@ -6,6 +6,7 @@ import { content } from './content/index.js';
 import { WiringPlayer } from './WiringPlayer.jsx';
 import { Fallback } from './Fallback.jsx';
 import { pitchMinutes } from './PitchTimer.jsx';
+import { WaitingBot } from './WaitingBot.jsx';
 import { Icon } from './icons.jsx';
 
 const BASE_BACKOFF = 1000;
@@ -311,58 +312,11 @@ function Waiting({ connected }) {
   }, []);
   return (
     <section className="cmp-waiting" role="status">
-      <WaitingBot />
+      <WaitingBot connected={connected} />
       <h2>{connected ? 'รอวิทยากรเริ่มสไลด์' : 'กำลังเข้าห้อง'}</h2>
       <p>เปิดหน้านี้ไว้ได้เลย สไลด์จะเปลี่ยนตามวิทยากร</p>
       {long && <p>ถ้ารอนาน ลองสแกน QR ใหม่</p>}
     </section>
-  );
-}
-
-function WaitingBot() {
-  return (
-    <svg className="cmp-bot" viewBox="0 0 200 170" aria-hidden="true">
-      <defs>
-        <radialGradient id="bot-shell" cx=".38" cy=".22" r=".82">
-          <stop stopColor="#fff" />
-          <stop offset=".68" stopColor="#e6ffef" />
-          <stop offset="1" stopColor="#8ac7ae" />
-        </radialGradient>
-        <linearGradient id="bot-screen" x2="0" y2="1">
-          <stop stopColor="#203c37" />
-          <stop offset="1" stopColor="#071715" />
-        </linearGradient>
-      </defs>
-      <ellipse className="bot-shadow" cx="100" cy="156" rx="33" ry="4" fill="currentColor" opacity=".14" />
-      <g fill="var(--md-sys-color-primary)">
-        <path className="bot-star" d="M34 36q1 10 9 11-8 1-9 11-1-10-9-11 8-1 9-11" />
-        <path className="bot-star" d="M163 28q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8" />
-      </g>
-      <g className="bot-float" fill="url(#bot-shell)" stroke="#598e78" strokeWidth="1">
-        <ellipse cx="100" cy="114" rx="30" ry="24" />
-        <path d="M94 123h12" stroke="#197652" strokeWidth="5" strokeLinecap="round" />
-        <ellipse cx="57" cy="116" rx="9" ry="15" transform="rotate(32 57 116)" />
-        <g className="bot-wave">
-          <ellipse cx="145" cy="114" rx="9" ry="15" transform="rotate(-30 145 114)" />
-        </g>
-        <g className="bot-head">
-          <path d="M100 44V30" strokeWidth="4" />
-          <circle cx="100" cy="24" r="7" fill="#8cef87" />
-          <circle cx="98" cy="22" r="2" fill="white" stroke="none" />
-          <rect x="39" y="64" width="122" height="28" rx="11" fill="#6bcd99" />
-          <rect x="46" y="38" width="108" height="76" rx="34" />
-          <rect x="55" y="49" width="90" height="54" rx="24" fill="url(#bot-screen)" />
-          <g className="bot-face" fill="#a4ffcd" stroke="none">
-            <g className="bot-eyes">
-              <rect x="77" y="64" width="10" height="19" rx="5" />
-              <rect x="113" y="64" width="10" height="19" rx="5" />
-            </g>
-            <path d="M94 82q6 7 12 0" fill="none" stroke="#a4ffcd" strokeWidth="3" strokeLinecap="round" />
-            <path d="M70 84h5m50 0h5" stroke="#ffa6a8" strokeWidth="4" strokeLinecap="round" />
-          </g>
-        </g>
-      </g>
-    </svg>
   );
 }
 

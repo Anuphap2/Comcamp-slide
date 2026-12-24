@@ -497,53 +497,6 @@ strong {
   color: var(--md-sys-color-on-surface-variant);
 }
 
-.cmp-bot {
-  width: min(204px, 65vw, 28svh);
-  height: auto;
-}
-.cmp-bot .bot-head { transform-origin: 100px 96px; }
-.cmp-bot .bot-wave { transform-origin: 136px 105px; }
-.cmp-bot :is(.bot-eyes, .bot-star, .bot-shadow) {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .bot-float { animation: bot-float 3s ease-in-out infinite; }
-  .bot-shadow { animation: bot-shadow 3s ease-in-out infinite; }
-  .bot-head { animation: bot-tilt 9s ease-in-out infinite; }
-  .bot-face { animation: bot-look 9s ease-in-out infinite; }
-  .bot-eyes { animation: bot-blink 9s linear infinite; }
-  .bot-wave { animation: bot-wave 9s ease-in-out infinite; }
-  .bot-star { animation: bot-twinkle 3s ease-in-out infinite; }
-  .bot-star + .bot-star { animation-delay: -1.5s; }
-}
-@keyframes bot-float { 50% { transform: translateY(-9px); } }
-@keyframes bot-shadow { 50% { transform: scaleX(.76); opacity: .07; } }
-@keyframes bot-tilt {
-  16%, 40%, 64%, 91% { transform: rotate(0); }
-  24%, 34% { transform: rotate(-7deg); }
-  72%, 84% { transform: rotate(6deg); }
-}
-@keyframes bot-look {
-  15%, 39%, 62%, 89% { transform: translate(0); }
-  19%, 33% { transform: translate(-5px, -3px); }
-  67%, 82% { transform: translate(4px, -1px); }
-}
-@keyframes bot-blink {
-  10%, 12%, 47%, 49%, 51%, 53%, 86%, 88% { transform: scaleY(1); }
-  11%, 48%, 52%, 87% { transform: scaleY(.12); }
-}
-@keyframes bot-wave {
-  64%, 91% { transform: translate(0) rotate(0); }
-  71%, 78%, 85% { transform: translate(25px, -17px) rotate(-105deg); }
-  74.5%, 81.5% { transform: translate(25px, -17px) rotate(-67deg); }
-}
-@keyframes bot-twinkle {
-  0%, 100% { transform: scale(.45); opacity: .22; }
-  50% { transform: scale(1); opacity: .95; }
-}
-
 /* Fallback slide card */
 .cmp-fallback {
   display: grid;
