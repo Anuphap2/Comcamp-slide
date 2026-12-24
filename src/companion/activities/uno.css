@@ -1,0 +1,119 @@
+/* Slides 20-34 (uno.jsx). Raw hex: only real parts and real lights. */
+.act.peek, .act.bell, .act.servo, .act.tap, .act.lock { padding: 12px; }
+.bell .lesson-code, .lock .lesson-code { padding-block: 10px; line-height: 1.5; }
+
+/* ButtonPeek. A lab page is dark in both themes but inherits some light-theme tokens, so the
+   GND wire, the gap and the labels are mixed from --ink. */
+.peek-pair { display: grid; grid-template-columns: minmax(0, 13fr) minmax(0, 11fr); gap: 10px; align-items: stretch; }
+.peek .cmp-bb { --md-outline-variant: color-mix(in srgb, var(--ink) 26%, transparent); align-self: center; }
+.peek-strip { fill: var(--accent); }
+.peek-wire { fill: none; stroke: var(--accent); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.peek-wire-gnd { stroke: var(--ink); }
+[data-linked=true] .peek-wire { stroke: var(--accent); }
+.peek-empty { fill: none; stroke: var(--ink); stroke-width: 4; stroke-dasharray: 8 6; }
+.peek-tag rect { fill: var(--accent); }
+.peek-tag text { fill: var(--md-sys-color-on-primary); }
+.peek-tag-gnd rect { fill: var(--ink); }
+.peek-tag-gnd text { fill: var(--panel); }
+.peek .bw-cap { transform-origin: 165px 200px; }
+.peek [data-down=true] .bw-cap { transform: scale(.88); }
+.peek-serial {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: 8px 12px;
+  border-radius: var(--md-shape-lg);
+  background: var(--md-sys-color-surface-container-high);
+}
+.peek-serial > span { font-size: .8125rem; color: var(--soft); white-space: nowrap; }
+/* Newest line at the bottom; older ones leave through the top edge. */
+.peek-serial > div { display: grid; align-items: end; height: 132px; overflow: hidden; }
+.peek-serial pre { margin: 0; font: 600 1rem/22px ui-monospace, Consolas, monospace; }
+
+/* BellState */
+.bell { gap: 10px; }
+.bell-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.bell-top svg { flex: 0 1 108px; min-width: 0; overflow: visible; }
+.bell-top text { fill: var(--ink); }
+.bell-lcd {
+  flex: none;
+  margin: 0;
+  padding: 7px 9px;
+  border: 4px solid #1c2b26;
+  border-radius: 8px;
+  background: #b5d334;
+  color: #17240a;
+  font: 700 1rem/1.35 ui-monospace, Consolas, monospace;
+}
+.bell-led circle { fill: color-mix(in srgb, var(--light) 25%, var(--panel)); stroke: var(--soft); stroke-width: 1.5; }
+.bell-led path { display: none; stroke: var(--light); stroke-width: 3; stroke-linecap: round; }
+.bell-led[data-on=true] circle { fill: var(--light); }
+.bell-led[data-on=true] path { display: block; }
+.bell-buzzer { fill: #24374b; stroke: var(--soft); stroke-width: 1.5; }
+.bell-wave { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+.bell .wp-btn, .tap .wp-btn { flex: 1; min-height: 48px; padding-inline: 8px; }
+
+/* ServoAngle; Bolt's steel and servo are reused by Door. */
+.bolt { display: block; width: 100%; }
+.bolt text { fill: var(--ink); }
+.bolt-door { fill: var(--md-sys-color-surface-container-highest); }
+.bolt-frame { fill: var(--md-sys-color-outline-variant); }
+.bolt-hole { fill: var(--md-sys-color-surface); }
+.bolt-servo { fill: #2563c9; stroke: #173f85; stroke-width: 2; }
+.bolt-tab { fill: #173f85; }
+.bolt-steel { fill: #a7b2bc; stroke: #56626e; stroke-width: 2; }
+.bolt-slot { fill: none; stroke: #56626e; stroke-width: 6; }
+.bolt-arm { stroke: #fff; stroke-width: 13; stroke-linecap: round; }
+.bolt-pin, .bolt-hub { fill: #24374b; }
+
+/* CardTap */
+.tap > svg { display: block; width: 100%; }
+.tap text { fill: var(--ink); }
+.tap-reader { fill: #1f4f9c; }
+.tap .tap-reader ~ text { fill: #fff; }
+.tap-coil { fill: none; stroke: #fff; stroke-width: 2; opacity: .75; }
+.tap-pins { stroke: #e3b94f; stroke-width: 8; stroke-dasharray: 8 4.8; }
+.tap-list { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; margin: 0; padding-inline: 4px; }
+.tap-list dt { color: var(--soft); }
+.tap-list dd { display: flex; justify-content: space-between; gap: 8px; margin: 0; font: 600 1rem/1.7 ui-monospace, Consolas, monospace; }
+.tap-list :is(b, output) { font-family: var(--md-font); }
+.tap-list b { color: var(--accent); }
+.tap-list [data-match=false] b { color: var(--md-sys-color-error); }
+.tap-chip { flex: none; width: 24px; height: 16px; border-radius: 4px; box-shadow: 0 0 0 1.5px #24374b; }
+
+/* Door, drawn locked; [data-open] turns the arm, pulls the bolt and swings the leaf. */
+.door-frame { fill: var(--md-sys-color-outline); }
+.door-way { fill: var(--md-sys-color-surface); }
+.door-panel { fill: var(--md-sys-color-secondary-container); }
+.door-knob { fill: var(--md-sys-color-on-secondary-container); }
+.door-arm { stroke: #fff; stroke-width: 7; stroke-linecap: round; transform-origin: 44px 65px; }
+.door-leaf { transform-origin: 108px 81px; }
+.door[data-open=true] .door-arm { transform: rotate(90deg); }
+.door[data-open=true] .door-bolt { transform: translateX(14px); }
+.door[data-open=true] .door-leaf { transform: scaleX(.36) skewY(-4deg); }
+
+/* AutoLock */
+.lock { gap: 8px; }
+.lock-top { display: grid; grid-template-columns: 58px 1fr; gap: 14px; align-items: center; }
+.lock-top svg { display: block; width: 100%; }
+.lock .act-say { min-height: 4.8em; display: grid; align-content: center; }
+.span { display: grid; grid-template-columns: 1fr auto; font: 600 .9375rem/1.4 ui-monospace, Consolas, monospace; }
+.span b { font-variant-numeric: tabular-nums; }
+.span i { --bar: var(--soft); grid-column: 1 / -1; height: 10px; border-radius: 3px; background: linear-gradient(var(--bar) 0 0) no-repeat color-mix(in srgb, var(--soft) 18%, transparent); }
+.span[data-ours=true] i { --bar: var(--accent); }
+.lock-now { display: grid; grid-template-columns: auto 1fr 7ch; align-items: center; gap: 10px; font: 700 .9375rem ui-monospace, Consolas, monospace; }
+.lock-now b { text-align: end; white-space: nowrap; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* One row up per print: a column of equal digits would otherwise look frozen. */
+  .peek-serial pre { animation: peek-line 150ms linear; }
+  /* chirp 150 ms, pause 60, chirp 220. */
+  .bell-wave { animation: bell-wave 430ms linear forwards; }
+  .tap-card { animation: tap-card 240ms var(--md-spring-fast-effects); }
+  .door-arm, .door-bolt { transition: transform 220ms 240ms; }
+  .door-leaf { transition: transform 260ms var(--md-spring-fast-effects); }
+  .door[data-open=true] :is(.door-arm, .door-bolt) { transition-delay: 120ms; }
+  .door[data-open=true] .door-leaf { transition-delay: 320ms; }
+}
+@keyframes peek-line { from { transform: translateY(22px); } }
+@keyframes bell-wave { 0%, 35% { opacity: 1; } 36%, 48% { opacity: 0; } 49%, 99% { opacity: 1; } to { opacity: 0; } }
+@keyframes tap-card { from { transform: translate(20px, 70px); opacity: 0; } }
