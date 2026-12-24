@@ -26,7 +26,7 @@ The phone does not mirror the slide. It is the hands-on layer of the same moment
 ## Capabilities and Constraints
 - Thai-language UI throughout; technical tokens (pin names, `INPUT_PULLUP`, `3V3`) stay in Latin script.
 - Static hosting on GitHub Pages; no backend except Firebase RTDB (REST + SSE, no SDK).
-- The companion bundle must stay light (currently ~251 KB JS) and must not import deck code.
+- The companion bundle must stay light (currently ~415 KB JS, 129 KB gzipped) and must not import deck code. Drawings and demos that both sides use live in their own files, such as `src/CircuitArt.jsx` and `src/RuleDemo.jsx`.
 - Wiring content is keyed by slide id in `src/companion/content/`; pin coordinates live in `src/companion/boards.js`; optimized 3D models with `PIN_*` anchors exist (`ArduinoR3_web.glb`, `esp8266_web.glb`).
 - Wake lock keeps the screen on; reconnects with backoff when the network drops.
 

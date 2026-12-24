@@ -1,0 +1,129 @@
+/* Waiting-room robot (WaitingBot.jsx). Flat M3 tones, no outlines or gradients.
+   Everything but the shell keeps its colour in both schemes, because the seed green does too. */
+.cmp-bot {
+  --bot-shell: var(--md-sys-color-surface-container-lowest);
+  display: grid;
+  width: min(216px, 60vw, 32svh);
+}
+@media (prefers-color-scheme: dark) {
+  .cmp-bot { --bot-shell: var(--md-sys-color-inverse-surface); }
+}
+.cmp-bot svg {
+  grid-area: 1 / 1;
+  width: 100%;
+  overflow: visible;
+}
+
+.bot-plate { fill: var(--md-sys-color-primary-container); }
+.bot-shell, .bot-face { fill: var(--bot-shell); }
+.bot-part { fill: var(--md-sys-color-on-primary-container); }
+.bot-shadow, .bot-shade { fill: var(--md-sys-color-on-primary-container); }
+.bot-shadow { opacity: .28; }
+.bot-shade { opacity: .18; }
+.bot-tip, .bot-cheek { fill: var(--md-sys-color-tertiary-container); }
+.bot-chest, .bot-stem, .bot-line, .bot-ping {
+  fill: none;
+  stroke-linecap: round;
+}
+.bot-chest {
+  stroke: var(--md-sys-color-primary-container);
+  stroke-width: 5.5;
+}
+.bot-stem {
+  stroke: var(--md-sys-color-on-primary-container);
+  stroke-width: 6.5;
+}
+.bot-line {
+  stroke: var(--bot-shell);
+  stroke-width: 5;
+}
+.bot-joy .bot-line { stroke-width: 8; }
+.bot-ping {
+  stroke: var(--md-sys-color-tertiary-container);
+  stroke-width: 3;
+}
+.bot-joy, .bot-ping { opacity: 0; }
+
+/* Joints, in viewBox units. */
+.bot-hop { transform-origin: 100px 190px; }
+.bot-head { transform-origin: 100px 134px; }
+.bot-antenna { transform-origin: 100px 52px; }
+.bot-hand { transform-origin: 152px 156px; }
+.bot-wag { transform-origin: 159px 171px; }
+.bot-joy, .bot-calm { transform-origin: 100px 92px; }
+.bot-eyes, .bot-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bot-figure { animation: bot-bob 1.9s ease-in-out infinite alternate; }
+  .bot-shadow { animation: bot-shadow 1.9s ease-in-out infinite alternate; }
+  .bot-eyes { animation: bot-blink 4.6s linear infinite; }
+  .bot-ping { animation: bot-ping 1.3s ease-out infinite; }
+  .bot-tip { animation: bot-pop var(--md-dur-fast) var(--md-spring-fast-spatial); }
+
+  /* Poses. Transitions, so one pose can cut in on another. */
+  :is(.bot-head, .bot-hand, .bot-face) {
+    transition: transform var(--md-dur-default) var(--md-spring-default-spatial);
+  }
+  /* The antenna is whippier than the head it stands on. */
+  .bot-antenna { transition: transform 700ms var(--md-spring-fast-spatial); }
+  :is(.bot-joy, .bot-calm) {
+    transition: opacity var(--md-dur-effects) var(--md-spring-fast-effects), transform var(--md-dur-fast) var(--md-spring-fast-spatial);
+  }
+  .bot-joy { transform: scale(.85); }
+}
+
+[data-act='left'] .bot-head { transform: rotate(-6deg); }
+[data-act='left'] .bot-face { transform: translate(-8px, -3px); }
+[data-act='left'] .bot-antenna { transform: rotate(7deg); }
+[data-act='right'] .bot-head { transform: rotate(6deg); }
+[data-act='right'] .bot-face { transform: translate(8px, -3px); }
+[data-act='right'] .bot-antenna { transform: rotate(-7deg); }
+
+[data-act='wave'] .bot-head { transform: rotate(-6deg); }
+[data-act='wave'] .bot-antenna { transform: rotate(7deg); }
+[data-act='wave'] .bot-hand { transform: translate(23px, -27px) rotate(46deg); }
+[data-act='wave'] .bot-wag { animation: bot-wag 300ms ease-in-out 200ms 6 alternate; }
+/* Keeps bot-pop in the list: connecting ends with the heart popping in, and the wave starts then too. */
+[data-act='wave'] .bot-tip {
+  animation: bot-pop var(--md-dur-fast) var(--md-spring-fast-spatial), bot-beat 900ms var(--md-spring-fast-effects) 400ms 2;
+}
+:is([data-act='wave'], [data-act='hop']) .bot-joy {
+  opacity: 1;
+  transform: none;
+}
+:is([data-act='wave'], [data-act='hop']) .bot-calm { opacity: 0; }
+
+[data-act='hop'] .bot-hop { animation: bot-hop 1.1s; }
+[data-act='hop'] .bot-antenna { animation: bot-whip 1.1s; }
+
+@keyframes bot-bob { to { transform: translateY(-3%); } }
+@keyframes bot-shadow { to { transform: scaleX(.82); } }
+@keyframes bot-blink {
+  0%, 60%, 64%, 94%, 100% { transform: none; }
+  62%, 97% { transform: scaleY(.1); }
+}
+@keyframes bot-ping {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: scale(2.6); }
+}
+@keyframes bot-pop { from { transform: scale(.5); } }
+@keyframes bot-beat {
+  20% { transform: scale(1.28); }
+  40% { transform: scale(1); }
+  60% { transform: scale(1.18); }
+}
+@keyframes bot-wag { to { transform: rotate(-34deg); } }
+/* Crouch, leap, land, settle. */
+@keyframes bot-hop {
+  0% { animation-timing-function: ease-out; }
+  18% { transform: scale(1.05, .92); animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
+  44% { transform: translateY(-24px) scale(.97, 1.04); animation-timing-function: cubic-bezier(.6, 0, .8, .2); }
+  66% { transform: scale(1.06, .91); animation-timing-function: var(--md-spring-default-spatial); }
+}
+@keyframes bot-whip {
+  44% { transform: rotate(-9deg); }
+  66% { transform: rotate(8deg); animation-timing-function: var(--md-spring-fast-spatial); }
+}

@@ -300,11 +300,6 @@ body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
   color: var(--md-on-error-container);
 }
 
-/* Slides 5–6 (#kit-basics, #kit-sensors): each part sits on its own M3 surface tile. */
-.parts-tile {
-  fill: var(--md-surface-container);
-}
-
 /* Slide 4 (#meet-board): photo on a tonal surface container with margin callouts. */
 .foundation#meet-board figure svg {
   overflow: visible;
@@ -341,67 +336,13 @@ body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
   text-anchor: middle;
 }
 
-/* Slides 7–16: shared SVG parts. Hot = 5V, gnd = GND, sig = signal pin, on = closed/active. */
-.pic {
-  fill: var(--md-on-surface);
-}
-.tag rect {
-  fill: var(--tag-bg);
-}
-.tag text {
-  fill: var(--tag-fg);
-}
-.tag-hot,
+/* Slide 7 (#uno-power): pin leaders over the photo. */
 .pin-hot {
-  --tag-bg: var(--md-error);
-  --tag-fg: var(--md-on-error);
   --pin: var(--md-error);
 }
-.tag-gnd,
 .pin-gnd {
-  --tag-bg: var(--md-inverse-surface);
-  --tag-fg: var(--md-inverse-on-surface);
   --pin: var(--md-inverse-surface);
 }
-.tag-sig {
-  --tag-bg: var(--md-primary);
-  --tag-fg: var(--md-on-primary);
-}
-.wire {
-  fill: none;
-  stroke-width: 7;
-  stroke-linecap: round;
-}
-.wire-hot {
-  stroke: var(--md-error);
-}
-.wire-gnd {
-  stroke: var(--md-inverse-surface);
-}
-.wire-on {
-  stroke: var(--md-primary);
-  stroke-width: 8;
-}
-.node {
-  fill: var(--md-inverse-surface);
-}
-.node-hot {
-  fill: var(--md-error);
-}
-.flow {
-  fill: var(--md-error);
-}
-.mark-pos {
-  fill: var(--md-error);
-}
-.state-on {
-  fill: var(--md-primary);
-}
-.state-off {
-  fill: var(--md-error);
-}
-
-/* Slide 7 (#uno-power): pin leaders over the photo. */
 .pin-halo,
 .pin-line {
   fill: none;
@@ -421,38 +362,6 @@ body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
   stroke-width: 3;
 }
 
-/* Slides 11–12 (#breadboard, #power-rails): board body, strips and holes. */
-.bb-body {
-  fill: var(--md-surface-container-high);
-}
-.bb-gap {
-  fill: var(--md-outline-variant);
-}
-.bb-link {
-  fill: var(--md-primary);
-}
-.bb-hole {
-  fill: var(--md-on-surface-variant);
-}
-.bb-hole-on {
-  fill: var(--md-on-primary);
-}
-.bb-hole-probe {
-  fill: var(--md-tertiary);
-}
-/* Slide 11: hover/tap a hole and the strip it belongs to lights up (Strip in Foundation.jsx). */
-.bb-art .bb-hit {
-  fill: transparent;
-  cursor: pointer;
-}
-.bb-art .bb-hit:focus-visible {
-  outline: none;
-  stroke: var(--md-primary);
-  stroke-width: 3;
-}
-.bb-art .bb-hole {
-  transform: none; /* demos.css .bb-hole:hover scales the HTML demo holes */
-}
 /* Code the slide's cues point at (Syntax `marks`, SlideText.jsx). */
 .code-mark {
   background: rgb(251 192 45 / 0.5);
@@ -464,43 +373,6 @@ body:has(:is(.foundation, .teaching).scene-on) .deck-progress-bar {
 :is(.foundation, .teaching) .code-mark [class] {
   color: #fff;
   font-weight: 700;
-}
-.bb-note {
-  margin-top: 1cqw;
-  text-align: center;
-  font-size: 1.5cqw;
-  font-weight: 500;
-  color: var(--md-on-surface-variant);
-}
-@media screen and (max-width: 680px) and (orientation: portrait) {
-  .bb-note {
-    margin-top: 2.5cqw;
-    font-size: 3.6cqw;
-  }
-}
-.bb-hover {
-  fill: #fbc02d;
-  opacity: 0.5;
-  pointer-events: none;
-  animation: bb-pulse 1.6s ease-in-out infinite;
-}
-@keyframes bb-pulse {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 0.2; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .bb-hover {
-    animation: none;
-  }
-}
-.bb-label {
-  fill: var(--md-on-surface);
-}
-.rail-pos {
-  fill: var(--md-error);
-}
-.rail-pos-line {
-  stroke: var(--md-error);
 }
 
 /* Slide 16 (#tinkercad-demo): simulator window mock-up. */

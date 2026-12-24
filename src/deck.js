@@ -31,7 +31,6 @@ function showSlide(target, updateAddress = true) {
   const replay = next !== state.index || active.hidden || !active.classList.contains('scene-on');
   const back = next < state.index;
   if (replay) {
-    active.querySelectorAll('video').forEach(video => video.pause());
     active.hidden = true;
     active.classList.remove('scene-on');
   }
@@ -238,7 +237,7 @@ function handleKeys(event) {
   const target = event.target;
   if (target?.matches?.('input[type="range"]')) {
     if (/^(Arrow|Home$|End$)/.test(key)) return;
-  } else if (['INPUT', 'TEXTAREA', 'SELECT', 'VIDEO'].includes(target?.tagName)) return;
+  } else if (['INPUT', 'TEXTAREA', 'SELECT'].includes(target?.tagName)) return;
   if ((key.toLowerCase() === 'q' || key === 'ๆ' || code === 'KeyQ') && !event.repeat) {
     audience.close();
     qrOverlay.toggle();

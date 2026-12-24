@@ -1,23 +1,25 @@
 import { thaiKeep } from '../thaiWrap.js';
+import { Breadboard, Buzzer, JumperWire, PushButton } from '../CircuitArt.jsx';
 import { Icon } from './icons.jsx';
 import { Activity } from './Activity.jsx';
+import { PartCard } from './activities/kit.jsx';
 import { IdeaWorkshop, PromptWorkshop } from './IdeaWorkshop.jsx';
 import { PitchTimer } from './PitchTimer.jsx';
+import { Snippet } from './Snippet.jsx';
 import './lesson.css';
 
-// Keep source text intact, including whitespace, when students copy a snippet.
-const tokens = /(\/\/[^\n]*|"[^"\n]*"|\b(?:const|char|int|bool|void|if|else|true|false|HIGH|LOW)\b|\b\d+\b|\b\w+(?=\())/g;
-function Snippet({ code, marks = [] }) {
-  return <pre className="lesson-code"><code>{code.split(tokens).map((part, i) => {
-    if (i % 2 === 0) return part;
-    if (marks.includes(part)) return <mark key={i}>{part}</mark>;
-    const tone = part.startsWith('//') ? 'comment' : /^["0-9]/.test(part) ? 'value' : 'keyword';
-    return <span key={i} className={tone}>{part}</span>;
-  })}</code></pre>;
-}
+// Checklists of real parts: a picture to hold against the thing on the table.
+const partArt = {
+  'kit-basics': [
+    <PartCard box="-15 1 270 180"><JumperWire /></PartCard>,
+    <PartCard box="-112 -71 225 150"><PushButton /></PartCard>,
+    <PartCard box="-112 -70 225 150"><Buzzer /></PartCard>,
+    <PartCard box="-112 -75 225 150"><g transform="rotate(-90)"><Breadboard /></g></PartCard>,
+  ],
+};
 
-function Tasks({ steps, done = [], setDone }) {
-  return <div className="lesson-list">
+function Tasks({ steps, art, done = [], setDone }) {
+  return <div className={art ? 'lesson-list lesson-list--parts' : 'lesson-list'}>
     {steps.length > 1 && <div className="lesson-progress">
       <div role="status">
         <strong>{done.length === steps.length ? 'เช็กครบแล้ว' : 'เช็กลิสต์'}</strong>
@@ -28,6 +30,7 @@ function Tasks({ steps, done = [], setDone }) {
       </div>
     </div>}
     {steps.map((step, i) => <label key={i}>
+      {art?.[i]}
       <input type="checkbox" checked={done.includes(i)} onChange={e => setDone(e.target.checked ? [...done, i] : done.filter(n => n !== i))} />
       {Array.isArray(step)
         ? <span><strong>{thaiKeep(step[0])}</strong>{thaiKeep(step[1])}</span>
@@ -83,13 +86,13 @@ export function Lesson({ id, item, answer, onAnswer, result }) {
   return <article className={item.stack ? 'lesson lesson--stack' : 'lesson'}>
     <p className="lesson-prompt">{thaiKeep(prompt)}</p>
     {warning && <p className="wp-warn"><Icon name="warning" /><span>{thaiKeep(warning)}</span></p>}
-    <Activity id={id} answer={answer} onAnswer={onAnswer} Snippet={Snippet} />
+    <Activity id={id} answer={answer} onAnswer={onAnswer} />
     {pairs && <dl className="lesson-data">{pairs.map(([name, text], i) =>
       <div key={i}><dt>{thaiKeep(name)}</dt><dd>{thaiKeep(text)}</dd></div>
     )}</dl>}
     {code && <Snippet code={code} marks={marks} />}
     {choices && <Choices choices={choices} answer={answer} onAnswer={onAnswer} result={result} />}
-    {steps && <Tasks steps={steps} done={answer} setDone={onAnswer} />}
+    {steps && <Tasks steps={steps} art={partArt[id]} done={answer} setDone={onAnswer} />}
     {item.pitchTimer && <PitchTimer saved={answer} onSave={onAnswer} />}
     {item.symptoms && <Symptoms symptoms={item.symptoms} />}
     {tip && <p className="lesson-tip">{thaiKeep(tip)}</p>}

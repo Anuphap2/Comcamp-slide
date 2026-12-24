@@ -11,7 +11,7 @@ M3 `SchemeFidelity` from ComCamp green `#22d31e` (material-color-utilities). The
 | Role | Light | Dark | Used for |
 |---|---|---|---|
 | primary | `#006e02` | `#4bf03e` | filled buttons, FAB, progress, checked boxes |
-| primary-container | `#22d31e` | `#22d31e` | live chip, loading indicator, notice icon |
+| primary-container | `#22d31e` | `#22d31e` | live chip, waiting robot's cookie, notice icon |
 | secondary-container | `#9cf587` | `#016302` | tonal buttons, current checklist row, progress track |
 | error-container | `#ffdad6` | `#93000a` | safety warnings (3.3 V, unplug USB) |
 | surface | `#f2fde9` | `#0d160b` | page, `theme-color` |
@@ -38,18 +38,24 @@ Corner scale: 8 (chips), 12, 16 (cards inside cards, warnings, tonal buttons), 2
 
 ## Motion
 
-Spring curves approximate M3 Expressive: `--md-spring-fast-spatial` (overshoot, for small entrances such as the FAB and step text), `--md-spring-default-spatial` (progress, board zoom), and `--md-spring-fast-effects` (colour and opacity, no overshoot). `prefers-reduced-motion` turns off the wave, the morph, the ping, and the draw-on, and makes transitions instant.
+Spring curves approximate M3 Expressive: `--md-spring-fast-spatial` (overshoot, for small entrances such as the FAB and step text), `--md-spring-default-spatial` (progress, board zoom), and `--md-spring-fast-effects` (colour and opacity, no overshoot). `prefers-reduced-motion` turns off the wave, the morph, the ping, and the draw-on, stands the waiting robot still, and makes transitions instant.
 
 ## Components
 
 - **App bar**: "หน้า n จาก N", a status chip (connecting, connected, live, rewinding, reconnecting), and the slide title, clamped to 2 lines. The bar switches to the `surface-container` tone on scroll.
 - **Lesson progress (signature)**: a wavy linear indicator. It waves while the phone follows the presenter and goes flat when rewound. A dot marks where the presenter is.
-- **Loading indicator**: a shape that morphs through 72-point polar blobs (SMIL) on a primary-container circle.
+- **Waiting robot** (`WaitingBot.jsx`, `bot.css`): the loading indicator, with a character on it. A primary-container cookie changes between four M3 shapes on the M3 loading indicator's spring. While the phone connects it never rests, and the robot looks around with a ping on its antenna. Once connected, the ping becomes a heart and the robot waves, looks or hops every 5 s. Flat tones only: no outlines, no gradients.
 - **Dock**: a floating toolbar with slide prev/next icon buttons. "Next" is disabled at the presenter's slide. An extended FAB, "กลับไปหน้าวิทยากร · n", appears only when rewound.
 - **Wiring player**:
   - Stage: the board photo zooms 1.55× toward the pin, with the pan clamped to the photo edges. The wire draws on, and the pin pings.
   - Step card: "ขั้น n จาก N", a flat progress bar, the step text, an error-container warning, and a button group (tonal back + filled "เสร็จแล้ว · ขั้นต่อไป", which ticks the current step and advances).
   - Checklist: M3 list rows with checkboxes. The current row uses secondary-container.
+- **Activity (hands-on page)**: what a student operates on a page. Code in `src/companion/activities/`, one file per part of the camp; `Activity.jsx` maps slide ids to them.
+  - One `.act` panel, no cards inside it. The control and whatever reacts to it fit on one 360×640 screen, because nobody can scroll while holding a button.
+  - Space is reserved, so nothing moves while a student uses it. The line under the picture (`.act-say`) always keeps two rows.
+  - Shared controls in `kit.jsx`: `HoldButton` (pressed only while held), `Segmented`, `PartCard` (a real part on a light card in both themes), `ButtonWiring`.
+  - Code that is running lights up and shows its values through `Snippet`'s `live` and `notes`. The values are never copied with the code.
+  - Part drawings come from `src/CircuitArt.jsx`, which the deck uses too. Wrap them in `.cmp-bb`.
 - **Fallback**: a card with a desktop icon ("ดูหน้านี้บนจอใหญ่ได้เลย"). The title is not repeated, since it is already in the app bar.
 
 ## Icons

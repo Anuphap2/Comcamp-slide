@@ -3,19 +3,29 @@ import { useEffect, useState } from 'react';
 import { Board3D } from '../board3d/Board3D.jsx';
 import { Board3DSheet } from '../board3d/Board3DSheet.jsx';
 import { boards } from './boards.js';
-import { Strip, Rails } from '../Foundation.jsx';
+import { Strip, Rails } from '../CircuitArt.jsx';
+import { Snippet } from './Snippet.jsx';
+import { ButtonWiring, HoldButton, Segmented } from './activities/kit.jsx';
+import { ButtonCondition, CodeBasics, FindGap, KitSensors, LedParts } from './activities/basics.jsx';
+import { AutoLock, BellState, ButtonPeek, CardTap, ServoAngle } from './activities/uno.jsx';
+import { RoomScenes, SecuritySetup, Thresholds } from './activities/room.jsx';
 
 const pinGroups = {
   'meet-board': ['USB', 'D2', 'GND2', 'GND', 'A0'],
   'uno-power': ['5V', 'GND', 'GND3'],
+  'i2c-spi': ['5V', 'GND', 'A4', 'A5'],
   'meet-wifi': ['USB', 'D6', 'D7', 'A0'],
 };
 
-// Board-pixel window on the POWER header, so its silkscreen is readable on a phone.
-const zooms = { 'uno-power': { x: 589, y: 649, w: 377, h: 194 } };
+// Board-pixel windows on the lower headers, so the silkscreen is readable on a phone.
+const zooms = {
+  'uno-power': { x: 589, y: 649, w: 377, h: 194 },
+  'i2c-spi': { x: 716, y: 634, w: 520, h: 268 },
+};
 const pinNames = {
   'meet-board': { GND2: 'GND บน', GND: 'GND ล่าง' },
   'uno-power': { GND: 'GND ซ้าย', GND3: 'GND ขวา' },
+  'i2c-spi': { '5V': 'VCC → 5V', A4: 'SDA → A4', A5: 'SCL → A5' },
 };
 
 function PinFinder({ id }) {
@@ -29,9 +39,7 @@ function PinFinder({ id }) {
   const label = key => pinNames[id]?.[key] ?? key;
   const zoom = zooms[id];
   const view = zoom ?? { x: 0, y: 0, w: width, h: height };
-  const picker = <div className="pin-picker">
-    {keys.map(key => <button key={key} aria-pressed={selected === key} onClick={() => select(key)}>{label(key)}</button>)}
-  </div>;
+  const picker = <Segmented label="เลือกขา" options={keys.map(key => [key, label(key)])} value={selected} onChange={select} />;
   return <section className="finder">
     <div className="finder-head"><strong>{name}</strong><button className="wp-btn wp-btn--tonal" aria-haspopup="dialog" onClick={() => setOpen(true)}>ดู 3D</button></div>
     <div className={zoom ? 'finder-photo zoom' : 'finder-photo'} style={zoom && { aspectRatio: `${zoom.w} / ${zoom.h}` }}>
@@ -53,16 +61,6 @@ const arrows = 'M40 29l13 9-13 9ZM128 29l13 9-13 9ZM244 29l13 9-13 9ZM279 68h18l
 // Digital pages: a momentary push button (held = LOW), like the real one. Circuit pages: a toggle switch.
 function Switch({ digital, initial }) {
   const [down, toggle] = useState(initial);
-  const key = e => e.key === ' ' || e.key === 'Enter';
-  const press = digital ? {
-    'aria-pressed': down,
-    onPointerDown: e => { e.currentTarget.setPointerCapture(e.pointerId); toggle(true); },
-    onPointerUp: () => toggle(false),
-    onPointerCancel: () => toggle(false),
-    onKeyDown: e => { if (key(e)) { e.preventDefault(); toggle(true); } },
-    onKeyUp: e => { if (key(e)) toggle(false); },
-    onContextMenu: e => e.preventDefault(),
-  } : { onClick: () => toggle(!down) };
   return <div className="switch-demo" data-closed={down}>
     <svg viewBox={digital ? '0 0 320 150' : '0 0 320 140'} role="img" aria-label={down ? 'สวิตช์ปิดวงจร' : 'สวิตช์เปิดวงจร'}>
       <g fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
@@ -90,7 +88,9 @@ function Switch({ digital, initial }) {
         </>}
       </g>
     </svg>
-    <div className="switch-control"><button className="wp-btn wp-btn--filled" {...press}>{digital ? (down ? 'กำลังกด' : 'กดค้างไว้') : down ? 'ปล่อยสวิตช์' : 'กดสวิตช์'}</button>
+    <div className="switch-control">{digital
+      ? <HoldButton down={down} onHold={toggle}>{down ? 'กำลังกด' : 'กดค้างไว้'}</HoldButton>
+      : <button className="wp-btn wp-btn--filled" onClick={() => toggle(!down)}>{down ? 'ปล่อยสวิตช์' : 'กดสวิตช์'}</button>}
       <output>{digital ? (down ? 'D2 · LOW (0 V)' : 'D2 · HIGH (5 V)') : (down ? 'LED ติด' : 'LED ดับ')}</output>
       {digital && <code>digitalRead(2) == LOW → {String(down)}</code>}
     </div>
@@ -100,7 +100,7 @@ function Switch({ digital, initial }) {
 const lightPresets = [['มือบัง', 240], ['บนโต๊ะ', 500], ['ใต้โคมไฟ', 810]];
 
 // Slide 14: the two safe-to-edit constants, with what Serial Monitor would print.
-function FirstPath({ Snippet }) {
+function FirstPath() {
   const [name, rename] = useState('COMCAMP');
   const [wait, pace] = useState(1000);
   const [count, tick] = useState(1);
@@ -125,9 +125,7 @@ void loop() {
       <input type="text" value={name} maxLength="12" autoComplete="off" spellCheck="false"
         onChange={e => rename(e.target.value.replace(/["\\]/g, ''))} />
     </label>
-    <div className="pin-picker" role="group" aria-label="WAIT_MS">
-      {[1000, 500].map(ms => <button type="button" key={ms} aria-pressed={wait === ms} onClick={() => pace(ms)}>WAIT_MS = {ms}</button>)}
-    </div>
+    <Segmented label="WAIT_MS" options={[1000, 500].map(ms => [ms, `WAIT_MS = ${ms}`])} value={wait} onChange={pace} />
     <div className="serial-preview">
       <span>Serial Monitor · READY ขึ้นแล้ว {count} ครั้ง</span>
       <pre>{name + '\n'}{[1, 2, 3].map(n => <span key={n} hidden={n > count}>{'READY\n'}</span>)}</pre>
@@ -195,16 +193,31 @@ function Mixer({ values = presets[1][1], mix }) {
   </div>;
 }
 
-export function Activity({ id, answer, onAnswer, Snippet }) {
+export function Activity({ id, answer, onAnswer }) {
   if (pinGroups[id]) return <PinFinder id={id} />;
   switch (id) {
     case 'welcome': return <img className="camp-uno" src={boards.uno.image} alt="Arduino Uno R3" />;
     case 'breadboard': return <figure className="cmp-bb"><Strip compact /></figure>;
-    case 'first-path': return <FirstPath Snippet={Snippet} />;
+    case 'kit-sensors': return <KitSensors />;
+    case 'led-parts': return <LedParts />;
+    case 'ground-clip': return <FindGap />;
+    case 'first-path': return <FirstPath />;
+    case 'code-basics': return <CodeBasics />;
+    case 'button-clip': return <ButtonCondition />;
+    case 'button-map': return <ButtonWiring rows={[11, 12, 13, 14, 15]} pin="D2" ground="GND" />;
+    case 'button-peek': return <ButtonPeek />;
+    case 'bell-state': return <BellState />;
+    case 'servo-pwm': return <ServoAngle />;
+    case 'rfid-hook': return <CardTap />;
+    case 'timer-code': return <AutoLock />;
     case 'power-rails': return <figure className="cmp-bb"><Rails compact /></figure>;
     case 'circuit-path': case 'circuit-closed': case 'digital': case 'sense-button':
       return <Switch digital={id === 'digital' || id === 'sense-button'} initial={id === 'circuit-closed'} />;
     case 'analog-light': return <Light />;
+    case 'hysteresis': return <Thresholds ticks={answer} />;
+    case 'security-lab': return <SecuritySetup />;
+    case 'room-button': return <ButtonWiring rows={[23, 24, 25, 26, 27]} pin="D7" ground="ราง −" />;
+    case 'room-scenes': return <RoomScenes />;
     case 'room-rule': return <RuleDemo />;
     case 'rgb-pwm': return <Mixer values={answer} mix={onAnswer} />;
     default: return null;

@@ -71,6 +71,14 @@
 }
 .lesson-list label:first-of-type { border-start-start-radius: 22px; border-start-end-radius: 22px; }
 .lesson-list label:last-child { border-end-start-radius: 22px; border-end-end-radius: 22px; }
+.lesson-list--parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lesson-list--parts .lesson-progress { grid-column: 1 / -1; }
+.lesson-list--parts label { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-content: start; padding: 10px; }
+.lesson-list--parts .part-card { grid-column: 1 / -1; }
+.lesson-list--parts label:first-of-type { border-start-end-radius: 5px; }
+.lesson-list--parts label:nth-of-type(2) { border-start-end-radius: 22px; }
+.lesson-list--parts label:nth-of-type(3) { border-end-start-radius: 22px; }
+.lesson-list--parts label:last-child { border-end-start-radius: 5px; }
 .lesson-list label:has(:checked) {
   background: color-mix(in srgb, var(--accent) 10%, var(--panel));
 }
@@ -130,13 +138,6 @@
 .pitch-announce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .pitch-controls { display: flex; gap: 8px; }
 .pitch-controls .wp-btn { flex: 1; }
-.pitch-parts { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; }
-.pitch-parts li { display: flex; align-items: baseline; gap: 16px; padding: 10px 16px; border-radius: 5px; background: var(--panel); }
-.pitch-parts li:first-child { border-start-start-radius: var(--md-shape-xl); border-start-end-radius: var(--md-shape-xl); }
-.pitch-parts li:last-child { border-end-start-radius: var(--md-shape-xl); border-end-end-radius: var(--md-shape-xl); }
-.pitch-parts b { flex: 0 0 3.5em; color: var(--accent); font-variant-numeric: tabular-nums; }
-.pitch-parts [aria-current] { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
-.pitch-parts [aria-current] b { color: inherit; }
 @media (prefers-reduced-motion: no-preference) {
   .lesson-track span { transition: transform 260ms var(--md-spring-fast-effects); }
   .lesson-list input {
@@ -243,10 +244,13 @@
   cursor: pointer;
 }
 .pin-picker button[aria-pressed=true] { color: var(--md-sys-color-on-primary); background: var(--md-sys-color-primary); }
-.pin-picker button:active, .lesson-list label:active { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
-/* Same breadboard drawings as the deck (Strip / Rails in Foundation.jsx), on companion tokens. */
+.pin-picker button:disabled { cursor: default; }
+.pin-picker button:disabled:not([aria-pressed=true]) { color: color-mix(in srgb, var(--ink) 38%, transparent); }
+.pin-picker button:active:not(:disabled), .lesson-list label:active { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+/* Drawings shared with the deck (CircuitArt.jsx), on companion tokens. */
 .cmp-bb {
   margin: 0;
+  --md-surface-container: var(--md-sys-color-surface-container);
   --md-surface-container-high: var(--md-sys-color-surface-container-high);
   --md-outline-variant: var(--md-sys-color-outline-variant);
   --md-primary: var(--md-sys-color-primary);
