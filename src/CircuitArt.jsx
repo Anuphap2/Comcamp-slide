@@ -5,10 +5,11 @@ import { memo, useState } from 'react';
 
 const navy = '#132a43',
   green = '#00685e';
-// `pad` grows the viewBox evenly so a tonal tile can bleed past the drawing.
-export function Picture({ label, children, h = 390, pad = 0, box, className, onPointerLeave }) {
+// `pad` grows the viewBox evenly so a tonal tile can bleed past the drawing. `keep`: see pageTurn.js.
+export function Picture({ label, children, h = 390, pad = 0, box, className, keep, onPointerLeave }) {
   return (
     <svg
+      data-keep={keep}
       onPointerLeave={onPointerLeave}
       viewBox={box ?? `${-pad} ${-pad} ${540 + pad * 2} ${h + pad * 2}`}
       role="img"
@@ -162,12 +163,14 @@ const flow = [
   'M397 285v24l-20-12Z',
   'M192 285v24l-20-12Z',
 ];
-// Tip of a switch arm that turns on (x, y). Open tip at (dx, dy), closed tip level at `reach`;
-// `shut` runs from 0 (open) to 1 (closed).
-function armTip(x, y, dx, dy, reach, shut) {
-  const angle = Math.atan2(-dy, Math.abs(dx)) * (1 - shut);
+// A switch arm: how far it is raised and how long it is. Open tip at (dx, dy) from the hinge,
+// closed tip level at `reach`; `shut` runs from 0 (open) to 1 (closed).
+function armAt(dx, dy, reach, shut) {
   const open = Math.hypot(dx, dy);
-  const length = open + (Math.abs(reach) - open) * shut;
+  return { angle: Math.atan2(-dy, Math.abs(dx)) * (1 - shut), length: open + (Math.abs(reach) - open) * shut };
+}
+function armTip(x, y, dx, dy, reach, shut) {
+  const { angle, length } = armAt(dx, dy, reach, shut);
   const tipX = x + Math.sign(reach) * length * Math.cos(angle);
   return `${tipX.toFixed(2)} ${(y - length * Math.sin(angle)).toFixed(2)}`;
 }
@@ -185,9 +188,11 @@ export function Circuit({
     </text>
   ),
 }) {
+  const arm = armAt(-112, -55, -128, shut);
   return (
     <Picture
       className="pic"
+      keep="circuit"
       pad={18}
       label={closed ? 'วงจรปิด มีกระแสผ่านตัวต้านทานและ LED กลับถึง GND' : 'วงจรเปิด ขาดทางกลับไป GND'}
     >
@@ -196,23 +201,28 @@ export function Circuit({
       <Tag x={75} y={104} text="5V" tone="hot" />
       <Tag x={75} y={297} text="GND" tone="gnd" />
       <path className="wire wire-hot" d="M143 104H417V175" />
-      <g transform="translate(263 104)">
+      <g data-keep="resistor" transform="translate(263 104)">
         <Resistor />
       </g>
       <text x={264} y={60}>
         330 Ω
       </text>
-      <g transform="translate(477 188) rotate(90)">
+      <g data-keep="led" transform="translate(477 188) rotate(90)">
         <Lamp lit={lit} />
       </g>
       <path className="wire wire-gnd" d="M417 201V297H336 M208 297H143" />
       <path
+        data-keep="arm"
+        data-lift=""
         className={closed ? 'wire wire-on' : 'wire wire-gnd'}
-        d={`M336 297L${armTip(336, 297, -112, -55, -128, shut)}`}
+        transform={`translate(336 297) rotate(${(arm.angle * 180) / Math.PI})`}
+        d={`M0 0H${-arm.length}`}
       />
-      {[208, 336].map((x) => (
-        <circle key={x} className="node" cx={x} cy="297" r="10" />
-      ))}
+      <g data-keep="contacts" data-lift="">
+        {[208, 336].map((x) => (
+          <circle key={x} className="node" cx={x} cy="297" r="10" />
+        ))}
+      </g>
       {marks}
       <text className="mark-pos" x="370" y="172" fontSize="32">
         +

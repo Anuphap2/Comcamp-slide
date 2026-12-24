@@ -1,0 +1,248 @@
+/* Changing slides. pageTurn.js puts the kind of move (data-turn, data-way, data-from, data-to) on <html>,
+   and the browser hands over a picture of the page before (…-out) and after (…-in). Nothing here applies
+   while a slide is at rest. */
+
+:root {
+  view-transition-name: none;
+  --turn-way: 1;
+  --turn-width: min(100vw, 100dvh * 16 / 9);
+  --turn-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --turn-sheet: cubic-bezier(0.45, 0.2, 0.05, 1);
+  --turn-travel: cubic-bezier(0.5, 0, 0.15, 1);
+}
+:root[data-way='back'] {
+  --turn-way: -1;
+}
+::view-transition {
+  pointer-events: none;
+}
+
+/* Kept things (data-keep) glide to their new place while the drawing dissolves into the new one.
+   A part that leaves its drawing sets off slowly enough to follow, and turns as one solid piece.
+   One turn can set its own --turn-time, --turn-ease and --turn-wait on the group of a kept thing. */
+::view-transition-group(*) {
+  --turn-time: 440ms;
+  --turn-ease: var(--turn-settle);
+  --turn-wait: 0ms;
+  animation-duration: var(--turn-time);
+  animation-timing-function: var(--turn-ease);
+  animation-delay: var(--turn-wait);
+}
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 200ms;
+  animation-timing-function: linear;
+}
+::view-transition-group(*.kept) {
+  z-index: 1;
+}
+::view-transition-group(*.part) {
+  --turn-time: 600ms;
+  --turn-ease: var(--turn-travel);
+}
+::view-transition-old(*.turned),
+::view-transition-new(*.turned) {
+  inset: 50% auto auto 50%;
+  width: auto;
+  height: auto;
+  translate: -50% -50%;
+  mix-blend-mode: plus-lighter;
+  animation: turn-pose-out var(--turn-time) var(--turn-ease) var(--turn-wait) both;
+}
+::view-transition-new(*.turned) {
+  animation-name: turn-pose-in;
+}
+@keyframes turn-pose-out { to { rotate: var(--turn-by); scale: var(--turn-size); opacity: 0; } }
+@keyframes turn-pose-in { from { rotate: calc(var(--turn-by) * -1); scale: calc(1 / var(--turn-size)); opacity: 0; } }
+
+/* The progress bar, the buttons and the script drawer stay on top and never move. */
+:root[data-turn] .deck-progress { view-transition-name: turn-bar; }
+:root[data-turn] .hud-controls { view-transition-name: turn-hud; }
+:root[data-turn] .script-drawer { view-transition-name: turn-script; }
+::view-transition-group(turn-bar),
+::view-transition-group(turn-hud),
+::view-transition-group(turn-script) {
+  z-index: 2;
+}
+::view-transition-group(turn-bar),
+::view-transition-group(turn-hud),
+::view-transition-group(turn-script),
+::view-transition-group(page-number),
+::view-transition-new(turn-bar),
+::view-transition-new(turn-hud),
+::view-transition-new(turn-script),
+::view-transition-new(page-number) {
+  animation: none;
+}
+::view-transition-old(turn-bar),
+::view-transition-old(turn-hud),
+::view-transition-old(turn-script),
+::view-transition-old(page-number) {
+  display: none;
+}
+
+/* step: the title leads, the words follow, the picture comes from further away. The header line stays
+   put. The two pages overlap while they fade, so the screen is never empty. */
+.slide.teaching.slide-lab {
+  background: var(--desk);
+}
+:root[data-turn='step'] {
+  & .canvas {
+    view-transition-name: page-out;
+    background: none;
+  }
+  &[data-side='in'] .canvas { view-transition-name: page-in; }
+  &[data-side='in'] h1 { view-transition-name: page-title; }
+  &[data-side='in'] :is(.intro-stage, .lesson-stage > .grid-2) > figure:only-of-type {
+    view-transition-name: page-picture;
+  }
+  & .canvas > :is(.intro-label, .slide-head) { view-transition-name: page-label; }
+  & .folio { view-transition-name: page-number; }
+}
+::view-transition-old(page-out) {
+  animation:
+    turn-hide 150ms linear both,
+    turn-leave 440ms var(--turn-settle) both;
+}
+::view-transition-new(page-title) {
+  animation:
+    turn-show 130ms linear 20ms both,
+    turn-arrive 440ms var(--turn-settle) both;
+}
+::view-transition-new(page-in) {
+  animation:
+    turn-show 130ms linear 50ms both,
+    turn-arrive 440ms var(--turn-settle) 30ms both;
+}
+::view-transition-new(page-picture) {
+  animation:
+    turn-show 130ms linear 60ms both,
+    turn-arrive-far 480ms var(--turn-settle) 40ms both;
+}
+@keyframes turn-hide { to { opacity: 0; } }
+@keyframes turn-show { from { opacity: 0; } }
+@keyframes turn-leave { to { transform: translateX(calc(var(--turn-width) * var(--turn-way) * -0.03)); } }
+@keyframes turn-arrive { from { transform: translateX(calc(var(--turn-width) * var(--turn-way) * 0.06)); } }
+@keyframes turn-arrive-far { from { transform: translateX(calc(var(--turn-width) * var(--turn-way) * 0.11)); } }
+
+/* Every other move takes the slide as one sheet, its colour included. */
+:root[data-turn]:not([data-turn='step']) .slide { view-transition-name: sheet-out; }
+:root[data-turn]:not([data-turn='step'])[data-side='in'] .slide { view-transition-name: sheet-in; }
+::view-transition-group(sheet-out),
+::view-transition-group(sheet-in) {
+  overflow: clip;
+}
+::view-transition-old(sheet-out),
+::view-transition-new(sheet-in) {
+  animation: 600ms var(--turn-sheet) both;
+}
+:root:is([data-turn='uncover'], [data-turn='unbloom'], [data-turn='jump'][data-way='back'])::view-transition-group(sheet-out) {
+  z-index: 1;
+}
+
+/* push: one long desk, no edge between the two pages */
+:root[data-turn='push'] .slide { box-shadow: none; }
+:root[data-turn='push']::view-transition-old(sheet-out) { animation-name: turn-off; }
+:root[data-turn='push']::view-transition-new(sheet-in) { animation-name: turn-on; }
+
+/* cover, uncover: the page underneath gives way a little and dims */
+:root[data-turn='cover']::view-transition-new(sheet-in) { animation-name: turn-on; }
+:root[data-turn='cover']::view-transition-old(sheet-out) { animation-name: turn-under; }
+:root[data-turn='uncover']::view-transition-old(sheet-out) { animation-name: turn-off; }
+:root[data-turn='uncover']::view-transition-new(sheet-in) { animation-name: turn-from-under; }
+@keyframes turn-on { from { transform: translateX(calc(var(--turn-way) * 100%)); } }
+@keyframes turn-off { to { transform: translateX(calc(var(--turn-way) * -100%)); } }
+@keyframes turn-under { to { transform: translateX(calc(var(--turn-way) * -14%)); opacity: 0.55; } }
+@keyframes turn-from-under { from { transform: translateX(calc(var(--turn-way) * 14%)); opacity: 0.55; } }
+
+/* bloom, unbloom: @keyframes turn-bloom is made in pageTurn.js */
+:root[data-turn='bloom']::view-transition-new(sheet-in) {
+  animation: turn-bloom 640ms cubic-bezier(0.45, 0.05, 0.4, 1) both;
+}
+:root[data-turn='unbloom']::view-transition-old(sheet-out) {
+  animation: turn-bloom 520ms cubic-bezier(0.6, 0, 0.55, 0.95) reverse both;
+}
+
+/* jump: the page comes forward over the old one, and on the way back it sinks away again */
+:root[data-turn='jump'][data-way='next']::view-transition-new(sheet-in) {
+  animation:
+    turn-show 100ms linear both,
+    turn-near 480ms var(--turn-sheet) both;
+}
+:root[data-turn='jump'][data-way='next']::view-transition-old(sheet-out) {
+  animation: turn-dim 300ms linear both;
+}
+:root[data-turn='jump'][data-way='back']::view-transition-old(sheet-out) {
+  animation:
+    turn-hide 140ms linear 160ms both,
+    turn-far 480ms var(--turn-sheet) both;
+}
+:root[data-turn='jump'][data-way='back']::view-transition-new(sheet-in) {
+  animation: turn-dim 300ms linear reverse both;
+}
+@keyframes turn-near { from { transform: scale(0.84); } }
+@keyframes turn-far { to { transform: scale(0.84); } }
+@keyframes turn-dim { to { opacity: 0.55; } }
+
+:root[data-turn='fade']::view-transition-new(sheet-in) {
+  animation: turn-show 150ms linear both;
+}
+
+/* Single turns, by the page they lead to. Everything here belongs to one pair of slides:
+   :root[data-turn='step'][data-from='…'][data-to='…']. */
+
+
+/* pages 1-5 */
+
+
+/* pages 6-10 */
+
+/* 9 to 10: the switch closes, touches, and only then the light comes on. */
+:root[data-turn='step'][data-from='circuit-path'][data-to='circuit-closed'] {
+  &::view-transition-group(keep-arm) {
+    --turn-time: 280ms;
+    --turn-ease: cubic-bezier(0.5, 0, 0.9, 0.7);
+    --turn-wait: 60ms;
+  }
+  &::view-transition-old(keep-circuit),
+  &::view-transition-new(keep-circuit) {
+    animation-delay: 330ms;
+    animation-duration: 140ms;
+  }
+}
+
+
+/* pages 11-15 */
+
+
+/* pages 16-20 */
+
+
+/* pages 21-25 */
+
+
+/* pages 26-30 */
+
+
+/* pages 31-35 */
+
+
+/* pages 36-40 */
+
+
+/* pages 41-45 */
+
+
+/* pages 46-50 */
+
+
+/* pages 51-55 */
+
+
+/* pages 56-60 */
+
+
+/* pages 61-65 */
+
+
+/* pages 66-67 */

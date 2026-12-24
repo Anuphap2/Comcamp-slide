@@ -5,12 +5,13 @@ import { codeModal, openCodeModal, closeCodeModal, escapeHtml } from './code.js'
 import { publishSlide, getSession } from './live/sync.js';
 import { createQrOverlay } from './live/qr.js';
 import { createAudienceTracker } from './live/audience.js';
+import { landTurn, turnPage } from './pageTurn.js';
 
 // 2. Slide engine, HUD, Presenter Mode & Slide Map
 
 const progressBar = document.getElementById('deck-progress-bar');
 const state = { index: 0, lastSlideChange: Date.now() };
-let enteringTimer = 0;
+let shown; // the slide on screen
 const audience = createAudienceTracker({ slides, state, showSlide });
 const { scriptDrawer, toggleScriptDrawer, openPresenterPopup, refreshPresenter } = createPresenter({
   state,
@@ -22,33 +23,29 @@ const { scriptDrawer, toggleScriptDrawer, openPresenterPopup, refreshPresenter }
 const qrOverlay = createQrOverlay({ onOpenAudience: () => audience.open() });
 
 function showSlide(target, updateAddress = true) {
+  landTurn();
   const next = Math.min(slides.length - 1, Math.max(0, target));
-  const active = slides[state.index];
-  if (next !== state.index) {
-    active.dispatchEvent(new Event('slideleave'));
-    state.lastSlideChange = Date.now();
-  }
-  // Re-selecting the slide already on screen keeps its scene; replaying entrances there reads as a glitch.
-  const replay = next !== state.index || active.hidden || !active.classList.contains('scene-on');
-  const back = next < state.index;
-  if (replay) {
-    active.hidden = true;
-    active.classList.remove('scene-on');
-  }
+  const distance = next - state.index;
+  if (distance) state.lastSlideChange = Date.now();
   state.index = next;
+  if (updateAddress) history.replaceState(null, '', '#' + slides[next].id);
+  // The slide already on screen has nowhere to go.
+  if (slides[next] === shown) arrive();
+  else turnPage(shown, slides[next], distance, arrive);
+}
+
+// Puts slide state.index on screen and tells everyone who follows the deck.
+function arrive() {
   const slide = slides[state.index];
-  if (replay) {
-    slide.dataset.enter = back ? 'back' : 'forward';
+  if (slide !== shown) {
+    if (shown) {
+      shown.dispatchEvent(new Event('slideleave'));
+      shown.hidden = true;
+      shown.classList.remove('scene-on');
+    }
     slide.hidden = false;
-    slide.classList.remove('scene-on');
-    void slide.offsetWidth;
     slide.classList.add('scene-on');
-    // For entrances inside parts that remount on the same slide (2D/3D on slide 4): CSS
-    // drops them once the slide has arrived, so switching back does not replay them.
-    clearTimeout(enteringTimer);
-    delete active.dataset.entering;
-    slide.dataset.entering = '';
-    enteringTimer = setTimeout(() => delete slide.dataset.entering, 1000);
+    shown = slide;
   }
   slide.dispatchEvent(new Event('slideenter'));
   window.scrollTo(0, 0);
@@ -59,7 +56,6 @@ function showSlide(target, updateAddress = true) {
     hudCodeBtn.hidden = !cf;
     hudCodeBtn.dataset.openCode = cf;
   }
-  if (updateAddress) history.replaceState(null, '', '#' + slide.id);
   refreshPresenter();
   publishSlide(state);
   audience.notify();

@@ -72,8 +72,8 @@ function Board() {
         <circle className="uno-call-dot" cx="870" cy="756" r="7" />
         <circle className="uno-call-dot" cx="1024" cy="756" r="7" />
       </g>
-      {labels.map(([x, y, w, label], i) => (
-        <g key={label} className="uno-call" style={{ '--i': i }}>
+      {labels.map(([x, y, w, label]) => (
+        <g key={label}>
           <rect className="uno-call-pill" x={x - w / 2} y={y - 48} width={w} height="96" rx="48" />
           <text className="uno-call-text" x={x} y={y + 20}>
             {label}
@@ -122,7 +122,7 @@ function Parts({ electric = false }) {
       {[0, 274].map((x) => (
         <rect key={x} className="parts-tile" x={x} y="0" width="266" height="390" rx="22" />
       ))}
-      <g transform="translate(137 89) scale(1.65)">
+      <g data-keep="led" transform="translate(137 89) scale(1.65)">
         <Lamp />
       </g>
       <text className="mark-pos" x="94" y="232" fontSize="39">
@@ -131,7 +131,7 @@ function Parts({ electric = false }) {
       <text x="194" y="196" fontSize="40">
         −
       </text>
-      <g transform="translate(393 121) rotate(-45) scale(1.45)">
+      <g data-keep="resistor" transform="translate(393 121) rotate(-45) scale(1.45)">
         <Resistor />
       </g>
       <text x="137" y="295" fontSize="34">
