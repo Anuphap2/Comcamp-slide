@@ -199,9 +199,6 @@
 /* Single turns, by the page they lead to. Everything here belongs to one pair of slides:
    :root[data-turn='step'][data-from='…'][data-to='…']. */
 
-
-/* pages 1-5 */
-
 /* 3 to 4 and back: the board on the card of day 1 is the real Uno. It changes its look while small. */
 :root[data-turn='step']:is(
   [data-from='two-builds'][data-to='meet-board'],
@@ -247,9 +244,6 @@
     animation-duration: 100ms;
   }
 }
-
-
-/* pages 6-10 */
 
 /* 8 to 9: the two parts you just met go into a circuit, resistor first, and then the wires join them
    in the order the class follows with a finger: 5V, resistor, LED, the gap, GND. */
@@ -351,9 +345,6 @@
 @keyframes turn-circuit-swing-out { to { rotate: var(--turn-by); scale: var(--turn-size); } }
 @keyframes turn-circuit-swing-in { from { rotate: calc(var(--turn-by) * -1); scale: calc(1 / var(--turn-size)); } }
 
-
-/* pages 11-15 */
-
 /* 10 to 11: the switch opens and the light goes out at once. The circuit rises and uncovers the player. */
 :root[data-turn='step'][data-from='circuit-closed'][data-to='ground-clip'] {
   &::view-transition-group(*.kept) {
@@ -425,9 +416,6 @@
   }
 }
 @keyframes turn-breadboard-down { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
-
-
-/* pages 16-20 */
 
 /* Into and out of 16: the dark code window stays, and only the code on it changes. */
 :root[data-turn='step']:is([data-from='code-basics'], [data-to='code-basics']) {
@@ -512,9 +500,6 @@
   &::view-transition-group(keep-lamp) { --turn-time: 460ms; }
   &::view-transition-new(page-picture) { animation: turn-show 180ms linear 190ms both; }
 }
-
-
-/* pages 21-25 */
 
 /* 21 to 22 and back: D2, the button and GND leave the board and line up, and then the inside of the chip appears. */
 :root[data-turn='step']:is(
@@ -613,9 +598,6 @@
   }
 }
 
-
-/* pages 26-30 */
-
 /* 26 and 27: the LCD goes to its place in the wiring map, then its four wires run to the board. */
 :root[data-turn='step']:is([data-from='i2c-spi'][data-to='bell-wires'], [data-from='bell-wires'][data-to='i2c-spi']) {
   /* The image pair is the LCD itself: green, as large as the card on 26 and as the inside of its box on 27. The
@@ -681,9 +663,6 @@
 @keyframes turn-bell-wires-grow { from { transform: var(--lcd-small); } }
 @keyframes turn-bell-wires-uncut { from { clip-path: var(--lcd-cut); } }
 @keyframes turn-bell-wires-in { to { clip-path: var(--lcd-alone); } }
-
-
-/* pages 31-35 */
 
 /* 31 with 30 and with 32: a card of the chain changes its face while it travels. The card lies below and fills the
    box; the face of the other page is drawn off it or over it along one edge, so two texts never mix. While that face
@@ -761,9 +740,6 @@
   to { clip-path: polygon(-5% -20%, 105% -20%, 105% 105%, -5% 105%, -5% 91%, -5% 91%); }
 }
 
-
-/* pages 36-40 */
-
 /* Into and out of 36: a pin tag is one box all the way; its label and colour change in mid-flight. */
 :root[data-turn='step']:is([data-from='dht-signal'], [data-to='dht-signal']) {
   &::view-transition-old(keep-pin-a0),
@@ -815,9 +791,6 @@
   &::view-transition-group(keep-pin-d4) { --turn-time: 440ms; }
 }
 
-
-/* pages 41-45 */
-
 /* 44 to 45 and back: same board, other pins. The power warning moves up and becomes rule 1, the other rules
    join it, and the pins it names come up last on the board. The tags change place unseen, in between.
    The short dissolve of the board shows only when the page was left in 3D. */
@@ -852,9 +825,6 @@
     animation-delay: 300ms;
   }
 }
-
-
-/* pages 46-50 */
 
 /* 46 and 47: the line that drives the red light stays, only what it is given changes: a number, or `level`. */
 :root[data-turn='step']:is([data-from='rgb-pwm'][data-to='map-math'], [data-from='map-math'][data-to='rgb-pwm']) {
@@ -922,9 +892,6 @@
   &::view-transition-old(page-out) { animation: turn-hide 170ms linear both; }
 }
 
-
-/* pages 51-55 */
-
 /* 53 to 54: the same six modes come forward once the new title is there: now try all of them. */
 :root[data-turn='step'][data-from='room-twin'][data-to='room-scenes']::view-transition-group(keep-modes) {
   --turn-time: 520ms;
@@ -934,9 +901,6 @@
 :root[data-turn='step'][data-from='room-scenes'][data-to='room-twin']::view-transition-group(keep-modes) {
   --turn-ease: cubic-bezier(0.3, 0, 0.15, 1);
 }
-
-
-/* pages 56-60 */
 
 /* 57 to 58 and back: the same board address moves one step down, a new step takes its place, and /update joins it.
    The card keeps its colour on the way (surface-container-high of a LAB page), so the old words are gone before
@@ -960,9 +924,3 @@
     animation-duration: 130ms;
   }
 }
-
-
-/* pages 61-65 */
-
-
-/* pages 66-67 */
