@@ -118,14 +118,28 @@ function carry(slide, keys) {
   kept.replaceSync(css);
 }
 
+// Where the browser draws something inside an svg. It moves the whole svg onto the pixel grid first, which
+// getScreenCTM leaves out.
+function paintedAt(element) {
+  let drawing = element;
+  while (drawing.ownerSVGElement) drawing = drawing.ownerSVGElement;
+  const { left, top } = drawing.getBoundingClientRect();
+  const moved = (length) => Math.round(length * devicePixelRatio) / devicePixelRatio - length;
+  return new DOMMatrix([1, 0, 0, 1, moved(left), moved(top)]).multiply(element.getScreenCTM());
+}
+
 // The browser only carries whole boxes, so a part inside a drawing gets a box of its own for the trip.
 const LOOK = ['fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-opacity', 'stroke-linecap', 'stroke-linejoin',
   'stroke-dasharray', 'stroke-dashoffset', 'opacity', 'font', 'letter-spacing', 'text-anchor', 'dominant-baseline',
   'paint-order', 'transform', 'transform-origin', 'transform-box', 'filter', 'display'];
 function boxFor(part, name, classes, rim) {
   const shape = part.getBoundingClientRect(); // without its strokes, hence the rim
-  const [x, y, width, height] = [shape.x - rim, shape.y - rim, shape.width + 2 * rim, shape.height + 2 * rim];
-  const at = part.parentNode.getScreenCTM();
+  // Edges and middle on whole pixels, or the copy lands next to its part.
+  const start = (edge) => Math.floor((edge - rim) * devicePixelRatio) / devicePixelRatio;
+  const length = (from, edge) => (2 * Math.ceil(((edge + rim - from) * devicePixelRatio) / 2)) / devicePixelRatio;
+  const [x, y] = [start(shape.left), start(shape.top)];
+  const [width, height] = [length(x, shape.right), length(y, shape.bottom)];
+  const at = paintedAt(part.parentNode);
   const box = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   box.setAttribute('viewBox', `${x} ${y} ${width} ${height}`);
   box.setAttribute('aria-hidden', 'true');
