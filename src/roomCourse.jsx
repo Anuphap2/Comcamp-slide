@@ -68,6 +68,15 @@ const openBoard = (before, after) => ({
     </>
   ),
 });
+// One sketch over two slides: the parts of loop() are marked so the page turn can open it up.
+const loopSketch = (setup, body) => (
+  <pre data-keep="sketch">
+    {setup}
+    <span data-keep="loop-head" data-lift=""><Syntax>{'void loop() {'}</Syntax></span>
+    <span data-keep="loop-body" data-lift="" style={{ display: 'block' }}>{body}</span>
+    <span data-keep="loop-end" data-lift="">{'}'}</span>
+  </pre>
+);
 const scene = (act, time, title, check, notes) =>
   lesson(act, time, title, null, check, notes, { view: demo });
 const day = 'วันแรก · เริ่มจากศูนย์',
@@ -260,7 +269,12 @@ export const roomCourse = {
     bell, '10.24–10.28', 'ตั้งให้ D2 รับค่าจากปุ่ม', null, '',
     'เริ่มจากโครงโปรแกรมอ่านปุ่ม',
     {
-      view: <pre marks={['Serial.begin(9600)', 'INPUT_PULLUP']}>{'void setup() {\n  Serial.begin(9600);\n  pinMode(2, INPUT_PULLUP);\n}\n\nvoid loop() {\n  // อ่านปุ่มตรงนี้\n}'}</pre>,
+      view: loopSketch(
+        <Syntax marks={['Serial.begin(9600)', 'INPUT_PULLUP']}>
+          {'void setup() {\n  Serial.begin(9600);\n  pinMode(2, INPUT_PULLUP);\n}\n\n'}
+        </Syntax>,
+        <Syntax>{'  // อ่านปุ่มตรงนี้'}</Syntax>,
+      ),
       cues: ['เปิด Code เลือก Text แล้วแทนที่โค้ดเดิม', 'Serial.begin เปิดช่องส่งข้อความ', 'pinMode ตั้ง D2 ให้ปล่อยแล้วอ่านได้ 1 เว้น loop ไว้เติมหน้าถัดไป'],
       numbered: true,
     },
@@ -273,12 +287,13 @@ export const roomCourse = {
     'ไม่ได้กดปุ่มแต่เลข 0 ค้าง?\nหยุดจำลองแล้วเช็ก a12 กับ j14',
     'ขั้นกลางที่สำคัญมากก่อนเข้า Doorbell: ให้ลอง ButtonPeek.ino ใน Tinkercad เห็นกับตาว่าปล่อย=1 กดค้าง=0 วิ่งรัว! น้องจะเข้าใจเหตุผลของ INPUT_PULLUP และ edge detection ทันที',
     {
-      view: (
-        <pre marks={['9600', 'digitalRead(2)']}>
-          {
-            'void setup() {\n  Serial.begin(9600);\n  pinMode(2, INPUT_PULLUP);\n}\nvoid loop() {\n  int btn = digitalRead(2);\n  Serial.println(btn);\n  delay(150);\n}'
-          }
-        </pre>
+      view: loopSketch(
+        <Syntax marks={['9600']}>
+          {'void setup() {\n  Serial.begin(9600);\n  pinMode(2, INPUT_PULLUP);\n}\n'}
+        </Syntax>,
+        <Syntax marks={['digitalRead(2)']}>
+          {'  int btn = digitalRead(2);\n  Serial.println(btn);\n  delay(150);'}
+        </Syntax>,
       ),
       codeFile: 'ButtonPeek.ino',
       cues: ['เติม 3 บรรทัดใน loop แล้วกด Start Simulation', 'เปิด Serial Monitor 9600 แล้วกดปุ่ม D2 ค้างไว้ 2 วินาที'],

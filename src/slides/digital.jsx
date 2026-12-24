@@ -14,6 +14,7 @@ export default function Digital() {
         <div className="grid-2-wide pullup-stage" id="pu-stage">
           <div className="diagram-box" id="pullup-sim">
             <svg
+              data-keep="button-circuit"
               viewBox="0 0 540 410"
               role="img"
               aria-label="ในชิป Uno มีตัวต้านทานดึงขา D2 ขึ้นหา 5V ปล่อยปุ่มอ่านได้ HIGH พอกดปุ่ม ขา D2 ต่อถึง GND อ่านได้ LOW"
@@ -49,21 +50,27 @@ export default function Digital() {
               <path className="pu-resistor" d="M150 76V82L136 89L164 101L136 113L164 125L150 131V137" />
               <rect className="pu-rail" x="106" y="32" width="88" height="34" rx="10" />
               <text className="pu-rail-text" x="150" y="55.5" textAnchor="middle">5V</text>
-              <rect className="pu-pin" x="137" y="243" width="26" height="26" rx="5" />
-              <text className="pu-pin-text" x="122" y="245" textAnchor="end">ขา D2</text>
+              <g data-keep="pin-d2" data-lift="">
+                <rect className="pu-pin" x="137" y="243" width="26" height="26" rx="5" />
+                <text className="pu-pin-text" x="122" y="245" textAnchor="end">ขา D2</text>
+              </g>
               {/* Push button: the bar joins the two contacts when the cap moves in. */}
               <circle className="pu-contact" cx="150" cy="296" r="6.5" />
               <circle className="pu-contact" cx="150" cy="342" r="6.5" />
               <g className="pu-plunger" id="pu-plunger">
                 <rect x="44" y="284" width="96" height="70" fill="transparent" />
-                <path className="pu-stem" d="M84 319H122" />
-                <path className="pu-bar" d="M122 294V344" />
-                <rect className="pu-cap" x="56" y="297" width="30" height="44" rx="9" />
+                <g data-keep="push-button" data-lift="">
+                  <path className="pu-stem" d="M84 319H122" />
+                  <path className="pu-bar" d="M122 294V344" />
+                </g>
+                <rect data-keep="button-cap" data-lift="" className="pu-cap" x="56" y="297" width="30" height="44" rx="9" />
               </g>
               <text id="pu-sw-label" className="pu-sw-text" x="182" y="314">ปล่อยปุ่ม</text>
               <text id="pu-sw-sub" className="pu-label" x="182" y="339">ทางลง GND ขาดอยู่</text>
-              <rect className="pu-gnd" x="106" y="364" width="88" height="34" rx="10" />
-              <text className="pu-gnd-text" x="150" y="387.5" textAnchor="middle">GND</text>
+              <g data-keep="pin-gnd" data-lift="">
+                <rect className="pu-gnd" x="106" y="364" width="88" height="34" rx="10" />
+                <text className="pu-gnd-text" x="150" y="387.5" textAnchor="middle">GND</text>
+              </g>
             </svg>
           </div>
           <div className="pullup-side">

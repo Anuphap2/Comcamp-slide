@@ -804,8 +804,8 @@ export function LcdVisual() {
 export function ButtonMapVisual() {
   const cols = Array.from('abcdefghij');
   const rows = [11, 12, 13, 14, 15];
-  const pill = (x, y, w, text, fill, on) => (
-    <g>
+  const pill = (keep, x, y, w, text, fill, on) => (
+    <g data-keep={keep} data-lift="">
       <rect x={x - w / 2} y={y - 18} width={w} height={34} rx={17} fill={fill} />
       <text x={x} y={y + 6} textAnchor="middle" fill={on} fontSize="21" fontWeight="700" fontFamily="var(--mono)">
         {text}
@@ -814,6 +814,7 @@ export function ButtonMapVisual() {
   );
   return (
     <svg
+      data-keep="button-circuit"
       className="lesson-visual"
       viewBox="0 0 540 330"
       width="100%"
@@ -845,17 +846,19 @@ export function ButtonMapVisual() {
       <path d="M111 122H239" stroke={t('ok', 'accent')} strokeOpacity=".28" strokeWidth="21" />
       {/* Drops between the row numbers and column a, so every number stays on its row. */}
       <path d="M111 122H86V97H25V68" fill="none" strokeLinejoin="round" stroke={t('ok', 'accent')} strokeWidth="8" strokeLinecap="round" />
-      {pill(25, 48, 44, '2', t('ok', 'solid'), t('ok', 'on-solid'))}
+      {pill('pin-d2', 25, 48, 44, '2', t('ok', 'solid'), t('ok', 'on-solid'))}
       <path d="M301 220H429" stroke="#334155" strokeOpacity=".3" strokeWidth="21" />
       <path d="M429 220H496V262" fill="none" stroke="#334155" strokeWidth="8" strokeLinecap="round" />
-      {pill(496, 290, 72, 'GND', '#334155', '#fff')}
-      <rect x={218} y={123} width={104} height={96} rx={14} fill={CODE_BG} />
-      {[239, 301].map((x) =>
-        [122, 220].map((y) => (
-          <circle key={x + '-' + y} cx={x} cy={y} r={9} fill="#ffca61" stroke={CODE_BG} strokeWidth="3" />
-        )),
-      )}
-      <circle cx={270} cy={171} r={33} fill="#fbbf24" stroke="#e49709" strokeWidth="5" />
+      {pill('pin-gnd', 496, 290, 72, 'GND', '#334155', '#fff')}
+      <g data-keep="push-button" data-lift="">
+        <rect x={218} y={123} width={104} height={96} rx={14} fill={CODE_BG} />
+        {[239, 301].map((x) =>
+          [122, 220].map((y) => (
+            <circle key={x + '-' + y} cx={x} cy={y} r={9} fill="#ffca61" stroke={CODE_BG} strokeWidth="3" />
+          )),
+        )}
+      </g>
+      <circle data-keep="button-cap" data-lift="" cx={270} cy={171} r={33} fill="#fbbf24" stroke="#e49709" strokeWidth="5" />
     </svg>
   );
 }

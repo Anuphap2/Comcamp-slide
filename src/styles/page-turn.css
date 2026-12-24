@@ -356,6 +356,103 @@
 
 /* pages 21-25 */
 
+/* 21 to 22 and back: D2, the button and GND leave the board and line up, and then the inside of the chip appears. */
+:root[data-turn='step']:is(
+  [data-from='button-map'][data-to='digital'],
+  [data-from='digital'][data-to='button-map']
+) {
+  &::view-transition-group(*.kept) {
+    --turn-time: 480ms;
+    --turn-ease: var(--turn-travel);
+    --turn-wait: 40ms;
+  }
+  &::view-transition { --turn-swap: 180ms; }
+  &[data-way='back']::view-transition { --turn-swap: 140ms; }
+  &::view-transition-old(*.kept),
+  &::view-transition-new(*.kept) {
+    animation-delay: var(--turn-swap);
+    animation-duration: 120ms;
+  }
+  &::view-transition-group(keep-button-circuit) {
+    background: var(--md-surface-container);
+    clip-path: inset(0 calc(13.44% - var(--turn-width) * 0.06015) round calc(var(--turn-width) * 0.019));
+  }
+  &::view-transition-old(keep-button-circuit),
+  &::view-transition-new(keep-button-circuit) {
+    width: auto;
+    height: auto;
+  }
+  &::view-transition-old(keep-button-circuit) {
+    animation-delay: 0ms;
+    animation-duration: 140ms;
+  }
+  &::view-transition-new(keep-button-circuit) {
+    animation-delay: 340ms;
+    animation-duration: 180ms;
+  }
+  &::view-transition-old(keep-pin-d2),
+  &::view-transition-new(keep-pin-d2) {
+    inset: auto 0 0 auto;
+    width: auto;
+    height: auto;
+  }
+  &::view-transition-old(keep-pin-gnd),
+  &::view-transition-new(keep-pin-gnd),
+  &[data-way='next']::view-transition-new(keep-push-button),
+  &[data-way='next']::view-transition-new(keep-button-cap),
+  &[data-way='back']::view-transition-old(keep-push-button),
+  &[data-way='back']::view-transition-old(keep-button-cap) {
+    inset: 50% auto auto 50%;
+    width: auto;
+    height: auto;
+    translate: -50% -50%;
+  }
+}
+
+/* 23 to 24 and back: setup() stays, and the brace of loop() moves down and uncovers the lines that replace the note. */
+:root[data-turn='step']:is(
+  [data-from='first-boot'][data-to='button-peek'],
+  [data-from='button-peek'][data-to='first-boot']
+) {
+  &::view-transition-group(*.kept) {
+    --turn-time: 460ms;
+    --turn-ease: var(--turn-travel);
+    --turn-wait: 40ms;
+  }
+  &::view-transition-group(keep-sketch) {
+    overflow: clip;
+    border-radius: calc(var(--turn-width) * 0.02);
+  }
+  &::view-transition-group(keep-loop-body) { overflow: clip; }
+  &[data-way='next'] {
+    &::view-transition-old(keep-sketch) {
+      z-index: 1;
+      animation: turn-hide 140ms linear both;
+    }
+    &::view-transition-new(keep-sketch) { animation: none; }
+    &::view-transition-old(keep-loop-body) {
+      animation-delay: 0ms;
+      animation-duration: 100ms;
+    }
+    &::view-transition-new(keep-loop-body) {
+      animation-delay: 90ms;
+      animation-duration: 100ms;
+    }
+  }
+  &[data-way='back'] {
+    &::view-transition-old(keep-sketch) { animation: none; }
+    &::view-transition-new(keep-sketch) { animation: turn-show 140ms linear both; }
+    &::view-transition-old(keep-loop-body) {
+      animation-delay: 140ms;
+      animation-duration: 100ms;
+    }
+    &::view-transition-new(keep-loop-body) {
+      animation-delay: 240ms;
+      animation-duration: 100ms;
+    }
+  }
+}
+
 
 /* pages 26-30 */
 
