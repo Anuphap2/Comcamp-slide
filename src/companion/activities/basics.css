@@ -1,0 +1,89 @@
+/* KitSensors: three parts to pick from, a hand that covers the picked one, and the bell. */
+.ks { padding: 10px; }
+.ks .act-say, .ks-rule { padding-inline: 6px; }
+.ks-parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.ks-parts button {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: 6px 6px 8px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--md-sys-color-surface-container-high);
+  font-size: .875rem;
+  line-height: 1.4;
+  text-wrap: balance;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ks-parts strong { margin-top: 4px; font-size: 1rem; }
+.ks-parts [aria-pressed=true] { background: var(--accent); color: var(--md-sys-color-on-primary); }
+.ks-hand { fill: #e6ae86; stroke: #8f5b3b; stroke-width: 4; transform: translateY(-190px); }
+.ks-shade { opacity: 0; }
+[data-covered=true] .ks-hand { transform: none; }
+[data-covered=true] .ks-shade { opacity: .4; }
+.ks-rule { display: grid; grid-template-columns: minmax(0, 1fr) 104px; align-items: center; gap: 14px; }
+.ks-rule p { font-size: .875rem; line-height: 1.4; }
+.ks-rule output { display: block; font-size: 1.5rem; line-height: 1.25; }
+.ks-rule > div > svg:not(.part-card) { display: block; width: 100%; }
+.ks-track { fill: var(--md-sys-color-outline-variant); }
+.ks-zone { fill: var(--accent); }
+.ks-line { stroke: var(--ink); stroke-width: 12; }
+.ks-dot { fill: var(--ink); stroke: var(--panel); stroke-width: 14; }
+.ks-bell { text-align: center; font-size: .9375rem; }
+/* One dark green on the light part card in both themes. */
+.ks-waves { fill: none; stroke: var(--md-sys-color-on-primary-container); stroke-width: 9; stroke-linecap: round; opacity: 0; }
+[data-ringing=true] .ks-waves { opacity: 1; }
+
+/* LedParts: the lamp is mirrored, its two labels cross over under it. */
+.lp, .fg { padding: 10px; }
+.lp .act-say, .fg .act-say { padding-inline: 6px; }
+.lp .wp-btn, .fg .wp-btn { flex: 1; }
+.lp-lamp { transform: scaleX(-1); }
+.lp-lit, .lp-flow { opacity: 0; }
+.lp-long { transform: translateX(92px); }
+.lp-short { transform: translateX(-92px); }
+[data-lit=true] :is(.lp-lamp, .lp-lit) { transform: none; opacity: 1; }
+[data-lit=true] .lp-flow { opacity: 1; }
+[data-lit=true] .lp-long { transform: translateX(-92px); }
+[data-lit=true] .lp-short { transform: translateX(92px); }
+
+/* FindGap: the shared drawing sits between the tints and the tappable areas, so its own tile must not hide them. */
+.fg figure { position: relative; }
+.fg .pic { position: relative; }
+.fg .parts-tile { fill: none; }
+.cmp-bb :is(.fg-under, .fg-stops) { position: absolute; inset: 0; height: 100%; }
+.fg-under { fill: color-mix(in srgb, var(--ink) 7%, transparent); }
+.fg-under [data-checked=true] { fill: color-mix(in srgb, var(--accent) 24%, transparent); }
+.fg-tick { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.fg-current { fill: none; stroke: var(--accent); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.fg-arrows { fill: var(--ink); }
+
+/* CodeBasics */
+.cb .serial-preview { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 6px; }
+.cb .serial-preview pre { margin: 0; min-height: 0; font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+.cb, .bc { padding: 10px; }
+.cb .act-say, .bc .act-say { padding-inline: 6px; }
+
+/* ButtonCondition */
+.bc .part-card { flex: none; width: 88px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ks-hand { transition: transform 200ms var(--md-spring-fast-effects); }
+  .ks-shade { transition: opacity 200ms; }
+  .ks-dot { transition: transform 200ms var(--md-spring-fast-effects); }
+  [data-ringing=true] .ks-buzzer { animation: ks-ring 320ms linear; }
+  [data-ringing=true] .ks-waves { animation: ks-waves 320ms var(--md-spring-fast-effects); }
+  .lp-lamp, .lp-leg { transition: transform 280ms var(--md-spring-fast-effects); }
+  [data-lit=true] :is(.lp-lit, .lp-flow) { transition: opacity 80ms 220ms; }
+  .fg-current { animation: conduct 900ms linear; }
+  .fg-arrows { animation: fg-arrows 200ms 800ms backwards; }
+}
+@keyframes ks-ring {
+  20%, 60% { transform: rotate(-5deg); }
+  40%, 80% { transform: rotate(5deg); }
+}
+@keyframes ks-waves { from { opacity: 0; transform: scale(.75); } }
+@keyframes fg-arrows { from { opacity: 0; } }
