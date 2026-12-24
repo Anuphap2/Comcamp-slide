@@ -155,7 +155,8 @@ function HoleGrid({ x = 104, y = 44, rows = [12, 14, 16, 18, 20], cols = ['a', '
 
 // Wiring map: board pins on the left, the breadboard rails in the middle, parts on the right.
 // Every row is one wire at one height, so each can be followed on its own. A dot is a hole in a rail;
-// a wire that only crosses a rail has a gap around it. Rows: [board pin, part leg, colour, rail].
+// a wire that only crosses a rail has a gap around it. Rows: [board pin, part leg, colour, rail, keep].
+// For the page turn (pageTurn.js): `keep` names a row's pin tag, `keepWired` a part together with its wires.
 const RAIL_X = { '+': 152, '−': 218 };
 const RAIL_INK = { '+': RED, '−': INK };
 
@@ -194,7 +195,7 @@ function WireMap({ board, parts, pitch, gap = 10, h, plusFrom = 0, foot = 26, si
       {boxes.map(({ name, top, height, rows: own, art, keepWired }) => (
         <g key={name} data-keep={keepWired}>
           <rect x={272} y={top} width={284} height={height} rx={10} fill="var(--md-surface-container-lowest)" stroke="var(--md-outline-variant)" strokeWidth="1.5" />
-          {own.map(({ row: [pin, leg, color, rail], y: cy }) => (
+          {own.map(({ row: [pin, leg, color, rail, keep], y: cy }) => (
             <g key={cy} fill="none">
               {rail ? (
                 <>
@@ -205,10 +206,10 @@ function WireMap({ board, parts, pitch, gap = 10, h, plusFrom = 0, foot = 26, si
               ) : wire(104, 278, cy, color)}
               <text x={286} y={cy + size * 0.36} fill={color}>{leg}</text>
               {pin && (
-                <>
+                <g data-keep={keep}>
                   <rect x={46} y={cy - pitch * 0.45} width={62} height={pitch * 0.9} rx={7} fill={color} stroke="white" strokeWidth="1" />
                   <text x={77} y={cy + size * 0.36} textAnchor="middle" fill="white" fontFamily="var(--mono)">{pin}</text>
-                </>
+                </g>
               )}
             </g>
           ))}
@@ -588,11 +589,11 @@ export function EspRoomBoard() {
         parts={[
           {
             name: '',
-            rows: [['3V3', 'รู c12', RED, '+'], ['A0', 'รู c16', TEAL_DARK], ['GND', 'รู c20', SLATE, '−']],
+            rows: [['3V3', 'รู c12', RED, '+'], ['A0', 'รู c16', TEAL_DARK, null, 'pin-a0'], ['GND', 'รู c20', SLATE, '−']],
             art: divider('LDR a12–a16', 'R 10 kΩ b16–b20'),
           },
           { name: 'DHT11', rows: [[null, 'VCC', RED, '+'], ['D6', 'DATA', BLUE], [null, 'GND', SLATE, '−']] },
-          { name: 'โมดูล RGB', rows: [['D1', 'R', PINK], ['D2', 'G', GREEN_INK], ['D5', 'B', BLUE], [null, 'ขา −', SLATE, '−']] },
+          { name: 'โมดูล RGB', rows: [['D1', 'R', PINK, null, 'pin-d1'], ['D2', 'G', GREEN_INK], ['D5', 'B', BLUE], [null, 'ขา −', SLATE, '−']] },
         ]}
       />
     </StepLayout>
@@ -700,10 +701,10 @@ export function SmartCurtainBoard() {
         gap={12}
         size={18}
         parts={[
-          { name: 'DHT11', rows: [['5V', 'ขา +', RED, '+'], ['D4', 'DATA', BLUE], ['GND', 'ขา −', SLATE, '−']] },
+          { name: 'DHT11', rows: [['5V', 'ขา +', RED, '+'], ['D4', 'DATA', BLUE, null, 'pin-d4'], ['GND', 'ขา −', SLATE, '−']] },
           {
             name: '',
-            rows: [[null, 'ขา LDR', RED, '+'], ['A0', 'แถวร่วม', TEAL_DARK], [null, 'ขา R', SLATE, '−']],
+            rows: [[null, 'ขา LDR', RED, '+'], ['A0', 'แถวร่วม', TEAL_DARK, null, 'pin-a0'], [null, 'ขา R', SLATE, '−']],
             art: divider('LDR', 'R 10 kΩ'),
           },
           button('ปุ่ม D3 (ใหม่)', 'D3'),

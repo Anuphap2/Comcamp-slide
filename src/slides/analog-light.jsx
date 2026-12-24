@@ -96,14 +96,16 @@ export default function AnalogLight() {
               </text>
               <line x1="190" y1="50" x2="190" y2="76" stroke="#dc2626" strokeWidth="4.5" />
               {/*  LDR Component  */}
-              <circle cx="190" cy="106" r="28" fill="#fde68a" stroke="#b45309" strokeWidth="2.5" />
-              <path
-                d="M177 94 l26 5 -21 6 21 6 -21 6 21 4"
-                fill="none"
-                stroke="#92400e"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-              />
+              <g data-keep="ldr">
+                <circle cx="190" cy="106" r="28" fill="#fde68a" stroke="#b45309" strokeWidth="2.5" />
+                <path
+                  d="M177 94 l26 5 -21 6 21 6 -21 6 21 4"
+                  fill="none"
+                  stroke="#92400e"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                />
+              </g>
               <text className="al-name" x="230" y="104" fontSize="17" fontWeight="700">
                 LDR
               </text>
@@ -112,22 +114,24 @@ export default function AnalogLight() {
               <path d="M190 156 H308" className="flow-wire" markerEnd="url(#arr-teal)" />
               <circle className="al-node" cx="190" cy="156" r="7" />
               {/*  A0 Pin Box  */}
-              <rect className="al-pin" x="316" y="125" width="132" height="62" rx="14" />
-              <text className="al-pin-label" x="382" y="147" fontSize="17" textAnchor="middle">
-                ขา A0
-              </text>
-              <text
-                id="ldr-svg-a0"
-                className="al-pin-value"
-                x="382"
-                y="174"
-                fontFamily="var(--mono)"
-                fontSize="18"
-                fontWeight="700"
-                textAnchor="middle"
-              >
-                A0 = 500
-              </text>
+              <g data-keep="pin-a0">
+                <rect className="al-pin" x="316" y="125" width="132" height="62" rx="14" />
+                <text className="al-pin-label" x="382" y="147" fontSize="17" textAnchor="middle">
+                  ขา A0
+                </text>
+                <text
+                  id="ldr-svg-a0"
+                  className="al-pin-value"
+                  x="382"
+                  y="174"
+                  fontFamily="var(--mono)"
+                  fontSize="18"
+                  fontWeight="700"
+                  textAnchor="middle"
+                >
+                  A0 = 500
+                </text>
+              </g>
               {/*  10k Resistor with color bands (Brown-Black-Orange-Gold)  */}
               <rect
                 x="172"

@@ -23,7 +23,7 @@ export default function DhtSignal() {
               aria-label="ตัวรับแสง LDR ส่งแรงดันต่อเนื่องเข้าขา A0 ได้เลขดิบ 0 ถึง 1023"
             >
               <rect className="dht-pane" x="0" y="0" width="420" height="160" rx="22" />
-              <g transform="translate(64 80) scale(1.55) translate(-56 -55)">
+              <g data-keep="ldr" transform="translate(64 80) scale(1.55) translate(-56 -55)">
               <circle cx="56" cy="55" r="27" fill="#fde68a" stroke="#b45309" strokeWidth="2.4" />
               <path
                 d="M44 44 l24 5 -20 6 20 6 -20 6 20 4"
@@ -41,10 +41,12 @@ export default function DhtSignal() {
                 strokeLinecap="round"
                 markerEnd="url(#arr-amber)"
               />
-              <rect className="dht-chip" x="342" y="57" width="64" height="46" rx="14" />
-              <text className="dht-chip-text" x="374" y="87" fontFamily="var(--mono)" fontSize="19" fontWeight="700" textAnchor="middle">
-                A0
-              </text>
+              <g data-keep="pin-a0">
+                <rect className="dht-chip" x="342" y="57" width="64" height="46" rx="14" />
+                <text className="dht-chip-text" x="374" y="87" fontFamily="var(--mono)" fontSize="19" fontWeight="700" textAnchor="middle">
+                  A0
+                </text>
+              </g>
             </svg>
             <div className="dht-read">
               <span className="big-mono">520</span>
@@ -78,10 +80,12 @@ export default function DhtSignal() {
               <text className="dht-packet-text" x="220" y="86" fontFamily="var(--mono)" fontSize="17" fontWeight="700" textAnchor="middle">
                 "29.0°C | 61%"
               </text>
-              <rect className="dht-chip" x="342" y="57" width="64" height="46" rx="14" />
-              <text className="dht-chip-text" x="374" y="87" fontFamily="var(--mono)" fontSize="19" fontWeight="700" textAnchor="middle">
-                D4
-              </text>
+              <g data-keep="pin-d4">
+                <rect className="dht-chip" x="342" y="57" width="64" height="46" rx="14" />
+                <text className="dht-chip-text" x="374" y="87" fontFamily="var(--mono)" fontSize="19" fontWeight="700" textAnchor="middle">
+                  D4
+                </text>
+              </g>
             </svg>
             <div className="dht-read">
               <span className="big-mono">29.0 °C</span>

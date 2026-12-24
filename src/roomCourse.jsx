@@ -63,7 +63,8 @@ const openBoard = (before, after) => ({
   text: (
     <>
       <KeepTerms>{thaiKeep(before)}</KeepTerms>
-      <span data-keep="board-address" data-lift=""> http://192.168.4.1</span>
+      {' '}
+      <span data-keep="board-address" data-lift="">http://192.168.4.1</span>
       <KeepTerms>{thaiKeep(after)}</KeepTerms>
     </>
   ),
@@ -624,10 +625,16 @@ export const roomCourse = {
     {
       view: (
         <>
-          {labCode(
-            'int light = analogRead(A0);\nint level = map(light, 0, 1023, 0, 255);\nanalogWrite(D1, level);',
-            ['1023', '255'],
-          )}
+          <pre className="lab-code" data-keep="light-code">
+            <Syntax>{'int light = analogRead('}</Syntax>
+            <span data-keep="pin-a0"><Syntax>A0</Syntax></span>
+            <Syntax marks={['1023', '255']}>{');\nint level = map(light, 0, 1023, 0, 255);\n'}</Syntax>
+            <span data-keep="red-write" data-lift="">
+              <Syntax>analogWrite(</Syntax>
+              <span data-keep="pin-d1"><Syntax>D1</Syntax></span>
+              {', level);'}
+            </span>
+          </pre>
           <MapScaleVisual />
         </>
       ),

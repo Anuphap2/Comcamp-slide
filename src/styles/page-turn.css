@@ -1,5 +1,5 @@
 /* Changing slides. pageTurn.js puts the kind of move (data-turn, data-way, data-from, data-to) on <html>,
-   and the browser hands over a picture of the page before (…-out) and after (…-in). Nothing here applies
+   and the browser hands over a picture of the page before (…-out) and after (…-in). Nothing here shows
    while a slide is at rest. */
 
 :root {
@@ -35,6 +35,10 @@
 }
 ::view-transition-group(*.kept) {
   z-index: 1;
+}
+/* The browser puts boxes on whole pixels, but not words in a line, so kept words are a box. */
+:where(span[data-keep]) {
+  display: inline-block;
 }
 ::view-transition-group(*.part) {
   --turn-time: 600ms;
@@ -528,6 +532,57 @@
 
 /* pages 36-40 */
 
+/* Into and out of 36: a pin tag is one box all the way; its label and colour change in mid-flight. */
+:root[data-turn='step']:is([data-from='dht-signal'], [data-to='dht-signal']) {
+  &::view-transition-old(keep-pin-a0),
+  &::view-transition-new(keep-pin-a0),
+  &::view-transition-old(keep-pin-d4),
+  &::view-transition-new(keep-pin-d4) {
+    height: 100%;
+    animation-delay: 110ms;
+    animation-duration: 90ms;
+  }
+}
+/* 35 to 36: the light sensor and its pin A0, already known, move aside; then the new DHT11 comes in next to them. */
+:root[data-turn='step'][data-from='analog-light'][data-to='dht-signal'] {
+  &[data-side='in'] #dht-signal .dht-tile:last-child { view-transition-name: turn-dht; }
+  &::view-transition-group(keep-ldr),
+  &::view-transition-group(keep-pin-a0) { --turn-time: 460ms; }
+  &::view-transition-new(turn-dht) {
+    animation:
+      turn-show 130ms linear 260ms both,
+      turn-arrive 380ms var(--turn-settle) 260ms both;
+  }
+}
+/* 36 to 35: the sensor goes back into its circuit, then the panel that reads it comes up. */
+:root[data-turn='step'][data-from='dht-signal'][data-to='analog-light'] {
+  &[data-side='in'] #analog-light .al-side { view-transition-name: turn-ldr-panel; }
+  &::view-transition-group(keep-ldr),
+  &::view-transition-group(keep-pin-a0) { --turn-time: 440ms; }
+  &::view-transition-new(turn-ldr-panel) {
+    animation:
+      turn-show 130ms linear 230ms both,
+      turn-arrive 320ms var(--turn-settle) 230ms both;
+  }
+}
+/* 36 to 37: the two pins plug into the Uno, then the wires run from the board to the parts. */
+:root[data-turn='step'][data-from='dht-signal'][data-to='curtain-wires'] {
+  &::view-transition-group(keep-pin-a0),
+  &::view-transition-group(keep-pin-d4) { --turn-time: 460ms; }
+  &::view-transition-new(page-picture) {
+    animation:
+      turn-show 130ms linear 60ms both,
+      turn-dht-signal-wires 260ms cubic-bezier(0.3, 0, 0.3, 1) 360ms both;
+  }
+}
+/* The 2D | 3D switch sits above the figure, so the opening is taller than its box. */
+@keyframes turn-dht-signal-wires { from { clip-path: inset(-20% 79.6% -5% -5%); } to { clip-path: inset(-20% -5% -5% -5%); } }
+/* 37 to 36: the pins leave the board and go back to their sensors. */
+:root[data-turn='step'][data-from='curtain-wires'][data-to='dht-signal'] {
+  &::view-transition-group(keep-pin-a0),
+  &::view-transition-group(keep-pin-d4) { --turn-time: 440ms; }
+}
+
 
 /* pages 41-45 */
 
@@ -568,6 +623,72 @@
 
 
 /* pages 46-50 */
+
+/* 46 and 47: the line that drives the red light stays, only what it is given changes: a number, or `level`. */
+:root[data-turn='step']:is([data-from='rgb-pwm'][data-to='map-math'], [data-from='map-math'][data-to='rgb-pwm']) {
+  &::view-transition-group(*.kept) {
+    --turn-time: 500ms;
+    --turn-ease: var(--turn-travel);
+  }
+  &::view-transition-image-pair(keep-light-code) {
+    overflow: clip;
+    border-radius: calc(var(--turn-width) * 0.02);
+    background: var(--md-inverse-surface);
+  }
+  &::view-transition-old(keep-light-code),
+  &::view-transition-new(keep-light-code) {
+    width: auto;
+    height: auto;
+    animation: turn-hide 110ms linear both;
+  }
+  &::view-transition-new(keep-light-code) { animation: turn-show 120ms linear 280ms both; }
+  &::view-transition-old(keep-red-write),
+  &::view-transition-new(keep-red-write) {
+    width: auto;
+    height: 100%;
+    animation-delay: 240ms;
+    animation-duration: 120ms;
+  }
+  &::view-transition-new(page-in) {
+    animation-delay: 220ms, 200ms;
+    animation-duration: 130ms, 360ms;
+  }
+}
+/* 46 to 47: the window swings out under the title, and the bars that explain map() come after the program. */
+:root[data-turn='step'][data-from='rgb-pwm'][data-to='map-math'] {
+  &::view-transition-image-pair(*.kept) { animation: turn-rgb-pwm-under 500ms ease-in-out both; }
+  &::view-transition-new(page-picture) {
+    animation-delay: 340ms, 320ms;
+    animation-duration: 130ms, 330ms;
+  }
+}
+@keyframes turn-rgb-pwm-under { 42% { transform: translateY(calc(var(--turn-width) * 0.036)); } }
+
+/* 47 and 48: the pin names in the program are the pins on the board: A0 and D1 go from one to the other. */
+:root[data-turn='step']:is([data-from='map-math'][data-to='room-wiring'], [data-from='room-wiring'][data-to='map-math']) {
+  &::view-transition-group(*.kept) {
+    --turn-time: 460ms;
+    --turn-ease: var(--turn-travel);
+  }
+  &::view-transition-old(*.kept),
+  &::view-transition-new(*.kept) {
+    inset: 50% auto auto 50%;
+    width: auto;
+    height: auto;
+    translate: round(-50%, 1px) round(-50%, 1px);
+    animation-delay: 260ms;
+    animation-duration: 120ms;
+  }
+}
+:root[data-turn='step'][data-from='map-math'][data-to='room-wiring'] {
+  &::view-transition-group(*.kept) { --turn-time: 600ms; }
+  &::view-transition-old(*.kept),
+  &::view-transition-new(*.kept) {
+    animation-delay: 0ms;
+    animation-duration: 80ms;
+  }
+  &::view-transition-old(page-out) { animation: turn-hide 170ms linear both; }
+}
 
 
 /* pages 51-55 */

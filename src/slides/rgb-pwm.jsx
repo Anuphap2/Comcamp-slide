@@ -44,17 +44,20 @@ export default function RgbPwm({ lesson }) {
               </div>
             </div>
             <div className="pwm-code">
-              <pre className="snippet">
-                <span className="fn">{'analogWrite'}</span>
-                {'('}
-                <span className="num">{pins[0]}</span>
-                {lesson ? ', ' : ',  '}
-                <mark className="code-mark">
-                  <span id="pwm-code-r" className="num">
-                    {'0'}
-                  </span>
-                </mark>
-                {');   '}
+              <pre className="snippet" data-keep="light-code">
+                <span data-keep="red-write" data-lift="">
+                  <span className="fn">{'analogWrite'}</span>
+                  {'('}
+                  <span className="num">{pins[0]}</span>
+                  {lesson ? ', ' : ',  '}
+                  <mark className="code-mark">
+                    <span id="pwm-code-r" className="num">
+                      {'0'}
+                    </span>
+                  </mark>
+                  {');'}
+                </span>
+                {'   '}
                 <span className="cm">{`// ขา ${notes[0]} คุมสีแดง (R)`}</span>
                 {'\n'}
                 <span className="fn">{'analogWrite'}</span>
