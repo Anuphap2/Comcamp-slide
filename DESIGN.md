@@ -38,7 +38,7 @@ Corner scale: 8 (chips), 12, 16 (cards inside cards, warnings, tonal buttons), 2
 
 ## Motion
 
-Spring curves approximate M3 Expressive: `--md-spring-fast-spatial` (overshoot, for small entrances such as the FAB and step text), `--md-spring-default-spatial` (progress, board zoom), and `--md-spring-fast-effects` (colour and opacity, no overshoot). `prefers-reduced-motion` turns off the wave, the morph, the ping, and the draw-on, stands the waiting robot still, and makes the other transitions instant.
+Spring curves approximate M3 Expressive: `--md-spring-fast-spatial` (overshoot, for small entrances such as the FAB and step text), `--md-spring-default-spatial` (page changes, board zoom), and `--md-spring-fast-effects` (colour and opacity, no overshoot). The lesson progress runs the default spatial spring itself (stiffness 380, damping 31), because taps can come faster than it settles. `prefers-reduced-motion` holds the wave still, turns off the morph, the ping, and the draw-on, stands the waiting robot still, and makes the other transitions instant.
 
 A page change follows the lesson. The old page slips 40px aside and is gone within 120ms while the new one arrives from the other side on the default spatial spring, its title 40ms ahead of the rest. Going back mirrors it. The bar and the buttons stay still and live. Quiz and lab pages have their own colours, so on the way in and out of one the background fades over instead of flipping. `prefers-reduced-motion` keeps the fades and drops the movement; a browser without view transitions shows only the arrival.
 
@@ -46,7 +46,11 @@ A page change follows the lesson. The old page slips 40px aside and is gone with
 
 - **App bar**: "หน้า n จาก N" and a status chip (connecting, connected, live, rewinding, reconnecting). The bar switches to the `surface-container` tone on scroll.
 - **Slide title** (`Title.jsx`): the deck's own title at the top of the page, never cut short. A line ends only where a clause ends, so leave a space between the clauses of a deck title. A clause longer than the line still breaks inside.
-- **Lesson progress (signature)**: a wavy linear indicator. It waves while the phone follows the presenter and goes flat when rewound. A dot marks where the presenter is.
+- **Lesson progress (signature)** (`LessonProgress.jsx`): a wavy linear indicator, 4px thick, round at every end, with 4px between neighbours.
+  - Following the presenter, the line is a wave. When the lesson moves it runs on for about 2 s and then rests. Nothing on the bar loops, because phones stay on this page all day.
+  - The track ahead breaks where a part of the camp ends. The parts are the slide map's groups, in `src/lessonParts.js`.
+  - Looking back, the line lies flat at the student's own page. The pages taught since are halfway between the line's colour and the track's, up to an upright mark where the presenter is.
+  - While the phone reconnects, the line lies flat.
 - **Waiting robot** (`WaitingBot.jsx`, `bot.css`): the loading indicator, with a character on it. A primary-container cookie changes between four M3 shapes on the M3 loading indicator's spring. While the phone connects it never rests, and the robot looks around with a ping on its antenna. Once connected, the ping becomes a heart and the robot waves, looks or hops every 5 s. Flat tones only: no outlines, no gradients.
 - **Dock**: a floating toolbar with slide prev/next icon buttons. "Next" is disabled at the presenter's slide. An extended FAB, "กลับไปหน้าวิทยากร · n", appears only when rewound.
 - **Wiring player**:

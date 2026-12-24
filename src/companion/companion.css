@@ -403,73 +403,34 @@ strong {
   color: var(--md-sys-color-on-error-container);
 }
 
-/* Lesson progress: M3 Expressive wavy linear indicator.
-   Waves (and travels) while following live, flat when rewound. */
+/* Lesson progress: M3 Expressive wavy linear indicator, drawn by LessonProgress.jsx. */
 .cmp-progress {
-  position: relative;
   height: 20px;
 }
 
-.cmp-progress-active {
-  position: absolute;
-  left: 0;
-  top: 4px;
-  height: 12px;
-  min-width: 12px;
-  background: var(--md-sys-color-primary);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12'%3E%3Cpath d='M0 6H40' stroke='%23000' stroke-width='4'/%3E%3C/svg%3E")
-    0 0 / 40px 12px repeat-x;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12'%3E%3Cpath d='M0 6H40' stroke='%23000' stroke-width='4'/%3E%3C/svg%3E")
-    0 0 / 40px 12px repeat-x;
-  border-radius: 2px;
-  transition: width var(--md-dur-default) var(--md-spring-default-spatial);
+.cmp-progress svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--md-sys-color-primary);
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.cmp-progress.is-live .cmp-progress-active {
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12'%3E%3Cpath d='M0 6Q10 1 20 6T40 6' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12'%3E%3Cpath d='M0 6Q10 1 20 6T40 6' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
-  animation: cmp-wave 1.4s linear infinite;
-}
-
-@keyframes cmp-wave {
-  to {
-    -webkit-mask-position: 40px 0;
-    mask-position: 40px 0;
-  }
+/* Changes colour with the page background. */
+.cmp-progress path {
+  transition: stroke var(--md-dur-fast) var(--md-spring-fast-effects);
 }
 
 .cmp-progress-track {
-  position: absolute;
-  right: 0;
-  top: 8px;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--md-sys-color-secondary-container);
-  transition: left var(--md-dur-default) var(--md-spring-default-spatial);
+  stroke: var(--md-sys-color-secondary-container);
 }
 
-/* M3 stop indicator at the end of the track */
-.cmp-progress-track::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--md-sys-color-primary);
-}
-
-/* Where the presenter is, shown only while rewound */
-.cmp-progress-presenter {
-  position: absolute;
-  top: 4px;
-  width: 12px;
-  height: 12px;
-  margin-left: -12px;
-  border-radius: 50%;
-  background: var(--md-sys-color-primary);
-  box-shadow: 0 0 0 3px var(--md-sys-color-surface);
+/* Lies on the track, so it lands halfway between the two colours. */
+.cmp-progress-taught {
+  opacity: 0.5;
 }
 
 /* ---------- Content area ---------- */
@@ -725,7 +686,6 @@ strong {
   [data-way] > .cmp-page > * {
     animation: page-appear var(--md-dur-effects) var(--md-spring-fast-effects) 70ms backwards !important;
   }
-  .cmp-progress.is-live .cmp-progress-active,
   .md-icon.is-spinning,
   .cmp-fab {
     animation: none;

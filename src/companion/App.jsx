@@ -1,5 +1,6 @@
 import { startTransition, useEffect, useRef, useState, ViewTransition } from 'react';
 import { Lesson } from './Lesson.jsx';
+import { LessonProgress } from './LessonProgress.jsx';
 import { Title } from './Title.jsx';
 import { databaseURL } from '../live/firebase-config.js';
 import { boards } from './boards.js';
@@ -324,29 +325,6 @@ function Waiting({ connected }) {
   );
 }
 
-// Lesson progress. Waves while the phone follows the presenter, goes flat when rewound.
-function LessonProgress({ value, presenter, total, live }) {
-  if (!total) return <div className="cmp-progress" aria-hidden="true" />;
-  const pct = ((value + 1) / total) * 100;
-  const presenterPct = ((presenter + 1) / total) * 100;
-  return (
-    <div
-      className={`cmp-progress${live ? ' is-live' : ''}`}
-      role="progressbar"
-      aria-label="ตำแหน่งในบทเรียน"
-      aria-valuemin={1}
-      aria-valuemax={total}
-      aria-valuenow={value + 1}
-    >
-      <span className="cmp-progress-active" style={{ width: `${pct}%` }} />
-      <span className="cmp-progress-track" style={{ left: `calc(${pct}% + 6px)` }} />
-      {presenter > value ? (
-        <span className="cmp-progress-presenter" style={{ left: `${presenterPct}%` }} />
-      ) : null}
-    </div>
-  );
-}
-
 function StatusChip({ connection, following, hasLive }) {
   let state = connection;
   let label = connection === 'reconnecting' ? 'กำลังเชื่อมต่อใหม่' : 'กำลังเชื่อมต่อ';
@@ -472,12 +450,17 @@ function Companion({ sid }) {
           </span>
           <StatusChip connection={connection} following={following} hasLive={hasLive} />
         </div>
-        <LessonProgress
-          value={effectiveIndex}
-          presenter={presenterIndex}
-          total={hasLive ? total : 0}
-          live={hasLive && following && connection === 'connected'}
-        />
+        {pageNumber ? (
+          <LessonProgress
+            value={effectiveIndex}
+            presenter={presenterIndex}
+            total={total}
+            live={following && connection === 'connected'}
+            deck={deck}
+          />
+        ) : (
+          <div className="cmp-progress" aria-hidden="true" />
+        )}
       </header>
 
       <ViewTransition key={pageId} default="none" exit="page">
