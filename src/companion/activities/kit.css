@@ -21,12 +21,13 @@
 }
 
 /* Code lines in simulators (Snippet.jsx). */
-.code-line { display: block; position: relative; margin-inline: -8px; padding-inline: 8px; border-radius: 6px; }
+.code-line { display: block; margin-inline: -8px; padding-inline: 8px; border-radius: 6px; }
 .code-line[data-live=true] { background: rgb(255 255 255 / .15); }
-.code-line[data-note]::after {
+/* Floated, so a long line wraps beside it instead of running underneath. */
+.code-line[data-note]::before {
   content: attr(data-note);
-  position: absolute;
-  inset: 0 8px auto auto;
+  float: right;
+  margin-inline-start: 1ch;
   font-weight: 700;
   color: #72efab;
 }
