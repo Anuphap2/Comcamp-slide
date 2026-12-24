@@ -5,6 +5,7 @@ import { databaseURL } from '../live/firebase-config.js';
 import { content } from './content/index.js';
 import { WiringPlayer } from './WiringPlayer.jsx';
 import { Fallback } from './Fallback.jsx';
+import { pitchMinutes } from './PitchTimer.jsx';
 import { Icon } from './icons.jsx';
 
 const BASE_BACKOFF = 1000;
@@ -31,12 +32,13 @@ const answersKey = (sid) => 'companion.answers.' + sid;
 
 // Saved picks are checked against today's content, so an old or broken entry cannot crash a page.
 function cleanAnswer(id, value) {
-  const { choices, steps, parts } = content[id] ?? {};
+  const { choices, steps, pitchTimer } = content[id] ?? {};
   if (choices) return Number.isInteger(value) && value >= 0 && value < choices.length ? value : undefined;
-  if (parts) {
-    const { startedAt, spent } = value ?? {};
-    const valid = Number.isFinite(spent) && spent >= 0 && (startedAt === null || Number.isFinite(startedAt));
-    return valid ? { startedAt, spent } : undefined;
+  if (pitchTimer) {
+    const { minutes, startedAt, spent } = value ?? {};
+    const valid = pitchMinutes.includes(minutes) && Number.isFinite(spent) && spent >= 0
+      && (startedAt === null || Number.isFinite(startedAt));
+    return valid ? { minutes, startedAt, spent } : undefined;
   }
   // These two pages also hold typed text, so their ticks sit under `done`.
   const drafting = id === 'transfer' || id === 'ai-prompting';

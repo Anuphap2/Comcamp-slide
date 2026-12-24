@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import { Segmented } from './activities/kit.jsx';
 
+export const pitchMinutes = [5, 6, 7, 8, 9, 10];
 
 // Elapsed time comes from timestamps, so sleep, reload and leaving the slide cannot stop the clock.
 export function PitchTimer({ saved, onSave }) {
@@ -29,10 +31,9 @@ export function PitchTimer({ saved, onSave }) {
     running ? { minutes, startedAt: null, spent: read() } : { minutes, startedAt: Date.now(), spent: finished ? 0 : spent },
   );
   return <section className="pitch" aria-label="นาฬิกาซ้อมนำเสนอ">
-    <label>เวลารวมต่อทีม <select value={minutes} disabled={running || spent > 0 || finished}
-      onChange={e => onSave({ minutes: Number(e.target.value), spent: 0, startedAt: null })}>
-      {[5,6,7,8,9,10].map(n => <option key={n} value={n}>{n} นาที</option>)}
-    </select></label>
+    <p>เวลารวมต่อทีม (นาที)</p>
+    <Segmented label="เวลารวมต่อทีม (นาที)" options={pitchMinutes.map(n => [n, n])} value={minutes}
+      disabled={running || spent > 0 || finished} onChange={n => onSave({ minutes: n, spent: 0, startedAt: null })} />
     <div className="pitch-clock">
       <p role="timer"><strong>{Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</strong></p>
       <p>{finished ? 'หมดเวลาแล้ว' : 'เวลาที่เหลือ'}</p>

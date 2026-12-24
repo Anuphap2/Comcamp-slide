@@ -223,7 +223,7 @@ strong {
   .cmp-icon-btn:hover:not(:disabled)::after,
   .cmp-fab:hover::after,
   .wp-btn:hover:not(:disabled)::after,
-  .pin-picker button:hover::after,
+  .pin-picker button:hover:not(:disabled)::after,
   .wp-check-btn:hover::after,
   .wp-step-link:hover::after {
     opacity: 0.08;
@@ -233,7 +233,7 @@ strong {
 .cmp-icon-btn:active:not(:disabled)::after,
 .cmp-fab:active::after,
 .wp-btn:active:not(:disabled)::after,
-.pin-picker button:active::after,
+.pin-picker button:active:not(:disabled)::after,
 .wp-check-btn:active::after,
 .wp-step-link:active::after {
   opacity: 0.12;
@@ -250,14 +250,14 @@ strong {
   .cmp-icon-btn:active:not(:disabled),
   .cmp-fab:active,
   .wp-btn:active:not(:disabled),
-  .pin-picker button:active {
+  .pin-picker button:active:not(:disabled) {
     transform: scale(0.95);
     transition-duration: 85ms;
   }
   .cmp-icon-btn:active:not(:disabled)::before,
   .cmp-fab:active::before,
   .wp-btn:active:not(:disabled)::before,
-  .pin-picker button:active::before {
+  .pin-picker button:active:not(:disabled)::before {
     content: '';
     position: absolute;
     inset: 0;

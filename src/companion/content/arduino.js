@@ -36,7 +36,7 @@ export default {
   'i2c-spi': {
     type: 'concept',
     prompt: 'หยุดจำลอง เก็บ D2 ไว้ ต่อ GND ของ Uno เข้ารางลบ แล้วเพิ่มจอ LCD 16×2 (I2C)',
-    pairs: [['ไฟเลี้ยง', 'VCC → 5V และ GND → GND'], ['ข้อมูล', 'SDA → A4'], ['จังหวะ', 'SCL → A5'], ['Type', 'PCF8574'], ['Address', '0x20 ตรงกับ LCD_ADDR']],
+    pairs: [['ไฟเลี้ยง', 'VCC → 5V และ GND\u00a0→\u00a0GND'], ['ข้อมูล', 'SDA → A4'], ['จังหวะ', 'SCL → A5'], ['Type', 'PCF8574'], ['Address', '0x20 ตรงกับ LCD_ADDR']],
   },
   lab1: {
     type: 'lab',

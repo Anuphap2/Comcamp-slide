@@ -1,0 +1,61 @@
+/* Shared by every activity: one panel, one line that says what just happened, one row of controls. */
+.act {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border-radius: var(--md-shape-xl);
+  background: var(--panel);
+}
+/* Two lines are always reserved, so the controls below do not move when the text changes. */
+.act-say { min-height: 3.2em; font-weight: 600; }
+.act-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.act-row .wp-btn { padding-inline: 20px; }
+.act-row .hold-btn { flex: 1; }
+/* A finger drifting while it holds must not start a scroll, which would let go of the button. */
+.hold-btn { touch-action: none; }
+
+.part-card { display: block; width: 100%; border-radius: var(--md-shape-lg); background: white; }
+@media (prefers-color-scheme: dark) {
+  .part-card { background: var(--md-sys-color-inverse-surface); }
+}
+
+/* Code lines in simulators (Snippet.jsx). */
+.code-line { display: block; position: relative; margin-inline: -8px; padding-inline: 8px; border-radius: 6px; }
+.code-line[data-live=true] { background: rgb(255 255 255 / .15); }
+.code-line[data-note]::after {
+  content: attr(data-note);
+  position: absolute;
+  inset: 0 8px auto auto;
+  font-weight: 700;
+  color: #72efab;
+}
+
+/* ButtonWiring */
+.bw { padding: 10px; }
+.bw .act-say, .bw .act-row { padding-inline: 6px; }
+.bw .act-row { padding-block-end: 6px; }
+.bw-strip { fill: color-mix(in srgb, var(--accent) 30%, transparent); }
+.bw-miss { fill: color-mix(in srgb, var(--md-sys-color-error) 30%, transparent); }
+.bw-wire { fill: none; stroke: var(--accent); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.bw-wire-gnd { stroke: var(--md-sys-color-inverse-surface); }
+.bw-tag { opacity: .45; }
+.bw-tag[data-on=true] { opacity: 1; }
+.bw-tag rect { fill: var(--accent); }
+.bw-tag text { fill: var(--md-sys-color-on-primary); }
+.bw-tag-gnd rect { fill: var(--md-sys-color-inverse-surface); }
+.bw-tag-gnd text { fill: var(--md-sys-color-inverse-on-surface); }
+/* The part itself: black plastic, metal legs, yellow cap. Same in both themes. */
+.bw-body { fill: #24374b; }
+.bw-legs { fill: none; stroke: #8d99a5; stroke-width: 10; stroke-linecap: round; }
+.bw-cap { fill: #fbbf24; stroke: #e49709; stroke-width: 6; transform-origin: 303px 288px; }
+.bw[data-down=true] .bw-cap { transform: scale(.9); }
+.bw[data-down=true] .bw-strip { fill: var(--accent); }
+.bw[data-down=true] .bw-wire { stroke: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .bw-cap { transition: transform 90ms var(--md-spring-fast-effects); }
+  .bw-wire { animation: conduct 420ms var(--md-spring-fast-effects) backwards; }
+  .bw-miss { animation: bw-miss 260ms var(--md-spring-fast-effects); }
+  .code-line { transition: background-color 120ms; }
+}
+@keyframes bw-miss { from { opacity: 0; } }
