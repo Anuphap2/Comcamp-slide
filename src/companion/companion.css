@@ -283,6 +283,8 @@ strong {
   background: var(--md-sys-color-surface);
   color: var(--md-sys-color-on-surface);
   overflow-wrap: anywhere;
+  /* Quiz and lab pages have their own colours. Fade over to them instead of flipping. */
+  transition: background-color var(--md-dur-fast) var(--md-spring-fast-effects);
 }
 
 .cmp-app[data-mode='quiz'] {
@@ -484,6 +486,31 @@ strong {
   margin-inline: auto;
   padding: 12px 16px 24px;
 }
+
+/* Page change. The old page slips off to the side the lesson left, then the new one arrives from
+   the other, its title a beat ahead. A browser without view transitions still shows the arrival. */
+:root {
+  --way: 1;
+  /* Only the page moves, so the browser need not photograph the rest. */
+  view-transition-name: none;
+}
+:root:has([data-way='back']) { --way: -1; }
+
+::view-transition-old(.page) {
+  animation: page-leave 120ms var(--md-spring-fast-effects) both;
+}
+
+[data-way] > .cmp-page > * {
+  animation:
+    page-arrive var(--md-dur-default) var(--md-spring-default-spatial) backwards,
+    page-appear var(--md-dur-effects) var(--md-spring-fast-effects) backwards;
+  animation-delay: 70ms;
+}
+[data-way] > .cmp-page > .cmp-title { animation-delay: 30ms; }
+
+@keyframes page-leave { to { opacity: 0; transform: translateX(calc(var(--way) * -40px)); } }
+@keyframes page-arrive { from { transform: translateX(calc(var(--way) * 56px)); } }
+@keyframes page-appear { from { opacity: 0; } }
 
 /* Waiting room */
 .cmp-waiting {
@@ -693,6 +720,11 @@ strong {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* A page change keeps its fades and loses its movement. */
+  :root { --way: 0 !important; }
+  [data-way] > .cmp-page > * {
+    animation: page-appear var(--md-dur-effects) var(--md-spring-fast-effects) 70ms backwards !important;
+  }
   .cmp-progress.is-live .cmp-progress-active,
   .md-icon.is-spinning,
   .cmp-fab {

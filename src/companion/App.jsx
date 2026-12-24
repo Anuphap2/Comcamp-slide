@@ -1,7 +1,8 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { startTransition, useEffect, useRef, useState, ViewTransition } from 'react';
 import { Lesson } from './Lesson.jsx';
 import { Title } from './Title.jsx';
 import { databaseURL } from '../live/firebase-config.js';
+import { boards } from './boards.js';
 import { content } from './content/index.js';
 import { WiringPlayer } from './WiringPlayer.jsx';
 import { Fallback } from './Fallback.jsx';
@@ -208,9 +209,12 @@ function useRtdbStream(url) {
           return;
         }
         if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return;
-        setValue((previous) => applyEvent(previous, payload, isPatch));
         delay = BASE_BACKOFF;
-        setStatus('connected');
+        // A transition, so a new page can animate in. The status goes with it, or the waiting screen would flash.
+        startTransition(() => {
+          setValue((previous) => applyEvent(previous, payload, isPatch));
+          setStatus('connected');
+        });
       };
 
       es.onopen = () => {
@@ -370,6 +374,10 @@ function Companion({ sid }) {
   const stateStream = useRtdbStream(`${base}/sessions/${encodedSid}/state.json`);
   const deckStream = useRtdbStream(`${base}/sessions/${encodedSid}/deck.json`);
   useWakeLock();
+  // Both board photos load while the phone waits, so no page change has to wait for one.
+  useEffect(() => {
+    for (const { image } of Object.values(boards)) new Image().src = image;
+  }, []);
 
   const live =
     stateStream.value && typeof stateStream.value === 'object' && !Array.isArray(stateStream.value)
@@ -425,17 +433,11 @@ function Companion({ sid }) {
   const canNext = hasDeck && effectiveIndex < presenterIndex;
   const rewound = manualIndex != null && effectiveIndex < presenterIndex;
 
-  const goPrev = () => {
-    if (!canPrev) return;
-    const target = effectiveIndex - 1;
-    setManualIndex(target >= presenterIndex ? null : target);
-  };
-
-  const goNext = () => {
-    if (!canNext) return;
-    const target = effectiveIndex + 1;
-    setManualIndex(target >= presenterIndex ? null : target);
-  };
+  // Counts from the last tap, not from the page on screen, so quick taps all land.
+  const step = (by) => startTransition(() => setManualIndex((index) => {
+    const target = Math.max(0, (index ?? presenterIndex) + by);
+    return target >= presenterIndex ? null : target;
+  }));
 
   const stateStatus = stateStream.status;
   const deckStatus = deckStream.status;
@@ -447,23 +449,13 @@ function Companion({ sid }) {
         : 'connecting';
 
   const pageNumber = hasLive && total > 0 ? effectiveIndex + 1 : null;
-  const reader = useRef(null);
   const [answers, setAnswers] = useState(() => readAnswers(sid));
   useEffect(() => saveAnswers(sid, answers), [sid, answers]);
-  const lastPage = useRef(effectiveIndex);
-  useLayoutEffect(() => {
-    const distance = effectiveIndex - lastPage.current;
-    lastPage.current = effectiveIndex;
-    const el = reader.current;
-    el.scrollTop = 0;
-    if (!distance || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    // Move only the new lesson. The live position and thumb controls stay put.
-    const motion = el.firstElementChild.animate(
-      [{ transform: `translateX(${Math.sign(distance) * 24}px)` }, { transform: 'none' }],
-      { duration: 300, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
-    );
-    return () => motion.cancel();
-  }, [effectiveIndex, slideId]);
+  // The slide list can arrive before the presenter's place in it. That is still the waiting page.
+  const pageId = hasLive ? slideId : 'waiting';
+  // A page change moves the way the lesson did. No way yet: the first screen simply appears.
+  const [page, setPage] = useState({ id: pageId, index: effectiveIndex });
+  if (page.id !== pageId) setPage({ id: pageId, index: effectiveIndex, way: effectiveIndex < page.index ? 'back' : 'on' });
 
   return (
     <div className="cmp-app" data-mode={item?.type}>
@@ -488,33 +480,35 @@ function Companion({ sid }) {
         />
       </header>
 
-      <main className="cmp-main" ref={reader}>
-        <div className="cmp-page" key={slideId}>
-          <h1 className="cmp-title" aria-live="polite">{hasLive ? <Title>{title}</Title> : 'ComCamp #25'}</h1>
-          {!hasLive ? (
-            <Waiting connected={connection === 'connected'} />
-          ) : item?.type === 'wiring' ? (
-            <WiringPlayer item={item} />
-          ) : item ? (
-            <Lesson
-              id={slideId}
-              item={item}
-              answer={answers[slideId]}
-              result={live?.quizResults?.[slideId]}
-              onAnswer={value => setAnswers(previous => ({ ...previous, [slideId]: value }))}
-            />
-          ) : (
-            <Fallback />
-          )}
-        </div>
-      </main>
+      <ViewTransition key={pageId} default="none" exit="page">
+        <main className="cmp-main" data-way={page.way}>
+          <div className="cmp-page">
+            <h1 className="cmp-title" aria-live="polite">{hasLive ? <Title>{title}</Title> : 'ComCamp #25'}</h1>
+            {!hasLive ? (
+              <Waiting connected={connection === 'connected'} />
+            ) : item?.type === 'wiring' ? (
+              <WiringPlayer item={item} />
+            ) : item ? (
+              <Lesson
+                id={slideId}
+                item={item}
+                answer={answers[slideId]}
+                result={live?.quizResults?.[slideId]}
+                onAnswer={value => setAnswers(previous => ({ ...previous, [slideId]: value }))}
+              />
+            ) : (
+              <Fallback />
+            )}
+          </div>
+        </main>
+      </ViewTransition>
 
       <div className="cmp-dock">
         {rewound ? (
           <button
             type="button"
             className="cmp-fab"
-            onClick={() => setManualIndex(null)}
+            onClick={() => startTransition(() => setManualIndex(null))}
             aria-label={`กลับไปหน้าวิทยากร · หน้า ${presenterIndex + 1}`}
             title={`กลับไปหน้าวิทยากร · หน้า ${presenterIndex + 1}`}
           >
@@ -523,13 +517,13 @@ function Companion({ sid }) {
           </button>
         ) : null}
         <nav className="cmp-toolbar" aria-label="เปลี่ยนสไลด์">
-          <button type="button" className="cmp-icon-btn" onClick={goPrev} disabled={!canPrev} aria-label="สไลด์ก่อนหน้า">
+          <button type="button" className="cmp-icon-btn" onClick={() => step(-1)} disabled={!canPrev} aria-label="สไลด์ก่อนหน้า">
             <Icon name="chevronLeft" />
           </button>
           <button
             type="button"
             className="cmp-icon-btn"
-            onClick={goNext}
+            onClick={() => step(1)}
             disabled={!canNext}
             aria-label={canNext ? 'สไลด์ถัดไป' : 'สไลด์ถัดไป (ยังไปเกินหน้าวิทยากรไม่ได้)'}
           >

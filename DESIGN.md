@@ -38,7 +38,9 @@ Corner scale: 8 (chips), 12, 16 (cards inside cards, warnings, tonal buttons), 2
 
 ## Motion
 
-Spring curves approximate M3 Expressive: `--md-spring-fast-spatial` (overshoot, for small entrances such as the FAB and step text), `--md-spring-default-spatial` (progress, board zoom), and `--md-spring-fast-effects` (colour and opacity, no overshoot). `prefers-reduced-motion` turns off the wave, the morph, the ping, and the draw-on, stands the waiting robot still, and makes transitions instant.
+Spring curves approximate M3 Expressive: `--md-spring-fast-spatial` (overshoot, for small entrances such as the FAB and step text), `--md-spring-default-spatial` (progress, board zoom), and `--md-spring-fast-effects` (colour and opacity, no overshoot). `prefers-reduced-motion` turns off the wave, the morph, the ping, and the draw-on, stands the waiting robot still, and makes the other transitions instant.
+
+A page change follows the lesson. The old page slips 40px aside and is gone within 120ms while the new one arrives from the other side on the default spatial spring, its title 40ms ahead of the rest. Going back mirrors it. The bar and the buttons stay still and live. Quiz and lab pages have their own colours, so on the way in and out of one the background fades over instead of flipping. `prefers-reduced-motion` keeps the fades and drops the movement; a browser without view transitions shows only the arrival.
 
 ## Components
 
