@@ -33,6 +33,8 @@ export function WaitingBot({ connected }) {
 
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Held here because React empties the ref before it cleans up, and a frame can land in between.
+    const path = plate.current;
     const acts = connected ? ['wave', 'left', 'hop', 'right'] : ['left', 'left', 'right', 'right'];
     let count = 0;
     let frame;
@@ -49,7 +51,7 @@ export function WaitingBot({ connected }) {
         const done = seconds < SETTLED ? spring(seconds) : 1;
         shape.mix = mix.map((part, i) => part + (Number(i === next) - part) * done);
         shape.turn = turn + 0.7 * done;
-        plate.current.setAttribute('d', cookie(shape));
+        path.setAttribute('d', cookie(shape));
         if (seconds < SETTLED) frame = requestAnimationFrame(draw);
       };
       cancelAnimationFrame(frame);
