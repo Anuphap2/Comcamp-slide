@@ -12,6 +12,7 @@ import { landTurn, turnPage } from './pageTurn.js';
 const progressBar = document.getElementById('deck-progress-bar');
 const state = { index: 0, lastSlideChange: Date.now() };
 let shown; // the slide on screen
+let rehearsal;
 const audience = createAudienceTracker({ slides, state, showSlide });
 const { scriptDrawer, toggleScriptDrawer, openPresenterPopup, refreshPresenter } = createPresenter({
   state,
@@ -26,6 +27,7 @@ function showSlide(target, updateAddress = true) {
   landTurn();
   const next = Math.min(slides.length - 1, Math.max(0, target));
   if (slides[next] === shown) return;
+  clearTimeout(rehearsal);
   const distance = next - state.index;
   if (distance) state.lastSlideChange = Date.now();
   state.index = next;
@@ -55,6 +57,16 @@ function arrive() {
   refreshPresenter();
   publishSlide(state);
   audience.notify();
+  rehearsal = setTimeout(rehearse, 1000, slides[state.index + 1]);
+}
+
+// The first layout of a page takes long enough to hold up a turn, so the next page has it unseen,
+// once this one is still.
+function rehearse(slide) {
+  if (!slide) return;
+  slide.hidden = false;
+  slide.getBoundingClientRect();
+  slide.hidden = true;
 }
 
 function fromHash() {
