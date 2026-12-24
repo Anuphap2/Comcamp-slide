@@ -383,7 +383,7 @@ def rfid():
     s = Uno()
     s.W.runs = []
     W = s.W
-    s.button('BTN1', 12, 'D2', static=True, gnd_hole='GND2')  # slide 18: j14 straight to a GND hole
+    s.button('BTN1', 12, 'D2', gnd_hole='GND2')  # wired before the - rail is linked: j14 straight to a GND hole
     s.link()
     s.signals()
     rc = place(s.P['rc522']((0, 0, 0), 'RC522'), (8.25, 0.0, s.floor), (0, 0, PI / 2))

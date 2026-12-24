@@ -124,7 +124,8 @@ export const wiring = {
       'คลิกจอใน Tinkercad แล้วตั้ง Type = PCF8574 และ Address = 0x20 ให้ตรงกับ LCD_ADDR ในโค้ด',
   },
 
-  // SmartDoorRFID.ino sets USE_LCD 0, so no LCD wires. The D2 button stays as slide 18 left it (j14 in a GND hole).
+  // SmartDoorRFID.ino sets USE_LCD 0, so no LCD wires. The breadboard starts empty and the − rail is not linked yet,
+  // so the D2 button's j14 goes straight into a GND hole.
   // RC522 VCC comes before the 5V rail exists, so it cannot land there by mistake.
   'rfid-wires': {
     id: 'rfid-wires',
@@ -135,7 +136,8 @@ export const wiring = {
     intro: 'เริ่มต่อ Uno จริงจากแผงเปล่า ใช้ SPI กับ RC522 ไม่ต้องต่อจอ LCD',
     steps: [
       usbOff,
-      { text: 'วางปุ่มคร่อมร่องกลาง ต่อ a12 → D2 และ j14 → GND', from: 'ปุ่ม', to: 'D2 และ GND', pin: 'D2', end: 'BTN1_A', color: 'blue' },
+      { text: 'ปุ่ม: วางคร่อมร่องกลาง ต่อ a12 → D2', from: 'ปุ่ม a12', to: 'D2', color: 'blue', pin: 'D2', end: 'BTN1_A' },
+      { text: 'ปุ่ม: j14 → GND ข้าง D13', from: 'ปุ่ม j14', to: 'GND', color: 'black', pin: 'GND2', end: 'BTN1_B' },
       {
         text: 'RC522: VCC → 3.3V',
         from: 'RC522 VCC',
