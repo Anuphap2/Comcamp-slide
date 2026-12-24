@@ -429,6 +429,90 @@
 
 /* pages 16-20 */
 
+/* Into and out of 16: the dark code window stays, and only the code on it changes. */
+:root[data-turn='step']:is([data-from='code-basics'], [data-to='code-basics']) {
+  &::view-transition-group(keep-code),
+  &::view-transition-group(keep-print),
+  &::view-transition-group(keep-read) {
+    --turn-time: 520ms;
+    --turn-ease: var(--turn-travel);
+  }
+  &::view-transition-image-pair(keep-code) {
+    background: var(--md-inverse-surface);
+    border-radius: calc(var(--turn-width) * 0.007);
+  }
+  &::view-transition-old(keep-code) {
+    width: auto;
+    height: auto;
+    mix-blend-mode: normal;
+    animation: turn-hide 110ms linear both;
+  }
+  &::view-transition-new(keep-code) {
+    width: auto;
+    height: auto;
+    mix-blend-mode: normal;
+    animation: turn-show 150ms linear 280ms both;
+  }
+}
+/* 15 to 16: the print line moves into the if, and its one fixed word becomes DOWN. */
+:root[data-turn='step']:is([data-from='first-path'][data-to='code-basics'], [data-from='code-basics'][data-to='first-path']) {
+  &::view-transition-old(keep-print),
+  &::view-transition-new(keep-print) {
+    width: auto;
+    height: auto;
+    animation-duration: 140ms;
+    animation-delay: 300ms;
+  }
+}
+/* Going back, the box above waits until the window has left its place. */
+:root[data-turn='step'][data-from='code-basics'][data-to='first-path']::view-transition-new(page-picture) {
+  animation: turn-show 160ms linear 260ms both;
+}
+
+/* 16 to 17: the same digitalRead(2) goes straight into the question of the if, and the window closes to a hair
+   inside the real tile, which lies under it. --fit is how much of its box the text fills on 17. */
+:root[data-turn='step']:is([data-from='code-basics'][data-to='button-clip'], [data-from='button-clip'][data-to='code-basics']) {
+  --fit: 0.942;
+  &[data-way='back'] { --fit: calc(1 / 0.942); }
+  & .read-whole { display: none; }
+  & .read-half { display: inline; }
+  &::view-transition-image-pair(keep-code) { animation: turn-code-basics-close var(--turn-time) var(--turn-ease) both; }
+  &[data-way='back']::view-transition-image-pair(keep-code) { animation-name: turn-button-clip-open; }
+  &::view-transition-old(keep-read),
+  &::view-transition-new(keep-read) {
+    top: 50%;
+    translate: 0 -50%;
+    mix-blend-mode: plus-lighter;
+    animation:
+      turn-hide 160ms linear 120ms both,
+      turn-code-basics-fit-out var(--turn-time) var(--turn-ease) both;
+  }
+  &::view-transition-new(keep-read) { animation-name: turn-show, turn-code-basics-fit-in; }
+}
+/* The clip comes and goes in its place, under the window. */
+:root[data-turn='step'][data-from='code-basics'][data-to='button-clip']::view-transition-new(page-picture) {
+  animation: turn-show 160ms linear 100ms both;
+}
+:root[data-turn='step'][data-from='button-clip'][data-to='code-basics']::view-transition-old(page-out) {
+  animation: turn-hide 150ms linear both;
+}
+@keyframes turn-code-basics-close {
+  from { clip-path: inset(-1px round calc(var(--turn-width) * 0.007)); }
+  to { clip-path: inset(0 round calc(var(--turn-width) * 0.0203)); }
+}
+@keyframes turn-button-clip-open {
+  from { clip-path: inset(0 round calc(var(--turn-width) * 0.0203)); }
+  to { clip-path: inset(-1px round calc(var(--turn-width) * 0.007)); }
+}
+@keyframes turn-code-basics-fit-out { to { scale: var(--fit); } }
+@keyframes turn-code-basics-fit-in { from { scale: calc(1 / var(--fit)); } }
+
+/* 17 to 18: the light of the clip turns into its place in the circuit, still off. */
+:root[data-turn='step']:is([data-from='button-clip'][data-to='tinkercad-demo'], [data-from='tinkercad-demo'][data-to='button-clip']) {
+  &::view-transition-group(keep-lamp) { --turn-time: 460ms; }
+  &::view-transition-new(page-picture) { animation: turn-show 180ms linear 190ms both; }
+}
+
 
 /* pages 21-25 */
 

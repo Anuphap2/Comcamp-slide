@@ -83,6 +83,9 @@ const TILES = (
   </>
 );
 
+// As large as a lamp with its rays, and not drawn: lit or dark, the lamp keeps its middle when the page turns.
+export const LAMP_REACH = <path d="M-65 -65V85H65" fill="none" />;
+
 // Rides on the end of the arm. `lift` raises it clear of the tile, which clips it.
 const Finger = ({ lift }) => (
   <g transform={`translate(0 ${-4 - 74 * lift})`}>
@@ -96,6 +99,8 @@ function ButtonFrame({ t, left, still }) {
   const s = t >= REST ? 0 : t;
   const move = mover(s, still);
   const curtain = still || t < FADE ? 0 : t < REST ? (t - FADE) / 0.3 : 1 - out(clamp((t - REST) / 0.3));
+  // Behind the curtain nothing can travel: the page then turns plainly.
+  const keep = (name) => (curtain ? undefined : name);
 
   const shut = move(3.7, 0.3, push) - move(12.6, 0.5, spring);
   const lift = 1 - move(3.1, 0.45) + move(12.6, 0.3);
@@ -132,9 +137,15 @@ function ButtonFrame({ t, left, still }) {
       <Ripple x={332} y={71} by={move(4, 0.5, linear)} />
       <Swap by={press.by} from={press.before} to={press.now} x="270" y="133" fontSize="31" />
 
-      <g className="clip-code-text" fontSize="29" fontWeight="500" textAnchor="start">
+      <g data-keep={keep('code')} className="clip-code-text" fontSize="29" fontWeight="500" textAnchor="start">
+        {/* Not drawn: the tile, less the rim that pageTurn.js adds and a hair more. The code window of slide 16
+            closes to this outline. */}
+        <rect x={5} y={175} width={530} height={90} fill="none" />
         <text x="20" y="209">pinMode(2, INPUT_PULLUP);</text>
-        <text x="20" y="254">if (digitalRead(2) ==</text>
+        {/* One piece at rest, because cutting a line moves its letters by a hair. page-turn.css shows the two
+            halves instead while digitalRead(2) travels. */}
+        <text className="read-whole" x="20" y="254">if (digitalRead(2) ==</text>
+        <text className="read-half" display="none" x="20" y="254">if (<tspan fill="none">digitalRead(2)</tspan> ==</text>
         {marked > 0 && <rect className="clip-new" x={WORD_X - pad} y="225" width={marked + 2 * pad} height="38" rx={2 + pad} />}
         {[...chars].map((c, i) => (
           <text
@@ -150,6 +161,10 @@ function ButtonFrame({ t, left, still }) {
         <text x={WORD_X + chars.length * CHAR + 1.5 * pad} y="254">)</text>
         {editing && <rect className="clip-caret" x="-1.5" y="226" width="3" height="36" transform={`translate(${WORD_X + marked} 0)`} />}
       </g>
+      {/* The blank at its end is the ; on slide 16. */}
+      <text data-keep={keep('read')} className="clip-code-text read-half" display="none" fontSize="29" fontWeight="500" textAnchor="start" x={20 + 4 * CHAR} y="254">
+        {'digitalRead(2)\u00a0'}
+      </text>
 
       <text x="105" y="337" fontSize="29">
         D2 อ่านได้
@@ -173,7 +188,8 @@ function ButtonFrame({ t, left, still }) {
       </g>
 
       <g transform={about(464, 370, swell(s, 2, still))}>
-        <g transform="translate(464 346) scale(0.72)">
+        <g data-keep={keep('lamp')} transform="translate(464 346) scale(0.72)">
+          {LAMP_REACH}
           <Lamp lit={lit} />
         </g>
         <Swap by={lampWord.by} from={lampWord.before} to={lampWord.now} x="464" y="441" fontSize="29" />

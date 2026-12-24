@@ -3,7 +3,7 @@ import {
   Breadboard, ButtonSwitch, Buzzer, Circuit, Dht11, JumperWire, Knob, Lamp, LightSensor, Picture, PushButton, Rails,
   Resistor, Strip, Tag,
 } from './CircuitArt.jsx';
-import { ButtonClip } from './clips/ButtonClip.jsx';
+import { ButtonClip, LAMP_REACH } from './clips/ButtonClip.jsx';
 import { GroundClip } from './clips/GroundClip.jsx';
 import { Syntax, Visual } from './SlideText.jsx';
 import { thaiKeep, thaiTree } from './thaiWrap.js';
@@ -266,7 +266,8 @@ function Toolbar() {
       <text x="300" y="100">
         330 Ω
       </text>
-      <g transform="translate(488 220) rotate(90)">
+      <g data-keep="lamp" transform="translate(488 220) rotate(90)">
+        {LAMP_REACH}
         <Lamp />
       </g>
       <text className="mark-pos" x="386" y="200" fontSize="32">
@@ -415,10 +416,10 @@ export const foundation = {
       <pre className="safe-zone">
         <Syntax marks={['"COMCAMP"', '1000']}>{'const char* MY_NAME = "COMCAMP";\nconst int WAIT_MS = 1000;'}</Syntax>
       </pre>
-      <pre>
-        <Syntax>
-          {'void setup() {\n  Serial.begin(9600);\n  Serial.println(MY_NAME);\n}\nvoid loop() {\n  Serial.println("READY");\n  delay(WAIT_MS);\n}'}
-        </Syntax>
+      <pre data-keep="code">
+        <Syntax>{'void setup() {\n  Serial.begin(9600);\n  Serial.println(MY_NAME);\n}\nvoid loop() {\n'}</Syntax>
+        <span data-keep="print" data-lift=""><Syntax>{'  Serial.println("READY");'}</Syntax></span>
+        <Syntax>{'\n  delay(WAIT_MS);\n}'}</Syntax>
       </pre>
     </div>,
     '**09.36–09.40** ปูโครงหลักของทุกแล็บในค่าย: setup ทำงานครั้งเดียว และ loop วนรับค่า → ตัดสินใจ → สั่งงาน ชี้กรอบด้านบนที่น้องแก้เป็นชื่อเล่นตัวเองได้โดยไม่ทำให้โค้ดพัง ให้คนหนึ่งเป็น setup พูดชื่อตัวเอง อีกคนเป็น loop พูด READY ทุกวินาที',
@@ -432,8 +433,12 @@ export const foundation = {
       <li>int เก็บจำนวนเต็ม ส่วน bool เก็บจริงหรือเท็จ</li>
       <li>== ใช้เทียบค่า ถ้าจริงทำตาม if ถ้าเท็จทำตาม else</li>
     </ul>,
-    <pre marks={['int', 'bool', 'if']}>
-      {'int btn = digitalRead(2);\nbool pressed = (btn == LOW);\n\nif (pressed) {\n  Serial.println("DOWN");\n} else {\n  Serial.println("UP");\n}'}
+    <pre data-keep="code">
+      <Syntax marks={['int']}>{'int btn = '}</Syntax>
+      <span data-keep="read"><Syntax>{'digitalRead(2);'}</Syntax></span>
+      <Syntax marks={['bool', 'if']}>{'\nbool pressed = (btn == LOW);\n\nif (pressed) {\n'}</Syntax>
+      <span data-keep="print" data-lift=""><Syntax>{'  Serial.println("DOWN");'}</Syntax></span>
+      <Syntax>{'\n} else {\n  Serial.println("UP");\n}'}</Syntax>
     </pre>,
     '**09.40–09.43** ปูพื้นฐานโค้ดสั้น ๆ 3 นาทีสำหรับมือใหม่ที่ไม่เคยเขียน C มาก่อน ย้ำความต่างระหว่าง = (ใส่ค่าลงกล่อง) กับ == (ถามว่าเท่ากันไหม) และชี้ว่าทุกแล็บในค่ายใช้แค่ 3 โครงสร้างนี้ซ้ำกันทั้งหมด',
   ),
