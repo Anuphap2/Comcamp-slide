@@ -42,7 +42,8 @@ Spring curves approximate M3 Expressive: `--md-spring-fast-spatial` (overshoot, 
 
 ## Components
 
-- **App bar**: "หน้า n จาก N", a status chip (connecting, connected, live, rewinding, reconnecting), and the slide title, clamped to 2 lines. The bar switches to the `surface-container` tone on scroll.
+- **App bar**: "หน้า n จาก N" and a status chip (connecting, connected, live, rewinding, reconnecting). The bar switches to the `surface-container` tone on scroll.
+- **Slide title** (`Title.jsx`): the deck's own title at the top of the page, never cut short. A line ends only where a clause ends, so leave a space between the clauses of a deck title. A clause longer than the line still breaks inside.
 - **Lesson progress (signature)**: a wavy linear indicator. It waves while the phone follows the presenter and goes flat when rewound. A dot marks where the presenter is.
 - **Waiting robot** (`WaitingBot.jsx`, `bot.css`): the loading indicator, with a character on it. A primary-container cookie changes between four M3 shapes on the M3 loading indicator's spring. While the phone connects it never rests, and the robot looks around with a ping on its antenna. Once connected, the ping becomes a heart and the robot waves, looks or hops every 5 s. Flat tones only: no outlines, no gradients.
 - **Dock**: a floating toolbar with slide prev/next icon buttons. "Next" is disabled at the presenter's slide. An extended FAB, "กลับไปหน้าวิทยากร · n", appears only when rewound.

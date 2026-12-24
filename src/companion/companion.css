@@ -356,6 +356,15 @@ strong {
   text-wrap: balance;
 }
 
+/* A clause moves to the next line whole. It breaks inside only when it is longer than the line. */
+.cmp-clause {
+  display: inline-block;
+}
+
+.cmp-title .keep-together {
+  white-space: nowrap;
+}
+
 /* Assist chip that carries live / rewound / connection state */
 .cmp-chip {
   display: inline-flex;

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Lesson } from './Lesson.jsx';
-import { thaiKeep } from '../thaiWrap.js';
+import { Title } from './Title.jsx';
 import { databaseURL } from '../live/firebase-config.js';
 import { content } from './content/index.js';
 import { WiringPlayer } from './WiringPlayer.jsx';
@@ -490,7 +490,7 @@ function Companion({ sid }) {
 
       <main className="cmp-main" ref={reader}>
         <div className="cmp-page" key={slideId}>
-          <h1 className="cmp-title" aria-live="polite">{hasLive ? thaiKeep(title) : 'ComCamp #25'}</h1>
+          <h1 className="cmp-title" aria-live="polite">{hasLive ? <Title>{title}</Title> : 'ComCamp #25'}</h1>
           {!hasLive ? (
             <Waiting connected={connection === 'connected'} />
           ) : item?.type === 'wiring' ? (
