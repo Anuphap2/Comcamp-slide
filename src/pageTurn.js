@@ -185,7 +185,25 @@ export function turnPage(from, to, distance, change) {
   });
   turn = mine;
   mine.ready.catch(() => {}); // cut short, or the window went to the background: the page is in place either way
-  mine.finished.then(() => {
+  mine.finished.finally(() => {
     if (turn === mine) clear();
   });
 }
+
+// Paper gets the page itself, never the middle of a turn.
+window.addEventListener('beforeprint', landTurn);
+
+// The browser gives a press on a moving page to nobody. It ends the turn here, and its click is aimed
+// once more at what is there now.
+let missed = false;
+window.addEventListener('pointerdown', () => {
+  missed = Boolean(turn);
+  landTurn();
+}, true);
+window.addEventListener('click', (event) => {
+  if (!missed || !event.detail) return; // detail 0: a click made with the keyboard
+  missed = false;
+  event.stopImmediatePropagation();
+  event.preventDefault();
+  document.elementFromPoint(event.clientX, event.clientY)?.dispatchEvent(new MouseEvent('click', event));
+}, true);

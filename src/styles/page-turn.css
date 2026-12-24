@@ -140,18 +140,22 @@
   z-index: 1;
 }
 
-/* push: one long desk, no edge between the two pages */
+/* push: one long desk, no edge between the two pages. They overlap by a pixel, or the dark behind
+   them shows through the seam. */
+:root[data-turn='push'] { --turn-reach: -1px; }
 :root[data-turn='push'] .slide { box-shadow: none; }
 :root[data-turn='push']::view-transition-old(sheet-out) { animation-name: turn-off; }
 :root[data-turn='push']::view-transition-new(sheet-in) { animation-name: turn-on; }
 
-/* cover, uncover: the page underneath gives way a little and dims */
+/* cover, uncover: the page underneath gives way a little and dims. The sheet starts and stops
+   out of reach of its own shadow. */
+:root:is([data-turn='cover'], [data-turn='uncover']) { --turn-reach: 72px; }
 :root[data-turn='cover']::view-transition-new(sheet-in) { animation-name: turn-on; }
 :root[data-turn='cover']::view-transition-old(sheet-out) { animation-name: turn-under; }
-:root[data-turn='uncover']::view-transition-old(sheet-out) { animation-name: turn-off; }
-:root[data-turn='uncover']::view-transition-new(sheet-in) { animation-name: turn-from-under; }
-@keyframes turn-on { from { transform: translateX(calc(var(--turn-way) * 100%)); } }
-@keyframes turn-off { to { transform: translateX(calc(var(--turn-way) * -100%)); } }
+:root[data-turn='uncover']::view-transition-old(sheet-out) { animation: turn-off 500ms var(--turn-sheet) both; }
+:root[data-turn='uncover']::view-transition-new(sheet-in) { animation: turn-from-under 500ms var(--turn-sheet) both; }
+@keyframes turn-on { from { transform: translateX(calc(var(--turn-way) * (100% + var(--turn-reach, 0px)))); } }
+@keyframes turn-off { to { transform: translateX(calc(var(--turn-way) * (-100% - var(--turn-reach, 0px)))); } }
 @keyframes turn-under { to { transform: translateX(calc(var(--turn-way) * -14%)); opacity: 0.55; } }
 @keyframes turn-from-under { from { transform: translateX(calc(var(--turn-way) * 14%)); opacity: 0.55; } }
 
@@ -166,7 +170,7 @@
 /* jump: the page comes forward over the old one, and on the way back it sinks away again */
 :root[data-turn='jump'][data-way='next']::view-transition-new(sheet-in) {
   animation:
-    turn-show 100ms linear both,
+    turn-show 50ms linear both,
     turn-near 480ms var(--turn-sheet) both;
 }
 :root[data-turn='jump'][data-way='next']::view-transition-old(sheet-out) {
@@ -174,7 +178,7 @@
 }
 :root[data-turn='jump'][data-way='back']::view-transition-old(sheet-out) {
   animation:
-    turn-hide 140ms linear 160ms both,
+    turn-hide 70ms linear 210ms both,
     turn-far 480ms var(--turn-sheet) both;
 }
 :root[data-turn='jump'][data-way='back']::view-transition-new(sheet-in) {

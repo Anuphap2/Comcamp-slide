@@ -25,28 +25,24 @@ const qrOverlay = createQrOverlay({ onOpenAudience: () => audience.open() });
 function showSlide(target, updateAddress = true) {
   landTurn();
   const next = Math.min(slides.length - 1, Math.max(0, target));
+  if (slides[next] === shown) return;
   const distance = next - state.index;
   if (distance) state.lastSlideChange = Date.now();
   state.index = next;
   if (updateAddress) history.replaceState(null, '', '#' + slides[next].id);
-  // The slide already on screen has nowhere to go.
-  if (slides[next] === shown) arrive();
-  else turnPage(shown, slides[next], distance, arrive);
+  turnPage(shown, slides[next], distance, arrive);
 }
 
 // Puts slide state.index on screen and tells everyone who follows the deck.
 function arrive() {
-  const slide = slides[state.index];
-  if (slide !== shown) {
-    if (shown) {
-      shown.dispatchEvent(new Event('slideleave'));
-      shown.hidden = true;
-      shown.classList.remove('scene-on');
-    }
-    slide.hidden = false;
-    slide.classList.add('scene-on');
-    shown = slide;
+  if (shown) {
+    shown.dispatchEvent(new Event('slideleave'));
+    shown.hidden = true;
+    shown.classList.remove('scene-on');
   }
+  const slide = (shown = slides[state.index]);
+  slide.hidden = false;
+  slide.classList.add('scene-on');
   slide.dispatchEvent(new Event('slideenter'));
   window.scrollTo(0, 0);
   if (progressBar) progressBar.style.width = ((state.index + 1) / slides.length) * 100 + '%';
@@ -195,6 +191,7 @@ for (const type of ['pointerup', 'pointercancel']) {
 
 function handleKeys(event) {
   if (event.altKey || event.ctrlKey || event.metaKey) return;
+  landTurn(); // what the key opens must not come up under a moving page
   const key = event.key,
     code = event.code || '';
   if (key === 'Escape') {
