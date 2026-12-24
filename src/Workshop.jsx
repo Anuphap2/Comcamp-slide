@@ -87,7 +87,8 @@ function Sequence({ steps, agenda = false }) {
 }
 
 // Short action cues beside a diagram (same pattern as the foundation pages).
-// A cue is a string, { caution } for a safety cue, or { node } for custom content.
+// A cue is a string or { text }, { caution } for a safety cue, or { node } for custom content.
+// `keep` on a cue lets it travel to the next page (data-keep, see pageTurn.js).
 export function Cues({ cues, check, warn, numbered, source }) {
   const items = [...cues];
   if (check) items.push(warn ? { caution: check } : { note: check });
@@ -98,11 +99,11 @@ export function Cues({ cues, check, warn, numbered, source }) {
           cue.node ? (
             <li className="plain" key={i}>{cue.node}</li>
           ) : cue.caution ? (
-            <li className="caution" key={i}><KeepTerms>{thaiKeep(cue.caution)}</KeepTerms></li>
+            <li className="caution" data-keep={cue.keep} key={i}><KeepTerms>{thaiKeep(cue.caution)}</KeepTerms></li>
           ) : cue.note ? (
             <li className="note" key={i}><KeepTerms>{thaiKeep(cue.note)}</KeepTerms></li>
           ) : (
-            <li key={i}><KeepTerms>{thaiKeep(cue)}</KeepTerms></li>
+            <li data-keep={cue.keep} key={i}><KeepTerms>{thaiKeep(cue.text ?? cue)}</KeepTerms></li>
           ),
         )}
       </ul>

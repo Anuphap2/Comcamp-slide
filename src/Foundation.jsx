@@ -41,15 +41,17 @@ function Board() {
           <rect x="190" y="150" width="980" height="645" rx="22" />
         </clipPath>
       </defs>
-      <rect className="uno-photo-frame" x="170" y="130" width="1020" height="685" rx="36" />
-      <image
-        href="./images/uno.webp"
-        x="190"
-        y="150"
-        width="980"
-        height="645"
-        clipPath="url(#uno-board-clip)"
-      />
+      <g data-keep="uno">
+        <rect className="uno-photo-frame" x="170" y="130" width="1020" height="685" rx="36" />
+        <image
+          href="./images/uno.webp"
+          x="190"
+          y="150"
+          width="980"
+          height="645"
+          clipPath="url(#uno-board-clip)"
+        />
+      </g>
       <g>
         <path className="uno-call-halo" d="M164 354H385" />
         <path className="uno-call-leader" d="M164 354H385" />

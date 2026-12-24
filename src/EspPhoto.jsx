@@ -16,22 +16,24 @@ function EspPhoto({ calls, label }) {
       </defs>
       <rect className="uno-photo-frame" x="170" y="130" width="1020" height="693" rx="36" />
       <image href="./images/esp.webp" x={PHOTO_X} y={PHOTO_Y} width="980" height="653" clipPath="url(#esp-board-clip)" />
-      {calls.map(({ text, dot, at, w, tone = 'zone' }) => {
-        const x = PHOTO_X + dot[0];
-        const y = PHOTO_Y + dot[1];
-        const path = `M${x} ${y}L${at[0]} ${at[1]}`;
-        return (
-          <g key={text} className={`esp-call esp-call-${tone}`}>
-            <path className="uno-call-halo" d={path} />
-            <path className="uno-call-leader" d={path} />
-            <circle className="uno-call-dot" cx={x} cy={y} r="9" />
-            <rect className="uno-call-pill" x={at[0] - w / 2} y={at[1] - 48} width={w} height="96" rx="48" />
-            <text className="uno-call-text" x={at[0]} y={at[1] + 20}>
-              {text}
-            </text>
-          </g>
-        );
-      })}
+      <g data-keep="board-pins" data-lift="">
+        {calls.map(({ text, dot, at, w, tone = 'zone' }) => {
+          const x = PHOTO_X + dot[0];
+          const y = PHOTO_Y + dot[1];
+          const path = `M${x} ${y}L${at[0]} ${at[1]}`;
+          return (
+            <g key={text} className={`esp-call esp-call-${tone}`}>
+              <path className="uno-call-halo" d={path} />
+              <path className="uno-call-leader" d={path} />
+              <circle className="uno-call-dot" cx={x} cy={y} r="9" />
+              <rect className="uno-call-pill" x={at[0] - w / 2} y={at[1] - 48} width={w} height="96" rx="48" />
+              <text className="uno-call-text" x={at[0]} y={at[1] + 20}>
+                {text}
+              </text>
+            </g>
+          );
+        })}
+      </g>
     </svg>
   );
 }
@@ -51,7 +53,7 @@ const WIFI_PINS = [
 // Slide 42 (#meet-wifi): the four pins the cues ask to find.
 export function EspWifiFigure() {
   return (
-    <Board3DFigure board="esp" pins={WIFI_PINS} ratio="1320 / 950">
+    <Board3DFigure board="esp" pins={WIFI_PINS} ratio="1320 / 950" keep="nodemcu">
       <EspPhoto calls={WIFI_CALLS} label="NodeMCU ESP8266 แสดงช่อง USB และขา D6, D7, A0" />
     </Board3DFigure>
   );
@@ -65,7 +67,7 @@ const POWER_CALLS = [
 // The 2D photo marks unsafe pins; 3D follows the Companion power checks.
 export function EspPowerFigure() {
   return (
-    <Board3DFigure id="room-power" ratio="1320 / 950">
+    <Board3DFigure id="room-power" ratio="1320 / 950" keep="nodemcu">
       <EspPhoto calls={POWER_CALLS} label="NodeMCU ESP8266 แสดงขา 3V3 ที่ใช้ได้ และขา VIN กับ VU ที่ห้ามใช้" />
     </Board3DFigure>
   );

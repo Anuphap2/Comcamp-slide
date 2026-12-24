@@ -5,7 +5,8 @@ import { BoardGuide, Wiring } from './QueueLab.jsx';
 import { Walk, Predict } from './HubSlides.jsx';
 import { DoorbellBoard, LampBoard, LdrBoard, DhtBoard, IrBoard, EspRoomBoard, SmartDisplayBoard, RfidDoorBoard, SmartCurtainBoard, SecuritySensorBoard } from './BreadboardDiagrams.jsx';
 import { UnoWebBonus } from './UnoWebBonus.jsx';
-import { Syntax } from './SlideText.jsx';
+import { KeepTerms, Syntax } from './SlideText.jsx';
+import { thaiKeep } from './thaiWrap.js';
 import { EspWifiFigure, EspPowerFigure } from './EspPhoto.jsx';
 import {
   CampRoadmapVisual,
@@ -56,6 +57,17 @@ const labCode = (code, marks) => (
     <Syntax marks={marks}>{code}</Syntax>
   </pre>
 );
+// The step that opens the board's own web page. It is the same step on both pages that use it.
+const openBoard = (before, after) => ({
+  keep: 'open-step',
+  text: (
+    <>
+      <KeepTerms>{thaiKeep(before)}</KeepTerms>
+      <span data-keep="board-address" data-lift=""> http://192.168.4.1</span>
+      <KeepTerms>{thaiKeep(after)}</KeepTerms>
+    </>
+  ),
+});
 const scene = (act, time, title, check, notes) =>
   lesson(act, time, title, null, check, notes, { view: demo });
 const day = 'วันแรก · เริ่มจากศูนย์',
@@ -955,12 +967,15 @@ export const roomCourse = {
     '08.50–08.55',
     'วันนี้ใช้ NodeMCU ให้มือถือคุยกับบอร์ดได้',
     null,
-    'ห้ามใช้ 5V, VIN หรือ VU เลี้ยงวงจรของวันนี้',
+    '',
     'เปิดผังสาย NodeMCU เลือกตำแหน่งเซนเซอร์ก่อนต่อ ให้ TA ยืนยันรุ่นที่รองรับ A0 ช่วง 3.3V เท่านั้น ชิปเปล่ารับได้ถึง 1V ห้ามเดาจากรูปร่าง ห้ามนำแผงที่ยังต่อกับ Uno มาใช้',
     {
       view: <EspWifiFigure />,
-      cues: ['ถอด Uno ออกทั้งชุด เริ่มจากแผงว่าง', 'หา USB · D6 · D7 · A0 บน NodeMCU'],
-      warn: true,
+      cues: [
+        'ถอด Uno ออกทั้งชุด เริ่มจากแผงว่าง',
+        'หา USB · D6 · D7 · A0 บน NodeMCU',
+        { caution: 'ห้ามใช้ 5V, VIN หรือ VU เลี้ยงวงจรของวันนี้', keep: 'power-rule' },
+      ],
     },
   ),
   'room-power': lesson(
@@ -973,7 +988,7 @@ export const roomCourse = {
     {
       view: <EspPowerFigure />,
       cues: [
-        { caution: 'ใช้ไฟ 3V3 เท่านั้น ห้ามใช้ VIN, VU หรือ 5V' },
+        { caution: 'ใช้ไฟ 3V3 เท่านั้น ห้ามใช้ VIN, VU หรือ 5V', keep: 'power-rule' },
         'ใช้ DHT11 และ RGB ชุด 3.3V ที่พี่ตรวจแล้ว',
         'เก็บ Uno ออกหมด ใช้สาย USB ของ NodeMCU เส้นเดียว',
       ],
@@ -1159,7 +1174,7 @@ export const roomCourse = {
       view: <RuleDemo />,
       codeFile: wifi,
       cues: [
-        'เปิด http://192.168.4.1 บนมือถือ เลื่อนหา “กฎอัตโนมัติ IF-THEN”',
+        openBoard('เปิด', ' บนมือถือ เลื่อนหา “กฎอัตโนมัติ IF-THEN”'),
         'IF คือเงื่อนไข เช่น แสงต่ำกว่าเกณฑ์ THEN คือผล เช่น เปิดไฟสีแดง',
         'ติ๊ก “เปิดใช้” และบันทึกกฎ ปิด Wi-Fi มือถือแล้วลองบัง LDR',
       ],
@@ -1233,7 +1248,7 @@ export const roomCourse = {
       codeFile: wifi,
       cues: [
         'แก้ FW_VER เป็น "v2" แล้วกด Sketch → Export Compiled Binary',
-        'เครื่องที่มีไฟล์ .bin ต่อ Wi-Fi ห้องเรา แล้วเปิด http://192.168.4.1/update',
+        openBoard('เครื่องที่มีไฟล์ .bin ต่อ Wi-Fi ห้องเรา แล้วเปิด', '/update'),
         'ล็อกอิน เลือกไฟล์ .bin\nช่อง Firmware แล้วกด Update',
         'รอรีบูต อ่านรหัสใหม่ใน Serial\nต่อ Wi-Fi อีกรอบ แล้วเช็กว่าขึ้น v2',
       ],

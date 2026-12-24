@@ -198,8 +198,110 @@
 
 /* pages 1-5 */
 
+/* 3 to 4 and back: the board on the card of day 1 is the real Uno. It changes its look while small. */
+:root[data-turn='step']:is(
+  [data-from='two-builds'][data-to='meet-board'],
+  [data-from='meet-board'][data-to='two-builds']
+) {
+  &::view-transition-group(keep-uno) {
+    --turn-time: 520ms;
+    --turn-ease: cubic-bezier(0.3, 0, 0.1, 1);
+  }
+  &::view-transition-old(keep-uno),
+  &::view-transition-new(keep-uno) {
+    height: 100%;
+    object-fit: contain;
+    animation-duration: 120ms;
+  }
+}
+/* 3 to 4: it comes out from behind the words, lands, and then its pins get their names. */
+:root[data-turn='step'][data-from='two-builds'][data-to='meet-board'] {
+  &::view-transition-group(keep-uno) {
+    --turn-wait: 30ms;
+  }
+  &::view-transition-group(page-in),
+  &::view-transition-group(page-title),
+  &::view-transition-group(page-picture) {
+    z-index: 2;
+  }
+  &::view-transition-new(page-picture) {
+    animation: turn-show 160ms linear 400ms both;
+  }
+}
+/* 4 to 3: the pin names fade first, then the Uno goes back into day 1 and is its sign again. */
+:root[data-turn='step'][data-from='meet-board'][data-to='two-builds'] {
+  &::view-transition-group(keep-uno) {
+    --turn-time: 440ms;
+    --turn-wait: 40ms;
+  }
+  &::view-transition-group(page-out) {
+    z-index: 2;
+  }
+  &::view-transition-old(keep-uno),
+  &::view-transition-new(keep-uno) {
+    animation-delay: 180ms;
+    animation-duration: 100ms;
+  }
+}
+
 
 /* pages 6-10 */
+
+/* 8 to 9: the two parts you just met go into a circuit, resistor first, and then the wires join them
+   in the order the class follows with a finger: 5V, resistor, LED, the gap, GND. */
+:root[data-turn='step'][data-from='led-parts'][data-to='circuit-path'] {
+  &::view-transition-group(keep-resistor) { --turn-time: 400ms; --turn-dip: -0.024; }
+  &::view-transition-group(keep-led) { --turn-time: 420ms; --turn-wait: 60ms; --turn-dip: 0.08; }
+  &::view-transition-image-pair(keep-resistor) { animation: turn-led-parts-aside 420ms both; }
+  &::view-transition-image-pair(keep-led) {
+    animation:
+      turn-led-parts-aside 480ms both,
+      turn-led-parts-seat 1ms linear 453ms both;
+  }
+  /* The empty panel stands where the cards were; its drawing comes last. */
+  &::view-transition-group(page-picture) {
+    background: var(--md-surface-container);
+    border-radius: calc(var(--turn-width) * 0.0218);
+    animation: turn-show 130ms linear 20ms both;
+  }
+  &::view-transition-new(page-picture) { animation: turn-led-parts-wires 360ms linear 280ms both; }
+}
+/* 9 to 8: the wires go, and LED and resistor return to the cards with their names. */
+:root[data-turn='step'][data-from='circuit-path'][data-to='led-parts'] {
+  &::view-transition-group(keep-led) { --turn-time: 400ms; --turn-wait: 60ms; --turn-dip: 0.085; }
+  &::view-transition-group(keep-resistor) { --turn-time: 380ms; --turn-wait: 140ms; --turn-dip: -0.02; }
+  &::view-transition-image-pair(keep-resistor) { animation: turn-led-parts-aside 380ms 140ms both; }
+  &::view-transition-image-pair(keep-led) {
+    animation:
+      turn-led-parts-aside 400ms 120ms both,
+      turn-led-parts-seat 1ms linear 80ms reverse both;
+  }
+  &::view-transition-new(page-picture) { animation: turn-show 130ms linear 60ms both; }
+}
+/* Both ways the page left behind fades where it is, so the parts are not torn off it. */
+:root[data-turn='step']:is([data-from='led-parts'][data-to='circuit-path'], [data-from='circuit-path'][data-to='led-parts'])::view-transition-old(page-out) {
+  animation: turn-hide 120ms linear both;
+}
+/* The two change sides without touching: the LED passes below, the resistor makes room above. */
+@keyframes turn-led-parts-aside {
+  from { animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1); }
+  32% { translate: 0 calc(var(--turn-width) * var(--turn-dip)); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+}
+/* In the circuit the GND wire ends on top of the LED's leg. The flying LED lies above everything, so
+   it gets a slot the shape of that wire end. */
+@keyframes turn-led-parts-seat {
+  from { clip-path: none; }
+  to {
+    clip-path: polygon(-50% -50%, 150% -50%, 150% 150%, 26.6% 150%, 26.6% 65.1%, 25.9% 62.2%, 24.1% 61%, 22.3% 62.2%, 21.5% 65.1%, 21.5% 150%, -50% 150%);
+  }
+}
+/* The top half from 5V to the LED's long leg, down the right side, and back along the bottom to GND. */
+@keyframes turn-led-parts-wires {
+  from { clip-path: polygon(0 0, 0 0, 0 50%, 72% 50%, 72% 50%, 0 50%); }
+  48% { clip-path: polygon(0 0, 100% 0, 100% 50%, 72% 50%, 72% 50%, 0 50%); }
+  64% { clip-path: polygon(0 0, 100% 0, 100% 100%, 72% 100%, 72% 50%, 0 50%); }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 50%, 0 50%); }
+}
 
 /* 9 to 10: the switch closes, touches, and only then the light comes on. */
 :root[data-turn='step'][data-from='circuit-path'][data-to='circuit-closed'] {
@@ -207,13 +309,43 @@
     --turn-time: 280ms;
     --turn-ease: cubic-bezier(0.5, 0, 0.9, 0.7);
     --turn-wait: 60ms;
+    --turn-contact: 330ms;
   }
   &::view-transition-old(keep-circuit),
   &::view-transition-new(keep-circuit) {
     animation-delay: 330ms;
-    animation-duration: 140ms;
+    animation-duration: 80ms;
   }
 }
+/* 10 to 9: the switch opens, and the light is out as soon as it lifts. */
+:root[data-turn='step'][data-from='circuit-closed'][data-to='circuit-path'] {
+  &::view-transition-group(keep-arm) {
+    --turn-time: 280ms;
+    --turn-ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --turn-wait: 40ms;
+    --turn-contact: 40ms;
+  }
+  &::view-transition-old(keep-circuit),
+  &::view-transition-new(keep-circuit) {
+    animation-delay: 40ms;
+    animation-duration: 80ms;
+  }
+}
+/* Both ways the arm changes colour with the light, not on the way. */
+:root[data-turn='step']:is([data-from='circuit-path'][data-to='circuit-closed'], [data-from='circuit-closed'][data-to='circuit-path']) {
+  &::view-transition-old(keep-arm) {
+    animation:
+      turn-circuit-swing-out var(--turn-time) var(--turn-ease) var(--turn-wait) both,
+      turn-hide 80ms linear var(--turn-contact) both;
+  }
+  &::view-transition-new(keep-arm) {
+    animation:
+      turn-circuit-swing-in var(--turn-time) var(--turn-ease) var(--turn-wait) both,
+      turn-show 80ms linear var(--turn-contact) both;
+  }
+}
+@keyframes turn-circuit-swing-out { to { rotate: var(--turn-by); scale: var(--turn-size); } }
+@keyframes turn-circuit-swing-in { from { rotate: calc(var(--turn-by) * -1); scale: calc(1 / var(--turn-size)); } }
 
 
 /* pages 11-15 */
@@ -236,14 +368,82 @@
 
 /* pages 41-45 */
 
+/* 44 to 45 and back: same board, other pins. The power warning moves up and becomes rule 1, the other rules
+   join it, and the pins it names come up last on the board. The tags change place unseen, in between.
+   The short dissolve of the board shows only when the page was left in 3D. */
+:root[data-turn='step']:is(
+  [data-from='meet-wifi'][data-to='room-power'],
+  [data-from='room-power'][data-to='meet-wifi']
+) {
+  &::view-transition-group(keep-power-rule) {
+    --turn-time: 380ms;
+    --turn-ease: var(--turn-travel);
+  }
+  &::view-transition-old(keep-power-rule),
+  &::view-transition-new(keep-power-rule) {
+    animation-duration: 120ms;
+    animation-delay: 100ms;
+  }
+  &::view-transition-new(page-in) {
+    animation-delay: 170ms, 150ms;
+  }
+  &::view-transition-group(keep-board-pins) {
+    --turn-time: 1ms;
+    --turn-wait: 200ms;
+  }
+  &::view-transition-old(keep-nodemcu),
+  &::view-transition-new(keep-nodemcu),
+  &::view-transition-old(keep-board-pins) {
+    animation-duration: 120ms;
+    animation-delay: 0ms;
+  }
+  &::view-transition-new(keep-board-pins) {
+    animation-duration: 160ms;
+    animation-delay: 300ms;
+  }
+}
+
 
 /* pages 46-50 */
 
 
 /* pages 51-55 */
 
+/* 53 to 54: the same six modes come forward once the new title is there: now try all of them. */
+:root[data-turn='step'][data-from='room-twin'][data-to='room-scenes']::view-transition-group(keep-modes) {
+  --turn-time: 520ms;
+  --turn-ease: var(--turn-travel);
+}
+/* 54 to 53: they step back, soon enough to clear the wider column of words. */
+:root[data-turn='step'][data-from='room-scenes'][data-to='room-twin']::view-transition-group(keep-modes) {
+  --turn-ease: cubic-bezier(0.3, 0, 0.15, 1);
+}
+
 
 /* pages 56-60 */
+
+/* 57 to 58 and back: the same board address moves one step down, a new step takes its place, and /update joins it.
+   The card keeps its colour on the way (surface-container-high of a LAB page), so the old words are gone before
+   the new ones come. */
+:root[data-turn='step']:is([data-from='room-rule'][data-to='ota-bonus'], [data-from='ota-bonus'][data-to='room-rule']) {
+  &::view-transition-group(keep-open-step),
+  &::view-transition-group(keep-board-address) {
+    --turn-time: 440ms;
+    --turn-ease: var(--turn-travel);
+  }
+  &::view-transition-group(keep-open-step) {
+    background: #212939;
+    border-radius: calc(var(--turn-width) * 0.016);
+  }
+  &::view-transition-old(keep-open-step) {
+    animation-delay: 30ms;
+    animation-duration: 100ms;
+  }
+  &::view-transition-new(keep-open-step) {
+    animation-delay: 260ms;
+    animation-duration: 130ms;
+  }
+}
 
 
 /* pages 61-65 */

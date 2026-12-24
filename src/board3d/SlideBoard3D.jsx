@@ -110,10 +110,12 @@ export function SlideBoard3D({
 // Standalone figure: 2D content is `children`; 3D takes the same cell.
 // `ratio` (w / h of the 2D drawing) locks the cell so 2D <-> 3D does not move the layout.
 // `aim`: a pin key the camera frames without highlighting it.
-export function Board3DFigure({ id, board, pins, aim = null, ratio, children }) {
+// `keep`: data-keep of the whole figure (see pageTurn.js).
+export function Board3DFigure({ id, board, pins, aim = null, ratio, keep, children }) {
   const { ref, mode, setMode, dark } = useBoard3D();
   return (
     <div
+      data-keep={keep}
       className={`b3d-figure${ratio ? ' b3d-figure-ratio' : ''}`}
       style={ratio ? { '--b3d-ratio': ratio } : undefined}
       ref={ref}

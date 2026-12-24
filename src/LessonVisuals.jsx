@@ -22,9 +22,9 @@ const KNOB_RIM = 'var(--lv-knob-rim)';
 const KNOB_NEEDLE = 'var(--lv-knob-needle)';
 
 // Default 520 wide; pass a narrower `w` to compose a taller figure.
-function Box({ label, children, w = 520, h = 210 }) {
+function Box({ label, children, w = 520, h = 210, keep }) {
   return (
-    <svg className="lesson-visual" viewBox={`0 0 ${w} ${h}`} width="100%" role="img" aria-label={label} style={{ display: 'block' }}>
+    <svg data-keep={keep} className="lesson-visual" viewBox={`0 0 ${w} ${h}`} width="100%" role="img" aria-label={label} style={{ display: 'block' }}>
       {children}
     </svg>
   );
@@ -487,7 +487,7 @@ export function SixModesVisual() {
     ['Custom', 'เลือกสีเอง', '#67dbff'],
   ];
   return (
-    <Box label="6 โหมดสีของ Smart Room: Auto, Focus, Gaming, Sleep, Morning, Custom" h={376}>
+    <Box label="6 โหมดสีของ Smart Room: Auto, Focus, Gaming, Sleep, Morning, Custom" h={376} keep="modes">
       {modes.map(([name, desc, color], i) => {
         // D7 cycles the modes in this order, left to right, top to bottom.
         const x = 4 + (i % 2) * 260;
@@ -697,7 +697,12 @@ export function SmartHomeRoadmapVisual() {
     <ol className="roadmap" role="list" aria-label="แผนการเดินทาง 3 วัน">
       {cols.map(([day, title, sub, tone, icon]) => (
         <li key={day} className={'roadmap-card tone-' + tone}>
-          <svg className="roadmap-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <svg
+            className="roadmap-icon"
+            data-keep={icon === 'board' ? 'uno' : undefined}
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
             {ROADMAP_ICONS[icon]}
           </svg>
           <span className="roadmap-day">{day}</span>
