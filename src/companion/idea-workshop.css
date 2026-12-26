@@ -1,5 +1,7 @@
 .idea-workshop { gap: 12px; }
 .idea-modes {
+  position: relative;
+  isolation: isolate;
   display: flex;
   padding: 4px;
   background: var(--panel);
@@ -15,8 +17,10 @@
   border: 0;
   border-radius: 99px;
 }
-.idea-modes button { flex: 1; }
-.idea-modes [aria-pressed=true], .idea-workshop .idea-copy {
+.idea-modes button { position: relative; z-index: 1; flex: 1; }
+.idea-modes .pick-thumb { border-radius: 99px; background: var(--accent); }
+.idea-modes [aria-pressed=true] { color: var(--md-sys-color-on-primary); }
+.idea-workshop .idea-copy {
   background: var(--accent);
   color: var(--md-sys-color-on-primary);
 }

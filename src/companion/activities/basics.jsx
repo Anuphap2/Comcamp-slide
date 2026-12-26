@@ -59,7 +59,7 @@ export function KitSensors() {
 
   return <div className="act ks">
     <div className="ks-parts" role="group" aria-label="เลือกชิ้นที่ใช้แทนปุ่ม">
-      {Object.entries(sensors).map(([key, { name, note, art, at }]) => <button type="button" key={key}
+      {Object.entries(sensors).map(([key, { name, note, art, at }]) => <button type="button" className="pressable" key={key}
         aria-pressed={key === picked} data-covered={covered && key === picked} onClick={() => choose(key)}>
         <PartCard box="0 0 216 200">
           <g transform={at}>{art}</g>

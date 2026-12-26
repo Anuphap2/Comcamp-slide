@@ -1,5 +1,5 @@
 import './kit.css';
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { thaiKeep } from '../../thaiWrap.js';
 
 // Down only while a finger, Space or Enter stays on it, like the real push button.
@@ -15,11 +15,51 @@ export function HoldButton({ down, onHold, children }) {
     onContextMenu={e => e.preventDefault()}>{children}</button>;
 }
 
+// The highlight behind the picked button of a group. It slides there from wherever it is now, so quick
+// taps never make it jump. The group must be the positioned parent. With nothing picked it is gone.
+export function PickThumb({ value }) {
+  const thumb = useRef(null);
+  const slide = useRef(null);
+
+  const place = () => {
+    const { current: box } = thumb;
+    const on = box.parentElement.querySelector('[aria-pressed=true]');
+    box.hidden = !on;
+    if (on) {
+      box.style.cssText = `left:${on.offsetLeft}px;top:${on.offsetTop}px;width:${on.offsetWidth}px;height:${on.offsetHeight}px`;
+    }
+  };
+
+  useLayoutEffect(() => {
+    const { current: box } = thumb;
+    const from = box.getBoundingClientRect(); // empty on the first run and after nothing was picked
+    slide.current?.cancel();
+    place();
+    const to = box.getBoundingClientRect();
+    if (!from.width || !to.width || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (from.left === to.left && from.top === to.top) return;
+    slide.current = box.animate({
+      transformOrigin: ['0 0', '0 0'],
+      transform: [`translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`, 'none'],
+    }, { duration: 200, easing: 'cubic-bezier(0.5, 0, 0.15, 1)' });
+  }, [value]);
+
+  // Fonts, rotation and longer labels move the buttons.
+  useLayoutEffect(() => {
+    const watch = new ResizeObserver(place);
+    for (const button of thumb.current.parentElement.querySelectorAll('button')) watch.observe(button);
+    return () => watch.disconnect();
+  }, []);
+
+  return <i ref={thumb} className="pick-thumb" aria-hidden="true" hidden />;
+}
+
 // Pick one of a few. `options` is [[value, text], ...].
 export function Segmented({ label, options, value, onChange, disabled }) {
   return <div className="pin-picker" role="group" aria-label={label}>
-    {options.map(([key, text]) => <button type="button" key={key} disabled={disabled}
-      aria-pressed={key === value} onClick={() => onChange(key)}>{text}</button>)}
+    {options.map(([key, text]) => <span key={key}><button type="button" disabled={disabled}
+      aria-pressed={key === value} onClick={() => onChange(key)}>{text}</button></span>)}
+    <PickThumb value={value} />
   </div>;
 }
 

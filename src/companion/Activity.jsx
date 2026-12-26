@@ -45,7 +45,7 @@ function PinFinder({ id }) {
     <div className={zoom ? 'finder-photo zoom' : 'finder-photo'} style={zoom && { aspectRatio: `${zoom.w} / ${zoom.h}` }}>
       <img src={image} width={width} height={height} alt={`${name} ตำแหน่ง ${label(selected)}`}
         style={zoom && { width: `${100 * width / zoom.w}%`, left: `${-100 * zoom.x / zoom.w}%`, top: `${-100 * zoom.y / zoom.h}%` }} />
-      <span className="finder-target" style={{ left: `${100 * (point.x - view.x) / view.w}%`, top: `${100 * (point.y - view.y) / view.h}%` }} />
+      <span className="finder-target" style={{ transform: `translate(${100 * (point.x - view.x) / view.w}cqw, ${100 * (point.y - view.y) / view.w}cqw)` }} />
     </div>
     {picker}
     {open && <Board3DSheet className="wp-sheet" title={name} onClose={() => setOpen(false)} footer={picker}>
@@ -140,7 +140,7 @@ function Light() {
     <output>A0 = {level} · {(5 * level / 1023).toFixed(2)} V</output>
     <input type="range" aria-label="จำลองความสว่าง" min="240" max="810" value={level} onChange={e => change(e.target.valueAsNumber)} />
     <div role="group" aria-label="ค่าแสงตัวอย่าง">
-      {lightPresets.map(([name, value]) => <button type="button" key={value} aria-pressed={level === value} onClick={() => change(value)}>{name} <b>{value}</b></button>)}
+      {lightPresets.map(([name, value]) => <button type="button" className="pressable" key={value} aria-pressed={level === value} onClick={() => change(value)}>{name} <b>{value}</b></button>)}
     </div>
   </div>;
 }
@@ -176,7 +176,7 @@ function Mixer({ values = presets[1][1], mix }) {
       </div>
     </div>
     <div className="mix-presets" role="group" aria-label="สีตัวอย่าง">
-      {presets.map(([name, rgb]) => <button type="button" key={name}
+      {presets.map(([name, rgb]) => <button type="button" className="pressable" key={name}
         aria-pressed={rgb.every((v, i) => values[i] === v)} onClick={() => mix(rgb)}>
         <span style={{ backgroundColor: 'rgb(' + rgb.join(',') + ')' }} />{name}
       </button>)}

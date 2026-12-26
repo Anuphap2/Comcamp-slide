@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { IdeaWallVisual } from '../IdeaWallVisual.jsx';
 import { copyText } from '../clipboard.js';
 import { thaiKeep } from '../thaiWrap.js';
+import { PickThumb } from './activities/kit.jsx';
 import { Icon } from './icons.jsx';
 import './idea-workshop.css';
 
@@ -61,7 +62,7 @@ function DraftForm({ fields, draft, write, text, label, multiline }) {
           onChange={event => { write(key, event.target.value); setCopied(null); }} />
       </label>)}
     </div>
-    <button type="button" className="idea-copy" disabled={left > 0}
+    <button type="button" className="idea-copy pressable" disabled={left > 0}
       onClick={async () => setCopied(await copyText(text))}>
       {copied && <Icon name="check" />}
       {left > 0 ? `เหลืออีก ${left} ช่อง` : copied ? 'คัดลอกแล้ว' : label}
@@ -84,6 +85,7 @@ export function IdeaWorkshop({ draft: current, onDraft, children }) {
       <button type="button" aria-pressed={editing} onClick={() => setEditing(true)}>
         ร่างของทีม {count > 0 && <small>{count}/4</small>}
       </button>
+      <PickThumb value={editing} />
     </div>
     {editing ? <>
       <DraftForm fields={ideaFields} draft={draft} write={write} text={entry} label="คัดลอกไอเดียของทีม" />

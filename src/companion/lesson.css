@@ -127,6 +127,11 @@
 .lesson-symptoms summary:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 .lesson-symptoms summary .md-icon { color: var(--accent); }
 .lesson-symptoms [open] summary .md-icon { transform: rotate(90deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .lesson-symptoms summary .md-icon { transition: transform 180ms var(--md-spring-fast-effects); }
+  .lesson-symptoms [open] p { animation: symptom-in 180ms var(--md-spring-fast-effects); }
+}
+@keyframes symptom-in { from { opacity: 0; transform: translateY(-6px); } }
 .lesson-symptoms p { padding: 0 16px 14px; }
 .lesson-symptoms strong { display: block; font-size: .9375rem; color: var(--accent); }
 .pitch { display: grid; gap: 10px; }
@@ -173,7 +178,7 @@
 .lesson-choices b { display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--md-sys-color-on-primary); width: 36px; height: 36px; flex: none; }
 .lesson-choices .md-icon { margin-left: auto; visibility: hidden; }
 .lesson-choices input:checked ~ .md-icon { visibility: visible; animation: confirm var(--md-dur-effects) var(--md-spring-fast-effects); }
-@keyframes confirm { from { transform: scale(1.35); } }
+@keyframes confirm { from { opacity: 0; transform: scale(.9); } }
 .lesson-choices:disabled label:has(:checked):not(.correct) {
   color: inherit;
   background: var(--panel);
@@ -207,15 +212,16 @@
 .finder-head, .switch-control { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 .finder-head .wp-btn { padding: 0 18px; }
 .switch-control .wp-btn { min-width: 120px; padding-inline: 20px; }
-.finder-photo { position: relative; background: white; border-radius: var(--md-shape-xl); overflow: hidden; }
+.finder-photo { container-type: inline-size; position: relative; background: white; border-radius: var(--md-shape-xl); overflow: hidden; }
 .finder-photo img { display: block; width: 100%; height: auto; }
 .finder-target {
   position: absolute;
+  left: 0; top: 0;
   width: 5%; aspect-ratio: 1; translate: -50% -50%;
   outline: 2px solid #121316;
   border: 3px solid #ffe556;
   border-radius: 50%;
-  transition: left 300ms var(--md-spring-fast-effects), top 300ms var(--md-spring-fast-effects);
+  transition: transform var(--md-dur-default) var(--md-ease-move);
 }
 .finder-photo.zoom img { position: absolute; max-width: none; }
 .finder-photo.zoom .finder-target { width: 8%; }
@@ -227,24 +233,33 @@
 .serial-preview > span { font-size: .875rem; color: var(--soft); }
 /* Four rows are always reserved, so the page below does not jump as lines arrive. */
 .serial-preview pre { margin: 6px 0 0; min-height: 6em; font: 600 1rem/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
-.pin-picker { display: flex; flex-wrap: wrap; gap: 4px; }
+/* Tiles, then the highlight that slides between them, then the buttons. */
+.pin-picker { position: relative; isolation: isolate; display: flex; flex-wrap: wrap; gap: 4px; }
+.pin-picker > span { flex: 1 0 48px; display: grid; border-radius: var(--md-shape-lg); background: var(--md-sys-color-surface-container-high); }
+.pick-thumb {
+  position: absolute;
+  z-index: 0;
+  border-radius: var(--md-shape-lg);
+  background: var(--md-sys-color-primary);
+  pointer-events: none;
+}
 /* Five pins on one row (slide 4): "GND ล่าง" must not wrap. */
-.pin-picker:has(button:nth-child(5)) button { padding-inline: 2px; }
+.pin-picker:has(> span:nth-of-type(5)) button { padding-inline: 2px; }
 .pin-picker button {
-  flex: 1 0 48px;
+  z-index: 1;
   border: 0;
   min-height: 48px;
   padding: 6px;
   border-radius: var(--md-shape-lg);
   font-weight: 650;
   font-size: .9375rem;
-  background: var(--md-sys-color-surface-container-high);
+  background: transparent;
   cursor: pointer;
 }
-.pin-picker button[aria-pressed=true] { color: var(--md-sys-color-on-primary); background: var(--md-sys-color-primary); }
+.pin-picker button[aria-pressed=true] { color: var(--md-sys-color-on-primary); }
 .pin-picker button:disabled { cursor: default; }
 .pin-picker button:disabled:not([aria-pressed=true]) { color: color-mix(in srgb, var(--ink) 38%, transparent); }
-.pin-picker button:active:not(:disabled), .lesson-list label:active { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+.pin-picker button:active:not(:disabled):not([aria-pressed=true]), .lesson-list label:active { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
 /* Drawings shared with the deck (CircuitArt.jsx), on companion tokens. */
 .cmp-bb {
   margin: 0;

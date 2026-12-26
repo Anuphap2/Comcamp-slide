@@ -107,7 +107,8 @@ export function WiringPlayer({ item }) {
   const slideKey = item?.id || item?.title || 'slide';
   const storageKey = `companion.wiring.${slideKey}.done`;
   const [done, setDone] = useState(() => readDone(storageKey, steps));
-  const [stepIndex, setStepIndex] = useState(() => firstUndone(done));
+  const [{ stepIndex, back }, move] = useState(() => ({ stepIndex: firstUndone(done), back: false }));
+  const setStepIndex = (next) => move((now) => ({ stepIndex: next, back: next < now.stepIndex }));
   const [view3d, setView3d] = useState(false); // the 3D box is open (same dialog as "ดู 3D" on the other boards)
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const maskId = `wp-mask-${uid}`;
@@ -182,7 +183,7 @@ export function WiringPlayer({ item }) {
       >
         <Icon name="chevronLeft" />
       </button>
-      <button type="button" className="wp-btn wp-btn--filled" onClick={completeStep} disabled={finished}>
+      <button type="button" className={`wp-btn wp-btn--filled${finished ? ' wp-btn--finished' : ''}`} onClick={completeStep} disabled={finished}>
         <Icon name={finished ? 'doneAll' : 'check'} />
         <span>{finished ? 'ครบทุกขั้นแล้ว' : isLast ? 'เช็กขั้นสุดท้าย' : 'เสร็จแล้ว · ขั้นต่อไป'}</span>
       </button>
@@ -204,7 +205,7 @@ export function WiringPlayer({ item }) {
   const pct = (value, from, size) => `${(((value - from) / size) * 100).toFixed(2)}%`;
 
   return (
-    <div className="wiring-player" ref={player}>
+    <div className="wiring-player" data-dir={back ? 'back' : 'on'} ref={player}>
       {index === 0 && item.intro ? <p className="wp-intro">{keep(item.intro)}</p> : null}
 
       <div className="wp-stage-wrap">
@@ -212,9 +213,10 @@ export function WiringPlayer({ item }) {
           <div
             className="wp-board"
             style={{
-              width: pct(board.width, 0, view.w),
+              // One width for every step; stepping back to see more is part of the same move.
+              width: `${100 * ZOOM}%`,
               aspectRatio: `${board.width} / ${board.height}`,
-              transform: `translate(${pct(-view.x, 0, board.width)}, ${pct(-view.y, 0, board.height)})`,
+              transform: `scale(${board.width / ZOOM / view.w}) translate(${pct(-view.x, 0, board.width)}, ${pct(-view.y, 0, board.height)})`,
             }}
           >
             <img
@@ -313,7 +315,7 @@ export function WiringPlayer({ item }) {
           ขั้น <strong>{index + 1}</strong> จาก {count}
         </span>
         <div className="wp-progress" aria-hidden="true">
-          <span style={{ width: `${((index + 1) / count) * 100}%` }} />
+          <span style={{ transform: `scaleX(${(index + 1) / count})` }} />
         </div>
         <p key={`text-${index}`} className="wp-step-text" aria-live="polite">
           {keep(step.text)}

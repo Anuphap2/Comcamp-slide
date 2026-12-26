@@ -2,6 +2,9 @@
    Everything but the shell keeps its colour in both schemes, because the seed green does too. */
 .cmp-bot {
   --bot-shell: var(--md-sys-color-surface-container-lowest);
+  /* The robot is a character, not a control: it moves slower and springier than the UI. */
+  --md-dur-fast: 350ms;
+  --md-dur-default: 500ms;
   display: grid;
   width: min(216px, 60vw, 32svh);
 }

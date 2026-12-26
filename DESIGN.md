@@ -38,13 +38,13 @@ No eyebrow or kicker text above headings.
 
 ## Shape
 
-Corner scale: 8 (chips), 12, 16 (cards inside cards, warnings, tonal buttons), 20, 28 (stage, step card, checklist), 32, full (toolbar, filled buttons). Pressing a button morphs its shape (round ↔ squircle). That is the only press feedback besides the state layer.
+Corner scale: 8 (chips), 12, 16 (cards inside cards, warnings, tonal buttons), 20, 28 (stage, step card, checklist), 32, full (toolbar, filled buttons). A pressed button dips to 0.97 and keeps its shape. That is the only press feedback besides the state layer and its ripple.
 
 ## Motion
 
-Spring curves approximate M3 Expressive: `--md-spring-fast-spatial` (overshoot, for small entrances such as the FAB and step text), `--md-spring-default-spatial` (page changes, board zoom), and `--md-spring-fast-effects` (colour and opacity, no overshoot). The lesson progress runs the default spatial spring itself (stiffness 380, damping 31), because taps can come faster than it settles. `prefers-reduced-motion` holds the wave still, turns off the morph, the ping, and the draw-on, stands the waiting robot still, and makes the other transitions instant.
+UI motion stays under 300ms and does not overshoot. `--md-spring-fast-effects` is for what enters, leaves or changes colour; `--md-ease-move` is for what is already on screen and travels (the board, the pin ring, the picked tile). The overshooting springs, `--md-spring-fast-spatial` and `--md-spring-default-spatial`, belong to the waiting robot, which also keeps its own slower durations. Simulations (a servo, a door, current in a wire) take the time the real thing needs. Animate `transform` and `opacity`, not size or position. The lesson progress runs the default spatial spring itself (stiffness 380, damping 31), because taps can come faster than it settles. `prefers-reduced-motion` holds the wave still, turns off the press dip, the ping, and the draw-on, stands the waiting robot still, and makes the other transitions instant.
 
-A page change follows the lesson. The old page slips 40px aside and is gone within 120ms while the new one arrives from the other side on the default spatial spring, its title 40ms ahead of the rest. Going back mirrors it. The bar and the buttons stay still and live. Quiz and lab pages have their own colours, so on the way in and out of one the background fades over instead of flipping. `prefers-reduced-motion` keeps the fades and drops the movement; a browser without view transitions shows only the arrival.
+A page change follows the lesson. The old page slips 40px aside and is gone within 120ms while the new one arrives from the other side in 280ms, its title 40ms ahead of the rest. Going back mirrors it. The bar and the buttons stay still and live. Quiz and lab pages have their own colours, so on the way in and out of one the background fades over instead of flipping. `prefers-reduced-motion` keeps the fades and drops the movement; a browser without view transitions shows only the arrival.
 
 ## Components
 
@@ -58,13 +58,13 @@ A page change follows the lesson. The old page slips 40px aside and is gone with
 - **Waiting robot** (`WaitingBot.jsx`, `bot.css`): the loading indicator, with a character on it. A primary-container cookie changes between four M3 shapes on the M3 loading indicator's spring. While the phone connects it never rests, and the robot looks around with a ping on its antenna. Once connected, the ping becomes a heart and the robot waves, looks or hops every 5 s. Flat tones only: no outlines, no gradients.
 - **Dock**: a floating toolbar with slide prev/next icon buttons. "Next" is disabled at the presenter's slide. An extended FAB, "กลับไปหน้าวิทยากร · n", appears only when rewound.
 - **Wiring player**:
-  - Stage: the board photo zooms 1.55× toward the pin, with the pan clamped to the photo edges. The wire draws on, and the pin pings.
+  - Stage: the board photo zooms 1.55× toward the pin, with the pan clamped to the photo edges. The wire draws on, and the pin pings. The step text enters from the right going on and from the left going back. When every step is ticked, the main button turns primary-container green.
   - Step card: "ขั้น n จาก N", a flat progress bar, the step text, an error-container warning, and a button group (tonal back + filled "เสร็จแล้ว · ขั้นต่อไป", which ticks the current step and advances).
   - Checklist: M3 list rows with checkboxes. The current row uses secondary-container.
 - **Activity (hands-on page)**: what a student operates on a page. Code in `src/companion/activities/`, one file per part of the camp; `Activity.jsx` maps slide ids to them.
   - One `.act` panel, no cards inside it. The control and whatever reacts to it fit on one 360×640 screen, because nobody can scroll while holding a button.
   - Space is reserved, so nothing moves while a student uses it. The line under the picture (`.act-say`) always keeps two rows.
-  - Shared controls in `kit.jsx`: `HoldButton` (pressed only while held), `Segmented`, `PartCard` (a real part on a light card in both themes), `ButtonWiring`.
+  - Shared controls in `kit.jsx`: `HoldButton` (pressed only while held), `Segmented` (its highlight, `PickThumb`, slides to the picked tile), `PartCard` (a real part on a light card in both themes), `ButtonWiring`.
   - Code that is running lights up and shows its values through `Snippet`'s `live` and `notes`. The values are never copied with the code.
   - Part drawings come from `src/CircuitArt.jsx`, which the deck uses too. Wrap them in `.cmp-bb`.
 - **Fallback**: a card with a desktop icon ("ดูหน้านี้บนจอใหญ่ได้เลย"). The title is not repeated, since it is already in the app bar.
