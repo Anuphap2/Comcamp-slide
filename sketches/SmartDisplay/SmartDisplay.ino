@@ -124,7 +124,7 @@ void loop() {
   // TODO [Lv.1]: กดปุ่ม D3 ค้างเกิน 2 วินาทีให้รีเซ็ต missedCount เป็น 0 พร้อมข้อความบน LCD
   if (lastDnd == LOW && dndHoldStart > 0 && now - dndHoldStart >= 2000) {
     missedCount = 0;
-    dndHoldStart = now + 60000UL; // กันรีเซ็ตซ้ำจนกว่าจะปล่อยมือ
+    dndHoldStart = 0; // กันรีเซ็ตซ้ำจนกว่าจะกดปุ่มครั้งใหม่
     Serial.println("RESET MISSED");
     printLine(1, "Counter Cleared");
     chirp(1200, 100);
