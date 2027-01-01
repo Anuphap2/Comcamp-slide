@@ -7,6 +7,15 @@ export function getSketch(filename) {
   return require('../sketches/' + name + '/' + name + '.ino');
 }
 
+// Archived decks still name sketches that were deleted; the bundled require throws for those.
+export function hasSketch(filename) {
+  try {
+    return Boolean(getSketch(filename));
+  } catch {
+    return false;
+  }
+}
+
 const codeModalTitle = document.getElementById('code-modal-title');
 const codeModalBody = document.getElementById('code-modal-body');
 const codeCopyBtn = document.getElementById('code-copy-btn');

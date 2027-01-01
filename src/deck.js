@@ -1,7 +1,7 @@
 import { slides } from './lessons.js';
 import { lessonParts } from './lessonParts.js';
 import { createPresenter } from './presenter.js';
-import { codeModal, openCodeModal, closeCodeModal, escapeHtml } from './code.js';
+import { codeModal, openCodeModal, closeCodeModal, escapeHtml, hasSketch } from './code.js';
 import { publishSlide, getSession } from './live/sync.js';
 import { createQrOverlay } from './live/qr.js';
 import { createAudienceTracker } from './live/audience.js';
@@ -280,7 +280,17 @@ function handleKeys(event) {
 
 document.addEventListener('keydown', handleKeys);
 window.addEventListener('hashchange', fromHash);
+function hideMissingCode() {
+  for (const slide of slides) {
+    if (slide.dataset.codeFile && !hasSketch(slide.dataset.codeFile)) delete slide.dataset.codeFile;
+    for (const button of slide.querySelectorAll('[data-open-code]')) {
+      button.hidden = !hasSketch(button.dataset.openCode);
+    }
+  }
+}
+
 export function startDeck() {
+  hideMissingCode();
   getSession();
   fromHash();
 }

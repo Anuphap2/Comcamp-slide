@@ -498,6 +498,9 @@ h2 {
   color: var(--md-on-secondary-container);
   border: 0;
 }
+.code-trigger[hidden] {
+  display: none;
+}
 .code-trigger kbd {
   font: 600 0.8em var(--mono);
   background: var(--md-primary-container);

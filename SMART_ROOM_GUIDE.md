@@ -8,18 +8,19 @@
 - **พื้นน้ำเงิน (`#1A4BB3` → `#102E70`)** → **Quiz!** ชวนน้องยกมือโหวตหรือทายกับเพื่อน
 - **พื้นดำ (`#0B0F19` + เขียว `#22D31E`)** → **LAB!** ถึงเวลาหยิบอุปกรณ์จริงลงมือทำ / อัปโหลดโค้ด
 
+ต่อสายและตรวจสายทุก LAB ตาม [คู่มือต่อสาย](WIRING_GUIDE.md)
+
 ## เตรียมล่วงหน้า (44–50 คน · LAB 1–5 ทำเดี่ยว · ไม่ต้องบัดกรีจอ I2C!)
 
 - **บัดกรีเตรียมก่อนเปิดค่ายเฉพาะ `RC522 RFID` (7–8 ขา/ชุด + ชุดสำรองอย่างน้อย 2 ชุด!)**
   - ส่วน **`LCD 1602 I2C` ไม่ต้องบัดกรี** — ใช้ทำ **LAB 1 บน Tinkercad Circuits** (เตรียม **Tinkercad Classroom + Class Join Link** เข้าด้วยชื่อเล่น ไม่ต้องสมัครอีเมล! เช็ก `PCF8574` address มักเป็น `0x20` และลอง Simulate ล่วงหน้า 1 รอบ)
   - ในโค้ด **`SmartDoorRFID.ino`, `SmartCurtain.ino`, `SmartSecurity.ino`** ตั้ง **`#define USE_LCD 0`** เป็นค่าเริ่มต้น → **รันบน Uno จริงได้ 100% ด้วย `Serial Monitor/Plotter + LED เขียว D5 / แดง A2 + Buzzer D8`** (หากใครบัดกรีจอจริงแล้ว แค่เปลี่ยนเป็น `1`)
 - คอม + มือถือ + **Arduino Uno R3** + **NodeMCU 1.0 (ESP8266)** พร้อมสาย USB ที่ส่งข้อมูลได้ (ใช้ทีละบอร์ด ถอด USB ก่อนย้ายสายเสมอ ไม่ใช้ถ่าน 9V)
-- **อุปกรณ์จากกล่อง Arduino Upgraded Learning Kit:** `RC522 RFID` (+ การ์ดขาว & พวงกุญแจ), `9G Servo`, `DHT11`, `LDR + R 10 kΩ`, `RGB Module`, `Buzzer`, `ปุ่มกด 4 ขา 2 ตัว`, `LED + R 220 Ω`, `Flame Sensor`, `Sound Sensor`, `Water Level Sensor`, `4×4 Keypad` (โบนัสกลุ่มประตูหน้าบ้าน)
+- **อุปกรณ์จากกล่อง Arduino Upgraded Learning Kit:** `RC522 RFID` (+ การ์ดขาว & พวงกุญแจ), `9G Servo`, `DHT11`, `LDR + R 10 kΩ`, `RGB Module`, `Buzzer`, `ปุ่มกด 4 ขา 2 ตัว`, `LED + R 220 Ω`, `Flame Sensor`, `Sound Sensor`, `Water Level Sensor`
 - **ไลบรารี Arduino IDE ที่ต้องติดตั้งล่วงหน้า:**
   - `MFRC522` (by GithubCommunity)
   - `Servo` (built-in)
   - `DHT sensor library` (by Adafruit) + `Adafruit Unified Sensor`
-  - `Keypad` (by Mark Stanley, Alexander Brevig) — สำหรับทีมโบนัส
   - `LiquidCrystal I2C` (by Frank de Brabander) — ใช้กับ SmartDisplay ส่วน LAB 2–4 ใช้ Serial เป็นหลัก
   - `esp8266` board package `3.1.2`
 - **จุดตรวจความปลอดภัย 4 จุดก่อนวันค่าย:**
@@ -85,7 +86,7 @@
   - ทีมเขียนบนกระดานกลาง 3 ช่อง: `ชื่อสินค้า | แก้ปัญหาใคร | กลไกหลัก` — มาก่อนจองก่อน หากซ้ำเป๊ะให้บิดมุม (เปลี่ยนผู้ใช้หรือกลไก)
 - **13.30–13.35 · ตัวอย่างใช้ AI** ให้ตรวจคำตอบกับขาและรุ่นบอร์ดก่อนลงมือ
 - **13.35–13.45 · แบ่งทีม “1 บ้าน 2 สมอง” + TA Scope Check (2 นาที/ทีม):**
-  - **2 คน (Squad Uno):** กลไกกายภาพ/จอแสดงผล (ต่อยอด LAB 1–4 หรือโบนัส `SmartHome_KeypadBonus.ino`)
+  - **2 คน (Squad Uno):** กลไกกายภาพ/จอแสดงผล (ต่อยอด LAB 1–4)
   - **2 คน (Squad ESP8266):** Rebrand หน้าเว็บ `SmartRoom.ino` + ตั้งกฎ `IF-THEN` เฉพาะสินค้าของทีม
   - **คนที่ 5 หรือผลัดกัน (Product & QA):** คุมปัญหาผู้ใช้ โมเดลกระดาษ เช็ก QC 3 ตรา และนำ Pitch บนเวที *(ไม่ต่อสายข้าม Uno กับ ESP8266!)*
 - **13.45–15.40 · สร้างต้นแบบ** พัก 14.25–14.35 รวมงาน 15.10
