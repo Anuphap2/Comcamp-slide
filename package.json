@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.js",
-    "dev": "node scripts/build.js --dev"
+    "dev": "node scripts/build.js --dev",
+    "check:wiring": "node scripts/check-wiring.js"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
