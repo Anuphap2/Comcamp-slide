@@ -308,7 +308,7 @@ export const roomCourse = {
     'ให้จอ LCD แสดงจำนวนครั้งที่กดกริ่ง',
     null, '',
     'ใช้จอจำลองใน Tinkercad',
-    { view: <LcdVisual />, cues: ['เลือก LCD 16×2 (I2C) ในวงจรจำลอง', 'ตั้ง Type เป็น PCF8574 และ Address เป็น 0x20', 'ต่อรางลบกับ GND แล้วต่อจอตามผัง 4 เส้น'] },
+    { view: <LcdVisual />, cues: ['เลือก LCD 16×2 (I2C) ในวงจรจำลอง', 'ตั้ง Type เป็น PCF8574 และ Address เป็น 32 (เท่ากับ 0x20)', 'ต่อรางลบกับ GND แล้วต่อจอตามผัง 4 เส้น'] },
   ),
   'servo-pwm': lesson(
     'LAB 2 · Smart Door Lock (RFID)',
@@ -367,7 +367,7 @@ export const roomCourse = {
       cues: [
         'คัดลอก SmartDisplay.ino ลง Tinkercad\nจอ Type = PCF8574\nตรวจ LCD_ADDR = 0x20',
         'ตั้ง ROOM_LABEL แล้วกด Start Simulation กด D2 เรียกกริ่ง',
-        'กด D3 เข้าโหมดเงียบ กดแล้วปล่อย D2 สามครั้ง ดูยอด Missed',
+        'แตะ D3 สั้น ๆ เข้าโหมดเงียบ กดแล้วปล่อย D2 สามครั้ง ดูยอด Missed',
       ],
       numbered: true,
     },
@@ -791,7 +791,7 @@ export const roomCourse = {
   'timer-code': lesson(
     'LAB 2 · แนวคิดสำคัญ (ไม่บล็อก loop)',
     '11.51–12.00',
-    'ทำไมล็อกประตู/กดปุ่ม\nพร้อมกันได้โดยไม่ค้าง?',
+    'ประตูนับเวลาล็อกอยู่\nทำไมยังอ่านบัตรได้?',
     null,
     '',
     'ย้ำว่า delay() ยาว ๆ ทำให้บอร์ดตาบอด กดปุ่มหรือเปิดเว็บไม่ตอบสนอง ต้องใช้ millis() เทียบเวลาแทน',
@@ -1116,7 +1116,7 @@ export const roomCourse = {
     {
       view: (
         <pre marks={['GET /api/status', 'POST /api/control']}>
-          {'GET /api/status\n\n{\n  "mode": 1,\n  "light": 625,\n  "temp": 28,\n  "ruleOn": false\n}\n\nPOST /api/control\nmode=0'}
+          {'GET /api/status\n\n{\n  "mode": 1,\n  "light": 625,\n  "temp": 28,\n  "ruleOn": true\n}\n\nPOST /api/control\nmode=0'}
         </pre>
       ),
       cues: [
@@ -1259,7 +1259,7 @@ export const roomCourse = {
     { view: <RoomCheck /> },
   ),
   'ota-bonus': lesson(
-    'LAB 5C · อัปเดตไร้สาย OTA (ทำจริงทุกโต๊ะ!)',
+    'LAB 5.4 · อัปเดตไร้สาย OTA (ทำจริงทุกโต๊ะ!)',
     '11.00–11.25',
     'อัปเกรด SmartRoom v1 → v2\nส่งโค้ดผ่าน Wi-Fi!',
     null,

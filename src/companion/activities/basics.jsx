@@ -108,11 +108,11 @@ export function LedParts() {
 
   return <div className="act lp" data-lit={lit}>
     <figure className="cmp-bb"><svg className="pic" viewBox="0 0 560 344" fontSize="28" fontWeight="600" textAnchor="middle" role="img"
-      aria-label={`5V ต่อตัวต้านทาน 330 Ω ไปขา${lit ? 'ยาว' : 'สั้น'}ของ LED แล้วออกขา${lit ? 'สั้น' : 'ยาว'}ไป GND ไฟ${lit ? 'ติด' : 'ดับ'}`}>
+      aria-label={`5V ต่อตัวต้านทาน 220 Ω ไปขา${lit ? 'ยาว' : 'สั้น'}ของ LED แล้วออกขา${lit ? 'สั้น' : 'ยาว'}ไป GND ไฟ${lit ? 'ติด' : 'ดับ'}`}>
       <path className="wire wire-hot" d="M104 226H324" />
       <path className="wire wire-gnd" d="M376 226H440" />
       <g transform="translate(204 226) scale(.85)"><Resistor /></g>
-      <text x="204" y="188">330 Ω</text>
+      <text x="204" y="188">220 Ω</text>
       <Tag x={58} y={226} text="5V" w={104} />
       <Tag x={496} y={226} text="GND" tone="gnd" w={112} />
       <g transform="translate(350 142)">

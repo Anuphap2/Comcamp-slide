@@ -85,7 +85,7 @@ export default {
   'room-api': {
     type: 'concept',
     prompt: 'GET ถามสถานะ POST ส่งคำสั่ง ลองอ่านคู่ชื่อกับค่าใน JSON คู่ไหนมาจากเซนเซอร์?',
-    code: 'GET /api/status\n\n{ "mode": 1, "light": 625,\n  "temp": 28, "ruleOn": false }\n\nPOST /api/control\nmode=0',
+    code: 'GET /api/status\n\n{ "mode": 1, "light": 625,\n  "temp": 28, "ruleOn": true }\n\nPOST /api/control\nmode=0',
     choices: ['mode กับ ruleOn', 'light กับ temp', 'temp กับ ruleOn'],
     tip: 'ตัวอย่างนี้ใช้ SmartHome_Starter ลองกด D7 แล้วดูว่า mode เปลี่ยนไหม',
   },

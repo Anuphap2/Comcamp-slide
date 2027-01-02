@@ -55,7 +55,7 @@ const skills = [
   ['Embedded C++', 'millis() · State · Debounce'],
   ['Hardware Bus', 'I2C · SPI · PWM · 3.3V/5V'],
   ['IoT & Cloud', 'JSON API · IF-THEN · OTA'],
-  ['Product Pitch', 'QC Test · Demo · Project Demo'],
+  ['Product Pitch', 'QC Test · Pitch · Demo'],
 ];
 const proofs = [
   ['ไฟล์ .ino', 'ที่ตัวเองแก้หรือต่อยอดจริง'],

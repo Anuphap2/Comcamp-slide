@@ -120,7 +120,7 @@ function Power() {
 }
 function Parts({ electric = false }) {
   return electric ? (
-    <Picture className="pic" label="หลอด LED ขายาวเป็นขาบวก ขาสั้นเป็นขาลบ และตัวต้านทาน 330 โอห์ม">
+    <Picture className="pic" label="หลอด LED ขายาวเป็นขาบวก ขาสั้นเป็นขาลบ และตัวต้านทาน 220 โอห์ม">
       {[0, 274].map((x) => (
         <rect key={x} className="parts-tile" x={x} y="0" width="266" height="390" rx="22" />
       ))}
@@ -143,7 +143,7 @@ function Parts({ electric = false }) {
         หลอดไฟ
       </text>
       <text x="393" y="295" fontSize="34">
-        330 Ω
+        220 Ω
       </text>
       <text x="393" y="346">
         ตัวต้านทาน
@@ -237,7 +237,7 @@ function Toolbar() {
     <Picture
       className="pic"
       h={370}
-      label="หน้าจอ Tinkercad Circuits ต่อ 5V ของ Uno ผ่านตัวต้านทาน 330 โอห์มเข้าขายาวของ LED แล้วต่อขาสั้นกลับ GND ยังไม่ได้เริ่มจำลอง"
+      label="หน้าจอ Tinkercad Circuits ต่อ 5V ของ Uno ผ่านตัวต้านทาน 220 โอห์มเข้าขายาวของ LED แล้วต่อขาสั้นกลับ GND ยังไม่ได้เริ่มจำลอง"
     >
       <rect className="win" width="540" height="370" rx="22" />
       <path className="win-bar" d="M0 22A22 22 0 0 1 22 0H518A22 22 0 0 1 540 22V56H0Z" />
@@ -264,7 +264,7 @@ function Toolbar() {
         <Resistor />
       </g>
       <text x="300" y="100">
-        330 Ω
+        220 Ω
       </text>
       <g data-keep="lamp" transform="translate(488 220) rotate(90)">
         {LAMP_REACH}
@@ -333,7 +333,7 @@ export const foundation = {
     'จะเห็นได้อย่างไร\nว่ากระแสไหล?',
     <ul className="intro-cues" role="list">
       <li>LED คือหลอดไฟเล็ก ๆ ขายาวเป็นขาบวก</li>
-      <li>ต่อผ่านตัวต้านทาน 330 Ω เพื่อจำกัดกระแสไม่ให้หลอดเสีย</li>
+      <li>ต่อผ่านตัวต้านทาน 220 Ω เพื่อจำกัดกระแสไม่ให้หลอดเสีย</li>
     </ul>,
     <Parts electric />,
     '**09.26–09.28** ให้เทียบขา LED ใหม่ที่ยังไม่ถูกตัด ขาสั้นเป็นขาลบ ตัวต้านทานไม่มีขั้ว อธิบายกระแสว่าเป็นการไหลของประจุไฟฟ้า แรงดันเป็นความต่างระหว่างสองจุด ชี้สัญลักษณ์ Ω คือโอห์ม ทดลองด้วยภาพเท่านั้น',

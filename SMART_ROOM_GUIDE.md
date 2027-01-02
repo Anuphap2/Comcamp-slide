@@ -62,9 +62,10 @@
 ## วันที่สองเช้า · NodeMCU ESP8266 (`3.3V ONLY` — เขียนจริง + IF-THEN + OTA)
 
 - ขาปลอดภัยบน NodeMCU: `RGB → D1/D2/D5`, `DHT11 → D6`, `Button → D7`, `LDR+10kΩ → A0` (**ไฟ `3V3` เท่านั้น ห้าม `VIN`/`VU`/`5V`**)
-- **09.32 LAB 5A (`SmartHome_Starter.ino`):** สร้าง **JSON REST API** (`/api/status`, `/api/control`) + ทดสอบ Dual-Mode Wi-Fi Fallback
-- **10.32 LAB 5B (`SmartRoom.ino`):** เว็บมือถือ 6 โหมด + **IF-THEN Rule Builder** แก้ไขสดบนมือถือ (ทำงานบนบอร์ดแม้ปิด Wi-Fi พร้อม Hysteresis `±0.8°C / ±25`)
-- **11.00 LAB 5C (OTA ภาคบังคับทุกโต๊ะ):** แก้ `FW_VER = "v2"` → `Sketch → Export Compiled Binary` → อัปโหลดไร้สายผ่าน `http://<IP>/update` (`admin` + รหัส Wi-Fi จาก Serial)
+- **ก่อนเริ่ม LAB 5:** วางโฟลเดอร์สเก็ตช์ไว้ในที่อยู่ที่ไม่มีภาษาไทย เช่น `C:/camp` ไม่เช่นนั้น ESP8266 จะคอมไพล์ไม่ผ่านและขึ้น `UnicodeEncodeError`
+- **09.32 LAB 5.1–5.2 (`SmartHome_Starter.ino`):** สร้าง **JSON REST API** (`/api/status`, `/api/control`) + ทดสอบ Dual-Mode Wi-Fi Fallback
+- **10.32 LAB 5.3 (`SmartRoom.ino`):** เว็บมือถือ 6 โหมด + **IF-THEN Rule Builder** แก้ไขสดบนมือถือ (ทำงานบนบอร์ดแม้ปิด Wi-Fi พร้อม Hysteresis `±0.8°C / ±25`)
+- **11.00 LAB 5.4 (OTA ภาคบังคับทุกโต๊ะ):** แก้ `FW_VER = "v2"` → `Sketch → Export Compiled Binary` → อัปโหลดไร้สายผ่าน `http://<IP>/update` (`admin` + รหัส Wi-Fi จาก Serial)
 
 ### เวลาสำหรับผู้สอน
 

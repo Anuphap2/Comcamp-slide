@@ -83,7 +83,7 @@ function Switch({ digital, initial }) {
           <text x="96" y="27">อยู่ในชิป Uno</text><text x="34" y="43">5V</text><text x="78" y="83">PULLUP</text>
           <circle cx="178" cy="104" r="6" /><text x="194" y="91">D2</text><text x="302" y="143">GND</text>
         </> : <>
-          <text x="28" y="130">5V</text><text x="85" y="20">330 Ω</text><text x="84" y="115">GND</text>
+          <text x="28" y="130">5V</text><text x="85" y="20">220 Ω</text><text x="84" y="115">GND</text>
           <circle className="led" cx="204" cy="38" r="14" /><text x="204" y="72">LED</text>
         </>}
       </g>

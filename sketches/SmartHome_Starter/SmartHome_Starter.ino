@@ -10,7 +10,7 @@
 
 // === ส่วนตั้งค่า (Config) ===
 const char* ROOM_NAME = "Room_Name";      // เปลี่ยน Name เป็นชื่อทีมอังกฤษไม่ซ้ำ
-const char* FW_VER    = "v1";             // LAB 5C (OTA): เปลี่ยนเป็น "v2" แล้ว Export .bin!
+const char* FW_VER    = "v1";             // LAB 5.4 (OTA): เปลี่ยนเป็น "v2" แล้ว Export .bin!
 #define USE_LAB_WIFI 0                    // 1 = ลองต่อ Hotspot กลางของพี่ก่อน (ไม่เจอจะตกเป็น AP เอง!)
 const char* LAB_SSID  = "SmartHome_25";
 const char* LAB_PASS  = "comcamp25";
@@ -43,7 +43,7 @@ void rgb(int r, int g, int b) {
   analogWrite(R, r); analogWrite(G, g); analogWrite(B, b);
 }
 
-// TODO [LAB 5B - Rule Engine]: เติมการเปรียบเทียบค่า metric (light / hum / temp)
+// TODO [LAB 5.3 - Rule Engine]: เติมการเปรียบเทียบค่า metric (light / hum / temp)
 bool evaluateRule() {
   if (!ruleEnabled) return false;
   float current = 0;
@@ -90,7 +90,7 @@ void applyOutputs() {
   }
 }
 
-// TODO [LAB 5A - JSON API]: เพิ่มฟิลด์ JSON ที่ต้องการให้มือถืออ่าน (เช่น "ruleHit" และ "wifi")
+// TODO [LAB 5.2 - JSON API]: เพิ่มฟิลด์ JSON ที่ต้องการให้มือถืออ่าน (เช่น "ruleHit" และ "wifi")
 void handleStatus() {
   String json = "{";
   json += "\"team\":\"" + String(ROOM_NAME) + "\",";
@@ -157,7 +157,7 @@ void setup() {
   climate.begin();
   setupWiFiDualMode();
 
-  // TODO [LAB 5A]: เพิ่มหน้าเว็บ HTML ง่าย ๆ หรือย้ายไปใช้ UI เต็มใน SmartRoom.ino
+  // TODO [LAB 5.2]: เพิ่มหน้าเว็บ HTML ง่าย ๆ หรือย้ายไปใช้ UI เต็มใน SmartRoom.ino
   web.on("/", HTTP_GET, []() {
     String html = "<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>";
     html += "<body style='background:#0b172a;color:#eef;font-family:system-ui;padding:20px'>";
@@ -209,5 +209,5 @@ void loop() {
     Serial.printf("[%s] L=%d T=%.1f H=%.0f mode=%d ruleHit=%d\n",
                   wifiMode.c_str(), light, temp, hum, mode, ruleHit);
   }
-  // TODO [LAB 5C]: แก้ FW_VER เป็น "v2" -> Sketch -> Export Compiled Binary -> อัปโหลดผ่าน /update!
+  // TODO [LAB 5.4]: แก้ FW_VER เป็น "v2" -> Sketch -> Export Compiled Binary -> อัปโหลดผ่าน /update!
 }

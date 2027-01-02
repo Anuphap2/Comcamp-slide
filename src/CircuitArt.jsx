@@ -39,7 +39,7 @@ export const Resistor = memo(function Resistor() {
     <g strokeLinecap="round">
       <path stroke="#6b7786" strokeWidth="7" d="M-90 0H90" />
       <rect x="-60" y="-18" width="120" height="36" rx="12" fill="#edc788" stroke="#ab8547" strokeWidth="2" />
-      {['#df6515', '#df6515', '#733820', '#c99723'].map((c, i) => (
+      {['#c62828', '#c62828', '#733820', '#c99723'].map((c, i) => (
         <rect key={i} x={[-42, -24, -6, 32][i]} y="-18" height="36" width="10" fill={c} />
       ))}
     </g>
@@ -207,7 +207,7 @@ export function Circuit({
         <Resistor />
       </g>
       <text x={264} y={60}>
-        330 Ω
+        220 Ω
       </text>
       <g data-keep="led" transform="translate(477 188) rotate(90)">
         <Lamp lit={lit} />

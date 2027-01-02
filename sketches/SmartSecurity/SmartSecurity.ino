@@ -1,7 +1,6 @@
 // LAB 4 | Smart Security Sensor Lab (Uno R3 · เลือกเซนเซอร์ได้ 1 จาก 3 · ไม่บังคับจอ LCD!)
 // เลือกโหมดด้านล่าง: 1=Flame Sensor (ไฟไหม้), 2=Sound Sensor (ปรบมือ/เสียงดัง), 3=Water Level (น้ำรั่ว/ล้น)
 // ต่อสัญญาณอนาล็อก (AO/S) เข้าขา A1 · ปุ่ม D3 (Mute/Acknowledge) · Buzzer D8 · LED แดง A2 / เขียว D5
-// (โบนัส: ต่อตัวรับ IR ที่ D7 หรือใช้ 4x4 Keypad ในรอบงานกลุ่มได้โดยไม่ชน Timer!)
 
 #define USE_LCD 0  // 0 = ใช้ Serial Plotter + LED + Buzzer (ไม่ต้องมีจอ!) · 1 = เปิดจอ LCD I2C
 

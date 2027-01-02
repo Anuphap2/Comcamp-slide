@@ -36,17 +36,17 @@ export default {
   'i2c-spi': {
     type: 'concept',
     prompt: 'หยุดจำลอง เก็บ D2 ไว้ ต่อ GND ของ Uno เข้ารางลบ แล้วเพิ่มจอ LCD 16×2 (I2C)',
-    pairs: [['ไฟเลี้ยง', 'VCC → 5V และ GND\u00a0→\u00a0GND'], ['ข้อมูล', 'SDA → A4'], ['จังหวะ', 'SCL → A5'], ['Type', 'PCF8574'], ['Address', '0x20 ตรงกับ LCD_ADDR']],
+    pairs: [['ไฟเลี้ยง', 'VCC → 5V และ GND\u00a0→\u00a0GND'], ['ข้อมูล', 'SDA → A4'], ['จังหวะ', 'SCL → A5'], ['Type', 'PCF8574'], ['Address', '32 (เท่ากับ 0x20 ใน LCD_ADDR)']],
   },
   lab1: {
     type: 'lab',
     prompt: 'ลองกดกริ่งใน Tinkercad ทั้งโหมดปกติและโหมด DND',
     steps: [
       'บนคอม วางโค้ด SmartDisplay.ino ลง Tinkercad แล้วตั้ง Type ของจอเป็น PCF8574',
-      'ในโค้ด แก้ LCD_ADDR เป็น 0x20 และ ROOM_LABEL เป็นชื่อห้อง',
+      'ในโค้ด ตรวจว่า LCD_ADDR เป็น 0x20 แล้วแก้ ROOM_LABEL เป็นชื่อห้อง',
       'กด Start Simulation แล้วกด D2 ดูว่าขึ้น DING-DONG! ไหม',
       'แตะ D3 เข้า DND กดแล้วปล่อย D2 สามครั้ง ต้องเห็น Missed เพิ่มเป็น 3',
-      'กด D3 อีกที แล้วเช็กยอด Missed บนจอ',
+      'แตะ D3 อีกที แล้วเช็กยอด Missed บนจอ',
     ],
     tip: 'ลองกด D2 ค้าง เทียบกับกดแล้วปล่อยสองครั้ง ห่างกันเกิน 1 วินาที',
   },

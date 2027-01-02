@@ -606,7 +606,7 @@ export function EspRoomBoard() {
 // Upgraded Smart Home LAB 1: LCD 1602 I2C + 2 Buttons + Buzzer + LEDs
 export function SmartDisplayBoard() {
   const steps = [
-    ['จอ LCD 1602 I2C', list('GND → ราง − · VCC → 5V · SDA → A4 · SCL → A5 · ตั้ง Type = PCF8574 · LCD_ADDR = 0x20')],
+    ['จอ LCD 1602 I2C', list('GND → ราง − · VCC → 5V · SDA → A4 · SCL → A5 · ตั้ง Type = PCF8574 · Address = 32 · LCD_ADDR = 0x20')],
     ['ปุ่มกด 2 ตัว', list('วางคร่อมร่องกลาง · ขาซ้ายบน → D2 / D3 · ขาขวาล่าง → ราง −')],
     ['Buzzer', list('ขา + → D8 · ขา − → ราง −')],
     ['ไฟสถานะ', list('LED เขียว → R 220Ω → D5 · LED แดง → R 220Ω → A2 · ขา − → ราง −')],

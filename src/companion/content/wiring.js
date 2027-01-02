@@ -92,7 +92,7 @@ const newButton = (name, pin, key, warn) => [
 ];
 
 export const wiring = {
-  // LAB 1 runs on Tinkercad. The .ino default LCD_ADDR is 0x27; Tinkercad's PCF8574 is usually 0x20.
+  // LAB 1 runs on Tinkercad. The .ino default LCD_ADDR is 0x20, shown as 32 in Tinkercad's Address box.
   'bell-wires': {
     id: 'bell-wires',
     type: 'wiring',
@@ -121,7 +121,7 @@ export const wiring = {
       ...newSignals,
     ],
     outro:
-      'คลิกจอใน Tinkercad แล้วตั้ง Type = PCF8574 และ Address = 0x20 ให้ตรงกับ LCD_ADDR ในโค้ด',
+      'คลิกจอใน Tinkercad แล้วตั้ง Type = PCF8574 และ Address = 32 (เท่ากับ 0x20) ให้ตรงกับ LCD_ADDR ในโค้ด',
   },
 
   // SmartDoorRFID.ino sets USE_LCD 0, so no LCD wires. The breadboard starts empty and the − rail is not linked yet,

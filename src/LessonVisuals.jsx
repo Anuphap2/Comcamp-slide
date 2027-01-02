@@ -119,12 +119,12 @@ export function FirstBootVisual() {
 export function DoorbellFlowVisual() {
   const steps = [
     ['กด D2', 'กริ่งดังปกติ', '>> DING-DONG! <<', 'ok'],
-    ['กด D3', 'เข้าโหมดเงียบ', 'DND  Missed:0', 'warn'],
+    ['แตะ D3', 'เข้าโหมดเงียบ', 'DND  Missed:0', 'warn'],
     ['กด D2 สามครั้ง', 'เงียบ แต่ยังนับ', 'DND  Missed:3', 'warn'],
-    ['กด D3 อีกที', 'สรุปยอดที่พลาด', 'Missed: 3 call', 'ok'],
+    ['แตะ D3 อีกที', 'สรุปยอดที่พลาด', 'Missed: 3 call', 'ok'],
   ];
   return (
-    <Box label="จอ LCD ตามการกด: กด D2 ขึ้น DING-DONG!, กด D3 เข้า DND, กด D2 สามครั้งนับ Missed:3, กด D3 อีกทีสรุป Missed: 3 call" h={390}>
+    <Box label="จอ LCD ตามการกด: กด D2 ขึ้น DING-DONG!, แตะ D3 เข้า DND, กด D2 สามครั้งนับ Missed:3, แตะ D3 อีกทีสรุป Missed: 3 call" h={390}>
       {steps.map(([btn, desc, line, tone], i) => {
         const y = 4 + i * 98;
         return (
@@ -421,11 +421,11 @@ export function EspConnectVisual() {
 // map-math: the same position on both ranges. The value to guess stays a question mark.
 export function MapScaleVisual() {
   const rows = [
-    ['knob', '512', '1023', 62],
+    ['light', '512', '1023', 62],
     ['level', '?', '255', 186],
   ];
   return (
-    <Box label="แถบ knob 0 ถึง 1023 อยู่ที่ 512 และแถบ level 0 ถึง 255 ที่ตำแหน่งเดียวกันยังเป็นเครื่องหมายคำถาม" h={236}>
+    <Box label="แถบ light 0 ถึง 1023 อยู่ที่ 512 และแถบ level 0 ถึง 255 ที่ตำแหน่งเดียวกันยังเป็นเครื่องหมายคำถาม" h={236}>
       <path d="M260 92 V142" stroke={ON_VARIANT} strokeWidth="3" strokeDasharray="6 6" />
       {rows.map(([name, value, max, y], i) => (
         <g key={name}>
@@ -689,7 +689,7 @@ const ROADMAP_ICONS = {
 // Three-phase camp roadmap as M3 filled cards (HTML, so Thai wraps and scales with the slide).
 export function SmartHomeRoadmapVisual() {
   const cols = [
-    ['วันที่ 1 · Uno จริง', 'ต่อจริงทีละชิ้น', 'จอ · มอเตอร์ · เซนเซอร์', 'ok', 'board'],
+    ['วันที่ 1 · Arduino Uno', 'จำลองก่อนต่อจริง', 'จอ · มอเตอร์ · เซนเซอร์', 'ok', 'board'],
     ['วันที่ 2 เช้า · Wi-Fi', 'เชื่อมขึ้นมือถือ', 'API · กฎอัตโนมัติ · OTA', 'info', 'wifi'],
     ['วันที่ 2 บ่าย–3', 'ภารกิจลับ!', 'เริ่มแบ่งทีมสร้างงานและขึ้นเวที', 'warn', 'flag'],
   ];
@@ -739,7 +739,7 @@ export function RfidAuthFlowVisual() {
 // 21. Multi-Zone Smart Home Group Hackathon Visual
 export function SmartHomeZonesVisual() {
   const zones = [
-    ['ประตูหน้าบ้าน', ['RFID', 'Keypad', 'Servo'], 'info'],
+    ['ประตูหน้าบ้าน', ['RFID', 'Servo'], 'info'],
     ['ห้องนั่งเล่น', ['ESP8266', 'IF-THEN'], 'ok'],
     ['ครัว / นิรภัย', ['Flame', 'Water', 'Alarm'], 'danger'],
     ['นอน / อ่านหนังสือ', ['Sound', 'LDR', 'ม่าน'], 'warn'],
