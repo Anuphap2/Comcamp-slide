@@ -12,6 +12,8 @@
 
 ภาพทีละขั้นของแต่ละ LAB อยู่ใน [wiring_diagrams/ละเอียด_ทีละขั้น](wiring_diagrams/ละเอียด_ทีละขั้น)
 
+วงจรที่รันได้ในซิม Wokwi: [LAB 2](https://wokwi.com/projects/485098895867273217) · [LAB 3](https://wokwi.com/projects/485098940382475265) · [LAB 4](https://wokwi.com/projects/485098972723708929) อุปกรณ์ที่ต่างจากของจริงดูใน [wokwi/README.md](wokwi/README.md)
+
 ## ขั้นตอนเดียวกันทุก LAB
 
 1. ถอด USB หรือกด Stop Simulation

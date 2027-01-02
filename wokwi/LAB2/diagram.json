@@ -1,0 +1,360 @@
+{
+ "version": 1,
+ "author": "ComCamp 25",
+ "editor": "wokwi",
+ "parts": [
+  {
+   "id": "uno",
+   "type": "wokwi-arduino-uno",
+   "top": 380,
+   "left": 20
+  },
+  {
+   "id": "bb",
+   "type": "wokwi-breadboard-half",
+   "top": 0,
+   "left": 0
+  },
+  {
+   "id": "b2",
+   "type": "wokwi-pushbutton-6mm",
+   "top": 90.3,
+   "left": 125.29999999999998,
+   "rotate": 90,
+   "attrs": {
+    "color": "yellow",
+    "label": "D2"
+   }
+  },
+  {
+   "id": "sv",
+   "type": "wokwi-servo",
+   "top": -10,
+   "left": 420
+  },
+  {
+   "id": "rG",
+   "type": "wokwi-resistor",
+   "top": 146.2,
+   "left": 150.2,
+   "attrs": {
+    "value": "220"
+   }
+  },
+  {
+   "id": "rR",
+   "type": "wokwi-resistor",
+   "top": 146.2,
+   "left": 73.4,
+   "attrs": {
+    "value": "220"
+   }
+  },
+  {
+   "id": "lG",
+   "type": "wokwi-led",
+   "top": 95.4,
+   "left": 174.2,
+   "attrs": {
+    "color": "green"
+   }
+  },
+  {
+   "id": "lR",
+   "type": "wokwi-led",
+   "top": 95.4,
+   "left": 68.6,
+   "attrs": {
+    "color": "red",
+    "flip": "1"
+   }
+  },
+  {
+   "id": "bz",
+   "type": "wokwi-buzzer",
+   "top": 53.4,
+   "left": 263.2,
+   "attrs": {
+    "volume": "0.1"
+   }
+  },
+  {
+   "id": "rc",
+   "type": "board-mfrc522",
+   "top": 400,
+   "left": 430
+  }
+ ],
+ "connections": [
+  [
+   "b2:2.l",
+   "bb:12t.e",
+   "gray",
+   []
+  ],
+  [
+   "b2:2.r",
+   "bb:12b.f",
+   "gray",
+   []
+  ],
+  [
+   "b2:1.l",
+   "bb:14t.e",
+   "gray",
+   []
+  ],
+  [
+   "b2:1.r",
+   "bb:14b.f",
+   "gray",
+   []
+  ],
+  [
+   "uno:2",
+   "bb:12t.a",
+   "blue",
+   [
+    "v-29.0",
+    "h88.5",
+    "v-390.0",
+    "h-213.4"
+   ]
+  ],
+  [
+   "uno:GND.1",
+   "bb:14b.j",
+   "black",
+   [
+    "v-39.0",
+    "h15.3"
+   ]
+  ],
+  [
+   "uno:GND.2",
+   "bb:bn.1",
+   "black",
+   [
+    "v28.5",
+    "h-211.5",
+    "v-404.1"
+   ]
+  ],
+  [
+   "uno:5V",
+   "bb:bp.1",
+   "red",
+   [
+    "v18.5",
+    "h-192.0",
+    "v-403.7"
+   ]
+  ],
+  [
+   "bb:bp.25",
+   "sv:V+",
+   "red",
+   [
+    "h97.2",
+    "v-136.8"
+   ]
+  ],
+  [
+   "bb:bn.24",
+   "sv:GND",
+   "black",
+   [
+    "v16.1",
+    "h116.8",
+    "v-172.0"
+   ]
+  ],
+  [
+   "uno:6",
+   "sv:PWM",
+   "orange",
+   [
+    "v-127.0",
+    "h171.5",
+    "v-203.0"
+   ]
+  ],
+  [
+   "rG:1",
+   "bb:15b.i",
+   "gray",
+   []
+  ],
+  [
+   "rG:2",
+   "bb:19b.i",
+   "gray",
+   []
+  ],
+  [
+   "rR:1",
+   "bb:7b.i",
+   "gray",
+   []
+  ],
+  [
+   "rR:2",
+   "bb:11b.i",
+   "gray",
+   []
+  ],
+  [
+   "lG:A",
+   "bb:19b.h",
+   "gray",
+   []
+  ],
+  [
+   "lG:C",
+   "bb:18b.h",
+   "gray",
+   []
+  ],
+  [
+   "lR:A",
+   "bb:7b.h",
+   "gray",
+   []
+  ],
+  [
+   "lR:C",
+   "bb:8b.h",
+   "gray",
+   []
+  ],
+  [
+   "bz:2",
+   "bb:27b.h",
+   "gray",
+   []
+  ],
+  [
+   "bz:1",
+   "bb:30b.h",
+   "gray",
+   []
+  ],
+  [
+   "uno:5",
+   "bb:15b.j",
+   "green",
+   [
+    "v-139.0",
+    "h-67.6"
+   ]
+  ],
+  [
+   "bb:18b.j",
+   "bb:bn.15",
+   "black",
+   []
+  ],
+  [
+   "uno:A2",
+   "bb:11b.j",
+   "#be185d",
+   [
+    "v8.5",
+    "h83.0",
+    "v-344.0",
+    "h-208.0"
+   ]
+  ],
+  [
+   "bb:8b.j",
+   "bb:bn.6",
+   "black",
+   []
+  ],
+  [
+   "uno:8",
+   "bb:27b.j",
+   "orange",
+   [
+    "v-113.0",
+    "h82.6"
+   ]
+  ],
+  [
+   "bb:30b.j",
+   "bb:bn.25",
+   "black",
+   []
+  ],
+  [
+   "uno:3.3V",
+   "rc:3.3V",
+   "red",
+   [
+    "v38.5",
+    "h245.0",
+    "v-101.8"
+   ]
+  ],
+  [
+   "uno:9",
+   "rc:RST",
+   "white",
+   [
+    "v-45.0",
+    "h182.0",
+    "v154.6"
+   ]
+  ],
+  [
+   "uno:10",
+   "rc:SDA",
+   "cyan",
+   [
+    "v-69.0",
+    "h231.5",
+    "v121.0"
+   ]
+  ],
+  [
+   "uno:11",
+   "rc:MOSI",
+   "gold",
+   [
+    "v-61.0",
+    "h221.0",
+    "v132.2"
+   ]
+  ],
+  [
+   "uno:12",
+   "rc:MISO",
+   "limegreen",
+   [
+    "v-53.0",
+    "h220.5",
+    "v133.8"
+   ]
+  ],
+  [
+   "uno:13",
+   "rc:SCK",
+   "violet",
+   [
+    "v-77.0",
+    "h250.0",
+    "v138.6"
+   ]
+  ],
+  [
+   "bb:bn.22",
+   "rc:GND",
+   "black",
+   [
+    "v28.1",
+    "h81.0",
+    "v265.0"
+   ]
+  ]
+ ]
+}
