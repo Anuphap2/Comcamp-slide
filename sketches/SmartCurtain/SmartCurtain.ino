@@ -45,6 +45,7 @@ int lcdPage = 0;
 unsigned long lastAir = 0, lastLight = 0, lastUi = 0, detachAt = 0;
 bool servoActive = false;
 bool lastPageBtn = HIGH, lastModeBtn = HIGH;
+unsigned long lastPageChange = 0, lastModeChange = 0;
 
 void printLine(uint8_t row, const String& text) {
 #if USE_LCD
@@ -110,23 +111,29 @@ void loop() {
     servoActive = false;
   }
 
-  // ปุ่ม D2: สลับหน้าจอ LCD
+  // ปุ่ม D2: สลับหน้าจอ LCD (Debounce 40 ms กันหน้าสัมผัสเด้งแล้วนับซ้ำ)
   bool pageBtn = digitalRead(BTN_PAGE);
-  if (pageBtn == LOW && lastPageBtn == HIGH) {
-    lcdPage = (lcdPage + 1) % 2;
-    renderLcd();
+  if (pageBtn != lastPageBtn && now - lastPageChange > 40) {
+    lastPageChange = now;
+    lastPageBtn = pageBtn;
+    if (pageBtn == LOW) {
+      lcdPage = (lcdPage + 1) % 2;
+      renderLcd();
+    }
   }
-  lastPageBtn = pageBtn;
 
   // ปุ่ม D3: สลับ AUTO / MANUAL (ในโหมด MANUAL กดแล้วบังคับสลับเปิด-ปิดม่าน)
   bool modeBtn = digitalRead(BTN_MODE);
-  if (modeBtn == LOW && lastModeBtn == HIGH) {
-    autoMode = !autoMode;
-    if (!autoMode) setCurtain(!curtainClosed);
-    Serial.println(autoMode ? "MODE: AUTO" : "MODE: MANUAL");
-    renderLcd();
+  if (modeBtn != lastModeBtn && now - lastModeChange > 40) {
+    lastModeChange = now;
+    lastModeBtn = modeBtn;
+    if (modeBtn == LOW) {
+      autoMode = !autoMode;
+      if (!autoMode) setCurtain(!curtainClosed);
+      Serial.println(autoMode ? "MODE: AUTO" : "MODE: MANUAL");
+      renderLcd();
+    }
   }
-  lastModeBtn = modeBtn;
 
   // อ่านแสงทุก 150 ms + Hysteresis 2 เกณฑ์ (กันม่านกระตุก!)
   if (now - lastLight >= 150) {
